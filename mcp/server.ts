@@ -21,6 +21,7 @@ import { presets } from '../src/library/core/tokens';
 import { autoSfx } from '../src/project/auto-sfx';
 import { processVoiceLocal, voiceSignature } from '../src/audio/voice';
 import { importFromUrl, listMedia } from '../src/project/media';
+import { syncDir } from '../src/project/sync-dir';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const store = createProjectStore(ROOT);
@@ -355,6 +356,8 @@ const renderFrame = async ({ name, seconds, scale }: { name: string; seconds: nu
   const { project } = await store.read(name);
   const { selectComposition, renderStill } = await import('@remotion/renderer');
   const serveUrl = await getBundle();
+  // O bundle guarda uma cópia de public/: sem isto, mídia importada depois dele daria 404.
+  await syncDir(path.join(ROOT, 'public'), path.join(serveUrl, 'public'));
   const inputProps = { project };
   const composition = await selectComposition({ serveUrl, id: 'Reel', inputProps });
   const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(seconds * composition.fps)));
