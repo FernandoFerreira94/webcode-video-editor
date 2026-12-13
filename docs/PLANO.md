@@ -1,0 +1,52 @@
+# Plano e estado do projeto (handoff para o PC)
+
+Atualizado em 13/12/2026. Leia este arquivo e o `CLAUDE.md` antes de continuar.
+
+## Origem
+
+O Fernando mandou um anúncio do **Reel Pronto** (Instagram, eduardosantos.ia). Engenharia reversa: é uma
+skill do Claude Code (`modo-editor.zip`) que instala ffmpeg (cortes e render), faster-whisper (legendas),
+Remotion (motion), ~186 efeitos sonoros e gera um guia de estilo a partir de referências. Não tem editor
+visual, notas por momento nem troca de voz. Proposta completa: Claude Doc "Ferramenta de edição de vídeo
+com IA: engenharia reversa e proposta".
+
+## Decisões do Fernando
+
+- Caminho escolhido: **app web com Remotion + editor visual + servidor MCP** (das 3 opções propostas).
+- **Biblioteca de motion, transições e efeitos 100% própria**, feita em código (sem pacotes de animação de terceiros).
+- Fases aprovadas uma a uma: 0, 1, 2 e 3.
+- Voz por IA: **ficar com a ElevenLabs** (clonagem local com Chatterbox foi descartada; a placa é AMD
+  Radeon, e o PyTorch no Windows ainda não cobre bem as placas de notebook).
+- Nada pago (imagem, vídeo, voz) é gerado sem pedido explícito.
+
+## Entregue (PRs empilhados, mesclar na ordem)
+
+| PR | Branch | Conteúdo |
+|---|---|---|
+| #1 | `feat/fase-0-motor` → `main` | Schema do projeto, biblioteca (9 elementos, 7 transições, 4 câmeras, legenda dinâmica), corte de silêncio, transcrição, render |
+| #2 | `feat/fase-1-editor` → #1 | Editor Next.js: preview, timeline, propriedades, biblioteca, desfazer, salvamento, recarrega quando o arquivo muda por fora |
+| #3 | `feat/fase-2-notas-mcp` → #2 | Notas por momento/elemento/ponto, envio em lote, servidor MCP, aplicar sozinho com `claude -p` (opcional) |
+| #4 | `feat/fase-3-voz-sons` → #3 | Voz local (ffmpeg), troca de voz ElevenLabs, 12 SFX próprios, sons automáticos, mídia |
+
+## O que ainda NÃO foi verificado (foi feito num servidor sem navegador)
+
+1. Render visual das animações (`npm run studio` → Library; `npm run render:library`).
+2. Interação do editor no navegador (arrastar blocos, preview tocando, notas, pinos).
+3. `render_frame` do MCP (usa o navegador do Remotion).
+4. Transcrição real com faster-whisper.
+5. Chamada real à ElevenLabs (precisa de `ELEVENLABS_API_KEY`).
+6. Comandos no Windows (`prepare-video`, `render`, `.mcp.json` com `node --import tsx`).
+
+## Próximos passos no PC
+
+1. Clonar o repositório e fazer checkout de `feat/fase-3-voz-sons` (contém tudo).
+2. Instalar: Node 20+, ffmpeg no PATH (`winget install Gyan.FFmpeg`), Python + `pip install faster-whisper`, `npm install`.
+3. Testar na ordem da lista acima e corrigir o que quebrar (é aqui que bugs visuais vão aparecer).
+4. Gravar um bruto real de 30–60 s e rodar o fluxo completo: `prepare-video` → Claude gera o motion via MCP → ajustes no editor → notas → render.
+5. Ajustar a biblioteca ao gosto dele (ele ainda não viu as animações).
+6. Mesclar os PRs na ordem 1 → 4 quando estiver tudo certo.
+
+## Ideias depois
+
+Guia de estilo gerado a partir de Reels de referência (como o Reel Pronto faz), mais componentes
+(lower third, split screen, cronômetro, mockup de navegador), render em nuvem, clonagem de voz via API da ElevenLabs.
