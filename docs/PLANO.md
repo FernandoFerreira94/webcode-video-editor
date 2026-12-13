@@ -28,14 +28,18 @@ com IA: engenharia reversa e proposta".
 | #3 | `feat/fase-2-notas-mcp` → #2 | Notas por momento/elemento/ponto, envio em lote, servidor MCP, aplicar sozinho com `claude -p` (opcional) |
 | #4 | `feat/fase-3-voz-sons` → #3 | Voz local (ffmpeg), troca de voz ElevenLabs, 12 SFX próprios, sons automáticos, mídia |
 
-## O que ainda NÃO foi verificado (foi feito num servidor sem navegador)
+## Verificação no PC (13/12/2026, Windows 11)
 
-1. Render visual das animações (`npm run studio` → Library; `npm run render:library`).
-2. Interação do editor no navegador (arrastar blocos, preview tocando, notas, pinos).
-3. `render_frame` do MCP (usa o navegador do Remotion).
-4. Transcrição real com faster-whisper.
-5. Chamada real à ElevenLabs (precisa de `ELEVENLABS_API_KEY`).
-6. Comandos no Windows (`prepare-video`, `render`, `.mcp.json` com `node --import tsx`).
+Testado e funcionando: vitrine, editor no navegador, `render_frame`, `process_voice`, transcrição com
+faster-whisper, `prepare-video`, `render` e o servidor MCP com o comando do `.mcp.json`.
+
+Ainda NÃO verificado:
+1. Gravação real (os testes usaram voz sintética do Windows e imagem de teste).
+2. Chamada real à ElevenLabs (precisa de `ELEVENLABS_API_KEY`).
+3. `replace_project` e `import_media` do MCP, e aplicar notas sozinho (`CLAUDE_AUTOAPPLY=1`).
+
+Em aberto: 1 exportação em 8 falhou ao juntar o arquivo final (pasta temporária do Remotion sumiu) e não
+se repetiu. O Remotion também avisa que espera zod 4.6.7 (o projeto usa 3.25).
 
 ## Próximos passos no PC
 
