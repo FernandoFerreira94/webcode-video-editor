@@ -159,6 +159,8 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
               style={{ height: '100%', aspectRatio: `${project.meta.width} / ${project.meta.height}` }}
               controls
               clickToPlay={false}
+              // Cada som usa a própria tag: com o padrão (5 compartilhadas), o 6º som derruba o preview.
+              numberOfSharedAudioTags={0}
               acknowledgeRemotionLicense
             />
             <div className="pin-layer" style={{ aspectRatio: `${project.meta.width} / ${project.meta.height}` }}>
