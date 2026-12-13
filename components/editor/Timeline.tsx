@@ -91,7 +91,7 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
       let end = b.end;
       if (mode === 'move') {
         start = snap(Math.min(duration - len, b.start + dt));
-        end = start + len;
+        end = snap(start + len);
       } else if (mode === 'start') start = snap(Math.min(b.end - min, b.start + dt));
       else end = snap(Math.min(duration, Math.max(b.start + min, b.end + dt)));
       store.updateItem(b.kind, b.id, { start, end }, false);
