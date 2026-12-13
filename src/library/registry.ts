@@ -113,6 +113,6 @@ export const overlays: Record<string, OverlayDef> = {
     category: 'imagem',
     description: 'Imagem como cartão, tela cheia ou dentro de um celular. Use para mostrar produto, print ou B-roll.',
     defaultDuration: 2.5,
-    example: { src: 'media/exemplo.png', style: 'phone' },
+    example: { src: 'media/exemplo.svg', style: 'phone' },
   },
 };
