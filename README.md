@@ -8,7 +8,7 @@ câmera e sons) com a **nossa própria biblioteca de motion**.
 
 - [x] **Fase 0 — motor:** corte de silêncio, transcrição local, biblioteca de motion, render.
 - [x] **Fase 1 — editor visual:** preview, timeline com camadas, painel de propriedades, biblioteca, desfazer, salvamento automático.
-- [ ] Fase 2 — notas em lote + servidor MCP para o Claude aplicar as correções.
+- [x] **Fase 2 — notas + MCP:** notas presas ao momento e a um ponto da tela, envio em lote e servidor MCP para o Claude aplicar.
 - [ ] Fase 3 — troca de voz e tom, imagens por IA sob demanda, SFX automáticos.
 
 ## Instalação (Windows)
@@ -46,6 +46,26 @@ Ver a biblioteca inteira: `npm run studio` → composição **Library**, ou `npm
 - **Embaixo:** timeline. Arraste blocos para mover, as bordas para mudar a duração, clique na régua para posicionar o cursor.
 - Atalhos: Espaço toca/pausa · ← → um quadro (Shift = 1 s) · Delete apaga · Ctrl+Z / Ctrl+Shift+Z · Esc tira a seleção.
 - Salva sozinho no `project.json`. Se o arquivo mudar por fora (ex.: o Claude editou), o editor recarrega; se você também tinha mudanças, pergunta qual versão manter.
+
+## Notas de correção e conexão com o Claude
+
+1. No editor, aba **Notas**: pause onde quer mudar e clique em **+ Nota** (atalho `N`). Ela fica presa
+   àquele segundo e, se houver, ao elemento selecionado. **+ Nota com ponto** marca o lugar da tela.
+2. Junte quantas quiser (ficam como rascunho) e clique em **Enviar notas para o Claude**.
+3. O Claude aplica pelo servidor MCP e marca cada nota como aplicada ou recusada, com uma frase do que fez.
+   O editor recarrega sozinho e mostra as respostas.
+
+**Conectar o Claude Code:** o `.mcp.json` na raiz já registra o servidor `video-editor`. Abra o Claude Code
+na pasta do projeto, aprove o servidor e peça, por exemplo: *"aplica as notas enviadas do projeto meu-reel"*
+ou *"gera o motion do projeto meu-reel"*.
+
+**Aplicar sozinho ao enviar (opcional):** crie `.env.local` com `CLAUDE_AUTOAPPLY=1`. Ao enviar as notas, o
+editor roda `claude -p` em segundo plano, liberando só as ferramentas do MCP do editor. Log em
+`projects/<nome>/.claude-apply.log`.
+
+Ferramentas do MCP: `list_projects`, `get_project`, `get_transcript`, `get_library`, `list_notes`,
+`edit_project`, `replace_project`, `resolve_notes` e `render_frame` (devolve a imagem de um quadro para o
+Claude conferir o resultado).
 
 ## Biblioteca de motion
 

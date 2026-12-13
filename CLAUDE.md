@@ -39,6 +39,13 @@ Tempos:
 9. Use ids estáveis e legíveis (`o-counter-1`, `t-flash-2`). Ids são referência das notas.
 10. Renderize com `npm run render -- projects/<nome>/project.json`.
 
+## Servidor MCP `video-editor` (fase 2)
+
+Prefira as ferramentas do MCP a editar o JSON à mão: elas validam tudo e gravam de forma atômica.
+- Gerar motion do zero: `get_transcript` → `get_library` → `replace_project` (ou `edit_project` com vários `add`).
+- Corrigir: `list_notes` → `get_project` → `edit_project` → `render_frame` nos momentos alterados → `resolve_notes`.
+- Sempre confira pelo menos um quadro com `render_frame` depois de mudar algo visual.
+
 ## Notas de correção (fluxo em lote)
 
 `notes[]` guarda pedidos de mudança do Fernando, presos a um momento (`start`/`end`), a um

@@ -12,3 +12,6 @@ __pycache__/
 .next/
 next-env.d.ts
 *.tsbuildinfo
+projects/*/.claude-apply.log
+projects/*/.render-props.json
+.env*.local
