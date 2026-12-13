@@ -86,14 +86,17 @@ const wordsPath = path.join(outDir, 'words.json');
 if (!skipTranscribe) {
   const pythons = [process.env.PYTHON, 'python', 'py', 'python3'].filter(Boolean);
   let ok = false;
+  let crashed = false; // o script sai com 2 quando falta o faster-whisper e com 1 quando quebra
   for (const py of pythons) {
     const r = spawnSync(py, ['scripts/transcribe.py', input, wordsPath, '--model', model], { stdio: 'inherit' });
     if (!r.error && r.status === 0) {
       ok = true;
       break;
     }
+    if (r.status === 1) crashed = true;
   }
   if (ok) words = JSON.parse(fs.readFileSync(wordsPath, 'utf8'));
+  else if (crashed) console.warn('⚠ A transcrição falhou: veja o erro do Python acima.');
   else console.warn('⚠ Transcrição pulada: instale com "pip install faster-whisper" e rode de novo.');
 }
 

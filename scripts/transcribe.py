@@ -10,6 +10,10 @@ import sys
 
 
 def main() -> int:
+    # No Windows, saída redirecionada usa cp1252 e quebra com acento ou "✓".
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+
     ap = argparse.ArgumentParser()
     ap.add_argument("input")
     ap.add_argument("output")
