@@ -18,11 +18,14 @@ import { transitions } from '../src/library/transitions';
 import { cameraMoves } from '../src/library/camera';
 import { fieldsOf } from '../src/library/describe';
 import { presets } from '../src/library/core/tokens';
+import { autoSfx } from '../src/project/auto-sfx';
+import { processVoiceLocal, voiceSignature } from '../src/audio/voice';
+import { importFromUrl, listMedia } from '../src/project/media';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const store = createProjectStore(ROOT);
 
-const server = new McpServer({ name: 'webcode-video-editor', version: '0.2.0' });
+const server = new McpServer({ name: 'webcode-video-editor', version: '0.3.0' });
 
 const text = (data: unknown) => ({
   content: [{ type: 'text' as const, text: typeof data === 'string' ? data : JSON.stringify(data, null, 2) }],
@@ -272,6 +275,68 @@ server.registerTool(
     const left = project.notes.filter((n) => n.status === 'sent').length;
     return text({ ok: true, resolved: resolutions.length, stillPending: left });
   }),
+);
+
+// ---------- som, voz e mídia ----------
+
+server.registerTool(
+  'auto_sfx',
+  {
+    title: 'Sons automáticos',
+    description:
+      'Coloca o som padrão de cada elemento, transição e movimento de câmera (biblioteca própria em public/sfx). Mantém os sons colocados à mão. Rode de novo depois de mudar o motion.',
+    inputSchema: { name: z.string(), volume: z.number().min(0).max(1).default(0.6) },
+  },
+  wrap(async ({ name, volume }: { name: string; volume?: number }) => {
+    const { project } = await store.read(name);
+    project.sfx = autoSfx(project, volume ?? 0.6);
+    await store.write(name, project);
+    return text({ ok: true, sfx: project.sfx.length });
+  }),
+);
+
+server.registerTool(
+  'process_voice',
+  {
+    title: 'Efeito e tom da voz (grátis)',
+    description:
+      'Aplica efeito (original, grave, agudo, radio, locutor, robo, eco) e tom em semitons na voz do bruto, com ffmpeg local. Não gasta créditos. A troca de voz por IA (ElevenLabs) fica no editor, porque gasta créditos.',
+    inputSchema: {
+      name: z.string(),
+      preset: z.enum(['original', 'grave', 'agudo', 'radio', 'locutor', 'robo', 'eco']).optional(),
+      pitch: z.number().min(-12).max(12).optional(),
+    },
+  },
+  wrap(async ({ name, preset, pitch }: { name: string; preset?: Project['voice']['preset']; pitch?: number }) => {
+    const { project } = await store.read(name);
+    project.voice = { ...project.voice, ...(preset ? { preset } : {}), ...(pitch !== undefined ? { pitch } : {}) };
+    const processedSrc = processVoiceLocal(ROOT, name, project);
+    project.voice.processedSrc = processedSrc;
+    project.voice.processedFrom = processedSrc ? voiceSignature(project.voice) : undefined;
+    await store.write(name, project);
+    return text({ ok: true, voice: project.voice });
+  }),
+);
+
+server.registerTool(
+  'list_media',
+  {
+    title: 'Listar mídia',
+    description: 'Imagens, vídeos e sons disponíveis em public/media e public/sfx (use o campo src nas props, ex. imageCard.src).',
+    inputSchema: {},
+  },
+  wrap(async () => text(await listMedia(ROOT))),
+);
+
+server.registerTool(
+  'import_media',
+  {
+    title: 'Importar mídia de uma URL',
+    description:
+      'Baixa uma imagem, vídeo ou áudio de uma URL https para public/media e devolve o src. Use para trazer uma imagem que você gerou com outro conector (ex.: Kairogen) quando o Fernando pedir.',
+    inputSchema: { url: z.string().url(), fileName: z.string().optional() },
+  },
+  wrap(async ({ url, fileName }: { url: string; fileName?: string }) => text({ src: await importFromUrl(ROOT, url, fileName) })),
 );
 
 // ---------- ver um quadro ----------

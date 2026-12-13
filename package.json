@@ -10,7 +10,8 @@
     "render": "node scripts/render.mjs",
     "render:library": "remotion render src/index.ts Library out/biblioteca.mp4",
     "typecheck": "tsc --noEmit",
-    "mcp": "node --import tsx mcp/server.ts"
+    "mcp": "node --import tsx mcp/server.ts",
+    "make-sfx": "node scripts/make-sfx.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

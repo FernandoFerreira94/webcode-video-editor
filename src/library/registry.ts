@@ -18,6 +18,8 @@ export type OverlayDef = {
   description: string;
   defaultDuration: number; // segundos
   example: Record<string, unknown>;
+  /** Som padrão (arquivo em public/sfx, sem extensão) usado pelos sons automáticos. */
+  sfx?: string;
 };
 
 /**
@@ -27,6 +29,7 @@ export type OverlayDef = {
 export const overlays: Record<string, OverlayDef> = {
   punchTitle: {
     component: PunchTitle,
+    sfx: 'impact',
     schema: punchTitleSchema,
     category: 'texto',
     description: 'Palavra de impacto que bate na tela ("CORTADO!", "PRONTO!"). Use em viradas e resultados.',
@@ -35,6 +38,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   serifAccent: {
     component: SerifAccent,
+    sfx: 'swipe',
     schema: serifAccentSchema,
     category: 'texto',
     description: 'Frase com destaque em itálico serifado. Use para a ideia central de um trecho.',
@@ -43,6 +47,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   typeOn: {
     component: TypeOn,
+    sfx: 'typing',
     schema: typeOnSchema,
     category: 'texto',
     description: 'Caixa de chat/prompt sendo digitada. Use quando a fala cita um pedido, busca ou comando.',
@@ -51,6 +56,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   counter: {
     component: Counter,
+    sfx: 'riser',
     schema: counterSchema,
     category: 'grafico',
     description: 'Número que conta até o valor. Use sempre que a fala citar um número, preço ou porcentagem.',
@@ -59,6 +65,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   barChart: {
     component: BarChart,
+    sfx: 'whoosh',
     schema: barChartSchema,
     category: 'grafico',
     description: 'Comparação em barras. Use para antes/depois ou comparar 2 a 5 opções.',
@@ -74,6 +81,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   drawShape: {
     component: DrawShape,
+    sfx: 'swipe',
     schema: drawShapeSchema,
     category: 'grafico',
     description: 'Rabisco desenhado (círculo, sublinhado, seta, check, X). Use para apontar ou marcar algo na tela.',
@@ -82,6 +90,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   iconPop: {
     component: IconPop,
+    sfx: 'pop',
     schema: iconPopSchema,
     category: 'grafico',
     description: 'Emoji ou ícone que salta. Use para emoção, alerta ou reforço rápido.',
@@ -90,6 +99,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   listReveal: {
     component: ListReveal,
+    sfx: 'click',
     schema: listRevealSchema,
     category: 'grafico',
     description: 'Lista que aparece item a item. Use quando a fala enumera passos, erros ou benefícios.',
@@ -98,6 +108,7 @@ export const overlays: Record<string, OverlayDef> = {
   },
   imageCard: {
     component: ImageCard,
+    sfx: 'whoosh',
     schema: imageCardSchema,
     category: 'imagem',
     description: 'Imagem como cartão, tela cheia ou dentro de um celular. Use para mostrar produto, print ou B-roll.',

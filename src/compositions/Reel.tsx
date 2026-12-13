@@ -67,6 +67,8 @@ const VideoLayer: React.FC<{ project: Project }> = ({ project }) => {
           <OffthreadVideo
             src={src(project.source!.src)}
             trimBefore={Math.round(c.start * fps)}
+            muted={Boolean(project.voice.processedSrc)}
+            volume={project.voice.volume}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         </Sequence>
@@ -129,6 +131,19 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
         ) : null}
 
         <TransitionOverlays project={project} />
+
+        {project.source && project.voice.processedSrc
+          ? mapCuts(project).map((c, i) => (
+              <Sequence
+                key={`voice-${i}`}
+                from={Math.round(c.outStart * fps)}
+                durationInFrames={Math.max(1, Math.round((c.outEnd - c.outStart) * fps))}
+                name="voz processada"
+              >
+                <Audio src={src(project.voice.processedSrc!)} trimBefore={Math.round(c.start * fps)} volume={project.voice.volume} />
+              </Sequence>
+            ))
+          : null}
 
         {project.sfx.map((s) => (
           <Sequence key={s.id} from={Math.round(s.at * fps)} name={`sfx · ${s.id}`}>

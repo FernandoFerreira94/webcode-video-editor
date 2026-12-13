@@ -100,6 +100,18 @@ export const projectSchema = z.object({
   camera: z.array(cameraSchema).default([]),
   sfx: z.array(sfxSchema).default([]),
   music: z.object({ src: z.string(), volume: z.number().default(0.15) }).nullable().default(null),
+  /** Voz: efeito/tom aplicado ao áudio do bruto (local, grátis) ou troca de voz por IA. */
+  voice: z
+    .object({
+      preset: z.enum(['original', 'grave', 'agudo', 'radio', 'locutor', 'robo', 'eco']).default('original'),
+      pitch: z.number().min(-12).max(12).default(0).describe('Semitons (+ agudo, - grave)'),
+      volume: z.number().min(0).max(2).default(1),
+      aiVoiceId: z.string().optional().describe('Voz da ElevenLabs para a troca por IA'),
+      /** Áudio já processado (em public/), alinhado ao bruto. Quando existe, substitui o som do vídeo. */
+      processedSrc: z.string().nullable().default(null),
+      processedFrom: z.string().optional().describe('Configuração usada para gerar processedSrc'),
+    })
+    .default({}),
   notes: z.array(noteSchema).default([]),
   /** Duração fixa quando não há vídeo bruto (ex.: vitrine da biblioteca). */
   durationOverride: z.number().optional(),

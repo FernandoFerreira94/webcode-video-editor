@@ -41,6 +41,11 @@ em pausas e pontuação.
 | `shake` | tremida curta de impacto |
 | `tilt` | inclinação leve com zoom, câmera na mão |
 
+## Sons (`public/sfx`, gerados por `npm run make-sfx`)
+
+whoosh, whoosh-grave, pop, click, tick, impact, ding, riser, bass-drop, glitch, typing, swipe.
+Cada elemento, transição e câmera tem um som padrão (campo `sfx` no registry), usado pelos sons automáticos.
+
 ## Próximos itens sugeridos
 
 Kinetic type multi-linha, lower third (nome/cargo), split screen, contador regressivo/cronômetro,

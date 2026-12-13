@@ -45,6 +45,9 @@ Prefira as ferramentas do MCP a editar o JSON à mão: elas validam tudo e grava
 - Gerar motion do zero: `get_transcript` → `get_library` → `replace_project` (ou `edit_project` com vários `add`).
 - Corrigir: `list_notes` → `get_project` → `edit_project` → `render_frame` nos momentos alterados → `resolve_notes`.
 - Sempre confira pelo menos um quadro com `render_frame` depois de mudar algo visual.
+- Depois de gerar ou mudar o motion, rode `auto_sfx` (mantém sons colocados à mão).
+- Voz: `process_voice` (grátis). Troca de voz por IA e geração de imagem gastam créditos: só quando o
+  Fernando pedir. Imagem gerada em outro conector entra no projeto com `import_media`.
 
 ## Notas de correção (fluxo em lote)
 

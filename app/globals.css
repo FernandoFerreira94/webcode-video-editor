@@ -155,3 +155,11 @@ button.link { background: none; border: none; padding: 0; color: var(--accent); 
 .tl-note.sent { background: var(--trans); }
 .tl-note.applied { background: var(--ok); }
 .tl-note.rejected { background: var(--danger); }
+
+.tabs { grid-template-columns: repeat(5, 1fr); }
+.tabs button { font-size: 11px; }
+.media-row { cursor: default !important; }
+.media-actions { display: flex; gap: 6px; margin-top: 4px; }
+.media-actions button { padding: 3px 10px; font-size: 12px; }
+.media-thumb { flex-direction: row !important; align-items: center; gap: 10px !important; }
+.media-thumb img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: #000; }

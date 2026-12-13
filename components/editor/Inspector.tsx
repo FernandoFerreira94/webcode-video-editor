@@ -6,6 +6,7 @@ import { cameraMoves } from '../../src/library/camera';
 import { presets } from '../../src/library/core/tokens';
 import { findItem, newId, type EditorStore } from './store';
 import { SchemaForm } from './SchemaForm';
+import { VoicePanel } from './VoicePanel';
 
 const num = (v: string) => Math.round(Number(v) * 1000) / 1000;
 
@@ -17,7 +18,7 @@ const TimeField: React.FC<{ label: string; value: number; onChange: (v: number) 
 );
 
 /** Painel da direita: edita o elemento selecionado, ou o projeto quando nada está selecionado. */
-export const Inspector: React.FC<{ store: EditorStore; time: number }> = ({ store, time }) => {
+export const Inspector: React.FC<{ store: EditorStore; time: number; name: string }> = ({ store, time, name }) => {
   const { project, selection } = store;
 
   if (!selection) {
@@ -63,6 +64,8 @@ export const Inspector: React.FC<{ store: EditorStore; time: number }> = ({ stor
             <input type="checkbox" checked={c.uppercase} onChange={(e) => setCaptions({ uppercase: e.target.checked })} />
           </label>
         </div>
+        <h3>Voz</h3>
+        <VoicePanel store={store} name={name} />
         <p className="hint">Clique num bloco da timeline para editar. Espaço toca/pausa, Delete apaga, Ctrl+Z desfaz.</p>
       </aside>
     );

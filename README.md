@@ -9,7 +9,7 @@ câmera e sons) com a **nossa própria biblioteca de motion**.
 - [x] **Fase 0 — motor:** corte de silêncio, transcrição local, biblioteca de motion, render.
 - [x] **Fase 1 — editor visual:** preview, timeline com camadas, painel de propriedades, biblioteca, desfazer, salvamento automático.
 - [x] **Fase 2 — notas + MCP:** notas presas ao momento e a um ponto da tela, envio em lote e servidor MCP para o Claude aplicar.
-- [ ] Fase 3 — troca de voz e tom, imagens por IA sob demanda, SFX automáticos.
+- [x] **Fase 3 — voz, mídia e sons:** efeito e tom de voz grátis, troca de voz por IA (ElevenLabs), mídia do projeto e biblioteca de sons própria com sons automáticos.
 
 ## Instalação (Windows)
 
@@ -64,8 +64,19 @@ editor roda `claude -p` em segundo plano, liberando só as ferramentas do MCP do
 `projects/<nome>/.claude-apply.log`.
 
 Ferramentas do MCP: `list_projects`, `get_project`, `get_transcript`, `get_library`, `list_notes`,
-`edit_project`, `replace_project`, `resolve_notes` e `render_frame` (devolve a imagem de um quadro para o
+`edit_project`, `replace_project`, `resolve_notes`, `auto_sfx`, `process_voice`, `list_media`, `import_media` e `render_frame` (devolve a imagem de um quadro para o
 Claude conferir o resultado).
+
+## Voz, mídia e sons (fase 3)
+
+- **Efeito e tom de voz (grátis):** no painel Projeto → Voz, escolha um efeito (grave, agudo, rádio, locutor,
+  robô, eco), ajuste o tom em semitons e clique em aplicar. Roda com ffmpeg no seu PC.
+- **Troca de voz por IA (gasta créditos):** coloque `ELEVENLABS_API_KEY` no `.env.local`, reinicie o editor,
+  escolha a voz e clique em trocar. Mantém seu ritmo e entonação e troca o timbre. Só roda quando você clica.
+- **Mídia:** aba Mídia da biblioteca: envie imagens, vídeos ou sons; clique numa imagem para pôr no vídeo.
+  No Claude Code, o Claude pode gerar uma imagem com seus conectores e trazer com `import_media`.
+- **Sons:** biblioteca própria em `public/sfx` (12 sons gerados por código, sem direitos de terceiros;
+  `npm run make-sfx` recria). Aba Sons → **Sons automáticos** coloca o som certo em cada animação e transição.
 
 ## Biblioteca de motion
 
