@@ -1,0 +1,114 @@
+import { z } from 'zod';
+
+/**
+ * Formato do projeto: a fonte única da verdade.
+ * O editor visual (fase 1) e o Claude via MCP (fase 2) editam este mesmo JSON.
+ *
+ * Tempos:
+ *  - cuts[] e words[] usam segundos do VÍDEO BRUTO (source).
+ *  - overlays, transitions, camera, sfx e notes usam segundos do VÍDEO FINAL (output),
+ *    que é o que aparece na timeline.
+ */
+
+export const wordSchema = z.object({
+  text: z.string(),
+  start: z.number(),
+  end: z.number(),
+});
+
+export const cutSchema = z.object({ start: z.number(), end: z.number() });
+
+export const overlaySchema = z.object({
+  id: z.string(),
+  type: z.string(), // chave do registry da biblioteca
+  start: z.number(),
+  end: z.number(),
+  props: z.record(z.string(), z.any()).default({}),
+  layer: z.number().default(1),
+});
+
+export const transitionSchema = z.object({
+  id: z.string(),
+  type: z.string(), // chave do registry de transições
+  at: z.number(), // momento central da transição (normalmente um corte)
+  duration: z.number().default(0.4),
+  props: z.record(z.string(), z.any()).default({}),
+});
+
+export const cameraSchema = z.object({
+  id: z.string(),
+  type: z.string(), // chave do registry de câmera
+  start: z.number(),
+  end: z.number(),
+  props: z.record(z.string(), z.any()).default({}),
+});
+
+export const sfxSchema = z.object({
+  id: z.string(),
+  src: z.string(), // caminho em public/, ex: "sfx/whoosh-01.mp3"
+  at: z.number(),
+  volume: z.number().default(0.8),
+});
+
+export const noteSchema = z.object({
+  id: z.string(),
+  start: z.number(),
+  end: z.number().optional(),
+  elementId: z.string().optional(), // id de overlay/transition/camera marcado
+  point: z.object({ x: z.number(), y: z.number() }).optional(), // 0..1 na tela
+  text: z.string(),
+  status: z.enum(['draft', 'sent', 'applied', 'rejected']).default('draft'),
+  resolution: z.string().optional(), // o que o Claude fez
+  createdAt: z.string().optional(),
+});
+
+export const projectSchema = z.object({
+  version: z.literal(1).default(1),
+  meta: z
+    .object({
+      title: z.string().default('Sem título'),
+      fps: z.number().default(30),
+      width: z.number().default(1080),
+      height: z.number().default(1920),
+    })
+    .default({}),
+  style: z
+    .object({
+      preset: z.string().default('webcode'),
+      overrides: z.record(z.string(), z.string()).optional(),
+    })
+    .default({}),
+  source: z
+    .object({
+      src: z.string(), // caminho em public/ ou URL
+      duration: z.number(),
+    })
+    .nullable()
+    .default(null),
+  cuts: z.array(cutSchema).default([]),
+  words: z.array(wordSchema).default([]),
+  captions: z
+    .object({
+      enabled: z.boolean().default(true),
+      position: z.enum(['bottom', 'center', 'top']).default('bottom'),
+      maxWords: z.number().default(3),
+      uppercase: z.boolean().default(false),
+    })
+    .default({}),
+  overlays: z.array(overlaySchema).default([]),
+  transitions: z.array(transitionSchema).default([]),
+  camera: z.array(cameraSchema).default([]),
+  sfx: z.array(sfxSchema).default([]),
+  music: z.object({ src: z.string(), volume: z.number().default(0.15) }).nullable().default(null),
+  notes: z.array(noteSchema).default([]),
+  /** Duração fixa quando não há vídeo bruto (ex.: vitrine da biblioteca). */
+  durationOverride: z.number().optional(),
+});
+
+export type Project = z.infer<typeof projectSchema>;
+export type Word = z.infer<typeof wordSchema>;
+export type Cut = z.infer<typeof cutSchema>;
+export type Overlay = z.infer<typeof overlaySchema>;
+export type Transition = z.infer<typeof transitionSchema>;
+export type CameraMove = z.infer<typeof cameraSchema>;
+export type Note = z.infer<typeof noteSchema>;

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "meta": { "title": "Demo sem vídeo", "fps": 30, "width": 1080, "height": 1920 },
+  "style": { "preset": "webcode" },
+  "source": null,
+  "durationOverride": 12,
+  "cuts": [],
+  "words": [
+    { "text": "Para", "start": 0.2, "end": 0.45 },
+    { "text": "de", "start": 0.45, "end": 0.6 },
+    { "text": "pedir", "start": 0.6, "end": 1.0 },
+    { "text": "edita", "start": 1.1, "end": 1.4 },
+    { "text": "esse", "start": 1.4, "end": 1.6 },
+    { "text": "vídeo", "start": 1.6, "end": 2.1 },
+    { "text": "pra", "start": 2.15, "end": 2.3 },
+    { "text": "IA.", "start": 2.3, "end": 2.8 }
+  ],
+  "captions": { "enabled": true, "position": "bottom", "maxWords": 3 },
+  "overlays": [
+    { "id": "o1", "type": "typeOn", "start": 0, "end": 2.8, "props": { "label": "Para de pedir", "text": "edita esse vídeo" } },
+    { "id": "o2", "type": "listReveal", "start": 3, "end": 6, "props": { "title": "Chutes da IA", "items": ["Render falhou", "Áudio fora de sync", "Legenda atrasada"], "variant": "error" } },
+    { "id": "o3", "type": "punchTitle", "start": 6.3, "end": 7.5, "props": { "text": "CORTADO!" } },
+    { "id": "o4", "type": "counter", "start": 7.6, "end": 9.6, "props": { "to": 15, "suffix": " min", "label": "do bruto ao Reel" } },
+    { "id": "o5", "type": "serifAccent", "start": 9.8, "end": 12, "props": { "lead": "Não é mágica,", "accent": "é direção." } }
+  ],
+  "transitions": [
+    { "id": "t1", "type": "flash", "at": 6.3, "duration": 0.3 },
+    { "id": "t2", "type": "colorWipe", "at": 9.7, "duration": 0.5 }
+  ],
+  "camera": [],
+  "sfx": [],
+  "music": null,
+  "notes": []
+}

@@ -1,0 +1,29 @@
+{
+  "name": "webcode-video-editor",
+  "version": "1.0.0",
+  "description": "Editor de v\u00eddeo com IA da WebCodeFF: motor de motion, legendas e transi\u00e7\u00f5es sobre Remotion.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "prepare-video": "node scripts/prepare.mjs",
+    "render": "node scripts/render.mjs",
+    "render:library": "remotion render src/index.ts Library out/biblioteca.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/media-utils": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}
