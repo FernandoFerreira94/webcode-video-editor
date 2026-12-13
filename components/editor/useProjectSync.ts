@@ -15,8 +15,17 @@ export const useProjectSync = (name: string, store: EditorStore, initialMtime: n
   const [externalUpdate, setExternalUpdate] = useState<number | null>(null);
   const mtime = useRef(initialMtime);
   const saving = useRef(false);
+  const latest = useRef(store.project);
+  latest.current = store.project;
+  const queue = useRef<Promise<void>>(Promise.resolve());
 
-  const save = async (project: Project, force = false) => {
+  /** Um salvamento por vez: em paralelo, o segundo usaria um mtime velho e acusaria conflito falso. */
+  const save = (project: Project, force = false) => {
+    queue.current = queue.current.then(() => put(project, force));
+    return queue.current;
+  };
+
+  const put = async (project: Project, force: boolean) => {
     saving.current = true;
     setStatus('salvando');
     try {
@@ -32,8 +41,8 @@ export const useProjectSync = (name: string, store: EditorStore, initialMtime: n
       }
       if (!res.ok) throw new Error(body.error ?? 'Falha ao salvar');
       mtime.current = body.mtime;
-      store.dispatch({ type: 'saved' });
-      setStatus('salvo');
+      store.dispatch({ type: 'saved', project });
+      setStatus(latest.current === project ? 'salvo' : 'pendente');
       setError(null);
     } catch (e) {
       setStatus('erro');
@@ -60,7 +69,8 @@ export const useProjectSync = (name: string, store: EditorStore, initialMtime: n
         const res = await fetch(`/api/projects/${name}?meta=1`, { cache: 'no-store' });
         if (!res.ok) return;
         const { mtime: remote } = (await res.json()) as { mtime: number };
-        if (remote <= mtime.current + 1) return;
+        // Um salvamento pode ter começado durante a consulta: o mtime novo seria o nosso.
+        if (saving.current || remote <= mtime.current + 1) return;
         if (store.dirty) {
           setStatus('conflito');
           return;

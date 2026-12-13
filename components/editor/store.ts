@@ -14,11 +14,11 @@ type Action =
   | { type: 'redo' }
   | { type: 'select'; selection: Selection }
   | { type: 'load'; project: Project }
-  | { type: 'saved' };
+  | { type: 'saved'; project: Project };
 
 const HISTORY = 100;
 
-const reducer = (s: State, a: Action): State => {
+export const reducer = (s: State, a: Action): State => {
   switch (a.type) {
     case 'set':
       return a.record
@@ -51,7 +51,8 @@ const reducer = (s: State, a: Action): State => {
       };
     }
     case 'saved':
-      return { ...s, dirty: false };
+      // Se houve edição enquanto esta versão era gravada, a mais nova ainda precisa ser salva.
+      return { ...s, dirty: s.project !== a.project };
   }
 };
 
