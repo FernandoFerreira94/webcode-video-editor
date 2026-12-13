@@ -60,7 +60,16 @@ Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
 5. Registre em `registry.ts` com `description` (quando usar) e `example`.
 6. Confira na vitrine: `npm run studio` → composição **Library**.
 
+## Editor visual (fase 1)
+
+Next.js 16 na raiz (`app/`, `components/editor/`, `lib/server/`). Ele lê e grava `projects/<nome>/project.json`
+pela API `app/api/projects/[name]` (gravação atômica + validação zod + checagem de conflito por mtime) e
+recarrega sozinho quando o arquivo muda por fora. Ou seja: **quando você (Claude) edita o project.json, o
+Fernando vê a mudança no editor em ~2 s.** Grave sempre JSON válido pelo schema.
+
 ## Comandos
+
+- `npm run editor` — editor visual em http://localhost:3333
 
 - `npm run studio` — preview (composições Reel e Library)
 - `npm run prepare-video -- bruto.mp4 --name x` — corte + transcrição
