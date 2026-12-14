@@ -1,0 +1,74 @@
+# webcode-video-editor
+
+Editor de vídeo com IA da WebCodeFF. O Fernando grava falando de frente para a câmera; o Claude gera
+toda a camada de motion (legendas, títulos, gráficos, desenhos, imagens, transições, câmera, sons)
+editando um único arquivo de projeto. Stack: Remotion 4 + React 19 + TypeScript + zod.
+
+## Regra de ouro
+
+**O projeto (`projects/<nome>/project.json`) é a única fonte da verdade.** Editor visual (fase 1) e
+Claude (fase 2, via MCP) editam o mesmo JSON. Nunca gere vídeo "por fora" do projeto.
+Schema em `src/project/schema.ts` — respeite-o à risca.
+
+Tempos:
+- `cuts[]` e `words[]` → segundos do **bruto**.
+- `overlays`, `transitions`, `camera`, `sfx`, `notes` → segundos do **vídeo final** (já cortado).
+- Para achar quando uma palavra aparece no final, use a lógica de `src/project/time.ts` (`outputWords`).
+
+## Como gerar o motion de um vídeo
+
+1. Rode `npm run prepare-video -- bruto.mp4 --name <nome>` (corta silêncio + transcreve).
+2. Leia `words` e converta para o tempo final (somando os trechos de `cuts`).
+3. Divida a fala em **beats** (uma ideia por frase, ~2–4 s cada).
+4. Para cada beat escolha **no máximo um** elemento principal em `src/library/registry.ts`,
+   guiado pelo campo `description` de cada item. Regras:
+   - Número, preço, % falado → `counter`.
+   - Comparação / antes e depois → `barChart`.
+   - Enumeração de passos, erros, benefícios → `listReveal`.
+   - Pedido, busca, comando, "eu perguntei pra IA" → `typeOn`.
+   - Virada, resultado, palavra forte → `punchTitle`.
+   - Ideia central do trecho → `serifAccent`.
+   - Apontar algo / reforço visual → `drawShape` ou `iconPop`.
+   - Mostrar produto, print, tela → `imageCard`.
+5. Respiro: deixe ~30–40% do vídeo só com rosto + legenda. Motion em todo segundo cansa.
+6. Câmera: `punchZoom` nas frases de ênfase (1 a cada ~6–10 s); `slowPush` em trechos sérios.
+7. Transições: só nos cortes que mudam de assunto (`at` = início do trecho em `cuts`, no tempo final).
+   `flash`/`whipPan` = energia; `zoomBlur` = virada; `colorWipe` = novo bloco; `glitch` = humor/erro.
+8. Quando um overlay ocupa o centro da tela, mude `captions.position` só se necessário — preferir
+   posicionar o overlay em `top` e manter a legenda embaixo.
+9. Use ids estáveis e legíveis (`o-counter-1`, `t-flash-2`). Ids são referência das notas.
+10. Renderize com `npm run render -- projects/<nome>/project.json`.
+
+## Notas de correção (fluxo em lote)
+
+`notes[]` guarda pedidos de mudança do Fernando, presos a um momento (`start`/`end`), a um
+elemento (`elementId`) e/ou a um ponto da tela (`point`, 0–1).
+
+- Só aplique notas com `status: "sent"`. Ignore `draft` (ainda está escrevendo).
+- Aplique **todas** as notas enviadas de uma vez, depois:
+  - `status: "applied"` + `resolution` com uma frase do que mudou; ou
+  - `status: "rejected"` + `resolution` explicando por quê (ex.: pedido ambíguo).
+- Não mexa no que nenhuma nota pediu.
+
+## Biblioteca própria (`src/library/`)
+
+Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
+1. Crie o componente em `text/`, `graphics/` (overlays), ou registre em `transitions/` ou `camera/`.
+2. Exporte um `schema` zod com `.describe()` nos campos que não são óbvios.
+3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso).
+4. Use as molas de `core/motion.ts` (`snappy`, `bouncy`, `smooth`) para manter o mesmo "peso".
+5. Registre em `registry.ts` com `description` (quando usar) e `example`.
+6. Confira na vitrine: `npm run studio` → composição **Library**.
+
+## Comandos
+
+- `npm run studio` — preview (composições Reel e Library)
+- `npm run prepare-video -- bruto.mp4 --name x` — corte + transcrição
+- `npm run render -- projects/x/project.json` — exporta MP4
+- `npm run render:library` — exporta a vitrine da biblioteca
+- `npm run typecheck`
+
+## Custos
+
+Tudo roda local e de graça. Imagem, voz ou SFX gerados por IA (Kairogen/ElevenLabs) só quando o
+Fernando pedir explicitamente.
