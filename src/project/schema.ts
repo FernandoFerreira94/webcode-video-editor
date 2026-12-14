@@ -25,6 +25,14 @@ export const overlaySchema = z.object({
   end: z.number(),
   props: z.record(z.string(), z.any()).default({}),
   layer: z.number().default(1),
+  /** Ajuste de lugar e tamanho feito arrastando no vídeo, somado à posição própria do componente. */
+  place: z
+    .object({
+      x: z.number().min(-10).max(10).default(0).describe('Deslocamento horizontal em larguras de tela (0.1 = 10% para a direita)'),
+      y: z.number().min(-10).max(10).default(0).describe('Deslocamento vertical em alturas de tela (0.1 = 10% para baixo)'),
+      scale: z.number().min(0.1).max(5).default(1).describe('Tamanho (1 = original), a partir do meio da tela'),
+    })
+    .optional(),
 });
 
 export const transitionSchema = z.object({
@@ -100,6 +108,18 @@ export const projectSchema = z.object({
   camera: z.array(cameraSchema).default([]),
   sfx: z.array(sfxSchema).default([]),
   music: z.object({ src: z.string(), volume: z.number().default(0.15) }).nullable().default(null),
+  /** Voz: efeito/tom aplicado ao áudio do bruto (local, grátis) ou troca de voz por IA. */
+  voice: z
+    .object({
+      preset: z.enum(['original', 'grave', 'agudo', 'radio', 'locutor', 'robo', 'eco']).default('original'),
+      pitch: z.number().min(-12).max(12).default(0).describe('Semitons (+ agudo, - grave)'),
+      volume: z.number().min(0).max(2).default(1),
+      aiVoiceId: z.string().optional().describe('Voz da ElevenLabs para a troca por IA'),
+      /** Áudio já processado (em public/), alinhado ao bruto. Quando existe, substitui o som do vídeo. */
+      processedSrc: z.string().nullable().default(null),
+      processedFrom: z.string().optional().describe('Configuração usada para gerar processedSrc'),
+    })
+    .default({}),
   notes: z.array(noteSchema).default([]),
   /** Duração fixa quando não há vídeo bruto (ex.: vitrine da biblioteca). */
   durationOverride: z.number().optional(),

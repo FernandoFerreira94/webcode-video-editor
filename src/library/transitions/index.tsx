@@ -14,12 +14,15 @@ export type TransitionDef = {
   schema: z.ZodTypeAny;
   videoStyle?: (p: number, props: any, ctx: { width: number; height: number }) => React.CSSProperties;
   Overlay?: React.FC<{ p: number; props: any; tokens: StyleTokens }>;
+  /** Som padrão em public/sfx (sem extensão) para os sons automáticos. */
+  sfx?: string;
 };
 
 const bell = (p: number) => Math.sin(Math.PI * Math.min(1, Math.max(0, p))); // 0 → 1 → 0
 
 export const transitions: Record<string, TransitionDef> = {
   flash: {
+    sfx: 'impact',
     description: 'Clarão branco rápido no corte. Bom para mudar de assunto com energia.',
     schema: z.object({ color: z.string().default('#FFFFFF') }),
     Overlay: ({ p, props }) => (
@@ -27,6 +30,7 @@ export const transitions: Record<string, TransitionDef> = {
     ),
   },
   whipPan: {
+    sfx: 'whoosh',
     description: 'Chicote lateral com desfoque de movimento. Passa sensação de velocidade.',
     schema: z.object({ direction: z.enum(['left', 'right']).default('left') }),
     videoStyle: (p, props, { width }) => {
@@ -37,6 +41,7 @@ export const transitions: Record<string, TransitionDef> = {
     },
   },
   zoomBlur: {
+    sfx: 'whoosh-grave',
     description: 'Zoom para dentro com desfoque e volta. Enfatiza uma virada na fala.',
     schema: z.object({ amount: z.number().default(0.45) }),
     videoStyle: (p, props) => ({
@@ -45,6 +50,7 @@ export const transitions: Record<string, TransitionDef> = {
     }),
   },
   colorWipe: {
+    sfx: 'swipe',
     description: 'Cortina diagonal na cor da marca que atravessa a tela.',
     schema: z.object({ color: z.enum(['primary', 'accent', 'text']).default('primary') }),
     Overlay: ({ p, props, tokens }) => {
@@ -64,6 +70,7 @@ export const transitions: Record<string, TransitionDef> = {
     },
   },
   iris: {
+    sfx: 'whoosh-grave',
     description: 'Íris: um círculo fecha a imagem e reabre no novo trecho.',
     schema: z.object({ color: z.string().default('#000000') }),
     Overlay: ({ p, props }) => {
@@ -78,6 +85,7 @@ export const transitions: Record<string, TransitionDef> = {
     },
   },
   glitch: {
+    sfx: 'glitch',
     description: 'Falha digital: separação de cores e tremida curta. Bom para humor ou "erro".',
     schema: z.object({ intensity: z.number().default(1) }),
     videoStyle: (p, props) => {
@@ -112,6 +120,7 @@ export const transitions: Record<string, TransitionDef> = {
     },
   },
   slideUp: {
+    sfx: 'whoosh',
     description: 'Empurra a imagem para cima e o próximo trecho entra por baixo.',
     schema: z.object({}),
     videoStyle: (p, _props, { height }) => {

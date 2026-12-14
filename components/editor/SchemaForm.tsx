@@ -1,7 +1,9 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import type { z } from 'zod';
-import { fieldsOf } from '../../src/library/describe';
+import { fieldsOf, type Field } from '../../src/library/describe';
+import { fieldHint, fieldLabel, optionLabel } from './labels';
+import { Icon } from './ui';
 
 /**
  * Formulário gerado a partir do schema zod de cada componente da biblioteca.
@@ -30,17 +32,43 @@ const JsonField: React.FC<{ value: unknown; onChange: (v: unknown) => void }> = 
   );
 };
 
-export const SchemaForm: React.FC<{
-  schema: z.ZodTypeAny;
-  value: Record<string, unknown>;
-  onChange: (patch: Record<string, unknown>) => void;
-}> = ({ schema, value, onChange }) => (
-  <div className="form">
-    {fieldsOf(schema).map((f) => {
+/** Lista de textos: um item por linha. */
+const LinesField: React.FC<{ value: string[]; onChange: (v: string[]) => void }> = ({ value, onChange }) => (
+  <textarea rows={Math.max(3, value.length + 1)} value={value.join('\n')} onChange={(e) => onChange(e.target.value.split('\n'))} />
+);
+
+const blank = (f: Field) => f.defaultValue ?? (f.kind === 'number' ? 0 : f.kind === 'boolean' ? false : '');
+
+/** Lista de itens com vários campos (ex.: barras do gráfico). */
+const RowsField: React.FC<{ fields: Field[]; value: Record<string, unknown>[]; onChange: (v: Record<string, unknown>[]) => void }> = ({ fields, value, onChange }) => (
+  <>
+    {value.map((row, i) => (
+      <div key={i} className="list-item">
+        <div className="form">
+          <Fields fields={fields} value={row} onChange={(patch) => onChange(value.map((r, j) => (j === i ? { ...r, ...patch } : r)))} />
+        </div>
+        {/* As listas da biblioteca pedem pelo menos um item. */}
+        <button className="ib" onClick={() => onChange(value.filter((_, j) => j !== i))} disabled={value.length < 2} aria-label={`Tirar item ${i + 1}`} title="Tirar">
+          <Icon name="lixo" />
+        </button>
+      </div>
+    ))}
+    <button onClick={() => onChange([...value, Object.fromEntries(fields.map((f) => [f.key, blank(f)]))])}>Adicionar</button>
+  </>
+);
+
+type FieldsProps = { fields: Field[]; value: Record<string, unknown>; onChange: (patch: Record<string, unknown>) => void };
+
+const Fields: React.FC<FieldsProps> = ({ fields, value, onChange }) => (
+  <>
+    {fields.map((f) => {
       const v = value[f.key] ?? f.defaultValue;
+      const hint = fieldHint(f.key, f.description);
+      // Com vários controles dentro, um <label> mandaria o clique sempre para o primeiro.
+      const Box = Array.isArray(f.item) ? 'div' : 'label';
       return (
-        <label key={f.key} className={`field ${f.kind}`}>
-          <span className="field-name">{f.key}</span>
+        <Box key={f.key} className={`field ${f.kind}`}>
+          <span className="field-name">{fieldLabel(f.key)}</span>
           {f.kind === 'string' ? (
             <input type="text" value={String(v ?? '')} onChange={(e) => onChange({ [f.key]: e.target.value })} />
           ) : f.kind === 'number' ? (
@@ -56,16 +84,31 @@ export const SchemaForm: React.FC<{
             <select value={String(v ?? '')} onChange={(e) => onChange({ [f.key]: e.target.value })}>
               {f.options!.map((o) => (
                 <option key={o} value={o}>
-                  {o}
+                  {optionLabel(o)}
                 </option>
               ))}
             </select>
+          ) : f.item === 'text' ? (
+            <LinesField value={Array.isArray(v) ? (v as string[]) : []} onChange={(nv) => onChange({ [f.key]: nv })} />
+          ) : f.item ? (
+            <RowsField fields={f.item} value={Array.isArray(v) ? v : []} onChange={(nv) => onChange({ [f.key]: nv })} />
           ) : (
             <JsonField value={v} onChange={(nv) => onChange({ [f.key]: nv })} />
           )}
-          {f.description ? <span className="field-hint">{f.description}</span> : null}
-        </label>
+          {f.item === 'text' ? <span className="field-hint">Um item por linha</span> : null}
+          {hint ? <span className="field-hint">{hint}</span> : null}
+        </Box>
       );
     })}
+  </>
+);
+
+export const SchemaForm: React.FC<{
+  schema: z.ZodTypeAny;
+  value: Record<string, unknown>;
+  onChange: (patch: Record<string, unknown>) => void;
+}> = ({ schema, value, onChange }) => (
+  <div className="form">
+    <Fields fields={fieldsOf(schema)} value={value} onChange={onChange} />
   </div>
 );

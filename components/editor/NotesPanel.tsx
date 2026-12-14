@@ -23,7 +23,9 @@ type Props = {
  * junta uma lista e envia tudo de uma vez para o Claude aplicar.
  */
 export const NotesPanel: React.FC<Props> = ({ store, name, time, onSeek, pickPoint }) => {
-  const { project, selection } = store;
+  const { project } = store;
+  // Trecho de vídeo não tem id no projeto, então não serve de referência para a correção.
+  const selection = store.selection?.kind === 'cut' ? null : store.selection;
   const [linkSelection, setLinkSelection] = useState(true);
   const [applyMsg, setApplyMsg] = useState<string | null>(null);
   const notes = [...project.notes].sort((a, b) => a.start - b.start);

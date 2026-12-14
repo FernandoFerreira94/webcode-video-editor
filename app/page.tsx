@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { NewVideo } from '../components/home/NewVideo';
 import { listProjects } from '../lib/server/projects';
 
 export const dynamic = 'force-dynamic';
@@ -13,10 +14,9 @@ export default async function Home() {
         <h1>
           WebCode <span>Video Editor</span>
         </h1>
-        <p>
-          Crie um projeto com <code>npm run prepare-video -- bruto.mp4 --name meu-reel</code> e ele aparece aqui.
-        </p>
+        <p>Envie a gravação: as pausas são cortadas e a fala é transcrita aqui no PC.</p>
       </header>
+      <NewVideo />
       <ul className="project-list">
         {projects.map((p) => (
           <li key={p.name}>
@@ -28,7 +28,7 @@ export default async function Home() {
             </Link>
           </li>
         ))}
-        {projects.length === 0 ? <li className="empty">Nenhum projeto em projects/ ainda.</li> : null}
+        {projects.length === 0 ? <li className="empty">Nenhum vídeo ainda. Envie o primeiro acima.</li> : null}
       </ul>
     </main>
   );

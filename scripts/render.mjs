@@ -20,9 +20,10 @@ fs.mkdirSync(path.dirname(out), { recursive: true });
 const propsFile = path.join(path.dirname(projectPath), '.render-props.json');
 fs.writeFileSync(propsFile, JSON.stringify({ project }));
 
-const r = spawnSync('npx', ['remotion', 'render', 'src/index.ts', 'Reel', out, `--props=${propsFile}`], {
+// Chama o Remotion direto pelo Node: pelo shell do Windows, caminho com espaço seria cortado.
+const cli = path.join('node_modules', '@remotion', 'cli', 'remotion-cli.js');
+const r = spawnSync(process.execPath, [cli, 'render', 'src/index.ts', 'Reel', out, `--props=${propsFile}`], {
   stdio: 'inherit',
-  shell: process.platform === 'win32',
 });
 fs.rmSync(propsFile, { force: true });
 process.exit(r.status ?? 1);

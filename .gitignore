@@ -3,6 +3,7 @@ out/
 .remotion/
 public/media/*
 !public/media/.gitkeep
+!public/media/exemplo.svg
 projects/*/raw/
 *.mp4
 *.mov
@@ -15,3 +16,6 @@ next-env.d.ts
 projects/*/.claude-apply.log
 projects/*/.render-props.json
 .env*.local
+!public/sfx/*.wav
+uploads/
+projects/*/.job.*

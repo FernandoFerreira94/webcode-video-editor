@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Prancha C, Foco</title><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<style>
+:root{--bg:#11161a;--p:#1b2227;--ctl:#2b343b;--ln:#323c43;--fg:#f4f7f8;--mut:#aab5bc;--brand:#ff6a2b}
+body{position:relative}.amb{position:absolute;inset:-80px;filter:blur(90px) saturate(1.2);opacity:.5}.esc{position:absolute;inset:0;background:linear-gradient(#11161a55,#11161acc 70%,#11161a)}
+.top{position:absolute;left:20px;right:24px;top:14px;display:flex;align-items:center;gap:8px}.top h1{font-size:16px;font-weight:600}.sv{display:flex;gap:6px;color:#cfd8dd;font-size:13px;margin-left:8px;align-items:center}.sv .ic{color:#6fdc98}.top .ib{color:var(--fg)}
+.tela{position:absolute;left:602px;top:68px;width:396px;height:704px;border-radius:26px;overflow:hidden;box-shadow:0 30px 90px #000a}
+.sel{position:absolute;left:706px;top:136px;width:188px;height:192px;border:2px solid #fff;border-radius:10px}.sel i{position:absolute;width:14px;height:14px;background:#fff;border-radius:50%;box-shadow:0 1px 4px #0008}
+.fl{position:absolute;left:1014px;top:68px;width:74px;flex-direction:column;gap:2px;background:#1b2227f5;border-radius:16px;padding:5px;display:flex;justify-content:space-between;box-shadow:0 14px 36px #0009}.fl button{flex-direction:column;gap:3px;font-size:12px;font-weight:500;width:64px;height:54px;border-radius:11px;padding:0}.fl .on{background:var(--ctl)}
+.pn{position:absolute;top:68px;width:372px;background:#1b2227f2;border-radius:22px;padding:20px}
+.pn h2{font-size:18px}.pn>p{color:var(--mut);margin:4px 0 14px}
+.nt{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--ln)}.nt .k{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--brand);color:#1d0a02}.nt.ok .k{background:#24513a;color:#a9f0c5}.nt small{font-size:13px;color:var(--mut);display:block;margin-top:3px}
+.opt{display:grid;grid-template-columns:112px 1fr 24px;gap:14px;align-items:center;padding:8px;margin:0 -8px;border-radius:18px}.opt .box{height:82px;border-radius:11px;background:linear-gradient(160deg,#46535c,#1d2429);padding:6px}.opt b{font-weight:600}.opt small{display:block;font-size:13px;color:var(--mut)}.opt.on{background:var(--ctl)}.opt.on .ic{color:var(--brand)}
+.pin{position:absolute;width:34px;height:34px;border-radius:50% 50% 50% 6px;background:var(--brand);color:#1d0a02;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 4px 12px #0007}
+.ask{position:absolute;left:24px;top:618px;width:372px;background:#fff;color:#15181b;border-radius:20px;padding:16px 12px 12px 18px;height:154px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 50px #0007;font-size:15px}.ask div{display:flex;align-items:center;gap:8px}.ask .tag{white-space:nowrap;background:#e9edef;border-radius:8px;padding:5px 10px;font-size:13px;font-weight:500}.ask .ib{color:#596069}.ask .ib.pri{color:#1d0a02}
+.bot{position:absolute;left:24px;right:24px;bottom:18px}.ctr{display:flex;align-items:center;gap:6px;height:48px;margin-bottom:10px;justify-content:center;position:relative}.pl{width:48px;height:48px;border-radius:50%;background:#fff;color:#111}
+.cenas{display:flex;gap:10px}.cn{flex:1;min-width:0}.cn .q{height:104px;border-radius:14px;overflow:hidden;position:relative}.cn.on .q{outline:3px solid var(--brand);outline-offset:2px}.cn span{display:block;font-size:12px;letter-spacing:-.01em;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfd8dd}.cn.on span{color:#fff;font-weight:600}
+.cn em{font-style:normal;color:var(--mut);margin-right:5px;font-weight:500}.ph{position:absolute;left:0;bottom:0;width:41%;height:5px;background:#fff;z-index:3}
+</style></head><body><script>
+document.body.innerHTML = `<div class="amb">${quadro('')}</div><div class="esc"></div>
+<header class="top"><button class="ib">${ic('volta', 20)}</button><h1>3 erros que fazem seu site perder clientes</h1><span class="sv">${ic('ok', 16)}Salvo</span><span class="sp"></span><button class="ib">${ic('undo')}</button><button class="ib">${ic('redo')}</button><button class="btn pri" style="margin-left:8px">${ic('baixa')}Exportar vídeo</button></header>
+<aside class="pn" style="left:24px"><h2>Correções</h2><p>Marque no vídeo e envie tudo de uma vez.</p>
+<div class="nt"><span class="k">1</span><div>Deixa o número maior e mais para cima.<small>Em 0:09, no número</small></div></div>
+<div class="nt"><span class="k">2</span><div>Fundo mais escuro atrás da legenda.<small>Em 0:09, na legenda</small></div></div>
+<div class="nt ok"><span class="k">${ic('ok', 17)}</span><div>Troca o som da abertura.<small>Pronto. O Claude usou o som Impacto.</small></div></div>
+<button class="btn pri" style="width:100%;height:46px;margin-top:8px">Enviar 2 correções ao Claude</button></aside>
+<div class="ask"><span style="color:#596069">O que você quer mudar nesta cena?</span><div><span class="tag">0:09</span><span class="tag">Número que conta</span><span class="sp"></span><button class="ib">${ic('voz', 20)}</button><button class="ib pri">${ic('envia', 20)}</button></div></div>
+<div class="tela">${quadro('numero', 'a pessoa fecha a aba')}</div>
+<div class="sel">${['left:-8px;top:-8px', 'right:-8px;top:-8px', 'left:-8px;bottom:-8px', 'right:-8px;bottom:-8px'].map(s => `<i style="${s}"></i>`).join('')}</div>
+<div class="pin" style="left:916px;top:146px">1</div><div class="pin" style="left:954px;top:630px">2</div>
+<div class="fl">${[['troca', 'Trocar'], ['leg', 'Texto'], ['mao', 'Mover'], ['som', 'Som'], ['lixo', 'Excluir']].map((a, i) => `<button class="${i ? '' : 'on'}">${ic(a[0], 20)}${a[1]}</button>`).join('')}</div>
+<aside class="pn" style="right:24px"><h2>Trocar animação</h2><p>Veja na hora como fica no vídeo.</p>
+${[['numero', 'Número que conta', 'Em uso'], ['titulo', 'Título de impacto', 'Para palavra forte'], ['frase', 'Frase em destaque', 'Para a ideia central'], ['desenho', 'Desenho à mão', 'Para apontar algo'], ['lista', 'Lista', 'Para passos e erros']].map((a, i) => `<div class="opt ${i ? '' : 'on'}"><div class="box">${mini(a[0])}</div><div><b>${a[1]}</b><small>${a[2]}</small></div>${i ? '' : ic('ok', 20)}</div>`).join('')}
+<button class="btn" style="width:100%;height:44px;margin-top:12px">Ver todas as animações</button></aside>
+<footer class="bot"><div class="ctr"><span class="num" style="width:120px"><b style="font-weight:600">0:11</b> <span class="mut">/ 0:40</span></span><button class="ib">${ic('back', 20)}</button><button class="pl">${ic('play', 22)}</button><button class="ib">${ic('fwd', 20)}</button><span style="width:120px;text-align:right"><button class="ib">${ic('cheia')}</button></span><button class="btn" style="position:absolute;right:0">${ic('som')}Abrir linha do tempo</button></div>
+<div class="cenas">${FALAS.map((f, i) => `<div class="cn ${i === 3 ? 'on' : ''}"><div class="q">${quadro(f[4] || '', '', { par: f[4] ? 'xMidYMin slice' : 'xMidYMid slice' })}${i === 3 ? '<div class="ph"></div>' : ''}</div><span><em class="num">${t(f[0])}</em>${f[3] || 'Só você falando'}</span></div>`).join('')}</div></footer>`;
+</script></body></html>

@@ -45,6 +45,13 @@ Prefira as ferramentas do MCP a editar o JSON à mão: elas validam tudo e grava
 - Gerar motion do zero: `get_transcript` → `get_library` → `replace_project` (ou `edit_project` com vários `add`).
 - Corrigir: `list_notes` → `get_project` → `edit_project` → `render_frame` nos momentos alterados → `resolve_notes`.
 - Sempre confira pelo menos um quadro com `render_frame` depois de mudar algo visual.
+- Depois de gerar ou mudar o motion, rode `auto_sfx` (mantém sons colocados à mão).
+- Voz: `process_voice` (grátis). Troca de voz por IA e geração de imagem gastam créditos: só quando o
+  Fernando pedir. Imagem gerada em outro conector entra no projeto com `import_media`.
+
+- Lugar e tamanho de um overlay: campo `place` `{x, y, scale}` (o Fernando muda arrastando no vídeo). Ao editar
+  outra coisa, não apague nem altere o `place` que já existe. Nos presets de posição, prefira as props.
+- Vídeo novo: `prepare_video`; MP4 final: `export_video`; os dois são acompanhados com `job_status`.
 
 ## Notas de correção (fluxo em lote)
 
@@ -65,9 +72,13 @@ Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
 3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso).
 4. Use as molas de `core/motion.ts` (`snappy`, `bouncy`, `smooth`) para manter o mesmo "peso".
 5. Registre em `registry.ts` com `description` (quando usar) e `example`.
-6. Confira na vitrine: `npm run studio` → composição **Library**.
+6. Dê nome em português aos campos e opções novos em `components/editor/labels.ts` (o teste cobra).
+7. Confira na vitrine: `npm run studio` → composição **Library**.
 
 ## Editor visual (fase 1)
+
+"Cortar aqui" e "Apagar trecho" usam `src/project/cuts.ts`: apagar um trecho já desloca overlays, câmera,
+transições, sons e notas. Não mude `cuts` à mão sem fazer o mesmo.
 
 Next.js 16 na raiz (`app/`, `components/editor/`, `lib/server/`). Ele lê e grava `projects/<nome>/project.json`
 pela API `app/api/projects/[name]` (gravação atômica + validação zod + checagem de conflito por mtime) e
@@ -76,7 +87,8 @@ Fernando vê a mudança no editor em ~2 s.** Grave sempre JSON válido pelo sche
 
 ## Comandos
 
-- `npm run editor` — editor visual em http://localhost:3333
+- `npm run app` — abre o editor (versão de uso) em http://localhost:3333; `-- --reiniciar` aplica código novo
+- `npm run editor` — editor em modo de desenvolvimento, na mesma porta
 
 - `npm run studio` — preview (composições Reel e Library)
 - `npm run prepare-video -- bruto.mp4 --name x` — corte + transcrição

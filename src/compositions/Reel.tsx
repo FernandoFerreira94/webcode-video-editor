@@ -10,6 +10,7 @@ import {
 } from 'remotion';
 import type { Project } from '../project/schema';
 import { mapCuts, outputWords } from '../project/time';
+import { placeTransform } from '../project/place';
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
 import { overlays as overlayRegistry } from '../library/registry';
@@ -67,6 +68,8 @@ const VideoLayer: React.FC<{ project: Project }> = ({ project }) => {
           <OffthreadVideo
             src={src(project.source!.src)}
             trimBefore={Math.round(c.start * fps)}
+            muted={Boolean(project.voice.processedSrc)}
+            volume={project.voice.volume}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
           />
         </Sequence>
@@ -114,7 +117,10 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
           const Comp = def.component;
           return (
             <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration} name={`${o.type} · ${o.id}`}>
-              <Comp {...props} durationInFrames={duration} />
+              {/* data-overlay-id: é por aqui que o editor acha o elemento para arrastar no vídeo */}
+              <AbsoluteFill data-overlay-id={o.id} style={{ transform: placeTransform(o.place) }}>
+                <Comp {...props} durationInFrames={duration} />
+              </AbsoluteFill>
             </Sequence>
           );
         })}
@@ -129,6 +135,19 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
         ) : null}
 
         <TransitionOverlays project={project} />
+
+        {project.source && project.voice.processedSrc
+          ? mapCuts(project).map((c, i) => (
+              <Sequence
+                key={`voice-${i}`}
+                from={Math.round(c.outStart * fps)}
+                durationInFrames={Math.max(1, Math.round((c.outEnd - c.outStart) * fps))}
+                name="voz processada"
+              >
+                <Audio src={src(project.voice.processedSrc!)} trimBefore={Math.round(c.start * fps)} volume={project.voice.volume} />
+              </Sequence>
+            ))
+          : null}
 
         {project.sfx.map((s) => (
           <Sequence key={s.id} from={Math.round(s.at * fps)} name={`sfx · ${s.id}`}>

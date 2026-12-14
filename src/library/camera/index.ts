@@ -13,6 +13,7 @@ export type CameraDef = {
   schema: z.ZodTypeAny;
   /** frame relativo ao início do movimento; duration em quadros */
   apply: (frame: number, duration: number, fps: number, props: any) => Partial<CameraState>;
+  sfx?: string;
 };
 
 const inOut = (frame: number, duration: number, fps: number, preset: keyof typeof springs = 'snappy') => {
@@ -23,6 +24,7 @@ const inOut = (frame: number, duration: number, fps: number, preset: keyof typeo
 
 export const cameraMoves: Record<string, CameraDef> = {
   punchZoom: {
+    sfx: 'bass-drop',
     description: 'Zoom rápido no rosto para dar ênfase a uma frase. Segura e volta no fim.',
     schema: z.object({
       zoom: z.number().default(1.25),
@@ -51,6 +53,7 @@ export const cameraMoves: Record<string, CameraDef> = {
     }),
   },
   shake: {
+    sfx: 'impact',
     description: 'Tremida de câmera curta, para impacto ou susto.',
     schema: z.object({ intensity: z.number().default(10) }),
     apply: (frame, duration, _fps, props) => {

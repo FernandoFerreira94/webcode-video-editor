@@ -5,12 +5,16 @@
   "scripts": {
     "editor": "next dev -p 3333",
     "editor:build": "next build",
+    "app": "node scripts/abrir.mjs",
+    "atalho": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/criar-atalho.ps1",
     "studio": "remotion studio src/index.ts",
     "prepare-video": "node scripts/prepare.mjs",
     "render": "node scripts/render.mjs",
     "render:library": "remotion render src/index.ts Library out/biblioteca.mp4",
     "typecheck": "tsc --noEmit",
-    "mcp": "node --import tsx mcp/server.ts"
+    "test": "node --import tsx --test \"tests/*.test.ts\"",
+    "mcp": "node mcp/start.mjs",
+    "make-sfx": "node scripts/make-sfx.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

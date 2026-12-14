@@ -2,7 +2,7 @@
   "mcpServers": {
     "video-editor": {
       "command": "node",
-      "args": ["--import", "tsx", "mcp/server.ts"]
+      "args": ["mcp/start.mjs"]
     }
   }
 }
