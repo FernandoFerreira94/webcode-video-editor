@@ -10,6 +10,8 @@ export type Field = {
   options?: string[];
   description?: string;
   defaultValue?: unknown;
+  /** Só em listas: os campos de cada item, ou 'text' quando cada item é um texto simples. */
+  item?: Field[] | 'text';
 };
 
 const unwrap = (s: z.ZodTypeAny): { inner: z.ZodTypeAny; description?: string; defaultValue?: unknown } => {
@@ -30,9 +32,11 @@ export const fieldsOf = (schema: z.ZodTypeAny): Field[] => {
   return Object.entries(shape).map(([key, s]) => {
     const { inner: f, description, defaultValue } = unwrap(s as z.ZodTypeAny);
     const t = (f as any)._def.typeName as string;
+    const element = t === 'ZodArray' ? (f as any)._def.type : undefined;
+    const item = element?._def.typeName === 'ZodString' ? ('text' as const) : element?._def.typeName === 'ZodObject' ? fieldsOf(element) : undefined;
     const kind: Field['kind'] =
       t === 'ZodString' ? 'string' : t === 'ZodNumber' ? 'number' : t === 'ZodBoolean' ? 'boolean' : t === 'ZodEnum' ? 'enum' : 'json';
-    return { key, kind, options: t === 'ZodEnum' ? (f as any)._def.values : undefined, description, defaultValue };
+    return { key, kind, options: t === 'ZodEnum' ? (f as any)._def.values : undefined, description, defaultValue, item };
   });
 };
 

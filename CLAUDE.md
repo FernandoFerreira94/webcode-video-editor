@@ -72,9 +72,13 @@ Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
 3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso).
 4. Use as molas de `core/motion.ts` (`snappy`, `bouncy`, `smooth`) para manter o mesmo "peso".
 5. Registre em `registry.ts` com `description` (quando usar) e `example`.
-6. Confira na vitrine: `npm run studio` → composição **Library**.
+6. Dê nome em português aos campos e opções novos em `components/editor/labels.ts` (o teste cobra).
+7. Confira na vitrine: `npm run studio` → composição **Library**.
 
 ## Editor visual (fase 1)
+
+"Cortar aqui" e "Apagar trecho" usam `src/project/cuts.ts`: apagar um trecho já desloca overlays, câmera,
+transições, sons e notas. Não mude `cuts` à mão sem fazer o mesmo.
 
 Next.js 16 na raiz (`app/`, `components/editor/`, `lib/server/`). Ele lê e grava `projects/<nome>/project.json`
 pela API `app/api/projects/[name]` (gravação atômica + validação zod + checagem de conflito por mtime) e

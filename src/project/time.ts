@@ -39,9 +39,11 @@ export const outputWords = (project: Project): Word[] => {
   // Sem vídeo bruto (ex.: demo/vitrine) as palavras já estão no tempo final.
   if (cuts.length === 0) return project.words;
   return project.words.flatMap((w) => {
-    const s = sourceToOutput(w.start, cuts);
+    // Palavra que começa exatamente no fim de um trecho pertence ao trecho seguinte.
+    const inside = cuts.find((c) => w.start >= c.start && w.start < c.end);
+    if (!inside) return [];
+    const s = inside.outStart + (w.start - inside.start);
     const e = sourceToOutput(w.end, cuts);
-    if (s === null) return [];
     return [{ text: w.text, start: s, end: e ?? s + (w.end - w.start) }];
   });
 };

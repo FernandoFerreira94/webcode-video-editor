@@ -4,8 +4,9 @@ import Link from 'next/link';
 import { Player, type PlayerRef } from '@remotion/player';
 import { Reel } from '../../src/compositions/Reel';
 import type { Project } from '../../src/project/schema';
-import { outputDuration } from '../../src/project/time';
-import { useEditorStore } from './store';
+import { splitAt } from '../../src/project/cuts';
+import { mapCuts, outputDuration } from '../../src/project/time';
+import { findCut, useEditorStore } from './store';
 import { useProjectSync } from './useProjectSync';
 import { Timeline } from './Timeline';
 import { Inspector } from './Inspector';
@@ -65,11 +66,14 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
   }, []);
 
   useEffect(() => {
-    if (!sync.externalUpdate) return;
-    setToast('Projeto atualizado por fora (ex.: pelo Claude)');
+    if (sync.externalUpdate) setToast('Projeto atualizado por fora (ex.: pelo Claude)');
+  }, [sync.externalUpdate]);
+
+  useEffect(() => {
+    if (!toast) return;
     const t = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(t);
-  }, [sync.externalUpdate]);
+  }, [toast]);
 
   const seek = useCallback(
     (s: number) => {
@@ -79,6 +83,25 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
     },
     [durationInFrames, fps],
   );
+
+  const cutHere = () => {
+    const next = splitAt(project, time);
+    if (!next) return setToast(project.source ? 'Leve o cursor para dentro de um trecho do vídeo' : 'Este projeto não tem vídeo gravado para cortar');
+    store.setProject(next);
+    setToast('Vídeo cortado. Clique no trecho que quer tirar e aperte Delete');
+  };
+
+  const removeSelected = () => {
+    const cuts = mapCuts(project);
+    const cut = cuts[findCut(project, store.selection)];
+    if (cut && cuts.length < 2) return setToast('Este é o único trecho do vídeo. Corte antes de apagar');
+    store.removeSelected();
+    if (!cut) return;
+    player.current?.pause();
+    // Se era o último trecho, o início dele agora é o fim do vídeo.
+    seek(Math.min(cut.outStart, duration - (cut.outEnd - cut.outStart) - 1 / fps));
+    setToast('Trecho apagado. Ctrl+Z desfaz');
+  };
 
   const annotate = useCallback(() => {
     setRightTab('notes');
@@ -103,10 +126,13 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
         store.redo();
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && store.selection) {
         e.preventDefault();
-        store.removeItem(store.selection.kind, store.selection.id);
+        removeSelected();
       } else if (e.key === 'Escape') {
         if (picking) setPicking(null);
         else store.select(null);
+      } else if (e.key.toLowerCase() === 'c' && !mod) {
+        e.preventDefault();
+        cutHere();
       } else if (e.key.toLowerCase() === 'n' && !mod) {
         e.preventDefault();
         annotate();
@@ -229,7 +255,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
             </button>
           </div>
           {rightTab === 'props' ? (
-            <Inspector store={store} time={time} />
+            <Inspector store={store} time={time} onRemove={removeSelected} />
           ) : (
             <NotesPanel store={store} name={name} time={time} onSeek={seek} pickPoint={(cb) => setPicking(() => cb)} />
           )}
@@ -238,6 +264,10 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
 
       <footer className="dock">
         <div className="dock-bar">
+          <button className="ghost" onClick={cutHere} disabled={!project.source} title="Cortar o vídeo no cursor (C)">
+            <Icon name="corte" size={17} />
+            Cortar aqui
+          </button>
           <button className="ghost" onClick={annotate} title="Anotar correção (N)">
             <Icon name="nota" size={17} />
             Anotar correção

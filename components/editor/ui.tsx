@@ -18,6 +18,7 @@ const PATHS = {
   busca: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
   nota: '<path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l.9-4.300A8 8 0 1 1 20 12z"/>',
   copia: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+  corte: '<circle cx="6" cy="6" r="2.500"/><circle cx="6" cy="18" r="2.500"/><path d="M8.200 7.500 20 17M8.200 16.500 20 7"/>',
   lixo: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
   ok: '<path d="m5 12.5 4.5 4.5L19 7.500"/>',
   volta: '<path d="m14 6-6 6 6 6"/>',

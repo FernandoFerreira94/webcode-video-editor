@@ -113,6 +113,7 @@ code { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted
 .field.boolean { grid-template-columns: 1fr auto; align-items: center; }
 .field-name { font-size: 13px; color: var(--muted); }
 .field-hint { font-size: 12px; color: #8b909a; }
+.list-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--bg); border-radius: var(--radius); padding: 3px; }
 .seg button { min-height: 34px; padding: 0; border-radius: 7px; background: none; color: var(--muted); }
 .seg button.on { background: #343841; color: var(--text); }
@@ -130,7 +131,7 @@ code { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted
 .tl-tick { position: absolute; top: 5px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tl-block { position: absolute; top: 5px; bottom: 0; border-radius: 8px; display: flex; align-items: center; overflow: hidden; cursor: grab; font-size: 12.5px; font-weight: 500; box-shadow: inset -3px 0 0 var(--panel); }
 .tl-block:active { cursor: grabbing; }
-.tl-block.video { background: #2c323a; cursor: default; }
+.tl-block.video { background: #2c323a; cursor: pointer; }
 .tl-block.overlay { background: #5a2a17; color: #ffd9c8; }
 .tl-block.camera { background: #2b3352; color: #cdd7ff; }
 .tl-block.sound { background: #1f4138; color: #bfeedd; }

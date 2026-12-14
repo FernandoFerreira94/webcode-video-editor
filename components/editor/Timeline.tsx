@@ -1,7 +1,7 @@
 'use client';
 import React, { useMemo, useRef } from 'react';
 import { mapCuts, outputWords } from '../../src/project/time';
-import type { EditorStore, TrackKind } from './store';
+import { cutId, type EditorStore, type Selection, type TrackKind } from './store';
 import { Icon, clock, friendly, soundName, type IconName } from './ui';
 
 type Props = {
@@ -121,7 +121,7 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
     window.addEventListener('pointerup', up);
   };
 
-  const isSel = (kind: TrackKind, id: string) => selection?.kind === kind && selection.id === id;
+  const isSel = (kind: NonNullable<Selection>['kind'], id: string) => selection?.kind === kind && selection.id === id;
 
   const renderBlocks = (lane: Block[], cls: string) =>
     lane.map((b) => (
@@ -162,9 +162,10 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
           {cuts.map((c, i) => (
             <div
               key={i}
-              className="tl-block video"
+              className={`tl-block video ${isSel('cut', cutId(c)) ? 'sel' : ''}`}
               style={{ left: c.outStart * pps, width: (c.outEnd - c.outStart) * pps }}
-              title={`Trecho do bruto ${c.start.toFixed(2)}s → ${c.end.toFixed(2)}s`}
+              onPointerDown={() => store.select({ kind: 'cut', id: cutId(c) })}
+              title={`Trecho de ${(c.outEnd - c.outStart).toFixed(2)}s`}
             />
           ))}
         </Row>

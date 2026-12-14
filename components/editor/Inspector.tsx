@@ -4,8 +4,9 @@ import { overlays } from '../../src/library/registry';
 import { transitions } from '../../src/library/transitions';
 import { cameraMoves } from '../../src/library/camera';
 import { presets } from '../../src/library/core/tokens';
-import { findItem, newId, type EditorStore } from './store';
+import { findCut, findItem, newId, type EditorStore } from './store';
 import { SchemaForm } from './SchemaForm';
+import { mapCuts } from '../../src/project/time';
 import { ORIGINAL, resizeAround, type Place } from '../../src/project/place';
 import { Icon, friendly, soundName } from './ui';
 
@@ -80,8 +81,10 @@ const PlaceForm: React.FC<{ place: Place; onChange: (p: Place | undefined) => vo
   </div>
 );
 
+const STYLE_NAMES: Record<string, string> = { webcode: 'WebCode (escuro)', clean: 'Limpo (claro)' };
+
 /** Painel da direita: edita o elemento selecionado, ou o projeto quando nada está selecionado. */
-export const Inspector: React.FC<{ store: EditorStore; time: number }> = ({ store, time }) => {
+export const Inspector: React.FC<{ store: EditorStore; time: number; onRemove: () => void }> = ({ store, time, onRemove }) => {
   const { project, selection } = store;
 
   if (!selection) {
@@ -97,15 +100,37 @@ export const Inspector: React.FC<{ store: EditorStore; time: number }> = ({ stor
             <span className="field-name">Estilo</span>
             <select value={project.style.preset} onChange={(e) => store.setProject({ ...project, style: { ...project.style, preset: e.target.value } })}>
               {Object.keys(presets).map((p) => (
-                <option key={p}>{p}</option>
+                <option key={p} value={p}>
+                  {STYLE_NAMES[p] ?? p}
+                </option>
               ))}
             </select>
           </label>
         </div>
-        <p className="hint">Clique numa animação no vídeo para arrastar, ou num bloco da linha do tempo para ajustar. Espaço toca e pausa, Delete apaga, Ctrl+Z desfaz.</p>
+        <p className="hint">Clique numa animação no vídeo para arrastar, ou num bloco da linha do tempo para ajustar. Espaço toca e pausa, C corta o vídeo no cursor, Delete apaga, Ctrl+Z desfaz.</p>
       </aside>
     );
   }
+
+  if (selection.kind === 'cut') {
+    const cuts = mapCuts(project);
+    const cut = cuts[findCut(project, selection)];
+    if (!cut) return <aside className="inspector" />;
+    return (
+      <aside className="inspector">
+        <h2>Trecho do vídeo</h2>
+        <p className="hint">
+          Dura {(cut.outEnd - cut.outStart).toFixed(1).replace('.', ',')} s. Ao apagar, o que vem depois é puxado para fechar o espaço, e as animações e os sons que estão só dentro dele saem junto.
+        </p>
+        <button className="danger" onClick={onRemove} disabled={cuts.length < 2}>
+          <Icon name="lixo" />
+          Apagar trecho
+        </button>
+        {cuts.length < 2 ? <p className="hint">Este é o único trecho. Use &quot;Cortar aqui&quot; para dividir o vídeo antes de apagar.</p> : null}
+      </aside>
+    );
+  }
+  const kind = selection.kind;
 
   const item = findItem(project, selection) as any;
   if (!item) return <aside className="inspector" />;
@@ -119,7 +144,7 @@ export const Inspector: React.FC<{ store: EditorStore; time: number }> = ({ stor
           ? cameraMoves[item.type]
           : undefined;
 
-  const update = (patch: Record<string, unknown>) => store.updateItem(selection.kind, selection.id, patch);
+  const update = (patch: Record<string, unknown>) => store.updateItem(kind, selection.id, patch);
   const updateProps = (patch: Record<string, unknown>) => update({ props: { ...item.props, ...patch } });
 
   const duplicate = () => {
@@ -130,7 +155,7 @@ export const Inspector: React.FC<{ store: EditorStore; time: number }> = ({ stor
       copy.start = time;
       copy.end = time + len;
     } else copy.at = time;
-    store.addItem(selection.kind, copy);
+    store.addItem(kind, copy);
   };
 
   return (
@@ -140,7 +165,7 @@ export const Inspector: React.FC<{ store: EditorStore; time: number }> = ({ stor
         <button className="ib" onClick={duplicate} aria-label="Duplicar no cursor" title="Duplicar no cursor">
           <Icon name="copia" />
         </button>
-        <button className="ib" onClick={() => store.removeItem(selection.kind, selection.id)} aria-label="Apagar" title="Apagar (Delete)">
+        <button className="ib" onClick={onRemove} aria-label="Apagar" title="Apagar (Delete)">
           <Icon name="lixo" />
         </button>
       </div>
