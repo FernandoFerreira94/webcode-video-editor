@@ -31,7 +31,8 @@
     "app",
     "components",
     "lib",
-    "next-env.d.ts"
+    "next-env.d.ts",
+    "mcp"
   ],
   "exclude": [
     "node_modules"

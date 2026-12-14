@@ -36,6 +36,8 @@ export const sourceToOutput = (t: number, cuts: MappedCut[]): number | null => {
 /** Palavras no tempo do vídeo final, sem as que foram cortadas. */
 export const outputWords = (project: Project): Word[] => {
   const cuts = mapCuts(project);
+  // Sem vídeo bruto (ex.: demo/vitrine) as palavras já estão no tempo final.
+  if (cuts.length === 0) return project.words;
   return project.words.flatMap((w) => {
     const s = sourceToOutput(w.start, cuts);
     const e = sourceToOutput(w.end, cuts);

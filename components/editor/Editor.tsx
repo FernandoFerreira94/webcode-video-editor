@@ -10,6 +10,7 @@ import { useProjectSync } from './useProjectSync';
 import { Timeline } from './Timeline';
 import { Inspector } from './Inspector';
 import { LibraryPanel } from './LibraryPanel';
+import { NotesPanel } from './NotesPanel';
 
 const STATUS_LABEL = {
   salvo: 'Salvo',
@@ -32,6 +33,9 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
   const [playing, setPlaying] = useState(false);
   const [pps, setPps] = useState(80);
   const [toast, setToast] = useState<string | null>(null);
+  const [rightTab, setRightTab] = useState<'props' | 'notes'>('props');
+  const [picking, setPicking] = useState<((p: { x: number; y: number }) => void) | null>(null);
+  const pendingNotes = project.notes.filter((n) => n.status === 'draft' || n.status === 'sent').length;
 
   const fps = project.meta.fps;
   const duration = outputDuration(project);
@@ -93,7 +97,12 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
         e.preventDefault();
         store.removeItem(store.selection.kind, store.selection.id);
       } else if (e.key === 'Escape') {
-        store.select(null);
+        if (picking) setPicking(null);
+        else store.select(null);
+      } else if (e.key.toLowerCase() === 'n' && !mod) {
+        e.preventDefault();
+        setRightTab('notes');
+        setTimeout(() => document.getElementById('add-note-btn')?.click(), 0);
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         const step = (e.shiftKey ? fps : 1) * (e.key === 'ArrowLeft' ? -1 : 1);
@@ -102,7 +111,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [store, frame, fps, seek]);
+  }, [store, frame, fps, seek, picking]);
 
   return (
     <div className="editor">
@@ -152,9 +161,52 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
               clickToPlay={false}
               acknowledgeRemotionLicense
             />
+            <div className="pin-layer" style={{ aspectRatio: `${project.meta.width} / ${project.meta.height}` }}>
+              {project.notes
+                .filter((n) => n.point && time >= n.start - 0.5 && time <= (n.end ?? n.start + 1.5))
+                .map((n) => (
+                  <span
+                    key={n.id}
+                    className={`note-pin ${n.status}`}
+                    style={{ left: `${n.point!.x * 100}%`, top: `${n.point!.y * 100}%` }}
+                    title={n.text}
+                  />
+                ))}
+            </div>
+            {picking ? (
+              <div
+                className="pick-layer"
+                style={{ aspectRatio: `${project.meta.width} / ${project.meta.height}` }}
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  const pt = {
+                    x: Math.round(((e.clientX - r.left) / r.width) * 1000) / 1000,
+                    y: Math.round(((e.clientY - r.top) / r.height) * 1000) / 1000,
+                  };
+                  picking(pt);
+                  setPicking(null);
+                }}
+              >
+                <span>Clique no lugar da tela que precisa mudar (Esc cancela)</span>
+              </div>
+            ) : null}
           </div>
         </section>
-        <Inspector store={store} time={time} />
+        <div className="right">
+          <div className="tabs two">
+            <button className={rightTab === 'props' ? 'on' : ''} onClick={() => setRightTab('props')}>
+              Propriedades
+            </button>
+            <button className={rightTab === 'notes' ? 'on' : ''} onClick={() => setRightTab('notes')}>
+              Notas{pendingNotes ? ` (${pendingNotes})` : ''}
+            </button>
+          </div>
+          {rightTab === 'props' ? (
+            <Inspector store={store} time={time} />
+          ) : (
+            <NotesPanel store={store} name={name} time={time} onSeek={seek} pickPoint={(cb) => setPicking(() => cb)} />
+          )}
+        </div>
       </div>
 
       <footer className="dock">
@@ -167,7 +219,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
             <input type="range" min={15} max={240} value={pps} onChange={(e) => setPps(Number(e.target.value))} />
           </label>
         </div>
-        <Timeline store={store} duration={duration} fps={fps} time={time} pps={pps} onSeek={seek} />
+        <Timeline store={store} duration={duration} fps={fps} time={time} pps={pps} onSeek={seek} onNoteClick={() => setRightTab('notes')} />
       </footer>
 
       {toast ? <div className="toast">{toast}</div> : null}

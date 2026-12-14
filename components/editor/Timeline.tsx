@@ -10,6 +10,7 @@ type Props = {
   time: number; // segundos
   pps: number; // pixels por segundo (zoom)
   onSeek: (seconds: number) => void;
+  onNoteClick?: (id: string) => void;
 };
 
 const LABEL_W = 96;
@@ -41,7 +42,7 @@ const Row: React.FC<{ label: string; width: number; children: React.ReactNode }>
   </div>
 );
 
-export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onSeek }) => {
+export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onSeek, onNoteClick }) => {
   const { project, selection } = store;
   const width = Math.max(1, duration * pps);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -209,6 +210,22 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
               style={{ left: s.at * pps }}
               onPointerDown={(e) => dragMarker(e, 'sfx', s.id, s.at)}
               title={`${s.src} em ${s.at.toFixed(2)}s`}
+            />
+          ))}
+        </Row>
+
+        <Row width={width} label="Notas">
+          {project.notes.map((n) => (
+            <div
+              key={n.id}
+              className={`tl-note ${n.status}`}
+              style={{ left: n.start * pps }}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                onSeek(n.start);
+                onNoteClick?.(n.id);
+              }}
+              title={n.text || '(sem texto)'}
             />
           ))}
         </Row>
