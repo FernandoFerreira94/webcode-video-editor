@@ -3,7 +3,7 @@
  * Dá ao Claude acesso direto aos projetos: ler, ver a transcrição, consultar a biblioteca,
  * editar o motion, aplicar as notas enviadas pelo editor e ver um quadro renderizado.
  *
- * Roda via stdio:  node --import tsx mcp/server.ts   (já configurado em .mcp.json)
+ * Roda via stdio:  node mcp/start.mjs   (já configurado em .mcp.json; outros clientes em docs/MCP.md)
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +22,7 @@ import { autoSfx } from '../src/project/auto-sfx';
 import { processVoiceLocal, voiceSignature } from '../src/audio/voice';
 import { importFromUrl, listMedia } from '../src/project/media';
 import { syncDir } from '../src/project/sync-dir';
+import { exportPath, readJob, startExport, startPrepare } from '../src/project/jobs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const store = createProjectStore(ROOT);
@@ -157,7 +158,7 @@ const operationSchema = z.object({
   track: z.enum(TRACKS),
   id: z.string().describe('Id do item. Em "add", use um id novo e legível (ex: o-counter-2).'),
   item: z.record(z.string(), z.any()).optional().describe('add: item completo (type, start/end ou at, props...)'),
-  patch: z.record(z.string(), z.any()).optional().describe('update: campos a mudar. "props" é mesclado com as props atuais.'),
+  patch: z.record(z.string(), z.any()).optional().describe('update: campos a mudar. "props" é mesclado com as props atuais. Em overlays, "place" {x, y, scale} muda lugar e tamanho: x e y são deslocamentos em fração da tela, scale 1 = original.'),
 });
 
 server.registerTool(
@@ -338,6 +339,42 @@ server.registerTool(
     inputSchema: { url: z.string().url(), fileName: z.string().optional() },
   },
   wrap(async ({ url, fileName }: { url: string; fileName?: string }) => text({ src: await importFromUrl(ROOT, url, fileName) })),
+);
+
+// ---------- receber e exportar ----------
+
+server.registerTool(
+  'prepare_video',
+  {
+    title: 'Criar projeto de um vídeo',
+    description:
+      'Cria um projeto a partir de um vídeo que está neste PC: converte se preciso, corta as pausas e transcreve. Volta na hora com o nome do projeto; acompanhe com job_status até "done".',
+    inputSchema: { path: z.string().describe('Caminho completo do vídeo'), name: z.string().optional().describe('Nome do projeto (padrão: nome do arquivo)') },
+  },
+  wrap(async ({ path: file, name }: { path: string; name?: string }) => text(startPrepare(ROOT, file, name))),
+);
+
+server.registerTool(
+  'export_video',
+  {
+    title: 'Exportar MP4',
+    description: 'Renderiza o vídeo final em MP4 neste PC. Volta na hora; acompanhe com job_status, que devolve o caminho do arquivo no fim.',
+    inputSchema: { name: z.string() },
+  },
+  wrap(async ({ name }: { name: string }) => text(startExport(ROOT, name))),
+);
+
+server.registerTool(
+  'job_status',
+  {
+    title: 'Andamento',
+    description: 'Andamento do preparo ou da exportação de um projeto. Espere de 15 a 30 segundos entre as consultas.',
+    inputSchema: { name: z.string() },
+  },
+  wrap(async ({ name }: { name: string }) => {
+    const job = readJob(ROOT, name);
+    return text(job ? { ...job, ...(job.kind === 'export' && job.state === 'done' ? { file: exportPath(ROOT, name) } : {}) } : { state: 'none' });
+  }),
 );
 
 // ---------- ver um quadro ----------

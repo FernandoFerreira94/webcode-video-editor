@@ -45,13 +45,23 @@ const probe = run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration',
 const duration = Number(probe.stdout.trim());
 if (!duration) throw new Error('Não consegui ler a duração do vídeo (ffprobe instalado?)');
 
-// 2) copia para public/media (o Remotion só lê arquivos de public/)
-const ext = path.extname(input).toLowerCase() || '.mp4';
-const mediaRel = `media/${name}${ext}`;
+// 2) leva para public/media (o Remotion só lê arquivos de public/)
+// Celular costuma gravar em HEVC/.mov, que o Chrome não toca no preview: nesse caso converte para H.264.
+const codec = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,pix_fmt', '-of', 'csv=p=0', input]).stdout.trim();
+if (!codec) throw new Error('O arquivo não tem imagem de vídeo');
+const ready = path.extname(input).toLowerCase() === '.mp4' && /^h264,yuvj?420p\b/.test(codec);
+const mediaRel = `media/${name}.mp4`;
+const mediaPath = path.join('public', mediaRel);
 fs.mkdirSync('public/media', { recursive: true });
-fs.copyFileSync(input, path.join('public', mediaRel));
+if (ready) fs.copyFileSync(input, mediaPath);
+else {
+  console.log('etapa: Convertendo o vídeo');
+  const r = run('ffmpeg', ['-y', '-v', 'error', '-i', input, '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', mediaPath]);
+  if (r.status !== 0) throw new Error(`Não consegui converter o vídeo: ${r.stderr.trim().slice(-300)}`);
+}
 
 // 3) detecta silêncios
+console.log('etapa: Cortando as pausas');
 const sd = run('ffmpeg', ['-hide_banner', '-i', input, '-af', `silencedetect=noise=${noise}dB:d=${minSilence}`, '-f', 'null', '-']);
 const log = sd.stderr;
 const silences = [];
@@ -84,6 +94,7 @@ const outDir = path.join('projects', name);
 fs.mkdirSync(outDir, { recursive: true });
 const wordsPath = path.join(outDir, 'words.json');
 if (!skipTranscribe) {
+  console.log('etapa: Transcrevendo a fala');
   const pythons = [process.env.PYTHON, 'python', 'py', 'python3'].filter(Boolean);
   let ok = false;
   let crashed = false; // o script sai com 2 quando falta o faster-whisper e com 1 quando quebra

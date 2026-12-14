@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Prancha B, Roteiro</title><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<style>
+:root{--bg:#f3f4f5;--p:#fff;--ctl:#e7e9eb;--ln:#dcdfe2;--fg:#15181b;--mut:#596069;--brand:#ff6a2b}
+body{display:grid;grid-template:60px 1fr 118px/1fr 540px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 24px 0 16px}.top h1{font-size:16px;font-weight:600}.sv{display:flex;gap:6px;color:var(--mut);font-size:13px;margin-left:8px;align-items:center}.sv .ic{color:#15803d}
+.doc{background:var(--p);margin-left:24px;border-radius:20px;overflow:hidden;padding:20px 32px 0 28px;box-shadow:0 1px 2px #0000000f,0 8px 30px #0000000a}
+.dh{display:flex;align-items:center;margin-bottom:8px;gap:8px}.dh h2{font-size:20px;flex:1}.dh .btn{height:38px;font-weight:500}
+.f{display:grid;grid-template-columns:64px 1fr 220px;align-items:center;min-height:50px;gap:8px}
+.f time{font-size:13px;color:var(--mut);padding-left:12px}.f p{font-size:20px;line-height:1.35;letter-spacing:-.012em}
+.chip{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500}.th{width:48px;height:38px;border-radius:8px;background:linear-gradient(160deg,#3a4852,#1b2329);padding:3px;flex:none}
+.add{color:var(--mut);font-size:13.5px;font-weight:500;display:flex;gap:10px;align-items:center}.add i{width:48px;height:38px;border-radius:8px;border:1.5px dashed #a9afb6;display:grid;place-items:center}
+.cut{margin-left:72px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);height:28px}.cut u{color:var(--fg);font-weight:500;text-underline-offset:3px}
+.at{background:#fff1ea;border-radius:18px;margin:6px -14px;padding:6px 14px 16px}.at mark{background:#ffc6aa;border-radius:5px;padding:2px 3px;color:inherit}
+.ops{margin:8px 0 0 72px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.op .box{height:88px;border-radius:12px;background:linear-gradient(160deg,#3a4852,#1b2329);padding:7px}.op span{display:flex;gap:5px;align-items:center;font-size:13px;font-weight:500;margin-top:8px}.op.on .box{outline:2.5px solid #d9480f;outline-offset:2px}
+.aj{margin:14px 0 0 72px;display:flex;gap:10px}.in{height:42px;border-radius:11px;background:#fff;display:flex;align-items:center;padding:0 12px;gap:8px;font-weight:500;box-shadow:inset 0 0 0 1px #e0cfc5;white-space:nowrap}.in span{color:var(--mut);font-weight:400}
+.vid{display:flex;flex-direction:column;align-items:center}.tela{width:406px;height:722px;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px #15181b33}
+.ctr{display:flex;align-items:center;gap:6px;margin-top:14px}.pl{width:52px;height:52px;border-radius:50%;background:var(--fg);color:#fff}
+.tl{grid-column:1/-1;padding:16px 24px 18px}.faixa{position:relative;height:84px;display:flex;gap:4px}
+.seg{position:relative;border-radius:10px;background:#e2e5e8;overflow:hidden;color:#9ba3ab;padding:26px 8px 6px;min-width:0;flex-basis:0!important}.seg b{position:absolute;left:9px;top:5px;font-size:12px;font-weight:500;color:#3b4148;white-space:nowrap}.seg.on{background:#ffd3bc;color:#d9480f}.seg.on b{color:#5c1f05;font-weight:600}
+.ph{position:absolute;left:28%;top:-6px;bottom:-6px;width:3px;border-radius:2px;background:var(--fg)}
+</style></head><body><script>
+const F = FALAS;
+const linha = f => `<div class="f"><time class="num">${t(f[0])}</time><p>${f[2]}</p>${f[3] ? `<div class="chip"><span class="th">${mini(f[4])}</span>${f[3]}</div>` : `<div class="add"><i>${ic('mais', 16)}</i>Adicionar animação</div>`}</div>`;
+document.body.innerHTML = `
+<header class="top"><button class="ib">${ic('volta', 20)}</button><h1>3 erros que fazem seu site perder clientes</h1><span class="sv">${ic('ok', 16)}Salvo</span><span class="sp"></span><button class="ib">${ic('undo')}</button><button class="ib">${ic('redo')}</button><button class="btn">${ic('nota')}Correções (2)</button><button class="btn pri">${ic('baixa')}Exportar vídeo</button></header>
+<main class="doc"><div class="dh"><h2>Sua fala</h2><button class="btn">${ic('leg')}Legenda</button><button class="btn">${ic('voz')}Voz</button><button class="btn">${ic('som')}Sons</button></div>
+${linha(F[0])}${linha(F[1])}<div class="cut">${ic('corte', 15)}1,2 s de silêncio cortado <u>Restaurar</u></div>${linha(F[2])}
+<section class="at"><div class="f"><time class="num">0:09</time><p>Se passar de <mark>três segundos</mark>, a pessoa fecha a aba.</p><div class="chip" style="justify-self:end;gap:0"><button class="ib" aria-label="Cortar fala">${ic('corte')}</button><button class="ib" aria-label="Tirar animação">${ic('lixo')}</button></div></div>
+<div class="ops">${[['numero', 'Número que conta'], ['titulo', 'Título de impacto'], ['frase', 'Frase em destaque'], ['desenho', 'Desenho à mão']].map((a, i) => `<div class="op ${i ? '' : 'on'}"><div class="box">${mini(a[0])}</div><span>${i ? '' : ic('ok', 15)}${a[1]}</span></div>`).join('')}</div>
+<div class="aj"><div class="in"><span>Número</span>3</div><div class="in"><span>Texto</span>segundos</div><div class="in"><span>Posição</span>Topo${ic('seta', 16)}</div><div class="in" style="flex:1"><span style="flex:1">Peça outra mudança ao Claude</span>${ic('envia')}</div></div></section>
+${F.slice(4).map(linha).join('')}</main>
+<aside class="vid"><div class="tela">${quadro('numero', 'a pessoa fecha a aba')}</div><div class="ctr"><span class="num" style="width:110px"><b style="font-weight:600">0:11</b> <span class="mut">/ 0:40</span></span><button class="ib">${ic('back', 20)}</button><button class="pl">${ic('play', 22)}</button><button class="ib">${ic('fwd', 20)}</button><span style="width:110px;text-align:right"><button class="ib">${ic('cheia')}</button></span></div></aside>
+<section class="tl"><div class="faixa">${F.map((f, i) => `<div class="seg ${i === 3 ? 'on' : ''}" style="flex:${f[1] - f[0]}"><b>${f[3] || ''}</b>${onda(Math.round((f[1] - f[0]) * 7), i + 3)}</div>`).join('')}<div class="ph"></div></div></section>`;
+</script></body></html>

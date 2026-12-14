@@ -49,6 +49,10 @@ Prefira as ferramentas do MCP a editar o JSON à mão: elas validam tudo e grava
 - Voz: `process_voice` (grátis). Troca de voz por IA e geração de imagem gastam créditos: só quando o
   Fernando pedir. Imagem gerada em outro conector entra no projeto com `import_media`.
 
+- Lugar e tamanho de um overlay: campo `place` `{x, y, scale}` (o Fernando muda arrastando no vídeo). Ao editar
+  outra coisa, não apague nem altere o `place` que já existe. Nos presets de posição, prefira as props.
+- Vídeo novo: `prepare_video`; MP4 final: `export_video`; os dois são acompanhados com `job_status`.
+
 ## Notas de correção (fluxo em lote)
 
 `notes[]` guarda pedidos de mudança do Fernando, presos a um momento (`start`/`end`), a um
@@ -79,7 +83,8 @@ Fernando vê a mudança no editor em ~2 s.** Grave sempre JSON válido pelo sche
 
 ## Comandos
 
-- `npm run editor` — editor visual em http://localhost:3333
+- `npm run app` — abre o editor (versão de uso) em http://localhost:3333; `-- --reiniciar` aplica código novo
+- `npm run editor` — editor em modo de desenvolvimento, na mesma porta
 
 - `npm run studio` — preview (composições Reel e Library)
 - `npm run prepare-video -- bruto.mp4 --name x` — corte + transcrição

@@ -11,6 +11,9 @@ import { Timeline } from './Timeline';
 import { Inspector } from './Inspector';
 import { LibraryPanel } from './LibraryPanel';
 import { NotesPanel } from './NotesPanel';
+import { PlaceLayer } from './PlaceLayer';
+import { ClaudeButton, ExportButton } from './JobButtons';
+import { Icon, clock } from './ui';
 
 const STATUS_LABEL = {
   salvo: 'Salvo',
@@ -77,6 +80,11 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
     [durationInFrames, fps],
   );
 
+  const annotate = useCallback(() => {
+    setRightTab('notes');
+    setTimeout(() => document.getElementById('add-note-btn')?.click(), 0);
+  }, []);
+
   // Atalhos de teclado (ignorados enquanto digita num campo)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -101,8 +109,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
         else store.select(null);
       } else if (e.key.toLowerCase() === 'n' && !mod) {
         e.preventDefault();
-        setRightTab('notes');
-        setTimeout(() => document.getElementById('add-note-btn')?.click(), 0);
+        annotate();
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         const step = (e.shiftKey ? fps : 1) * (e.key === 'ArrowLeft' ? -1 : 1);
@@ -111,29 +118,28 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [store, frame, fps, seek, picking]);
+  }, [store, frame, fps, seek, picking, annotate]);
 
   return (
     <div className="editor">
       <header className="topbar">
-        <Link href="/" className="brand">
-          WebCode <span>Video Editor</span>
+        <Link href="/" className="ib" aria-label="Voltar para os vídeos" title="Voltar para os vídeos">
+          <Icon name="volta" size={20} />
         </Link>
-        <div className="title">{project.meta.title}</div>
-        <div className="actions">
-          <button onClick={store.undo} disabled={!store.past.length} title="Desfazer (Ctrl+Z)">
-            ↶
-          </button>
-          <button onClick={store.redo} disabled={!store.future.length} title="Refazer (Ctrl+Shift+Z)">
-            ↷
-          </button>
-          <button className="primary" onClick={() => player.current?.toggle()}>
-            {playing ? 'Pausar' : 'Tocar'}
-          </button>
-          <span className={`status ${sync.status}`} title={sync.error ?? ''}>
-            {STATUS_LABEL[sync.status]}
-          </span>
-        </div>
+        <h1>{project.meta.title}</h1>
+        <span className={`status ${sync.status}`} title={sync.error ?? ''}>
+          {sync.status === 'salvo' ? <Icon name="ok" size={16} /> : null}
+          {STATUS_LABEL[sync.status]}
+        </span>
+        <span className="sp" />
+        <button className="ib" onClick={store.undo} disabled={!store.past.length} aria-label="Desfazer" title="Desfazer (Ctrl+Z)">
+          <Icon name="undo" />
+        </button>
+        <button className="ib" onClick={store.redo} disabled={!store.future.length} aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">
+          <Icon name="redo" />
+        </button>
+        <ClaudeButton name={name} saved={sync.status === 'salvo'} />
+        <ExportButton name={name} saved={sync.status === 'salvo'} />
       </header>
 
       {sync.status === 'conflito' ? (
@@ -145,7 +151,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
       ) : null}
 
       <div className="workspace">
-        <LibraryPanel store={store} time={time} duration={duration} />
+        <LibraryPanel store={store} time={time} duration={duration} name={name} />
         <section className="stage">
           <div className="player-wrap">
             <Player
@@ -157,7 +163,6 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
               compositionWidth={project.meta.width}
               compositionHeight={project.meta.height}
               style={{ height: '100%', aspectRatio: `${project.meta.width} / ${project.meta.height}` }}
-              controls
               clickToPlay={false}
               // Cada som usa a própria tag: com o padrão (5 compartilhadas), o 6º som derruba o preview.
               numberOfSharedAudioTags={0}
@@ -175,6 +180,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
                   />
                 ))}
             </div>
+            <PlaceLayer store={store} time={time} ratio={project.meta.width / project.meta.height} onGrab={() => player.current?.pause()} />
             {picking ? (
               <div
                 className="pick-layer"
@@ -193,18 +199,37 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
               </div>
             ) : null}
           </div>
+          <div className="transport">
+            <span className="tc">
+              <b>{clock(time)}</b> / {clock(duration)}
+            </span>
+            <button className="ib" onClick={() => seek(0)} aria-label="Voltar ao início" title="Voltar ao início">
+              <Icon name="back" />
+            </button>
+            <button className="play" onClick={() => player.current?.toggle()} aria-label={playing ? 'Pausar' : 'Tocar'} title="Tocar ou pausar (Espaço)">
+              <Icon name={playing ? 'pause' : 'play'} size={20} />
+            </button>
+            <button className="ib" onClick={() => seek(duration)} aria-label="Ir para o fim" title="Ir para o fim">
+              <Icon name="fwd" />
+            </button>
+            <span className="tc end">
+              <button className="ib" onClick={() => player.current?.requestFullscreen()} aria-label="Tela cheia" title="Tela cheia">
+                <Icon name="cheia" />
+              </button>
+            </span>
+          </div>
         </section>
         <div className="right">
-          <div className="tabs two">
+          <div className="rtabs">
             <button className={rightTab === 'props' ? 'on' : ''} onClick={() => setRightTab('props')}>
-              Propriedades
+              Ajustes
             </button>
             <button className={rightTab === 'notes' ? 'on' : ''} onClick={() => setRightTab('notes')}>
-              Notas{pendingNotes ? ` (${pendingNotes})` : ''}
+              Correções{pendingNotes ? <b>{pendingNotes}</b> : null}
             </button>
           </div>
           {rightTab === 'props' ? (
-            <Inspector store={store} time={time} name={name} />
+            <Inspector store={store} time={time} />
           ) : (
             <NotesPanel store={store} name={name} time={time} onSeek={seek} pickPoint={(cb) => setPicking(() => cb)} />
           )}
@@ -213,9 +238,11 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
 
       <footer className="dock">
         <div className="dock-bar">
-          <span>
-            {time.toFixed(2)}s / {duration.toFixed(2)}s
-          </span>
+          <button className="ghost" onClick={annotate} title="Anotar correção (N)">
+            <Icon name="nota" size={17} />
+            Anotar correção
+          </button>
+          <span className="sp" />
           <label>
             Zoom
             <input type="range" min={15} max={240} value={pps} onChange={(e) => setPps(Number(e.target.value))} />

@@ -5,12 +5,30 @@ import { overlays } from '../../src/library/registry';
 import { transitions } from '../../src/library/transitions';
 import { cameraMoves } from '../../src/library/camera';
 import { newId, type EditorStore } from './store';
+import { CaptionsForm } from './Inspector';
+import { VoicePanel } from './VoicePanel';
+import { Icon, Thumb, friendly, soundName, type IconName } from './ui';
 
-type Tab = 'motion' | 'transicoes' | 'camera' | 'sons' | 'midia';
+type Tab = 'motion' | 'transicoes' | 'camera' | 'sons' | 'midia' | 'legenda' | 'voz';
 type Media = { src: string; kind: 'image' | 'video' | 'audio'; bytes: number };
 
-/** Painel da esquerda: tudo o que a biblioteca oferece; clicar adiciona no cursor. */
-export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration: number }> = ({ store, time, duration }) => {
+const TABS: { key: Tab; icon: IconName; label: string; search?: string }[] = [
+  { key: 'motion', icon: 'motion', label: 'Animações', search: 'Buscar animação' },
+  { key: 'transicoes', icon: 'trans', label: 'Transições', search: 'Buscar transição' },
+  { key: 'camera', icon: 'cam', label: 'Câmera', search: 'Buscar movimento' },
+  { key: 'sons', icon: 'som', label: 'Sons' },
+  { key: 'midia', icon: 'midia', label: 'Mídia' },
+  { key: 'legenda', icon: 'leg', label: 'Legenda' },
+  { key: 'voz', icon: 'voz', label: 'Voz' },
+];
+
+/** Trilho + painel da esquerda: tudo o que a biblioteca oferece; clicar adiciona no cursor. */
+export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration: number; name: string }> = ({
+  store,
+  time,
+  duration,
+  name,
+}) => {
   const [tab, setTab] = useState<Tab>('motion');
   const [q, setQ] = useState('');
   const [media, setMedia] = useState<Media[]>([]);
@@ -39,29 +57,20 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
     setUploadMsg(null);
     loadMedia();
   };
-  const addImage = (src: string) => {
-    const def = overlays.imageCard;
-    store.addItem('overlay', {
-      id: newId('o'),
-      type: 'imageCard',
-      start: at,
-      end: Math.min(duration, at + def.defaultDuration),
-      props: def.schema.parse({ src, style: 'card' }),
-      layer: 1,
-    });
-  };
-  const match = (name: string, desc: string) => !q || `${name} ${desc}`.toLowerCase().includes(q.toLowerCase());
+
   const at = Math.round(time * 1000) / 1000;
   const { project } = store;
+  const current = TABS.find((t) => t.key === tab)!;
+  const match = (type: string, desc: string) => !q || `${friendly(type)} ${type} ${desc}`.toLowerCase().includes(q.toLowerCase());
 
-  const addOverlay = (type: string) => {
+  const addOverlay = (type: string, props?: Record<string, unknown>) => {
     const def = overlays[type];
     store.addItem('overlay', {
       id: newId('o'),
       type,
       start: at,
       end: Math.min(duration, at + def.defaultDuration),
-      props: def.schema.parse(def.example),
+      props: def.schema.parse(props ?? def.example),
       layer: 1,
     });
   };
@@ -70,55 +79,47 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
   const addCamera = (type: string) =>
     store.addItem('camera', { id: newId('c'), type, start: at, end: Math.min(duration, at + 1.5), props: cameraMoves[type].schema.parse({}) });
 
-  return (
-    <aside className="library">
-      <div className="tabs">
-        {(
-          [
-            ['motion', 'Motion'],
-            ['transicoes', 'Transições'],
-            ['camera', 'Câmera'],
-            ['sons', 'Sons'],
-            ['midia', 'Mídia'],
-          ] as [Tab, string][]
-        ).map(([k, l]) => (
-          <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
-            {l}
+  const tiles = (defs: Record<string, { description: string }>, add: (type: string) => void, icon: IconName) => (
+    <div className="lib-grid">
+      {Object.entries(defs)
+        .filter(([n, d]) => match(n, d.description))
+        .map(([n, d]) => (
+          <button key={n} className="tile" onClick={() => add(n)} title={d.description}>
+            <span className="tile-box">
+              <Thumb type={n} fallback={icon} />
+            </span>
+            <span className="tile-name">{friendly(n)}</span>
           </button>
         ))}
-      </div>
-      {tab !== 'sons' ? <input className="search" placeholder="Buscar…" value={q} onChange={(e) => setQ(e.target.value)} /> : null}
-      <ul className="lib-list">
-        {tab === 'motion' &&
-          Object.entries(overlays)
-            .filter(([n, d]) => match(n, d.description))
-            .map(([n, d]) => (
-              <li key={n} onClick={() => addOverlay(n)}>
-                <strong>{n}</strong>
-                <span>{d.description}</span>
-              </li>
-            ))}
-        {tab === 'transicoes' &&
-          Object.entries(transitions)
-            .filter(([n, d]) => match(n, d.description))
-            .map(([n, d]) => (
-              <li key={n} onClick={() => addTransition(n)}>
-                <strong>{n}</strong>
-                <span>{d.description}</span>
-              </li>
-            ))}
-        {tab === 'camera' &&
-          Object.entries(cameraMoves)
-            .filter(([n, d]) => match(n, d.description))
-            .map(([n, d]) => (
-              <li key={n} onClick={() => addCamera(n)}>
-                <strong>{n}</strong>
-                <span>{d.description}</span>
-              </li>
-            ))}
+    </div>
+  );
+
+  return (
+    <>
+      <nav className="rail" aria-label="Biblioteca">
+        {TABS.map((t) => (
+          <button key={t.key} className={tab === t.key ? 'on' : ''} aria-pressed={tab === t.key} onClick={() => { setTab(t.key); setQ(''); }}>
+            <Icon name={t.icon} size={21} />
+            {t.label}
+          </button>
+        ))}
+      </nav>
+      <aside className="library">
+        <h2>{current.label}</h2>
+        {current.search ? (
+          <label className="search">
+            <Icon name="busca" size={17} />
+            <input placeholder={current.search} aria-label={current.search} value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+        ) : null}
+
+        {tab === 'motion' && tiles(overlays, (n) => addOverlay(n), 'motion')}
+        {tab === 'transicoes' && tiles(transitions, addTransition, 'trans')}
+        {tab === 'camera' && tiles(cameraMoves, addCamera, 'cam')}
+
         {tab === 'sons' && (
-          <>
-            <li className="sfx-add">
+          <ul className="lib-list">
+            <li className="lib-note">
               <span>Coloca o som padrão de cada animação e transição. Os sons que você pôs à mão ficam.</span>
               <button className="primary" onClick={() => store.setProject({ ...project, sfx: autoSfx(project) })}>
                 Sons automáticos
@@ -127,35 +128,44 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
             {media
               .filter((m) => m.kind === 'audio')
               .map((m) => (
-                <li key={m.src} className="media-row">
-                  <strong>{m.src.replace(/^(sfx|media)\//, '')}</strong>
-                  <div className="media-actions">
-                    <button onClick={(e) => { e.stopPropagation(); new Audio(`/${m.src}`).play(); }}>Ouvir</button>
-                    <button onClick={() => store.addItem('sfx', { id: newId('s'), src: m.src, at, volume: 0.8 })}>Adicionar</button>
-                  </div>
+                <li key={m.src} className="sound-row">
+                  <button className="ib" aria-label={`Ouvir ${soundName(m.src)}`} onClick={() => new Audio(`/${m.src}`).play()}>
+                    <Icon name="play" size={15} />
+                  </button>
+                  <strong>{soundName(m.src)}</strong>
+                  <button onClick={() => store.addItem('sfx', { id: newId('s'), src: m.src, at, volume: 0.8 })}>Adicionar</button>
                 </li>
               ))}
-          </>
+          </ul>
         )}
+
         {tab === 'midia' && (
           <>
-            <li className="sfx-add">
-              <span>Imagens e vídeos ficam em public/media. Clique numa imagem para pôr no vídeo.</span>
+            <div className="lib-note">
+              <span>Envie imagens, vídeos ou sons. Clique numa imagem para pôr no vídeo.</span>
               <input type="file" accept="image/*,video/*,audio/*" multiple onChange={(e) => upload(e.target.files)} />
               {uploadMsg ? <span>{uploadMsg}</span> : null}
-            </li>
-            {media
-              .filter((m) => m.kind === 'image')
-              .map((m) => (
-                <li key={m.src} className="media-thumb" onClick={() => addImage(m.src)}>
-                  <img src={`/${m.src}`} alt="" />
-                  <span>{m.src.replace(/^media\//, '')}</span>
-                </li>
-              ))}
+            </div>
+            <div className="lib-grid">
+              {media
+                .filter((m) => m.kind === 'image')
+                .map((m) => (
+                  <button key={m.src} className="tile" onClick={() => addOverlay('imageCard', { src: m.src, style: 'card' })}>
+                    <span className="tile-box photo">
+                      <img src={`/${m.src}`} alt="" />
+                    </span>
+                    <span className="tile-name">{soundName(m.src)}</span>
+                  </button>
+                ))}
+            </div>
           </>
         )}
-      </ul>
-      <p className="hint">Itens entram em {at.toFixed(2)}s (posição do cursor).</p>
-    </aside>
+
+        {tab === 'legenda' && <CaptionsForm store={store} />}
+        {tab === 'voz' && <VoicePanel store={store} name={name} />}
+
+        {tab !== 'legenda' && tab !== 'voz' ? <p className="hint">O que você escolher entra em {at.toFixed(1).replace('.', ',')} s, onde está o cursor.</p> : null}
+      </aside>
+    </>
   );
 };

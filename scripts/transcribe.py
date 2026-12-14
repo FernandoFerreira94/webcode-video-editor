@@ -46,6 +46,8 @@ def main() -> int:
             if text:
                 words.append({"text": text, "start": round(w.start, 3), "end": round(w.end, 3)})
         print(f"  {seg.start:6.1f}s  {seg.text.strip()}", flush=True)
+        if info.duration:
+            print(f"progresso: {100 * seg.end / info.duration:.0f}", flush=True)
 
     with open(a.output, "w", encoding="utf-8") as f:
         json.dump(words, f, ensure_ascii=False, indent=1)

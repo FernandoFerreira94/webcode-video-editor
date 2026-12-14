@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Prancha A, Estúdio</title><link rel="stylesheet" href="base.css"><script src="base.js"></script>
+<style>
+:root{--bg:#0e0f12;--p:#16181c;--ctl:#23262c;--ln:#262930;--fg:#f3f4f6;--mut:#a6abb5;--brand:#ff6a2b}
+body{display:grid;grid-template:56px 1fr 300px/84px 300px 1fr 336px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:0 16px 0 12px;background:var(--p);border-bottom:1px solid var(--ln)}
+.top h1{font-size:15px;font-weight:600}.sv{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:13px;margin-left:8px}.sv .ic{color:#5fd38a}
+.rail{background:var(--p);border-right:1px solid var(--ln);padding:10px 6px;display:flex;flex-direction:column;gap:4px}
+.rail button{flex-direction:column;gap:5px;height:60px;border-radius:12px;font-size:12px;font-weight:500;color:var(--mut)}.rail .on{background:var(--ctl);color:var(--fg)}.rail .on .ic{color:var(--brand)}
+.lib{background:var(--p);border-right:1px solid var(--ln);padding:16px;overflow:hidden}
+.bus{display:flex;align-items:center;gap:8px;height:40px;background:var(--bg);border-radius:10px;padding:0 12px;color:var(--mut);margin:12px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}.tile .box{height:92px;border-radius:12px;background:linear-gradient(160deg,#33404a,#1b2329);padding:8px}.tile span{display:block;font-size:13px;font-weight:500;margin-top:7px}
+.tile.on .box{outline:2px solid var(--brand);outline-offset:2px}
+.stage{display:flex;flex-direction:column;align-items:center;padding:20px 0 12px;min-width:0}
+.tela{position:relative;height:544px;width:306px;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px #0008}
+.sel{position:absolute;left:78px;top:52px;width:150px;height:148px;border:2px solid var(--brand);border-radius:6px}.sel i{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--brand);border-radius:3px}
+.ctr{display:flex;align-items:center;gap:6px;margin-top:14px}.ctr .pl{width:44px;height:44px;border-radius:50%;background:var(--fg);color:#111}
+.insp{background:var(--p);border-left:1px solid var(--ln);display:flex;flex-direction:column}
+.tabs{display:flex;padding:8px 16px 0;gap:22px;border-bottom:1px solid var(--ln)}.tabs button{height:40px;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;padding:0}.tabs .on{color:var(--fg);border-color:var(--brand)}.tabs b{background:var(--ctl);border-radius:9px;padding:0 7px;font-size:12px;font-weight:600;color:var(--fg)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:15px;flex:1}.hd{display:flex;align-items:center}.hd h2{flex:1}
+.lb{display:block;font-size:13px;color:var(--mut)}.in{display:flex;align-items:center;height:40px;margin-top:6px;background:var(--bg);border-radius:10px;padding:0 12px;color:var(--fg);font-size:14px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:10px;padding:3px;margin-top:6px}.seg span{height:34px;display:grid;place-items:center;border-radius:7px;font-weight:500}.seg .on{background:#343841;color:var(--fg)}
+.cor{display:flex;gap:14px;margin:10px 0 2px 4px}.cor i{width:28px;height:28px;border-radius:50%}.cor i:first-child{outline:2px solid var(--fg);outline-offset:3px}
+.ask{margin-top:auto;background:var(--ctl);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;color:#c9ccd3}.ask span{flex:1}
+.tl{grid-column:1/-1;background:var(--p);border-top:1px solid var(--ln);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:4px;height:46px;padding:0 16px;border-bottom:1px solid var(--ln)}.bar .btn{height:34px;padding:0 12px;background:none;font-weight:500;color:#d3d6dc}
+.zoom{width:130px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--fg) 38%,#3a3e47 38%);position:relative}.zoom::after{content:"";position:absolute;left:34%;top:-6px;width:16px;height:16px;border-radius:50%;background:#fff}
+.rows{position:relative;flex:1;margin:0 16px 0 124px}.rw{position:relative;height:38px;margin-top:5px}.rw>b{position:absolute;left:-108px;top:9px;font-weight:500;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.bl{position:absolute;top:0;height:38px;border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:500;line-height:38px;padding:0 10px;white-space:nowrap;text-overflow:ellipsis}
+.rul{height:24px;position:relative;font-size:12px;color:var(--mut)}.rul span{position:absolute;top:5px}
+.v{background:#2c323a;color:#78838f;padding:5px 8px}.l{background:#22262c;color:#d7dae0}.m{background:#5a2a17;color:#ffd9c8}.m.on{background:var(--brand);color:#1d0a02;outline:2px solid #fff;outline-offset:1px;font-weight:600}.c{background:#2b3352;color:#cdd7ff}.s{background:#1f4138;color:#bfeedd}
+.ph{position:absolute;top:0;bottom:8px;width:2px;background:#fff;z-index:3}.ph::before{content:"0:11";position:absolute;top:2px;left:50%;transform:translateX(-50%);background:#fff;color:#111;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px}
+</style></head><body><script>
+const x = s => (s / DUR * 100) + '%';
+const b = (s, e, c, h) => `<div class="bl ${c}" style="left:${x(s)};width:calc(${x(e - s)} - 3px)">${h}</div>`;
+document.body.innerHTML = `
+<header class="top"><button class="ib" aria-label="Voltar">${ic('volta', 20)}</button><h1>3 erros que fazem seu site perder clientes</h1><span class="sv">${ic('ok', 16)}Salvo</span><span class="sp"></span><button class="ib">${ic('undo')}</button><button class="ib">${ic('redo')}</button><button class="btn pri" style="margin-left:8px">${ic('baixa')}Exportar vídeo</button></header>
+<nav class="rail">${[['motion', 'Animações'], ['trans', 'Transições'], ['cam', 'Câmera'], ['som', 'Sons'], ['midia', 'Mídia'], ['leg', 'Legenda'], ['voz', 'Voz']].map((a, i) => `<button class="${i ? '' : 'on'}">${ic(a[0], 21)}${a[1]}</button>`).join('')}</nav>
+<aside class="lib"><h2>Animações</h2><div class="bus">${ic('busca', 17)}Buscar animação</div><div class="grid">${[['numero', 'Número que conta'], ['titulo', 'Título de impacto'], ['lista', 'Lista'], ['frase', 'Frase em destaque'], ['barras', 'Gráfico de barras'], ['digita', 'Caixa de digitação'], ['desenho', 'Desenho à mão'], ['imagem', 'Imagem no celular']].map((a, i) => `<div class="tile ${i ? '' : 'on'}"><div class="box">${mini(a[0])}</div><span>${a[1]}</span></div>`).join('')}</div></aside>
+<main class="stage"><div class="tela">${quadro('numero', 'a pessoa fecha a aba')}<div class="sel">${['left:-7px;top:-7px', 'right:-7px;top:-7px', 'left:-7px;bottom:-7px', 'right:-7px;bottom:-7px'].map(s => `<i style="${s}"></i>`).join('')}</div></div>
+<div class="ctr"><span class="num" style="width:96px"><b style="font-weight:600">0:11</b> <span class="mut">/ 0:40</span></span><button class="ib">${ic('back')}</button><button class="pl">${ic('play', 20)}</button><button class="ib">${ic('fwd')}</button><span style="width:96px;text-align:right"><button class="ib">${ic('cheia')}</button></span></div></main>
+<aside class="insp"><div class="tabs"><button class="on">Ajustes</button><button>Correções <b>2</b></button></div><div class="body"><div class="hd"><h2>Número que conta</h2><button class="ib">${ic('copia')}</button><button class="ib">${ic('lixo')}</button></div>
+<div class="r2"><div class="lb">Número<span class="in">3</span></div><div class="lb">Texto<span class="in">segundos</span></div></div>
+<div class="lb">Posição<div class="seg"><span class="on">Topo</span><span>Centro</span><span>Base</span></div></div>
+<div class="lb">Cor<div class="cor"><i style="background:#ff8a58"></i><i style="background:#fff"></i><i style="background:#ffd23f"></i><i style="background:#5fd38a"></i><i style="background:#7aa2ff"></i></div></div>
+<div class="r2 num"><div class="lb">Começa em<span class="in">9,4 s</span></div><div class="lb">Fica na tela<span class="in">4,0 s</span></div></div>
+<div class="lb">Som<span class="in" style="gap:10px">${ic('play', 15)}Impacto<span class="sp"></span>${ic('seta')}</span></div>
+<div class="ask"><span>Peça uma mudança ao Claude</span><button class="ib pri">${ic('envia')}</button></div></div></aside>
+<section class="tl"><div class="bar"><button class="btn">${ic('corte', 17)}Cortar aqui</button><button class="btn">${ic('copia', 17)}Duplicar</button><button class="btn">${ic('nota', 17)}Anotar correção</button><span class="sp"></span><span class="mut" style="margin-right:12px;font-size:13px">Zoom</span><div class="zoom"></div></div>
+<div class="rows"><div class="rul num">${[0, 5, 15, 20, 25, 30, 35].map(s => `<span style="left:${x(s)}">${t(s)}</span>`).join('')}</div>
+<div class="rw"><b>${ic('midia', 16)}Vídeo</b>${[[0, 6.8], [6.8, 13.8], [13.8, 22], [22, 31], [31, 40]].map((c, i) => b(c[0], c[1], 'v', onda(Math.round((c[1] - c[0]) * 7), i + 2))).join('')}</div>
+<div class="rw"><b>${ic('leg', 16)}Legenda</b>${FALAS.map(f => b(f[0], f[1], 'l', f[2])).join('')}</div>
+<div class="rw"><b>${ic('motion', 16)}Animações</b>${FALAS.filter(f => f[3]).map(f => b(f[4] === 'numero' ? 9.4 : f[0], f[4] === 'numero' ? 13.4 : f[1] - .2, 'm' + (f[4] === 'numero' ? ' on' : ''), f[3])).join('')}</div>
+<div class="rw"><b>${ic('cam', 16)}Câmera</b>${b(0, 2.6, 'c', 'Zoom')}${b(9.4, 13.4, 'c', 'Aproximar')}${b(22, 25, 'c', 'Zoom')}${b(31, 35, 'c', 'Aproximar')}</div>
+<div class="rw"><b>${ic('som', 16)}Sons</b>${b(0, 2.6, 's', 'Impacto')}${b(3.2, 5.8, 's', 'Cliques')}${b(9.4, 12, 's', 'Impacto')}${b(13.8, 16, 's', 'Virada')}${b(22, 24.2, 's', 'Risco')}${b(31, 33.4, 's', 'Subida')}${b(35.4, 38, 's', 'Teclado')}</div>
+<div class="ph" style="left:28%"></div></div></section>`;
+</script></body></html>

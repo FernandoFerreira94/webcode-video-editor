@@ -25,6 +25,14 @@ export const overlaySchema = z.object({
   end: z.number(),
   props: z.record(z.string(), z.any()).default({}),
   layer: z.number().default(1),
+  /** Ajuste de lugar e tamanho feito arrastando no vídeo, somado à posição própria do componente. */
+  place: z
+    .object({
+      x: z.number().min(-10).max(10).default(0).describe('Deslocamento horizontal em larguras de tela (0.1 = 10% para a direita)'),
+      y: z.number().min(-10).max(10).default(0).describe('Deslocamento vertical em alturas de tela (0.1 = 10% para baixo)'),
+      scale: z.number().min(0.1).max(5).default(1).describe('Tamanho (1 = original), a partir do meio da tela'),
+    })
+    .optional(),
 });
 
 export const transitionSchema = z.object({

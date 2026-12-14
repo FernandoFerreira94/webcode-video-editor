@@ -28,7 +28,7 @@ npm run prepare-video -- C:\videos\bruto.mp4 --name meu-reel
 #    (as regras estão no CLAUDE.md)
 
 # 3. Edite no editor visual (http://localhost:3333)
-npm run editor
+npm run app
 
 # 4. Exporta o MP4
 npm run render -- projects/meu-reel/project.json
@@ -38,7 +38,15 @@ Ver a biblioteca inteira: `npm run studio` → composição **Library**, ou `npm
 
 ## Editor visual
 
-`npm run editor` e abra http://localhost:3333.
+`npm run atalho` cria o atalho **WebCode Video** na área de trabalho: ele liga o editor e abre numa janela
+própria, sem terminal. Depois de mudar o código, `npm run app -- --reiniciar`. Para desenvolver, `npm run editor`.
+
+- **Enviar vídeo:** na tela inicial, escolha ou arraste a gravação. Ela é convertida (se preciso), cortada e transcrita no PC.
+- **Arrastar no vídeo:** clique numa animação para selecionar, arraste para mover, puxe um canto para mudar o tamanho.
+  Gruda no meio da tela; segure Alt para soltar livre.
+- **Pedir ao Claude:** escreva o pedido, ou use **Montar o vídeo inteiro**. Roda o Claude Code deste PC só com as ferramentas do editor.
+- **Exportar vídeo:** gera o MP4 em `out/<nome>.mp4` e mostra **Baixar MP4**.
+- Outros agentes (Muse, Cursor): [docs/MCP.md](docs/MCP.md). Celular: [docs/CELULAR.md](docs/CELULAR.md).
 
 - **Esquerda:** biblioteca (motion, transições, câmera, sons). Clique para adicionar no cursor.
 - **Centro:** preview em tempo real do vídeo final.
@@ -64,7 +72,7 @@ editor roda `claude -p` em segundo plano, liberando só as ferramentas do MCP do
 `projects/<nome>/.claude-apply.log`.
 
 Ferramentas do MCP: `list_projects`, `get_project`, `get_transcript`, `get_library`, `list_notes`,
-`edit_project`, `replace_project`, `resolve_notes`, `auto_sfx`, `process_voice`, `list_media`, `import_media` e `render_frame` (devolve a imagem de um quadro para o
+`prepare_video`, `export_video`, `job_status`, `edit_project`, `replace_project`, `resolve_notes`, `auto_sfx`, `process_voice`, `list_media`, `import_media` e `render_frame` (devolve a imagem de um quadro para o
 Claude conferir o resultado).
 
 ## Voz, mídia e sons (fase 3)

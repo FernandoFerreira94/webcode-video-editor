@@ -17,3 +17,5 @@ projects/*/.claude-apply.log
 projects/*/.render-props.json
 .env*.local
 !public/sfx/*.wav
+uploads/
+projects/*/.job.*

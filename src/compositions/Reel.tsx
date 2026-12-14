@@ -10,6 +10,7 @@ import {
 } from 'remotion';
 import type { Project } from '../project/schema';
 import { mapCuts, outputWords } from '../project/time';
+import { placeTransform } from '../project/place';
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
 import { overlays as overlayRegistry } from '../library/registry';
@@ -116,7 +117,10 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
           const Comp = def.component;
           return (
             <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration} name={`${o.type} · ${o.id}`}>
-              <Comp {...props} durationInFrames={duration} />
+              {/* data-overlay-id: é por aqui que o editor acha o elemento para arrastar no vídeo */}
+              <AbsoluteFill data-overlay-id={o.id} style={{ transform: placeTransform(o.place) }}>
+                <Comp {...props} durationInFrames={duration} />
+              </AbsoluteFill>
             </Sequence>
           );
         })}

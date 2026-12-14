@@ -2,6 +2,7 @@
 import React, { useMemo, useRef } from 'react';
 import { mapCuts, outputWords } from '../../src/project/time';
 import type { EditorStore, TrackKind } from './store';
+import { Icon, clock, friendly, soundName, type IconName } from './ui';
 
 type Props = {
   store: EditorStore;
@@ -13,8 +14,8 @@ type Props = {
   onNoteClick?: (id: string) => void;
 };
 
-const LABEL_W = 96;
-const ROW_H = 34;
+const LABEL_W = 124;
+const ROW_H = 43;
 
 type Block = { kind: TrackKind; id: string; start: number; end: number; label: string };
 
@@ -31,9 +32,10 @@ const toLanes = (blocks: Block[]) => {
   return lanes.length ? lanes : [[]];
 };
 
-const Row: React.FC<{ label: string; width: number; children: React.ReactNode }> = ({ label, width, children }) => (
+const Row: React.FC<{ label: string; icon?: IconName; width: number; children: React.ReactNode }> = ({ label, icon, width, children }) => (
   <div className="tl-row" style={{ height: ROW_H }}>
     <div className="tl-label" style={{ width: LABEL_W }}>
+      {icon && label ? <Icon name={icon} size={16} /> : null}
       {label}
     </div>
     <div className="tl-lane" style={{ width }}>
@@ -52,11 +54,11 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
   const words = useMemo(() => outputWords(project), [project]);
   const overlayLanes = useMemo(
     () =>
-      toLanes(project.overlays.map((o) => ({ kind: 'overlay' as const, id: o.id, start: o.start, end: o.end, label: o.type }))),
+      toLanes(project.overlays.map((o) => ({ kind: 'overlay' as const, id: o.id, start: o.start, end: o.end, label: friendly(o.type) }))),
     [project.overlays],
   );
   const cameraLanes = useMemo(
-    () => toLanes(project.camera.map((c) => ({ kind: 'camera' as const, id: c.id, start: c.start, end: c.end, label: c.type }))),
+    () => toLanes(project.camera.map((c) => ({ kind: 'camera' as const, id: c.id, start: c.start, end: c.end, label: friendly(c.type) }))),
     [project.camera],
   );
 
@@ -146,18 +148,17 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
       <div style={{ width: width + LABEL_W, position: 'relative' }}>
         <div className="tl-row tl-ruler" onPointerDown={scrub}>
           <div className="tl-label" style={{ width: LABEL_W }}>
-            {time.toFixed(2)}s
           </div>
           <div className="tl-lane" style={{ width }}>
             {ticks.map((t) => (
               <span key={t} className="tl-tick" style={{ left: t * pps }}>
-                {Number.isInteger(t) ? `${t}s` : ''}
+                {Number.isInteger(t) ? clock(t) : ''}
               </span>
             ))}
           </div>
         </div>
 
-        <Row width={width} label="Vídeo">
+        <Row width={width} label="Vídeo" icon="midia">
           {cuts.map((c, i) => (
             <div
               key={i}
@@ -168,7 +169,7 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
           ))}
         </Row>
 
-        <Row width={width} label="Legenda">
+        <Row width={width} label="Legenda" icon="leg">
           {words.map((w, i) => (
             <div key={i} className="tl-word" style={{ left: w.start * pps, width: Math.max(2, (w.end - w.start) * pps) }}>
               {pps > 60 ? w.text : ''}
@@ -177,44 +178,46 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
         </Row>
 
         {overlayLanes.map((lane, i) => (
-          <Row width={width} key={`o${i}`} label={i === 0 ? 'Motion' : ''}>
+          <Row width={width} key={`o${i}`} label={i === 0 ? 'Animações' : ''} icon="motion">
             {renderBlocks(lane, 'overlay')}
           </Row>
         ))}
 
-        <Row width={width} label="Transições">
+        <Row width={width} label="Transições" icon="trans">
           {project.transitions.map((t) => (
             <div
               key={t.id}
               className={`tl-marker transition ${isSel('transition', t.id) ? 'sel' : ''}`}
               style={{ left: t.at * pps, width: Math.max(8, t.duration * pps), marginLeft: -(Math.max(8, t.duration * pps) / 2) }}
               onPointerDown={(e) => dragMarker(e, 'transition', t.id, t.at)}
-              title={`${t.type} em ${t.at.toFixed(2)}s`}
+              title={`${friendly(t.type)} em ${t.at.toFixed(2)}s`}
             >
-              <span className="tl-text">{t.type}</span>
+              <span className="tl-text">{friendly(t.type)}</span>
             </div>
           ))}
         </Row>
 
         {cameraLanes.map((lane, i) => (
-          <Row width={width} key={`c${i}`} label={i === 0 ? 'Câmera' : ''}>
+          <Row width={width} key={`c${i}`} label={i === 0 ? 'Câmera' : ''} icon="cam">
             {renderBlocks(lane, 'camera')}
           </Row>
         ))}
 
-        <Row width={width} label="Sons">
+        <Row width={width} label="Sons" icon="som">
           {project.sfx.map((s) => (
             <div
               key={s.id}
-              className={`tl-pin ${isSel('sfx', s.id) ? 'sel' : ''}`}
-              style={{ left: s.at * pps }}
+              className={`tl-block sound ${isSel('sfx', s.id) ? 'sel' : ''}`}
+              style={{ left: s.at * pps, width: Math.max(28, 1.2 * pps) }}
               onPointerDown={(e) => dragMarker(e, 'sfx', s.id, s.at)}
-              title={`${s.src} em ${s.at.toFixed(2)}s`}
-            />
+              title={`${soundName(s.src)} em ${s.at.toFixed(2)}s`}
+            >
+              <span className="tl-text">{soundName(s.src)}</span>
+            </div>
           ))}
         </Row>
 
-        <Row width={width} label="Notas">
+        <Row width={width} label="Correções" icon="nota">
           {project.notes.map((n) => (
             <div
               key={n.id}
@@ -230,7 +233,9 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
           ))}
         </Row>
 
-        <div className="tl-playhead" style={{ left: LABEL_W + time * pps }} />
+        <div className="tl-playhead" style={{ left: LABEL_W + time * pps }}>
+          <span>{clock(time)}</span>
+        </div>
       </div>
     </div>
   );
