@@ -9,3 +9,6 @@ projects/*/raw/
 *.wav
 __pycache__/
 .venv/
+.next/
+next-env.d.ts
+*.tsbuildinfo
