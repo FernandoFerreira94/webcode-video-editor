@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, interpolate, random } from 'remotion';
 import { z } from 'zod';
 import type { StyleTokens } from '../core/tokens';
+import { extraTransitions } from './extra';
 
 /**
  * Transições próprias. Cada uma recebe p de 0 a 1 ao longo da janela;
@@ -128,4 +129,121 @@ export const transitions: Record<string, TransitionDef> = {
       return { transform: `translateY(${y}px)`, filter: `blur(${bell(p) * 16}px)` };
     },
   },
+  spin: {
+    sfx: 'whoosh-giro',
+    description: 'Giro rápido com zoom e desfoque. Muda de cenário ou de assunto com muita energia.',
+    schema: z.object({ turns: z.number().default(0.5).describe('Voltas até o corte (0.5 = meia volta)') }),
+    videoStyle: (p, props) => {
+      // Gira até o corte e chega do outro lado ainda girando no mesmo sentido: parece um movimento só.
+      const half = p < 0.5 ? p * 2 : (p - 1) * 2;
+      const e = Math.sign(half) * Math.pow(Math.abs(half), 2.2);
+      return {
+        transform: `rotate(${e * (props.turns ?? 0.5) * 360}deg) scale(${1 + bell(p) * 0.9})`,
+        filter: `blur(${bell(p) * 22}px)`,
+      };
+    },
+  },
+  blurDip: {
+    sfx: 'whoosh-grave',
+    description: 'A imagem desfoca e escurece, e volta nítida no novo trecho. Transição calma, para mudar de assunto sem susto.',
+    schema: z.object({ dark: z.number().min(0).max(1).default(0.55).describe('Quanto escurece no meio (0 a 1)') }),
+    videoStyle: (p, props) => ({
+      transform: `scale(${1 + bell(p) * 0.08})`,
+      filter: `blur(${bell(p) * 34}px) brightness(${1 - bell(p) * (props.dark ?? 0.55)})`,
+    }),
+  },
+  lightLeak: {
+    sfx: 'shimmer',
+    description: 'Vazamento de luz quente que atravessa a tela, como filme de cinema. Bom para abrir um bloco ou dar tom emocional.',
+    schema: z.object({ color: z.enum(['primary', 'accent']).default('accent') }),
+    videoStyle: (p) => ({ filter: `brightness(${1 + bell(p) * 0.5}) saturate(${1 + bell(p) * 0.4})` }),
+    Overlay: ({ p, props, tokens }) => {
+      const c = tokens.colors[(props.color ?? 'accent') as 'accent'] ?? tokens.colors.accent;
+      const x = interpolate(p, [0, 1], [-40, 140]);
+      return (
+        <AbsoluteFill
+          style={{
+            mixBlendMode: 'screen',
+            opacity: Math.pow(bell(p), 0.7),
+            background: `radial-gradient(ellipse 70% 90% at ${x}% 40%, #fff 0%, ${c} 22%, ${tokens.colors.primary}99 48%, transparent 74%)`,
+          }}
+        />
+      );
+    },
+  },
+  doors: {
+    sfx: 'thud',
+    description: 'Duas portas fecham sobre a imagem e reabrem no novo trecho. Marca claramente o começo de um capítulo.',
+    schema: z.object({
+      color: z.enum(['surface', 'primary', 'accent', 'bg']).default('surface'),
+      axis: z.enum(['horizontal', 'vertical']).default('horizontal').describe('horizontal = fecham de cima e de baixo'),
+    }),
+    Overlay: ({ p, props, tokens }) => {
+      const closed = interpolate(bell(p), [0, 0.85, 1], [0, 1, 1]);
+      const color = tokens.colors[(props.color ?? 'surface') as 'surface'] ?? tokens.colors.surface;
+      const vertical = props.axis === 'vertical';
+      const panel = (first: boolean): React.CSSProperties => ({
+        position: 'absolute',
+        background: color,
+        ...(vertical
+          ? { top: 0, bottom: 0, width: '50.5%', [first ? 'left' : 'right']: 0, transform: `translateX(${(first ? -1 : 1) * (1 - closed) * 101}%)` }
+          : { left: 0, right: 0, height: '50.5%', [first ? 'top' : 'bottom']: 0, transform: `translateY(${(first ? -1 : 1) * (1 - closed) * 101}%)` }),
+        // O filete na borda faz as portas lerem como objeto, não como tela preta.
+        boxShadow: `0 0 0 3px ${tokens.colors.primary}`,
+      });
+      return (
+        <AbsoluteFill style={{ overflow: 'hidden' }}>
+          <div style={panel(true)} />
+          <div style={panel(false)} />
+        </AbsoluteFill>
+      );
+    },
+  },
+  blinds: {
+    sfx: 'swipe',
+    description: 'Persiana: faixas na cor da marca fecham em cascata e abrem. Ritmo de vinheta, bom entre itens de uma lista.',
+    schema: z.object({ color: z.enum(['primary', 'accent', 'surface']).default('primary'), count: z.number().min(3).max(12).default(6) }),
+    Overlay: ({ p, props, tokens }) => {
+      const n = Math.round(props.count ?? 6);
+      const color = tokens.colors[(props.color ?? 'primary') as 'primary'] ?? tokens.colors.primary;
+      return (
+        <AbsoluteFill>
+          {Array.from({ length: n }).map((_, i) => {
+            // Cada faixa atrasa um pouco em relação à anterior, na ida e na volta.
+            const lag = (i / n) * 0.3;
+            const close = interpolate(p, [lag * 0.5, 0.35 + lag * 0.5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const open = interpolate(p, [0.5 + lag * 0.5, 0.85 + lag * 0.5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            return (
+              <div
+                key={i}
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  top: `${(i / n) * 100}%`,
+                  height: `${100 / n + 0.2}%`,
+                  background: color,
+                  transform: `scaleY(${close - open})`,
+                  transformOrigin: open > 0 ? '50% 100%' : '50% 0%',
+                }}
+              />
+            );
+          })}
+        </AbsoluteFill>
+      );
+    },
+  },
+  zoomThrough: {
+    sfx: 'whoosh',
+    description: 'Mergulha para dentro da imagem e atravessa para o novo trecho. Sensação de "entrar" no assunto.',
+    schema: z.object({ amount: z.number().default(2.2).describe('Zoom máximo no corte') }),
+    videoStyle: (p, props) => {
+      const a = props.amount ?? 2.2;
+      // Antes do corte acelera para dentro; depois continua vindo de perto e assenta. Nunca fica
+      // menor que a tela, senão a borda do vídeo apareceria.
+      const scale = p < 0.5 ? 1 + Math.pow(p * 2, 3) * (a - 1) : 1 + Math.pow((1 - p) * 2, 3) * (a - 1) * 0.35;
+      return { transform: `scale(${scale})`, filter: `blur(${bell(p) * 18}px)` };
+    },
+  },
+  ...extraTransitions,
 };

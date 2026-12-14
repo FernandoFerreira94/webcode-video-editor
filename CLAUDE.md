@@ -30,10 +30,17 @@ Tempos:
    - Ideia central do trecho → `serifAccent`.
    - Apontar algo / reforço visual → `drawShape` ou `iconPop`.
    - Mostrar produto, print, tela → `imageCard`.
+   - Apresentar alguém → `lowerThird`. Depoimento → `quote`. Fala do cliente → `speechBubble` ou `chatBubbles`.
+   - Oferta, desconto → `priceDrop` ou `sticker`. Nota, prova social → `rating`. Fatia ("7 em 10") → `ring`.
+   - Processo em ordem → `steps`. Duas opções frente a frente → `versus`. Meta, andamento → `progressBar`.
+   - Expectativa → `countdown`. Conquista → `confetti` ou `emojiRain`. Venda, alerta → `notification`.
+   - Clima de um trecho inteiro (cinema, nostalgia, chuva) → `screenFx`. Apontar um detalhe → `spotlight`.
 5. Respiro: deixe ~30–40% do vídeo só com rosto + legenda. Motion em todo segundo cansa.
 6. Câmera: `punchZoom` nas frases de ênfase (1 a cada ~6–10 s); `slowPush` em trechos sérios.
 7. Transições: só nos cortes que mudam de assunto (`at` = início do trecho em `cuts`, no tempo final).
    `flash`/`whipPan` = energia; `zoomBlur` = virada; `colorWipe` = novo bloco; `glitch` = humor/erro.
+   São 35 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
+   Não repita a mesma transição duas vezes seguidas.
 8. Quando um overlay ocupa o centro da tela, mude `captions.position` só se necessário — preferir
    posicionar o overlay em `top` e manter a legenda embaixo.
 9. Use ids estáveis e legíveis (`o-counter-1`, `t-flash-2`). Ids são referência das notas.

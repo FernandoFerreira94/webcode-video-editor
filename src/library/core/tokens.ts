@@ -1,10 +1,6 @@
-import { loadFont as loadInter } from '@remotion/google-fonts/Inter';
-import { loadFont as loadSerif } from '@remotion/google-fonts/InstrumentSerif';
-import { loadFont as loadAnton } from '@remotion/google-fonts/Anton';
+import { fontFamily, loadFonts } from '../type/fonts';
 
-const inter = loadInter('normal', { weights: ['500', '700', '900'], subsets: ['latin'] });
-const serif = loadSerif('italic', { subsets: ['latin'] });
-const anton = loadAnton('normal', { subsets: ['latin'] });
+loadFonts();
 
 /**
  * Guia de estilo (design tokens). Todo componente da biblioteca lê daqui.
@@ -34,7 +30,7 @@ export const presets: Record<string, StyleTokens> = {
       text: '#FFFFFF',
       muted: '#A1A1AA',
     },
-    fonts: { body: inter.fontFamily, display: anton.fontFamily, serif: serif.fontFamily },
+    fonts: { body: fontFamily('inter'), display: fontFamily('league'), serif: fontFamily('instrument') },
     radius: 28,
   },
   clean: {
@@ -46,7 +42,7 @@ export const presets: Record<string, StyleTokens> = {
       text: '#111111',
       muted: '#6B6B6B',
     },
-    fonts: { body: inter.fontFamily, display: inter.fontFamily, serif: serif.fontFamily },
+    fonts: { body: fontFamily('inter'), display: fontFamily('inter'), serif: fontFamily('instrument') },
     radius: 24,
   },
 };

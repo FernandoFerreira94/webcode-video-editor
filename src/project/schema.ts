@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { textStyleIds } from '../library/type/styles';
+import { captionHighlights } from '../library/type/caption-options';
 
 /**
  * Formato do projeto: a fonte única da verdade.
@@ -93,6 +95,12 @@ export const projectSchema = z.object({
       position: z.enum(['bottom', 'center', 'top']).default('bottom'),
       maxWords: z.number().default(3),
       uppercase: z.boolean().default(false),
+      style: z.enum(textStyleIds).default('contorno').describe('Visual da letra (mesmos estilos do elemento text)'),
+      highlight: z
+        .enum(captionHighlights)
+        .default('cor')
+        .describe('Destaque da palavra falada: cor, caixa (etiqueta atrás), karaoke (acende e fica), surgir (aparece ao falar), nenhum'),
+      size: z.number().min(0).max(300).default(0).describe('Tamanho da letra em px (1080 de largura). 0 = automático'),
     })
     .default({}),
   overlays: z.array(overlaySchema).default([]),

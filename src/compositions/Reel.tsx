@@ -127,6 +127,9 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
             maxWords={project.captions.maxWords}
             position={project.captions.position}
             uppercase={project.captions.uppercase}
+            style={project.captions.style}
+            highlight={project.captions.highlight}
+            size={project.captions.size}
           />
         ) : null}
 
