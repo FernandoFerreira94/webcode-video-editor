@@ -15,7 +15,8 @@ export const autoSfx = (project: Project, volume = 0.6): Project['sfx'] => {
   const candidates: { at: number; sound: string; from: string }[] = [];
 
   for (const o of project.overlays) {
-    const sound = overlays[o.type]?.sfx;
+    const def = overlays[o.type];
+    const sound = typeof def?.sfx === 'function' ? def.sfx(o.props) : def?.sfx;
     if (sound) candidates.push({ at: o.start, sound, from: o.id });
   }
   for (const t of project.transitions) {
