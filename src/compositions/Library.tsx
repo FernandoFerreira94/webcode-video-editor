@@ -22,7 +22,7 @@ const Label: React.FC<{ group: string; name: string; description: string }> = ({
 };
 
 /** Fundo xadrez/gradiente que deixa visível o efeito de transições e câmera. */
-const Stage: React.FC<{ style?: React.CSSProperties }> = ({ style }) => (
+export const Stage: React.FC<{ style?: React.CSSProperties }> = ({ style }) => (
   <AbsoluteFill
     style={{
       background:

@@ -2,15 +2,24 @@ import React, { useMemo } from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Word } from '../../project/schema';
 import { clamp01, enter } from '../core/motion';
-import { useTokens } from '../core/style-context';
+import { customize, fitSize, StyledText, type LiveWord } from '../type/StyledText';
+import type { CaptionHighlight } from '../type/caption-options';
+import { textStyles, type TextStyle, type TextStyleId } from '../type/styles';
 
 type Props = {
   words: Word[]; // tempo do vídeo final, em segundos
   maxWords?: number;
   position?: 'bottom' | 'center' | 'top';
   uppercase?: boolean;
-  variant?: 'padrao' | 'karaoke';
+  /** Visual da letra: os mesmos estilos do texto solto. */
+  style?: TextStyleId;
+  highlight?: CaptionHighlight;
+  /** Tamanho da letra em px (1080 de largura). 0 = automático. */
+  size?: number;
 };
+
+/** Legenda fica entre o tamanho de leitura e o de título: estilos gigantes (Impacto) são contidos. */
+const captionSize = (look: TextStyle) => Math.min(Math.max(look.size, 64), 132);
 
 type Group = { words: Word[]; start: number; end: number };
 
@@ -37,11 +46,12 @@ export const KineticCaption: React.FC<Props> = ({
   maxWords = 3,
   position = 'bottom',
   uppercase = false,
-  variant = 'padrao',
+  style = 'contorno',
+  highlight = 'cor',
+  size = 0,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = useTokens();
+  const { fps, width } = useVideoConfig();
   const now = frame / fps;
   const groups = useMemo(() => groupWords(words, maxWords), [words, maxWords]);
   const idx = groups.findIndex((g, i) => {
@@ -54,38 +64,37 @@ export const KineticCaption: React.FC<Props> = ({
   const pIn = enter(local, fps, 0, 'snappy');
   const top = { bottom: '70%', center: '46%', top: '18%' }[position];
 
-  if (variant === 'karaoke') {
-    const letters = g.words.reduce((n, w) => n + w.text.length + 1, 0);
-    return (
-      <AbsoluteFill style={{ alignItems: 'center' }}>
-        <div
-          style={{
-            position: 'absolute',
-            top: position === 'center' ? '50%' : top,
-            whiteSpace: 'nowrap',
-            fontFamily: t.fonts.body,
-            fontWeight: 900,
-            fontSize: Math.min(88, 940 / (letters * (uppercase ? 0.7 : 0.58))),
-            letterSpacing: '-0.03em',
-            textTransform: uppercase ? 'uppercase' : 'none',
-            textShadow: '0 4px 6px rgba(0,0,0,0.55), 0 10px 34px rgba(0,0,0,0.6)',
-            transform: `translateY(${interpolate(pIn, [0, 1], [14, 0])}px)`,
-          }}
-        >
-          {g.words.map((w, i) => {
-            // A cor acende na palavra falada e esfria para branco depois que ela passa.
-            const cool = interpolate(now - w.end, [0.05, 0.3], [0, 100], clamp01);
-            const color = now < w.start ? t.colors.text : `color-mix(in srgb, ${t.colors.text} ${cool}%, ${t.colors.accent})`;
-            return (
-              <span key={i} style={{ display: 'inline-block', margin: '0 0.13em', color, opacity: now < w.start ? 0.5 : 1 }}>
-                {w.text}
-              </span>
-            );
-          })}
-        </div>
-      </AbsoluteFill>
-    );
-  }
+  const base: TextStyle = textStyles[style];
+  const wanted = base.emphasis.marker ?? base.emphasis.color ?? 'accent';
+  // Estilo cujo destaque tem a cor do próprio texto (Neon, Editorial) não destacaria nada na legenda.
+  const hot = wanted === base.color || wanted === 'text' ? 'accent' : wanted;
+  const look: TextStyle = {
+    ...customize(base, { upper: uppercase || base.upper }),
+    // Na legenda o destaque troca de palavra o tempo todo: só cor ou etiqueta, nada que mude a
+    // largura da palavra (fonte, peso, escala), senão a linha inteira pula a cada sílaba.
+    emphasis: highlight === 'caixa' ? { color: '#15120A', marker: hot } : { color: hot },
+  };
+  const unit = width / 1080;
+  const rich = [g.words.flatMap((w, i) => (i ? [{ text: ' ', em: false }, { text: w.text, em: false }] : [{ text: w.text, em: false }]))];
+  const fontSize = fitSize(rich, look, (size || captionSize(look)) * unit, width * 0.88);
+
+  const live: LiveWord[] = g.words.flatMap((w, i) => {
+    const active = now >= w.start && now < w.end + 0.05;
+    const spoken = now >= w.start;
+    const since = now - w.start;
+    const pop = interpolate(since, [0, 0.12], [1.14, 1], clamp01);
+    const lit = highlight === 'karaoke' ? spoken : highlight === 'nenhum' ? false : active;
+    const word: LiveWord = {
+      text: w.text,
+      em: lit,
+      marker: interpolate(since, [0, 0.1], [0.3, 1], clamp01),
+      css: {
+        opacity: highlight === 'surgir' ? (spoken ? 1 : 0) : spoken || highlight === 'nenhum' ? 1 : 0.5,
+        transform: active && highlight !== 'nenhum' && pop !== 1 ? `scale(${pop})` : undefined,
+      },
+    };
+    return i ? [{ text: ' ', em: false }, word] : [word];
+  });
 
   return (
     <AbsoluteFill style={{ alignItems: 'center' }}>
@@ -94,37 +103,11 @@ export const KineticCaption: React.FC<Props> = ({
           position: 'absolute',
           top,
           width: '88%',
-          textAlign: 'center',
-          fontFamily: t.fonts.body,
-          fontWeight: 900,
-          fontSize: 78,
-          lineHeight: 1.1,
-          textTransform: uppercase ? 'uppercase' : 'none',
           transform: `scale(${interpolate(pIn, [0, 1], [0.9, 1])})`,
           opacity: pIn,
         }}
       >
-        {g.words.map((w, i) => {
-          const active = now >= w.start && now < w.end + 0.05;
-          const spoken = now >= w.start;
-          const pop = interpolate(now - w.start, [0, 0.12], [1.15, 1], clamp01);
-          return (
-            <span
-              key={i}
-              style={{
-                display: 'inline-block',
-                margin: '0 10px',
-                color: active ? t.colors.accent : t.colors.text,
-                opacity: spoken ? 1 : 0.55,
-                transform: `scale(${active ? pop : 1})`,
-                WebkitTextStroke: '2px rgba(0,0,0,0.55)',
-                textShadow: '0 6px 18px rgba(0,0,0,0.5)',
-              }}
-            >
-              {w.text}
-            </span>
-          );
-        })}
+        <StyledText lines={[{ words: live }]} look={look} size={fontSize} />
       </div>
     </AbsoluteFill>
   );

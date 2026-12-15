@@ -7,6 +7,7 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo) e `clean` (claro, edito
 
 | type | categoria | quando usar |
 |---|---|---|
+| `text` | texto | Texto livre: 36 estilos, 25 fontes, entrada, saída e movimento; *asteriscos* destacam |
 | `punchTitle` | texto | Palavra de impacto que bate na tela ("CORTADO!") |
 | `serifAccent` | texto | Frase com destaque em itálico serifado ("Aí você joga *o bruto.*") |
 | `typeOn` | texto | Caixa de chat/prompt sendo digitada |
@@ -16,6 +17,23 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo) e `clean` (claro, edito
 | `iconPop` | gráfico | Emoji/ícone que salta com anel de impacto |
 | `listReveal` | gráfico | Lista item a item (passos, erros, benefícios) |
 | `imageCard` | imagem | Imagem como cartão, tela cheia ou dentro de um celular |
+| `lowerThird` | texto | Tarja com nome e cargo |
+| `speechBubble` | texto | Balão de fala, pensamento ou grito |
+| `quote` | texto | Citação com aspas e autor (depoimento) |
+| `countdown` | gráfico | Contagem regressiva 3, 2, 1 |
+| `progressBar` | gráfico | Barra de progresso que enche |
+| `ring` | gráfico | Anel de porcentagem |
+| `emojiRain` | gráfico | Chuva de emojis (caindo ou subindo) |
+| `confetti` | gráfico | Explosão de confete |
+| `sticker` | gráfico | Adesivo de oferta: selo, círculo ou faixa |
+| `versus` | gráfico | Confronto A x B, com vencedor opcional |
+| `steps` | gráfico | Linha do tempo com etapas numeradas |
+| `priceDrop` | gráfico | De/por: preço riscado e preço novo contando |
+| `rating` | gráfico | Estrelas de avaliação |
+| `notification` | imagem | Notificação de celular descendo do topo |
+| `chatBubbles` | imagem | Conversa de aplicativo, mensagem por mensagem |
+| `spotlight` | efeito | Holofote: escurece tudo menos um círculo |
+| `screenFx` | efeito | Efeito de imagem sobre o vídeo inteiro (ver abaixo) |
 
 ### Cenários (fundo animado atrás do vídeo)
 
@@ -41,9 +59,8 @@ sem exigir crédito. Gerados por `scripts/make-places.py`, que guarda a direçã
 
 | `location` | original |
 |---|---|
-| `escritorio` | [poly_haven_studio](https://polyhaven.com/a/poly_haven_studio) |
+| `escritorio`, `home-office` | [poly_haven_studio](https://polyhaven.com/a/poly_haven_studio) |
 | `escritorio-verde` | [photo_studio_loft_hall](https://polyhaven.com/a/photo_studio_loft_hall) |
-| `home-office` | [hotel_room](https://polyhaven.com/a/hotel_room) |
 | `cafe` | [comfy_cafe](https://polyhaven.com/a/comfy_cafe) |
 | `loft-claro` | [brown_photostudio_02](https://polyhaven.com/a/brown_photostudio_02) |
 | `lounge` | [wooden_lounge](https://polyhaven.com/a/wooden_lounge) |
@@ -53,6 +70,31 @@ sem exigir crédito. Gerados por `scripts/make-places.py`, que guarda a direçã
 
 Legenda dinâmica (`captions`): palavra a palavra, com a palavra falada em destaque e quebra automática
 em pausas e pontuação.
+`screenFx.kind` (14): vinheta, grao, letterbox, scanlines, cor, flicker, poeira, bokeh, neve, chuva, raios,
+vhs, moldura, brilho. É um overlay comum: fica acima do vídeo e abaixo da legenda, e dura o trecho que você der.
+
+Legenda dinâmica (`captions`): palavra a palavra, com quebra automática em pausas e pontuação.
+`captions.style` aceita qualquer estilo de texto e `captions.highlight` escolhe o destaque da palavra
+falada: `cor`, `caixa`, `karaoke`, `surgir` ou `nenhum`.
+
+## Texto e tipografia (`src/library/type/`)
+
+Estilos (`text.style` e `captions.style`, 36): limpo, contorno, impacto, caixa, marcador, editorial, elegante,
+cartaz, degrade, neon, manuscrito, codigo, manchete, pesado, urgente, quadrinhos, retro, letreiro, tech,
+classico, anos70, pixel, adesivo, revista, largo, caligrafia, futurista, placar, tarja, etiqueta, glitch,
+sombraLonga, ouro, fogo, duplo, discreto.
+Fontes (`text.font`, 25, locais em `public/fonts`, nada vem da internet): inter, montserrat, poppins, archivo,
+league, playfair, instrument, caveat, mono, bebas, anton, oswald, bangers, pacifico, lobster, grotesk, dmserif,
+righteous, pixel, fredoka, abril, unbounded, dancing, orbitron, slab.
+Entradas (30): surgir, subir, saltar, carimbo, desfoque, virar, deslizar, digitar, cair, aproximar, recuar,
+girar, porta, elastico, onda, direita, baixo, rasante, piscar, juntar, zigzag, espacar, revelar, centro,
+descer, glitch, pipocar, rolar, crescer, pendurar.
+Saídas (15): sumir, encolher, desfocar, cair, subir, esquerda, direita, girar, estourar, tombar, apagar,
+piscar, achatar, glitch, voar.
+Movimentos (15): flutuar, pulsar, balancar, aproximar, afastar, tremer, respirar, quicar, deriva, orbitar,
+gelatina, pendulo, batida, eixo, falhar.
+Vitrines no studio: `Tipografia` e `Tipografia2` (pranchas de estilos), `Animacoes` (prancha das entradas,
+fotografar no quadro 8), `TextoAnimado`, `Legendas`.
 
 ## Transições (`project.transitions[].type`)
 
@@ -65,6 +107,36 @@ em pausas e pontuação.
 | `iris` | círculo fecha e reabre |
 | `glitch` | separação RGB + faixas de falha |
 | `slideUp` | empurra para cima, próximo trecho entra por baixo |
+| `spin` | giro rápido com zoom e desfoque |
+| `blurDip` | desfoca e escurece, volta nítido (calma) |
+| `lightLeak` | vazamento de luz quente atravessa a tela |
+| `doors` | duas portas fecham e reabrem (capítulo novo) |
+| `blinds` | persiana na cor da marca, em cascata |
+| `zoomThrough` | mergulha na imagem e atravessa para o próximo trecho |
+| `fade` | escurece até preto, branco ou cor da marca e volta |
+| `whipVertical` | chicote vertical com desfoque |
+| `push` | empurrão inteiro para o lado ou para baixo, sem desfoque |
+| `shrink` | a imagem encolhe como cartão e a próxima cresce |
+| `rgbSplit` | cores se separam em vermelho e ciano |
+| `stripes` | faixas diagonais nas cores da marca |
+| `bubble` | círculo da marca cresce de um canto e encolhe no oposto |
+| `curtain` | cortina em três camadas de cor |
+| `checker` | mosaico de quadradinhos em onda |
+| `burn` | queima de filme alaranjada |
+| `strobe` | piscadas secas em branco e preto |
+| `tvOff` | televisão antiga desligando e religando |
+| `shakeCut` | tremor forte em cima do corte |
+| `flip` | a tela vira como carta |
+| `negative` | negativo por um instante |
+| `dream` | brilho de sonho, claro e desfocado |
+| `stretch` | estica como elástico |
+| `scan` | linha de luz varre a tela |
+| `slices` | fatias verticais alternadas fecham e abrem |
+| `ripple` | anéis de onda saem do centro |
+| `speedLines` | linhas de velocidade de mangá com zoom |
+| `colorFlash` | tinge a imagem com a cor da marca |
+
+As 22 últimas ficam em `transitions/extra.tsx`.
 
 ## Câmera (`project.camera[].type`)
 
@@ -74,14 +146,47 @@ em pausas e pontuação.
 | `slowPush` | aproximação lenta contínua |
 | `shake` | tremida curta de impacto |
 | `tilt` | inclinação leve com zoom, câmera na mão |
+| `zoomOut` | começa fechado no rosto e abre |
+| `drift` | deslize lateral lento, câmera em trilho |
+| `pulse` | pulso duplo de batida de coração |
+| `handheld` | balanço orgânico contínuo e sutil |
+| `crashZoom` | zoom violento que fica fechado |
+| `beat` | soquinho de zoom a cada batida (bpm) |
+| `sway` | balanço lento de um lado para o outro |
+| `pan` | deslize vertical lento |
+| `dutchRoll` | inclina devagar enquanto aproxima (tensão) |
+| `rumble` | tremor contínuo |
+| `wobble` | balança como gelatina e para |
+| `stepZoom` | aproxima em degraus |
+| `reframe` | desloca o rosto para um lado e abre espaço para texto |
+| `breathe` | aproxima e afasta como respiração |
+| `nod` | faz "sim" |
+| `shakeNo` | faz "não" |
+| `vertigo` | aproxima girando, em espiral |
+| `drop` | despenca e quica |
+| `triplePunch` | três zooms curtos em sequência |
+| `orbit` | oito lento em volta do rosto |
 
-## Sons (`public/sfx`, gerados por `npm run make-sfx`)
+Os 16 últimos ficam em `camera/extra.ts`. Todo movimento que desloca ou gira soma um zoom de cobertura.
 
-whoosh, whoosh-grave, pop, click, tick, impact, ding, riser, bass-drop, glitch, typing, swipe.
-Cada elemento, transição e câmera tem um som padrão (campo `sfx` no registry), usado pelos sons automáticos.
+## Sons (`public/sfx`, 67, gerados por `npm run make-sfx`)
+
+- Movimento: whoosh, whoosh-grave, whoosh-giro, whoosh-suave, whoosh-longo, swipe, swish, swish-duplo, reverso, enviar, vento.
+- Toques curtos: pop, pop-grave, pop-duplo, bolha, gota, plim, click, tick, tick-tock, relogio, beep, risco, palma, shutter, obturador-triplo, typing.
+- Peso: impact, thud, boom, sub-hit, bass-drop, terremoto, kick, snare, hihat, rufar, heartbeat.
+- Tecnologia e falha: glitch, zap, laser, scanner, tv-desliga, estatica, power-up, power-down, buzz, beep-erro, alarme.
+- Melodias: ding, sucesso, notificacao, mensagem, vitoria, derrota, harpa, brilho, shimmer, sino, moeda, registradora, contagem.
+- Clima: riser, riser-curto, suspense, elastico, fogo.
+
+Cada elemento, transição e câmera tem um som padrão (campo `sfx`), usado pelos sons automáticos.
+`npm run make-sfx -- zap laser` gera só os nomes pedidos. O teste `tests/library-sfx.test.ts` falha se a
+biblioteca citar um som que não existe. Em `bandpass`, use sempre `width_type=h` (sem isso a largura vira
+fator Q e o som sai quase mudo).
+
+Pranchas no studio (1 quadro cada, `remotion still`): `Prancha-transicoes`, `Prancha-camera`,
+`Prancha-elementos`, `Prancha-efeitos`.
 
 ## Próximos itens sugeridos
 
-Kinetic type multi-linha, lower third (nome/cargo), split screen, contador regressivo/cronômetro,
-mapa/rota, mockup de navegador, progresso, emoji rain, highlight de palavra na legenda com fundo,
-SFX padrão por tipo de elemento.
+Kinetic type multi-linha, split screen, cronômetro, mapa/rota, mockup de navegador, correção de cor
+de verdade no vídeo (o `screenFx` só sobrepõe; não altera os pixels do bruto).

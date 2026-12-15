@@ -1,5 +1,7 @@
 import type React from 'react';
 import type { z } from 'zod';
+import { Text, textSchema } from './text/Text';
+import { textInSfx } from './type/animate';
 import { PunchTitle, punchTitleSchema } from './text/PunchTitle';
 import { SerifAccent, serifAccentSchema } from './text/SerifAccent';
 import { TypeOn, typeOnSchema } from './text/TypeOn';
@@ -11,17 +13,34 @@ import { ListReveal, listRevealSchema } from './graphics/ListReveal';
 import { ImageCard, imageCardSchema } from './graphics/ImageCard';
 import { scenes } from './scenes';
 import { adCards } from './ad';
+import { LowerThird, lowerThirdSchema } from './graphics/LowerThird';
+import { Countdown, countdownSchema } from './graphics/Countdown';
+import { ProgressBar, progressBarSchema } from './graphics/ProgressBar';
+import { Ring, ringSchema } from './graphics/Ring';
+import { EmojiRain, emojiRainSchema } from './graphics/EmojiRain';
+import { Confetti, confettiSchema } from './graphics/Confetti';
+import { SpeechBubble, speechBubbleSchema } from './graphics/SpeechBubble';
+import { Sticker, stickerSchema } from './graphics/Sticker';
+import { Notification, notificationSchema } from './graphics/Notification';
+import { Versus, versusSchema } from './graphics/Versus';
+import { Steps, stepsSchema } from './graphics/Steps';
+import { Quote, quoteSchema } from './graphics/Quote';
+import { PriceDrop, priceDropSchema } from './graphics/PriceDrop';
+import { Rating, ratingSchema } from './graphics/Rating';
+import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
+import { Spotlight, spotlightSchema } from './graphics/Spotlight';
+import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 
 export type OverlayDef = {
   component: React.FC<any>;
   schema: z.ZodTypeAny;
-  category: 'texto' | 'grafico' | 'imagem' | 'cenario';
+  category: 'texto' | 'grafico' | 'imagem' | 'efeito' | 'cenario';
   /** Quando usar. O Claude lê isto para escolher o componente certo para cada frase. */
   description: string;
   defaultDuration: number; // segundos
   example: Record<string, unknown>;
   /** Som padrão (arquivo em public/sfx, sem extensão) usado pelos sons automáticos. */
-  sfx?: string;
+  sfx?: string | ((props: any) => string | undefined);
   /** Cenário: desenha atrás do vídeo e encaixa o rosto num quadro (campo `video` das props). */
   scene?: boolean;
   /** Só em cenários: parte que passa na frente do vídeo. */
@@ -33,6 +52,17 @@ export type OverlayDef = {
  * Para adicionar um componente: crie o arquivo, exporte componente + schema e registre aqui.
  */
 export const overlays: Record<string, OverlayDef> = {
+  text: {
+    component: Text,
+    // O som acompanha a entrada escolhida: carimbo bate, digitar tecla.
+    sfx: (props) => textInSfx(props.enter),
+    schema: textSchema,
+    category: 'texto',
+    description:
+      'Texto livre: escolha o estilo, a fonte, a entrada e a saída. Use para qualquer frase na tela; destaque a palavra-chave com *asteriscos*.',
+    defaultDuration: 2.5,
+    example: { text: 'Seu texto *aqui*', style: 'limpo', enter: 'surgir' },
+  },
   punchTitle: {
     component: PunchTitle,
     sfx: 'impact',
@@ -123,4 +153,173 @@ export const overlays: Record<string, OverlayDef> = {
   },
   ...adCards,
   ...scenes,
+  lowerThird: {
+    component: LowerThird,
+    sfx: 'swish',
+    schema: lowerThirdSchema,
+    category: 'texto',
+    description:
+      'Tarja com nome e cargo. Use quando alguém é apresentado ou citado pela primeira vez.',
+    defaultDuration: 3,
+    example: { name: 'Fernando Ferreira', role: 'WebCode · @webcodeff' },
+  },
+  countdown: {
+    component: Countdown,
+    sfx: 'contagem',
+    schema: countdownSchema,
+    category: 'grafico',
+    description:
+      'Contagem regressiva 3, 2, 1. Use antes de uma revelação ou para criar expectativa.',
+    defaultDuration: 1.8,
+    example: { from: 3 },
+  },
+  progressBar: {
+    component: ProgressBar,
+    sfx: 'riser-curto',
+    schema: progressBarSchema,
+    category: 'grafico',
+    description:
+      'Barra de progresso que enche. Use para "quanto falta", carregamento, meta atingida.',
+    defaultDuration: 2.5,
+    example: { label: 'Projeto pronto', value: 87 },
+  },
+  ring: {
+    component: Ring,
+    sfx: 'riser-curto',
+    schema: ringSchema,
+    category: 'grafico',
+    description:
+      'Anel de porcentagem. Use quando a fala cita uma fatia: "8 em cada 10", "70% dos clientes".',
+    defaultDuration: 2.5,
+    example: { value: 72, label: 'dos clientes voltam' },
+  },
+  emojiRain: {
+    component: EmojiRain,
+    sfx: 'brilho',
+    schema: emojiRainSchema,
+    category: 'grafico',
+    description:
+      'Chuva de emojis na tela toda. Use para comemorar, exagerar uma emoção ou reagir.',
+    defaultDuration: 2.5,
+    example: { emojis: '🔥 💸 🚀' },
+  },
+  confetti: {
+    component: Confetti,
+    sfx: 'vitoria',
+    schema: confettiSchema,
+    category: 'grafico',
+    description:
+      'Explosão de confete. Use em conquista, resultado positivo, lançamento.',
+    defaultDuration: 2.5,
+    example: {},
+  },
+  speechBubble: {
+    component: SpeechBubble,
+    sfx: 'bolha',
+    schema: speechBubbleSchema,
+    category: 'texto',
+    description:
+      'Balão de fala, pensamento ou grito. Use para citar o que o cliente diz ou o que a pessoa pensa.',
+    defaultDuration: 2.5,
+    example: { text: 'Mas isso é caro?', variant: 'fala' },
+  },
+  sticker: {
+    component: Sticker,
+    sfx: 'pop-duplo',
+    schema: stickerSchema,
+    category: 'grafico',
+    description:
+      'Adesivo de oferta ou selo ("NOVO", "GRÁTIS"). Use para destacar promoção, novidade ou bônus.',
+    defaultDuration: 2.5,
+    example: { text: 'NOVO', sub: 'só hoje' },
+  },
+  notification: {
+    component: Notification,
+    sfx: 'notificacao',
+    schema: notificationSchema,
+    category: 'imagem',
+    description:
+      'Notificação de celular descendo do topo. Use para mensagem recebida, venda feita, alerta.',
+    defaultDuration: 2.5,
+    example: { app: 'Pix', title: 'Você recebeu R$ 2.500', message: 'Cliente novo · agora', icon: '💰' },
+  },
+  versus: {
+    component: Versus,
+    sfx: 'boom',
+    schema: versusSchema,
+    category: 'grafico',
+    description:
+      'Confronto entre dois lados com "VS". Use para comparar duas opções, antes e depois, nós e eles.',
+    defaultDuration: 3,
+    example: { left: 'Planilha', right: 'Sistema', leftSub: '4 horas', rightSub: '4 minutos', winner: 'right' },
+  },
+  steps: {
+    component: Steps,
+    sfx: 'click',
+    schema: stepsSchema,
+    category: 'grafico',
+    description:
+      'Linha do tempo com etapas numeradas. Use para explicar um processo em ordem.',
+    defaultDuration: 3,
+    example: { items: ['Briefing', 'Protótipo', 'Entrega'] },
+  },
+  quote: {
+    component: Quote,
+    sfx: 'whoosh-suave',
+    schema: quoteSchema,
+    category: 'texto',
+    description:
+      'Citação com aspas e autor. Use para depoimento de cliente ou frase de referência.',
+    defaultDuration: 3.5,
+    example: { text: 'Em duas semanas o sistema já estava no ar.', author: 'Cliente WebCode' },
+  },
+  priceDrop: {
+    component: PriceDrop,
+    sfx: 'registradora',
+    schema: priceDropSchema,
+    category: 'grafico',
+    description:
+      'De/por: preço antigo riscado e o novo contando. Use em oferta, desconto, economia.',
+    defaultDuration: 3,
+    example: { from: 4900, to: 2900, label: 'à vista' },
+  },
+  rating: {
+    component: Rating,
+    sfx: 'plim',
+    schema: ratingSchema,
+    category: 'grafico',
+    description:
+      'Estrelas de avaliação. Use para nota, satisfação, prova social.',
+    defaultDuration: 2.5,
+    example: { value: 4.5, label: '4,5 no Google' },
+  },
+  chatBubbles: {
+    component: ChatBubbles,
+    sfx: 'mensagem',
+    schema: chatBubblesSchema,
+    category: 'imagem',
+    description:
+      'Conversa de aplicativo, mensagem por mensagem. Use para diálogo com cliente ou pergunta e resposta.',
+    defaultDuration: 3.5,
+    example: { messages: [{ text: 'Vocês fazem app?' }, { text: 'Fazemos, web e mobile 🚀', me: true }, { text: 'Quanto tempo leva?' }] },
+  },
+  spotlight: {
+    component: Spotlight,
+    sfx: 'sub-hit',
+    schema: spotlightSchema,
+    category: 'efeito',
+    description:
+      'Holofote: escurece tudo menos um círculo. Use para apontar um detalhe do rosto ou da tela.',
+    defaultDuration: 2,
+    example: { x: 0.5, y: 0.36 },
+  },
+  screenFx: {
+    component: ScreenFx,
+    schema: screenFxSchema,
+    category: 'efeito',
+    description:
+      'Efeito de imagem sobre o vídeo inteiro: vinheta, grão, barras de cinema, chuva, neve, VHS e outros. Use para dar clima a um trecho; costuma durar o trecho todo.',
+    defaultDuration: 4,
+    example: { kind: 'vinheta' },
+  },
 };

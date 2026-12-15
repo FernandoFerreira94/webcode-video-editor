@@ -54,3 +54,36 @@ se repetiu. O Remotion também avisa que espera zod 4.6.7 (o projeto usa 3.25).
 
 Guia de estilo gerado a partir de Reels de referência (como o Reel Pronto faz), mais componentes
 (lower third, split screen, cronômetro, mockup de navegador), render em nuvem, clonagem de voz via API da ElevenLabs.
+
+## Fase 4: texto, tipografia e legendas (branch `feat/fase-4-texto-efeitos`, 14/12/2026)
+
+Pedido do Fernando: foco em efeitos, animações, transições, sons, câmera e legenda; texto como elemento
+nativo; tipografia melhor. Outra thread cuida da UI geral, upload, exportar, PWA e MCP: não mexer nisso.
+Regra dele: mostrar print/render de cada bloco e **não commitar sem avisar**.
+
+Feito (sem commit até ele autorizar):
+- `public/fonts`: 25 famílias locais (16 novas em 14/12); `src/library/type/fonts.ts` carrega tudo sem internet.
+- `src/library/type/`: `styles.ts` (36 estilos), `animate.ts` (30 entradas, 15 saídas, 15 movimentos),
+  `rich.ts` (*destaque* e quebra de linha), `StyledText.tsx` (desenho em duas camadas).
+- Overlay `text` (`src/library/text/Text.tsx`), com som automático conforme a entrada.
+- Legenda (`KineticCaption`) usa os mesmos estilos; `captions` ganhou `style`, `highlight`, `size`.
+- Vitrines no studio: `Tipografia`, `Tipografia2` e `Animacoes` (stills), `TextoAnimado`, `Legendas`.
+- Regra do Fernando (14/12): o objetivo é variedade na biblioteca; para mostrar, basta uma imagem por bloco
+  (`remotion still` das pranchas em `out/biblioteca/`), sem render de vídeo.
+
+Falta:
+1. Campos novos de `captions` e o overlay `text` no Inspector do editor (UI é da outra thread: combinar).
+2. Os elementos novos (ver abaixo) no Inspector e na aba Biblioteca do editor, se a UI listar tipos à mão.
+3. Atualizar o `CLAUDE.md` (regra de quando usar `text` e as transições/câmeras novas).
+
+Também feito: 6 transições (spin, blurDip, lightLeak, doors, blinds, zoomThrough), 4 câmeras (zoomOut,
+drift, pulse, handheld) e 6 sons (whoosh-giro, shimmer, thud, heartbeat, shutter, riser-curto).
+
+Segunda leva (14/12, pedido "muito mais variações de tudo"), também sem commit:
+- Transições: 35 (22 novas em `transitions/extra.tsx`). Câmera: 24 (16 novas em `camera/extra.ts`).
+- Sons: 67 (49 novos). O `whoosh-giro` da primeira leva estava quase mudo (filtro `bandpass` sem
+  `width_type=h`); corrigido. Teste novo: `tests/library-sfx.test.ts`.
+- Elementos: 27 (17 novos em `graphics/`). Os efeitos de imagem viraram o overlay `screenFx` (14 tipos),
+  sem mexer no `Reel.tsx` nem no schema.
+- Pranchas `Prancha-*` (stills) em `out/biblioteca/`: transicoes, camera, elementos, efeitos.
+- Texto não foi ampliado nesta leva (já estava em 36 estilos e 30/15/15 animações).

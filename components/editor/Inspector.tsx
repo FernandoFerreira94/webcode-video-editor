@@ -25,11 +25,6 @@ const POSITIONS = [
   ['bottom', 'Base'],
 ] as const;
 
-const CAPTION_STYLES = [
-  ['padrao', 'Padrão'],
-  ['karaoke', 'Karaokê'],
-] as const;
-
 /** Ajustes da legenda do vídeo inteiro (aba Legenda da biblioteca). */
 export const CaptionsForm: React.FC<{ store: EditorStore }> = ({ store }) => {
   const { project } = store;
@@ -46,16 +41,6 @@ export const CaptionsForm: React.FC<{ store: EditorStore }> = ({ store }) => {
         <div className="seg" role="group" aria-label="Posição da legenda">
           {POSITIONS.map(([value, label]) => (
             <button key={value} className={c.position === value ? 'on' : ''} aria-pressed={c.position === value} onClick={() => set({ position: value })}>
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="field">
-        <span className="field-name">Efeito</span>
-        <div className="seg" role="group" aria-label="Efeito da legenda">
-          {CAPTION_STYLES.map(([value, label]) => (
-            <button key={value} className={c.style === value ? 'on' : ''} aria-pressed={c.style === value} onClick={() => set({ style: value })}>
               {label}
             </button>
           ))}
