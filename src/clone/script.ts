@@ -21,6 +21,38 @@ export const chunkWords = <T>(items: T[], textOf: (item: T) => string): T[][] =>
 
 const tokens = (text: string) => text.split(/\s+/).filter(Boolean);
 
+/** Como a voz deve ler. Só vai para o texto enviado à voz: legenda e tela ficam com a grafia certa. */
+const SPOKEN: Record<string, string> = {
+  claude: 'Clôd',
+  'claude.md': 'Clôd ponto MD',
+  skill: 'squíl',
+  skills: 'squíls',
+  hook: 'ruk',
+  hooks: 'ruks',
+};
+
+/** Troca a palavra e mantém a pontuação em volta dela. */
+const spokenToken = (token: string) => {
+  const [, before, core, after] = token.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u)!;
+  const key = core.toLowerCase();
+  return Object.hasOwn(SPOKEN, key) ? before + SPOKEN[key] + after : token;
+};
+
+export const toSpoken = (script: string) => tokens(script).map(spokenToken).join(' ');
+
+/** Devolve a grafia do roteiro às palavras que a voz falou, com os tempos da voz. */
+export const restoreSpelling = (script: string, heard: Word[]): Word[] => {
+  let i = 0;
+  const words = tokens(script).map((text) => {
+    const part = heard.slice(i, (i += tokens(spokenToken(text)).length));
+    return { text, start: part[0]?.start ?? NaN, end: part[part.length - 1]?.end ?? NaN };
+  });
+  if (i !== heard.length || words.some((w) => !Number.isFinite(w.start) || !Number.isFinite(w.end))) {
+    throw new Error('Os tempos da voz não batem com o roteiro');
+  }
+  return words;
+};
+
 export const splitScript = (script: string): string[] => chunkWords(tokens(script), (w) => w).map((p) => p.join(' '));
 
 const plain = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();

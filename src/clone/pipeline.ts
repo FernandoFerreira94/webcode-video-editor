@@ -11,7 +11,7 @@ import { outputWords } from '../project/time';
 import { motionPrompt, videoKey, voiceKey, type VideoReceipt, type VoiceReceipt } from './order';
 import { videoCost, voiceCost } from './pricing';
 import type { TalkingHeadProvider, VoiceProvider } from './providers';
-import { estimateWords } from './script';
+import { estimateWords, restoreSpelling, toSpoken } from './script';
 import { createCloneStore, scriptOf, spentUsd, type Order } from './store';
 import { applyAdTemplate, cutsFromWords, retime } from './template';
 
@@ -51,7 +51,8 @@ export type PipelineDeps = {
 const POLL_MS = 10_000;
 const MAX_POLLS = 360; // 1 hora
 
-export const runClone = async (root: string, name: string, deps: PipelineDeps): Promise<Project> => {
+/** `onlyVoice` para depois da voz, para ouvir antes de pagar o vídeo. */
+export const runClone = async (root: string, name: string, deps: PipelineDeps, { onlyVoice = false } = {}): Promise<Project> => {
   const clones = createCloneStore(root);
   let order = clones.readOrder(name);
   if (!order) throw new ProjectError('Monte o ensaio antes de gerar', 409);
@@ -82,14 +83,16 @@ export const runClone = async (root: string, name: string, deps: PipelineDeps): 
     const usd = voiceCost(script, order.voiceModel, prices);
     authorize(usd, 'A voz');
     deps.onStep('Gerando a voz');
-    const made = await deps.voice.speak({ text: script, voiceId: profile.voiceId, model: order.voiceModel });
+    const made = await deps.voice.speak({ text: toSpoken(script), voiceId: profile.voiceId, model: order.voiceModel });
     record('voz', usd);
     const audio = `voz-${vKey}.mp3`;
     const file = path.join(clones.workDir(name), audio);
     fs.writeFileSync(file, made.audio);
-    voice = { seconds: deps.duration(file), words: made.words, audio };
+    voice = { seconds: deps.duration(file), words: restoreSpelling(script, made.words), audio };
     clones.writeReceipt(name, `voz-${vKey}.json`, voice);
   }
+
+  if (onlyVoice) return (await createProjectStore(root).read(name)).project;
 
   // 2) vídeo
   const hKey = videoKey(order, profile);

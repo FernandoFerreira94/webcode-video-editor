@@ -1,11 +1,7 @@
 # Pendências do Fernando — módulo Clone (15/12)
 
-## 1. Criar a chave da ElevenLabs (voz)
-1. Entre em https://elevenlabs.io e faça login.
-2. Menu da conta > **API Keys** > **Create API Key**.
-3. Copie a chave (aparece uma vez só).
-4. Cole no chat para mim, ou abra `Desktop\WebCode\webcode-video-editor\.env.local` e adicione a linha:
-   `ELEVENLABS_API_KEY=sua_chave`
+## 1. Voz
+Resolvido em 15/12/2026: a voz clonada vem da HeyGen, com a mesma chave do rosto. A ElevenLabs não é mais usada no Clone.
 
 ## 2. Criar a chave da HeyGen (rosto)
 1. Entre em https://app.heygen.com e faça login.

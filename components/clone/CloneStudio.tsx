@@ -62,7 +62,7 @@ const NewProfile: React.FC<{ onDone: (id: string) => void; onCancel?: () => void
         <input name="avatarId" autoComplete="off" />
       </label>
       <label className="field">
-        <span className="field-name">Código da voz na ElevenLabs</span>
+        <span className="field-name">Código da voz na HeyGen</span>
         <input name="voiceId" autoComplete="off" />
       </label>
       <p className={`field-hint ${s.wide}`}>Sem os dois códigos dá para montar o ensaio, mas não para gerar.</p>
@@ -104,7 +104,7 @@ export const CloneStudio: React.FC<{ profiles: ProfileOption[]; prices: Prices }
   const [cards, setCards] = useState<Record<string, Card>>({});
   const [motions, setMotions] = useState<Record<string, string>>({});
   const [engine, setEngine] = useState<Engine>('heygen-avatar-6-turbo');
-  const [voiceModel, setVoiceModel] = useState<VoiceModel>('eleven_multilingual_v2');
+  const [voiceModel, setVoiceModel] = useState<VoiceModel>('heygen-voice-1');
   const [budget, setBudget] = useState(3);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

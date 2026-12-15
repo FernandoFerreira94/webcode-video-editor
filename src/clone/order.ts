@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import type { Word } from '../project/schema';
 import { ProjectError } from '../project/store';
 import { estimate, type Estimate } from './pricing';
+import { toSpoken } from './script';
 import { createCloneStore, scriptOf, spentUsd, type Order, type Profile } from './store';
 
 const hash = (...parts: string[]) => createHash('sha256').update(JSON.stringify(parts)).digest('hex').slice(0, 24);
@@ -20,7 +21,7 @@ export const motionPrompt = (order: Pick<Order, 'phrases'>) =>
     .join(' ')
     .slice(0, 1200); // limite da HeyGen
 
-export const voiceKey = (o: Order, p: Profile) => hash('voz', scriptOf(o), p.voiceId, o.voiceModel);
+export const voiceKey = (o: Order, p: Profile) => hash('voz', toSpoken(scriptOf(o)), p.voiceId, o.voiceModel);
 export const videoKey = (o: Order, p: Profile) => hash('video', voiceKey(o, p), p.avatarId, o.engine, motionPrompt(o));
 
 /** Quanto falta pagar, descontando as etapas que já têm recibo. */
@@ -35,15 +36,16 @@ export const remainingCost = (root: string, name: string, order: Order): Estimat
   });
 };
 
-/** Registra a aprovação da pessoa. Recalcula no servidor: se o valor subiu desde a tela, pede de novo. */
-export const approve = (root: string, name: string, shownUsd: number): Order => {
+/** Registra a aprovação da pessoa, de tudo ou só da voz. Recalcula no servidor: se o valor subiu desde a tela, pede de novo. */
+export const approve = (root: string, name: string, shownUsd: number, { onlyVoice = false } = {}): Order => {
   const clones = createCloneStore(root);
   const order = clones.readOrder(name);
   if (!order) throw new ProjectError('Monte o ensaio antes de gerar', 409);
   const profile = clones.readProfile(order.profileId);
   clones.requireConsent(profile);
   if (!profile.avatarId || !profile.voiceId) throw new ProjectError('Este clone está sem avatar ou sem voz. Cadastre os dois antes de gerar.', 409);
-  const now = remainingCost(root, name, order).total;
+  const cost = remainingCost(root, name, order);
+  const now = onlyVoice ? cost.voice : cost.total;
   if (!(shownUsd >= now)) throw new ProjectError(`O custo mudou para US$ ${now.toFixed(2)}. Confira e confirme de novo.`, 409);
   if (spentUsd(order) + now > order.budgetUsd) {
     throw new ProjectError(`Passa do teto deste vídeo (US$ ${order.budgetUsd.toFixed(2)}). Encurte o roteiro ou aumente o teto.`, 409);
