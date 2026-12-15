@@ -109,7 +109,7 @@ export const Inspector: React.FC<{ store: EditorStore; name: string; time: numbe
             </select>
           </label>
         </div>
-        <p className="hint">Clique numa animação no vídeo para arrastar, ou num bloco da linha do tempo para ajustar. Espaço toca e pausa, C corta o vídeo no cursor, Delete apaga, Ctrl+Z desfaz.</p>
+        <p className="hint">Clique numa animação no vídeo para arrastar, ou num bloco da linha do tempo para ajustar. Espaço toca e pausa, C corta o vídeo no cursor, R retira um trecho, Delete apaga, Ctrl+Z desfaz e Ctrl+Y refaz.</p>
       </aside>
     );
   }

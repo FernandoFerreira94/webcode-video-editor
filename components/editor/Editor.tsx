@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Player, type PlayerRef } from '@remotion/player';
 import { Reel } from '../../src/compositions/Reel';
 import type { Project } from '../../src/project/schema';
-import { splitAt } from '../../src/project/cuts';
+import { removeRange, splitAt } from '../../src/project/cuts';
 import { mapCuts, outputDuration } from '../../src/project/time';
 import { findCut, useEditorStore } from './store';
 import { useProjectSync } from './useProjectSync';
@@ -24,6 +24,10 @@ const STATUS_LABEL = {
   conflito: 'O arquivo mudou por fora',
 } as const;
 
+/** Campo de digitar: ali Ctrl+Z e Ctrl+X são do próprio texto. Caixinha e lista de opções não contam. */
+const isTyping = (el: HTMLElement) =>
+  el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'range'].includes((el as HTMLInputElement).type));
+
 export const Editor: React.FC<{ name: string; initialProject: Project; initialMtime: number }> = ({
   name,
   initialProject,
@@ -39,6 +43,8 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
   const [toast, setToast] = useState<string | null>(null);
   const [rightTab, setRightTab] = useState<'props' | 'notes'>('props');
   const [picking, setPicking] = useState<((p: { x: number; y: number }) => void) | null>(null);
+  /** Início do trecho que está sendo retirado (segundos do vídeo final); o fim é o cursor. */
+  const [removing, setRemoving] = useState<number | null>(null);
   const pendingNotes = project.notes.filter((n) => n.status === 'draft' || n.status === 'sent').length;
 
   const fps = project.meta.fps;
@@ -84,6 +90,26 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
     [durationInFrames, fps],
   );
 
+  // Desfazer ou refazer pode encurtar o vídeo: o cursor não fica depois do fim.
+  useEffect(() => {
+    if (frame > durationInFrames - 1) seek(duration);
+  }, [frame, durationInFrames, duration, seek]);
+
+  /** Primeiro toque marca o começo, o segundo retira tudo até o cursor. */
+  const removeStretch = () => {
+    if (!project.source) return;
+    player.current?.pause();
+    if (removing === null) return setRemoving(time);
+    const next = removeRange(project, removing, time);
+    if (!next)
+      return setToast(Math.abs(time - removing) < 1 / fps ? 'Leve o cursor até o fim da parte que quer retirar' : 'Não dá para retirar o vídeo inteiro');
+    store.setProject(next);
+    store.select(null);
+    setRemoving(null);
+    seek(Math.min(removing, time, outputDuration(next) - 1 / fps));
+    setToast('Trecho retirado. Ctrl+Z desfaz');
+  };
+
   const cutHere = () => {
     const next = splitAt(project, time);
     if (!next) return setToast(project.source ? 'Leve o cursor para dentro de um trecho do vídeo' : 'Este projeto não tem vídeo gravado para cortar');
@@ -111,29 +137,33 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
   // Atalhos de teclado (ignorados enquanto digita num campo)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      const el = e.target as HTMLElement;
       const mod = e.ctrlKey || e.metaKey;
+      const key = e.key.toLowerCase();
+      if (mod && !isTyping(el) && ['z', 'y', 'x'].includes(key)) {
+        e.preventDefault();
+        if (key === 'z' && !e.shiftKey) store.undo();
+        else store.redo();
+        return;
+      }
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;
       if (e.code === 'Space') {
         e.preventDefault();
         player.current?.toggle();
-      } else if (mod && e.key.toLowerCase() === 'z') {
-        e.preventDefault();
-        if (e.shiftKey) store.redo();
-        else store.undo();
-      } else if (mod && e.key.toLowerCase() === 'y') {
-        e.preventDefault();
-        store.redo();
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && store.selection) {
         e.preventDefault();
         removeSelected();
       } else if (e.key === 'Escape') {
         if (picking) setPicking(null);
+        else if (removing !== null) setRemoving(null);
         else store.select(null);
-      } else if (e.key.toLowerCase() === 'c' && !mod) {
+      } else if (key === 'c' && !mod) {
         e.preventDefault();
         cutHere();
-      } else if (e.key.toLowerCase() === 'n' && !mod) {
+      } else if (key === 'r' && !mod) {
+        e.preventDefault();
+        removeStretch();
+      } else if (key === 'n' && !mod) {
         e.preventDefault();
         annotate();
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
@@ -144,7 +174,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [store, frame, fps, seek, picking, annotate]);
+  }, [store, frame, fps, seek, picking, removing, annotate]);
 
   return (
     <div className="editor">
@@ -161,7 +191,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
         <button className="ib" onClick={store.undo} disabled={!store.past.length} aria-label="Desfazer" title="Desfazer (Ctrl+Z)">
           <Icon name="undo" />
         </button>
-        <button className="ib" onClick={store.redo} disabled={!store.future.length} aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)">
+        <button className="ib" onClick={store.redo} disabled={!store.future.length} aria-label="Refazer" title="Refazer (Ctrl+Y ou Ctrl+X)">
           <Icon name="redo" />
         </button>
         <ClaudeButton name={name} saved={sync.status === 'salvo'} />
@@ -268,6 +298,23 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
             <Icon name="corte" size={17} />
             Cortar aqui
           </button>
+          {removing === null ? (
+            <button className="ghost" onClick={removeStretch} disabled={!project.source} title="Retirar uma parte do vídeo, a partir do cursor (R)">
+              <Icon name="lixo" size={17} />
+              Retirar trecho
+            </button>
+          ) : (
+            <>
+              <button className="danger" onClick={removeStretch} title="Retirar a parte marcada (R)">
+                <Icon name="lixo" size={17} />
+                Retirar {Math.abs(time - removing).toFixed(1).replace('.', ',')} s até aqui
+              </button>
+              <button className="ghost" onClick={() => setRemoving(null)} title="Cancelar (Esc)">
+                Cancelar
+              </button>
+              <span className="dock-hint">Leve o cursor até o fim da parte que quer retirar</span>
+            </>
+          )}
           <button className="ghost" onClick={annotate} title="Anotar correção (N)">
             <Icon name="nota" size={17} />
             Anotar correção
@@ -278,7 +325,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
             <input type="range" min={15} max={240} value={pps} onChange={(e) => setPps(Number(e.target.value))} />
           </label>
         </div>
-        <Timeline store={store} duration={duration} fps={fps} time={time} pps={pps} onSeek={seek} onNoteClick={() => setRightTab('notes')} />
+        <Timeline store={store} duration={duration} fps={fps} time={time} pps={pps} removing={removing} onSeek={seek} onNoteClick={() => setRightTab('notes')} />
       </footer>
 
       {toast ? <div className="toast">{toast}</div> : null}
