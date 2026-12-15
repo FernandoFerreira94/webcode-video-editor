@@ -1,13 +1,14 @@
 # Biblioteca de motion (v0.1)
 
 Tudo feito por nós, em código, lendo cores e fontes do guia de estilo (`src/library/core/tokens.ts`).
-Presets de estilo: `webcode` (escuro, laranja + amarelo) e `clean` (claro, editorial).
+Presets de estilo: `webcode` (escuro, laranja + amarelo), `clean` (claro, editorial), `anuncio` (verde-limão),
+`bubbly` (lavanda) e `webcodeNeon` (cores da logo).
 
 ## Elementos (`project.overlays[].type`)
 
 | type | categoria | quando usar |
 |---|---|---|
-| `text` | texto | Texto livre: 36 estilos, 25 fontes, entrada, saída e movimento; *asteriscos* destacam |
+| `text` | texto | Texto livre: 36 estilos, 27 fontes, entrada, saída e movimento; *asteriscos* destacam |
 | `punchTitle` | texto | Palavra de impacto que bate na tela ("CORTADO!") |
 | `serifAccent` | texto | Frase com destaque em itálico serifado ("Aí você joga *o bruto.*") |
 | `typeOn` | texto | Caixa de chat/prompt sendo digitada |
@@ -34,6 +35,25 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo) e `clean` (claro, edito
 | `chatBubbles` | imagem | Conversa de aplicativo, mensagem por mensagem |
 | `spotlight` | efeito | Holofote: escurece tudo menos um círculo |
 | `screenFx` | efeito | Efeito de imagem sobre o vídeo inteiro (ver abaixo) |
+
+### Marcas (`src/library/brand/`)
+
+Logo e mascote têm cor fixa (`brand/colors.ts`): não mudam com o estilo do vídeo. Vitrine em movimento: composição
+`Marcas`; quadros de cada item: `Prancha-marcas`.
+
+| type | quando usar |
+|---|---|
+| `bubblyLogo` | Abertura ou fechamento: a bolha estoura e a Bolha sai de dentro com o nome |
+| `bubblyMascot` | A Bolha reage (7 humores, 3 entradas) e pode falar num balão |
+| `bubblyAgenda` | A agenda do app se enchendo, horário por horário |
+| `bubblyTitle` | Título que incha, destaque em pílula furta-cor |
+| `sceneBubbly` | Cenário lavanda com bolhas e a mascote espiando por cima do vídeo |
+| `webcodeLogo` | Abertura ou fechamento: os nós se conectam e o nome aparece |
+| `webcodeTitle` | Título que se decifra a partir de símbolos de código |
+| `webcodeWindow` | Site se construindo, no computador e no celular |
+| `sceneWebcode` | Cenário com o símbolo gigante sobre o chão de luz |
+
+Transições: `bubblyPop` e `webcodeGate` (peça cerca de 0,8 s).
 
 ### Cenários (fundo animado atrás do vídeo)
 
@@ -87,7 +107,7 @@ Estilos (`text.style` e `captions.style`, 36): limpo, contorno, impacto, caixa, 
 cartaz, degrade, neon, manuscrito, codigo, manchete, pesado, urgente, quadrinhos, retro, letreiro, tech,
 classico, anos70, pixel, adesivo, revista, largo, caligrafia, futurista, placar, tarja, etiqueta, glitch,
 sombraLonga, ouro, fogo, duplo, discreto.
-Fontes (`text.font`, 25, locais em `public/fonts`, nada vem da internet): inter, montserrat, poppins, archivo,
+Fontes (`text.font`, 27, locais em `public/fonts`, nada vem da internet): inter, montserrat, nunito, quicksand, poppins, archivo,
 league, playfair, instrument, caveat, mono, bebas, anton, oswald, bangers, pacifico, lobster, grotesk, dmserif,
 righteous, pixel, fredoka, abril, unbounded, dancing, orbitron, slab.
 Entradas (30): surgir, subir, saltar, carimbo, desfoque, virar, deslizar, digitar, cair, aproximar, recuar,

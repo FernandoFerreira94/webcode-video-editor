@@ -52,6 +52,8 @@ Desenham atrás do vídeo e encaixam o rosto num quadro. Use `layer: 0`.
 | `sceneEditTrack` | vídeo, edição, produção |
 | `sceneMarquee` | refrão ou palavra de ordem (já é texto: sem título por cima) |
 | `sceneAurora` | história, trecho sério, fundo para uma lista |
+| `sceneBubbly` | qualquer assunto em vídeo da Bubbly; a Bolha espia por cima, então título de uma linha em `y` 0.1 |
+| `sceneWebcode` | abertura, anúncio ou tecnologia em vídeo da WebCode |
 | `scenePlace` | conversa num lugar de verdade; escolha em `location` (escritório, café, loft, estúdio) |
 
 - `video`: `cartao` com título curto; `metade` quando há lista ou caixa em cima; `circulo` na órbita; `oculto` só

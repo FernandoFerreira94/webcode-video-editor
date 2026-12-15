@@ -13,6 +13,7 @@ import { ListReveal, listRevealSchema } from './graphics/ListReveal';
 import { ImageCard, imageCardSchema } from './graphics/ImageCard';
 import { scenes } from './scenes';
 import { adCards } from './ad';
+import { brandItems } from './brand';
 import { LowerThird, lowerThirdSchema } from './graphics/LowerThird';
 import { Countdown, countdownSchema } from './graphics/Countdown';
 import { ProgressBar, progressBarSchema } from './graphics/ProgressBar';
@@ -34,7 +35,7 @@ import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 export type OverlayDef = {
   component: React.FC<any>;
   schema: z.ZodTypeAny;
-  category: 'texto' | 'grafico' | 'imagem' | 'efeito' | 'cenario';
+  category: 'texto' | 'grafico' | 'imagem' | 'efeito' | 'cenario' | 'marca';
   /** Quando usar. O Claude lê isto para escolher o componente certo para cada frase. */
   description: string;
   defaultDuration: number; // segundos
@@ -52,6 +53,7 @@ export type OverlayDef = {
  * Para adicionar um componente: crie o arquivo, exporte componente + schema e registre aqui.
  */
 export const overlays: Record<string, OverlayDef> = {
+  ...brandItems,
   text: {
     component: Text,
     // O som acompanha a entrada escolhida: carimbo bate, digitar tecla.

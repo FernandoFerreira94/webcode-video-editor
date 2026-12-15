@@ -7,6 +7,7 @@ import { MotionSheet } from './compositions/MotionSheet';
 import { EffectsSheet, effectsSheetPages } from './compositions/EffectsSheet';
 import { TypeMotion, TYPE_MOTION_SLOT, typeMotionDemos } from './compositions/TypeMotion';
 import { CaptionDemo, CAPTION_SLOT, captionDemos } from './compositions/CaptionDemo';
+import { BRAND_REEL_SECONDS, BrandReel } from './compositions/BrandReel';
 import { projectSchema } from './project/schema';
 import { outputDuration } from './project/time';
 import demo from '../projects/demo/project.json';
@@ -74,6 +75,14 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         fps={30}
         durationInFrames={typeMotionDemos.length * TYPE_MOTION_SLOT}
+      />
+      <Composition
+        id="Marcas"
+        component={BrandReel}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={Math.round(BRAND_REEL_SECONDS * 30)}
       />
       <Composition
         id="Legendas"

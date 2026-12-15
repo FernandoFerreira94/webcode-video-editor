@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, interpolate, random } from 'remotion';
 import { z } from 'zod';
 import type { StyleTokens } from '../core/tokens';
+import { brandTransitions } from '../brand/transitions';
 import { extraTransitions } from './extra';
 
 /**
@@ -246,4 +247,5 @@ export const transitions: Record<string, TransitionDef> = {
     },
   },
   ...extraTransitions,
+  ...brandTransitions,
 };

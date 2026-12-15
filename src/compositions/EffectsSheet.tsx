@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useVideoConfig } from 'remotion';
 import { overlays } from '../library/registry';
+import { brandItems } from '../library/brand';
 import { transitions } from '../library/transitions';
 import { cameraMoves } from '../library/camera';
 import { ScreenFx, screenFxKinds } from '../library/graphics/ScreenFx';
@@ -8,7 +9,7 @@ import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
 import { Stage } from './Library';
 
-export const effectsSheetPages = ['transicoes', 'camera', 'elementos', 'efeitos'] as const;
+export const effectsSheetPages = ['transicoes', 'camera', 'elementos', 'efeitos', 'marcas'] as const;
 export type EffectsSheetPage = (typeof effectsSheetPages)[number];
 
 const HEADER = 130;
@@ -35,6 +36,30 @@ const Thumb: React.FC<{ cell: Cell; cols: number }> = ({ cell, cols }) => {
 const useCells = (page: EffectsSheetPage): { title: string; cols: number; cells: Cell[] } => {
   const { fps, width, height } = useVideoConfig();
   const tokens = resolveTokens();
+  if (page === 'marcas') {
+    // Cada item em quatro momentos: o que importa aqui é o movimento, não só o quadro parado.
+    return {
+      title: 'quadros das marcas',
+      cols: 8,
+      cells: Object.entries(brandItems).flatMap(([name, def]) => {
+        const Comp = def.component;
+        const Front = def.front;
+        const duration = Math.round(def.defaultDuration * fps);
+        return [0.12, 0.24, 0.42, 0.75].map((at) => ({
+          name: `${name} ${Math.round(at * 100)}%`,
+          node: (
+            <AbsoluteFill>
+              <Stage style={{ opacity: 0.5 }} />
+              <Sequence from={-Math.round(duration * at)}>
+                <Comp {...def.schema.parse(def.example)} durationInFrames={duration} />
+                {Front ? <Front {...def.schema.parse(def.example)} durationInFrames={duration} /> : null}
+              </Sequence>
+            </AbsoluteFill>
+          ),
+        }));
+      }),
+    };
+  }
   if (page === 'transicoes') {
     // p = 0.4: um pouco antes do corte, quando o efeito já está quase no máximo.
     const p = 0.4;

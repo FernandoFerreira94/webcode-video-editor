@@ -1,0 +1,123 @@
+import type { OverlayDef } from '../registry';
+import {
+  BubblyAgenda,
+  BubblyLogo,
+  BubblyMascot,
+  BubblyTitle,
+  SceneBubbly,
+  SceneBubblyFront,
+  bubblyAgendaSchema,
+  bubblyLogoSchema,
+  bubblyMascotSchema,
+  bubblyTitleSchema,
+  sceneBubblySchema,
+} from './bubbly';
+import {
+  SceneWebcode,
+  SceneWebcodeFront,
+  WebcodeLogo,
+  WebcodeTitle,
+  WebcodeWindow,
+  sceneWebcodeSchema,
+  webcodeLogoSchema,
+  webcodeTitleSchema,
+  webcodeWindowSchema,
+} from './webcode';
+
+/**
+ * Coleções das marcas. Regras da Bubbly que valem para o texto destes itens: sem preço, sem citar app de iPhone
+ * e sem prometer menos faltas.
+ */
+export const brandItems: Record<string, OverlayDef> = {
+  bubblyLogo: {
+    component: BubblyLogo,
+    sfx: 'bolha',
+    schema: bubblyLogoSchema,
+    category: 'marca',
+    description: 'Bubbly: a bolha de sabão cresce, estoura e a Bolha sai de dentro com o nome. Use na abertura ou no fechamento de vídeo da Bubbly.',
+    defaultDuration: 3.5,
+    example: {},
+  },
+  bubblyMascot: {
+    component: BubblyMascot,
+    sfx: 'pop',
+    schema: bubblyMascotSchema,
+    category: 'marca',
+    description: 'Bubbly: a mascote entra, reage com um de 7 humores e pode falar num balão. Use para reagir à fala ou fazer um comentário curto.',
+    defaultDuration: 3,
+    example: { text: 'Já anotei na agenda!', mood: 'feliz' },
+  },
+  bubblyAgenda: {
+    component: BubblyAgenda,
+    sfx: 'pop-duplo',
+    schema: bubblyAgendaSchema,
+    category: 'marca',
+    description: 'Bubbly: a agenda do app se enchendo, horário por horário, com a Bolha espiando. Use quando a fala é sobre marcar, confirmar ou organizar o dia.',
+    defaultDuration: 3.5,
+    example: {
+      appointments: [
+        { time: '09:00', name: 'Marina', service: 'Corte e escova' },
+        { time: '10:30', name: 'Júlia', service: 'Manicure' },
+        { time: '14:00', name: 'Paula', service: 'Sobrancelha' },
+      ],
+    },
+  },
+  bubblyTitle: {
+    component: BubblyTitle,
+    sfx: 'elastico',
+    schema: bubblyTitleSchema,
+    category: 'marca',
+    description: 'Bubbly: título que incha como bolha, com o destaque numa pílula furta-cor. Use para a frase principal de um trecho em vídeo da Bubbly.',
+    defaultDuration: 2.5,
+    example: { text: 'Agenda|*sem caos*' },
+  },
+  sceneBubbly: {
+    component: SceneBubbly,
+    front: SceneBubblyFront,
+    scene: true,
+    sfx: 'whoosh',
+    schema: sceneBubblySchema,
+    category: 'cenario',
+    description: 'Cenário da Bubbly: fundo lavanda vivo, bolhas de sabão subindo e a mascote espiando por cima do seu vídeo. Use em vídeo da Bubbly.',
+    defaultDuration: 4,
+    example: {},
+  },
+  webcodeLogo: {
+    component: WebcodeLogo,
+    sfx: 'power-up',
+    schema: webcodeLogoSchema,
+    category: 'marca',
+    description: 'WebCode: os nós do símbolo chegam em espiral, se conectam e o nome aparece numa onda de luz. Use na abertura ou no fechamento de vídeo da WebCode.',
+    defaultDuration: 3.5,
+    example: {},
+  },
+  webcodeTitle: {
+    component: WebcodeTitle,
+    sfx: 'glitch',
+    schema: webcodeTitleSchema,
+    category: 'marca',
+    description: 'WebCode: título que se decifra a partir de símbolos de código, entre tags de neon. Use para a frase principal de um trecho em vídeo da WebCode.',
+    defaultDuration: 2.5,
+    example: { text: 'Sistema|*sob medida*', label: 'feito para o seu negócio' },
+  },
+  webcodeWindow: {
+    component: WebcodeWindow,
+    sfx: 'typing',
+    schema: webcodeWindowSchema,
+    category: 'marca',
+    description: 'WebCode: um site se constrói do rascunho ao pronto, no computador e no celular, e recebe o clique. Use quando a fala é sobre criar site, sistema ou app.',
+    defaultDuration: 3.5,
+    example: {},
+  },
+  sceneWebcode: {
+    component: SceneWebcode,
+    front: SceneWebcodeFront,
+    scene: true,
+    sfx: 'whoosh',
+    schema: sceneWebcodeSchema,
+    category: 'cenario',
+    description: 'Cenário da WebCode: símbolo gigante de neon girando sobre um chão de luz em perspectiva. Use em vídeo da WebCode, em abertura, anúncio ou tecnologia.',
+    defaultDuration: 4,
+    example: {},
+  },
+};
