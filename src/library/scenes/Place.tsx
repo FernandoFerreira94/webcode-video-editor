@@ -16,6 +16,12 @@ export const LOCATIONS = [
   'estudio-neon',
   'estudio-escuro',
   'estudio-tv',
+  'estante-madeira',
+  'estante-madeira-noite',
+  'ripado-madeira',
+  'estante-azul',
+  'estante-roxa',
+  'estante-ambar',
 ] as const;
 
 export const placeSchema = z.object({
@@ -29,7 +35,7 @@ export const placeSchema = z.object({
   kenBurns: z.boolean().default(true).describe('Aproximação lenta enquanto aparece'),
 });
 
-/** Lugar de verdade (escritório, café, estúdio) no fundo, com desfoque de lente. */
+/** Lugar (escritório, café, estúdio, estante) no fundo, com desfoque de lente. */
 export const Place: React.FC<z.infer<typeof placeSchema> & BaseMotionProps> = ({
   location = 'escritorio',
   blurBackground = true,

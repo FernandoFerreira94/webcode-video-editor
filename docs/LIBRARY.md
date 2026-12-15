@@ -72,6 +72,17 @@ sem exigir crédito. Gerados por `scripts/make-places.py`, que guarda a direçã
 | `estudio-neon`, `estudio-escuro` | [neon_photostudio](https://polyhaven.com/a/neon_photostudio) |
 | `estudio-tv` | [tv_studio](https://polyhaven.com/a/tv_studio) |
 
+As estantes são cenas 3D nossas, montadas no Blender com objetos e texturas do Poly Haven (também **CC0**), sem
+personagens nem capas de terceiros. A lista de objetos está em `scripts/estantes/baixar.py` e as cenas em
+`scripts/estantes/estantes.py`, que explica como gerar de novo.
+
+| `location` | como é |
+|---|---|
+| `estante-madeira`, `estante-madeira-noite` | estante de nogueira, jiboia pendente, ripado e lâmpada de filamento; a da noite tem luz azul de janela |
+| `ripado-madeira` | parede ripada com prateleiras flutuantes e fita de LED quente |
+| `estante-azul` | nichos pretos com objetos, luz azul à esquerda e neutra à direita |
+| `estante-roxa`, `estante-ambar` | os mesmos nichos em roxo e azul, ou só com luz quente |
+
 Legenda dinâmica (`captions`): palavra a palavra, com a palavra falada em destaque e quebra automática
 em pausas e pontuação.
 `screenFx.kind` (14): vinheta, grao, letterbox, scanlines, cor, flicker, poeira, bokeh, neve, chuva, raios,
