@@ -67,6 +67,21 @@ const NAMES: Record<string, string> = {
   slowPush: 'Aproximar',
   shake: 'Tremida',
   tilt: 'Inclinação',
+  sceneRays: 'Cenário: raios',
+  sceneTunnel: 'Cenário: túnel',
+  sceneCode: 'Cenário: código',
+  sceneOrbit: 'Cenário: órbita',
+  sceneBlocks: 'Cenário: telas',
+  sceneEditTrack: 'Cenário: edição',
+  sceneMarquee: 'Cenário: letreiro',
+  sceneAurora: 'Cenário: luzes',
+  adStep: 'Anúncio: etapa riscada',
+  adCompare: 'Anúncio: antes e depois',
+  adIdentity: 'Anúncio: identidade',
+  adPrompt: 'Anúncio: pedido à IA',
+  adCta: 'Anúncio: botão final',
+  adHud: 'Anúncio: visor',
+  scenePlace: 'Cenário: lugar',
 };
 export const friendly = (type: string) => NAMES[type] ?? type;
 

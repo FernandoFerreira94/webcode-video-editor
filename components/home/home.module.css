@@ -1,0 +1,87 @@
+/* Primeira tela (Galeria). Cores e raio vêm dos tokens de app/globals.css. */
+.page { max-width: 1440px; margin: 0 auto; padding: 0 48px 64px; }
+.page p { margin: 0; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
+.logo { font-size: 18px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.logo b { color: var(--primary); }
+.search { display: flex; align-items: center; gap: 10px; width: 340px; height: 44px; padding: 0 14px; border-radius: 12px; background: var(--panel); color: var(--muted); }
+.search input { height: 100%; min-height: 0; padding: 0; border-radius: 0; background: none; outline: none; }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.main { padding-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 20px; }
+.top[hidden] { display: none; }
+.resume { display: flex; gap: 32px; min-height: 336px; padding: 20px; border-radius: 24px; background: var(--panel); }
+.resumeCover { flex: none; align-self: start; width: 167px; height: 296px; border-radius: 12px; overflow: hidden; background: var(--panel-2); }
+.resumeCover img, .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.resumeBody { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 8px 12px 4px 0; }
+.kicker, .speech, .resumeFoot { color: var(--muted); }
+.resume h1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin: 6px 0 8px; padding-bottom: .08em; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; }
+.speech { max-width: 52ch; font-size: 15px; }
+.track { margin-top: auto; padding-top: 20px; display: grid; gap: 5px; }
+.track div { position: relative; height: 22px; border-radius: 5px; overflow: hidden; }
+.track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: #2c323a; border: solid var(--panel); border-width: 0 2px; background-clip: padding-box; }
+.track .motion { background: #1d2025; }
+.track .motion i { background-color: #7a3f22; }
+.resumeFoot { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 20px; font-variant-numeric: tabular-nums; }
+.primary { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border-radius: 12px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s; }
+.primary:hover { background: #ff7d45; }
+
+.drop { display: flex; flex-direction: column; min-height: 336px; padding: 28px; border: 1.5px dashed #444a55; border-radius: 24px; transition: border-color .15s, background .15s; }
+.drop.over { border-color: var(--primary); background: var(--panel); }
+.dropIcon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #3a1d10; color: var(--primary); }
+.drop h2 { margin: 18px 0 6px; font-size: 21px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.touch { display: none; }
+@media (pointer: coarse) { .mouse { display: none; } .touch { display: inline; } } /* no celular não dá para arrastar arquivo */
+.hint { color: var(--muted); max-width: 48ch; }
+.drop > progress, .drop > [role='alert'] { margin-top: 14px; }
+.drop button { margin-top: auto; min-height: 44px; border-radius: 12px; font-weight: 600; }
+.preparing { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.preparing[hidden] { display: none; }
+.preparing li { display: grid; gap: 4px; }
+.preparing strong { color: var(--text); font-weight: 600; }
+
+.bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 16px; }
+.bar h2 { font-size: 20px; letter-spacing: -.02em; }
+.filters { display: flex; gap: 6px; }
+.filters button { background: none; color: var(--muted); }
+.filters button[aria-pressed='true'] { background: var(--panel-2); color: var(--text); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px 20px; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); color: inherit; text-decoration: none; }
+.cover { position: relative; display: block; aspect-ratio: 9 / 13; border-radius: 16px; overflow: hidden; background: var(--panel-2); outline: 2px solid transparent; outline-offset: 3px; transition: outline-color .15s; }
+.cover::after { content: ''; position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px #ffffff1f; }
+.card:hover .cover { outline-color: var(--primary); }
+.card:focus-visible { outline: none; }
+.card:focus-visible .cover { outline-color: var(--accent); }
+.noCover { display: grid; place-items: center; height: 100%; padding: 16px; color: var(--muted); font-size: 18px; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
+.duration { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 2px 8px; border-radius: 7px; background: #000b; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card strong { margin-top: 12px; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.quote { margin-top: 6px; font-size: 13px; }
+.empty { display: grid; justify-items: start; gap: 14px; padding: 32px 0; color: var(--muted); overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .page { padding: 0 24px 48px; }
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .drop { min-height: 0; }
+  .drop button { margin-top: 20px; }
+}
+@media (max-width: 600px) {
+  .page { padding: 0 16px 40px; }
+  .header { flex-wrap: wrap; height: auto; padding-top: 16px; gap: 12px; }
+  .search { width: 100%; }
+  .search input { font-size: 16px; } /* abaixo de 16px o iPhone dá zoom ao tocar */
+  .resume { gap: 16px; min-height: 0; padding: 14px; border-radius: 20px; }
+  .resumeCover { width: 112px; height: 199px; }
+  .resumeBody { padding: 4px 0 0; }
+  .resume h1 { font-size: 22px; }
+  .speech { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 14px; }
+  .track { display: none; }
+  .resumeFoot { margin-top: auto; padding-top: 14px; gap: 8px; font-size: 13px; }
+  .primary { width: 100%; padding: 0 12px; order: 1; }
+  .drop { padding: 20px; border-radius: 20px; }
+  .filters { margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .filters button { min-height: 44px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+}

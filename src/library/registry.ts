@@ -11,6 +11,8 @@ import { DrawShape, drawShapeSchema } from './graphics/DrawShape';
 import { IconPop, iconPopSchema } from './graphics/IconPop';
 import { ListReveal, listRevealSchema } from './graphics/ListReveal';
 import { ImageCard, imageCardSchema } from './graphics/ImageCard';
+import { scenes } from './scenes';
+import { adCards } from './ad';
 import { LowerThird, lowerThirdSchema } from './graphics/LowerThird';
 import { Countdown, countdownSchema } from './graphics/Countdown';
 import { ProgressBar, progressBarSchema } from './graphics/ProgressBar';
@@ -32,13 +34,17 @@ import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 export type OverlayDef = {
   component: React.FC<any>;
   schema: z.ZodTypeAny;
-  category: 'texto' | 'grafico' | 'imagem' | 'efeito';
+  category: 'texto' | 'grafico' | 'imagem' | 'efeito' | 'cenario';
   /** Quando usar. O Claude lê isto para escolher o componente certo para cada frase. */
   description: string;
   defaultDuration: number; // segundos
   example: Record<string, unknown>;
   /** Som padrão (arquivo em public/sfx, sem extensão) usado pelos sons automáticos. */
   sfx?: string | ((props: any) => string | undefined);
+  /** Cenário: desenha atrás do vídeo e encaixa o rosto num quadro (campo `video` das props). */
+  scene?: boolean;
+  /** Só em cenários: parte que passa na frente do vídeo. */
+  front?: React.FC<any>;
 };
 
 /**
@@ -145,6 +151,8 @@ export const overlays: Record<string, OverlayDef> = {
     defaultDuration: 2.5,
     example: { src: 'media/exemplo.svg', style: 'phone' },
   },
+  ...adCards,
+  ...scenes,
   lowerThird: {
     component: LowerThird,
     sfx: 'swish',

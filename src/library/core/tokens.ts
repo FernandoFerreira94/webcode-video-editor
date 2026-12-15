@@ -45,6 +45,18 @@ export const presets: Record<string, StyleTokens> = {
     fonts: { body: fontFamily('inter'), display: fontFamily('inter'), serif: fontFamily('instrument') },
     radius: 24,
   },
+  anuncio: {
+    colors: {
+      bg: '#08090B',
+      surface: '#14181B',
+      primary: '#B9FF2C',
+      accent: '#B9FF2C',
+      text: '#FFFFFF',
+      muted: '#9AA1A9',
+    },
+    fonts: { body: fontFamily('inter'), display: fontFamily('inter'), serif: fontFamily('instrument') },
+    radius: 30,
+  },
 };
 
 export const resolveTokens = (

@@ -115,7 +115,7 @@ export const projectSchema = z.object({
   transitions: z.array(transitionSchema).default([]),
   camera: z.array(cameraSchema).default([]),
   sfx: z.array(sfxSchema).default([]),
-  music: z.object({ src: z.string(), volume: z.number().default(0.15) }).nullable().default(null),
+  music: z.object({ src: z.string(), volume: z.number().default(0.15), duck: z.boolean().default(true).describe('Abaixa a música enquanto há fala') }).nullable().default(null),
   /** Voz: efeito/tom aplicado ao áudio do bruto (local, grátis) ou troca de voz por IA. */
   voice: z
     .object({

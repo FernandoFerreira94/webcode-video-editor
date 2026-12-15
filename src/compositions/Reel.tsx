@@ -4,15 +4,19 @@ import {
   Audio,
   OffthreadVideo,
   Sequence,
+  interpolate,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import type { Project } from '../project/schema';
 import { mapCuts, outputWords } from '../project/time';
+import { musicDuck } from '../project/duck';
 import { placeTransform } from '../project/place';
+import { isScene, joined, sceneList, videoFrame } from '../project/frame';
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
+import { ease } from '../library/core/motion';
 import { overlays as overlayRegistry } from '../library/registry';
 import { transitions as transitionRegistry } from '../library/transitions';
 import { cameraMoves, combineCamera } from '../library/camera';
@@ -52,29 +56,85 @@ const VideoLayer: React.FC<{ project: Project }> = ({ project }) => {
   const trFilter = trStyles.map((s) => s.filter).filter(Boolean).join(' ');
 
   if (!project.source) return null;
+  const f = videoFrame(project, t);
+  const w = f.w * width;
+  const h = f.h * height;
+  // O vídeo cobre o quadro inteiro e desliza para deixar o rosto (focusY) no centro.
+  const k = Math.max(f.w, f.h);
+  const top = Math.min(0, Math.max(h - k * height, h / 2 - f.focusY * k * height));
   return (
-    <AbsoluteFill
+    <div
       style={{
-        transform: `${trTransform} translate(${cam.x}%, ${cam.y}%) scale(${cam.scale}) rotate(${cam.rotate}deg)`,
-        filter: trFilter || undefined,
+        position: 'absolute',
+        left: f.x * width,
+        top: f.y * height,
+        width: w,
+        height: h,
+        borderRadius: f.radius,
+        overflow: 'hidden',
+        boxShadow: f.p ? `0 0 0 ${8 * f.p}px rgba(255,255,255,0.95), 0 ${40 * f.p}px ${110 * f.p}px rgba(0,0,0,0.65)` : undefined,
       }}
     >
-      {cuts.map((c, i) => (
-        <Sequence
-          key={i}
-          from={Math.round(c.outStart * fps)}
-          durationInFrames={Math.max(1, Math.round((c.outEnd - c.outStart) * fps))}
+      <div style={{ position: 'absolute', width: k * width, height: k * height, left: (w - k * width) / 2, top }}>
+        <AbsoluteFill
+          style={{
+            transform: `${trTransform} translate(${cam.x}%, ${cam.y}%) scale(${cam.scale}) rotate(${cam.rotate}deg)`,
+            filter: trFilter || undefined,
+          }}
         >
-          <OffthreadVideo
-            src={src(project.source!.src)}
-            trimBefore={Math.round(c.start * fps)}
-            muted={Boolean(project.voice.processedSrc)}
-            volume={project.voice.volume}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
+          {cuts.map((c, i) => (
+            <Sequence
+              key={i}
+              from={Math.round(c.outStart * fps)}
+              durationInFrames={Math.max(1, Math.round((c.outEnd - c.outStart) * fps))}
+            >
+              <OffthreadVideo
+                src={src(project.source!.src)}
+                trimBefore={Math.round(c.start * fps)}
+                muted={Boolean(project.voice.processedSrc)}
+                volume={project.voice.volume}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </Sequence>
+          ))}
+        </AbsoluteFill>
+      </div>
+    </div>
+  );
+};
+
+/** Quadros a mais que um cenário fica por baixo do próximo, enquanto ele abre. */
+const HANDOFF = 14;
+
+/** Cenário emendado em outro abre em círculo por cima do anterior, em vez de trocar seco. */
+const SceneReveal: React.FC<{ active: boolean; children: React.ReactNode }> = ({ active, children }) => {
+  const frame = useCurrentFrame();
+  const p = active ? interpolate(frame, [0, HANDOFF], [0, 1], { extrapolateRight: 'clamp', easing: ease.out }) : 1;
+  return <AbsoluteFill style={{ clipPath: p < 1 ? `circle(${p * 120}% at 50% 50%)` : undefined }}>{children}</AbsoluteFill>;
+};
+
+/** Cenários: `back` desenha atrás do vídeo; `front`, a parte que passa na frente dele. */
+const Scenes: React.FC<{ project: Project; side: 'back' | 'front' }> = ({ project, side }) => {
+  const { fps } = useVideoConfig();
+  const list = sceneList(project);
+  return (
+    <>
+      {list.map((o, i) => {
+        const def = overlayRegistry[o.type];
+        const Comp = side === 'back' ? def.component : def.front;
+        if (!Comp) return null;
+        const parsed = def.schema.safeParse(o.props);
+        const duration = Math.max(1, Math.round((o.end - o.start) * fps));
+        const tail = side === 'back' && joined(o, list[i + 1]) ? HANDOFF : 0;
+        return (
+          <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration + tail} name={`${o.type} · ${o.id}`}>
+            <SceneReveal active={side === 'back' && joined(list[i - 1], o)}>
+              <Comp {...(parsed.success ? parsed.data : o.props)} durationInFrames={duration} />
+            </SceneReveal>
+          </Sequence>
+        );
+      })}
+    </>
   );
 };
 
@@ -101,12 +161,14 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
   const { fps } = useVideoConfig();
   const tokens = resolveTokens(project.style.preset, project.style.overrides);
   const words = useMemo(() => outputWords(project), [project]);
-  const sortedOverlays = [...project.overlays].sort((a, b) => a.layer - b.layer);
+  const sortedOverlays = project.overlays.filter((o) => !isScene(o)).sort((a, b) => a.layer - b.layer);
 
   return (
     <StyleProvider tokens={tokens}>
       <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>
+        <Scenes project={project} side="back" />
         <VideoLayer project={project} />
+        <Scenes project={project} side="front" />
 
         {sortedOverlays.map((o) => {
           const def = overlayRegistry[o.type];
@@ -157,7 +219,15 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
             <Audio src={src(s.src)} volume={s.volume} />
           </Sequence>
         ))}
-        {project.music ? <Audio src={src(project.music.src)} volume={project.music.volume} loop /> : null}
+        {project.music ? (
+          <Audio
+            src={src(project.music.src)}
+            volume={(f) => project.music!.volume * (project.music!.duck ? musicDuck(words, f / fps) : 1)}
+            // "extend": f conta o vídeo todo; no padrão ele volta a zero a cada repetição da música.
+            loopVolumeCurveBehavior="extend"
+            loop
+          />
+        ) : null}
       </AbsoluteFill>
     </StyleProvider>
   );

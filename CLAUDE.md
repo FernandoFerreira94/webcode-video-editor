@@ -17,6 +17,8 @@ Tempos:
 
 ## Como gerar o motion de um vídeo
 
+Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direção, estilos e conferência.
+
 1. Rode `npm run prepare-video -- bruto.mp4 --name <nome>` (corta silêncio + transcreve).
 2. Leia `words` e converta para o tempo final (somando os trechos de `cuts`).
 3. Divida a fala em **beats** (uma ideia por frase, ~2–4 s cada).
@@ -30,6 +32,7 @@ Tempos:
    - Ideia central do trecho → `serifAccent`.
    - Apontar algo / reforço visual → `drawShape` ou `iconPop`.
    - Mostrar produto, print, tela → `imageCard`.
+   - Fundo animado atrás do rosto → um `scene*` (cenário); ele soma com o elemento principal.
    - Apresentar alguém → `lowerThird`. Depoimento → `quote`. Fala do cliente → `speechBubble` ou `chatBubbles`.
    - Oferta, desconto → `priceDrop` ou `sticker`. Nota, prova social → `rating`. Fatia ("7 em 10") → `ring`.
    - Processo em ordem → `steps`. Duas opções frente a frente → `versus`. Meta, andamento → `progressBar`.

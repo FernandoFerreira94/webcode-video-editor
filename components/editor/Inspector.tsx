@@ -81,7 +81,7 @@ const PlaceForm: React.FC<{ place: Place; onChange: (p: Place | undefined) => vo
   </div>
 );
 
-const STYLE_NAMES: Record<string, string> = { webcode: 'WebCode (escuro)', clean: 'Limpo (claro)' };
+const STYLE_NAMES: Record<string, string> = { webcode: 'WebCode (escuro)', clean: 'Limpo (claro)', anuncio: 'Anúncio (verde-limão)' };
 
 /** Painel da direita: edita o elemento selecionado, ou o projeto quando nada está selecionado. */
 export const Inspector: React.FC<{ store: EditorStore; time: number; onRemove: () => void }> = ({ store, time, onRemove }) => {
