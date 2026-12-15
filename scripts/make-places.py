@@ -15,22 +15,22 @@ from PIL import Image
 WIDTH, HEIGHT = 1296, 2304
 VERTICAL_FOV = 72
 
-# cenário: (arquivo no Poly Haven, direção em graus, inclinação para cima em graus)
+# cenário: (arquivo no Poly Haven, direção em graus, inclinação para cima em graus, ganho de luz)
 PLACES = {
-    'escritorio': ('poly_haven_studio', -112, 14),
-    'escritorio-verde': ('photo_studio_loft_hall', -80, 10),
-    'home-office': ('hotel_room', -68, 6),
-    'cafe': ('comfy_cafe', 44, 12),
-    'loft-claro': ('brown_photostudio_02', -78, 12),
-    'estudio-neon': ('neon_photostudio', 12, 12),
-    'estudio-escuro': ('neon_photostudio', -58, 12),
-    'lounge': ('wooden_lounge', 2, 14),
-    'bar-azul': ('colorful_studio', 172, 12),
-    'estudio-tv': ('tv_studio', 112, 12),
+    'escritorio': ('poly_haven_studio', -112, 14, 1),
+    'escritorio-verde': ('photo_studio_loft_hall', -80, 10, 1),
+    'home-office': ('poly_haven_studio', 86, 8, 1),
+    'cafe': ('comfy_cafe', 44, 12, 1),
+    'loft-claro': ('brown_photostudio_02', -78, 12, 1.35),
+    'estudio-neon': ('neon_photostudio', 12, 12, 1),
+    'estudio-escuro': ('neon_photostudio', -58, 12, 1),
+    'lounge': ('wooden_lounge', 2, 14, 1),
+    'bar-azul': ('colorful_studio', 172, 12, 1),
+    'estudio-tv': ('tv_studio', 112, 12, 1),
 }
 
 
-def perspective(pano: np.ndarray, yaw: float, pitch: float) -> Image.Image:
+def perspective(pano: np.ndarray, yaw: float, pitch: float, gain: float) -> Image.Image:
     h, w = pano.shape[:2]
     focal = HEIGHT / 2 / np.tan(np.radians(VERTICAL_FOV / 2))
     x, y = np.meshgrid(np.arange(WIDTH) - WIDTH / 2 + 0.5, HEIGHT / 2 - np.arange(HEIGHT) - 0.5)
@@ -45,16 +45,16 @@ def perspective(pano: np.ndarray, yaw: float, pitch: float) -> Image.Image:
     u0 = u0 % w
     top = pano[v0, u0] * (1 - fu) + pano[v0, u1] * fu
     bottom = pano[v0 + 1, u0] * (1 - fu) + pano[v0 + 1, u1] * fu
-    return Image.fromarray(np.clip(top * (1 - fv) + bottom * fv + 0.5, 0, 255).astype(np.uint8))
+    return Image.fromarray(np.clip((top * (1 - fv) + bottom * fv) * gain + 0.5, 0, 255).astype(np.uint8))
 
 
 def main() -> None:
     source = Path(sys.argv[1])
     out = Path(__file__).resolve().parent.parent / 'public' / 'scenes'
     out.mkdir(parents=True, exist_ok=True)
-    for name, (pano_id, yaw, pitch) in PLACES.items():
+    for name, (pano_id, yaw, pitch, gain) in PLACES.items():
         pano = np.asarray(Image.open(source / f'{pano_id}.jpg').convert('RGB'))
-        perspective(pano, yaw, pitch).save(out / f'{name}.jpg', quality=90)
+        perspective(pano, yaw, pitch, gain).save(out / f'{name}.jpg', quality=90)
         print(name)
 
 

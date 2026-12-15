@@ -22,7 +22,7 @@ import { autoSfx } from '../src/project/auto-sfx';
 import { processVoiceLocal, voiceSignature } from '../src/audio/voice';
 import { importFromUrl, listMedia } from '../src/project/media';
 import { syncDir } from '../src/project/sync-dir';
-import { exportPath, readJob, startExport, startPrepare } from '../src/project/jobs';
+import { exportPath, readJob, startCutout, startExport, startPrepare } from '../src/project/jobs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const store = createProjectStore(ROOT);
@@ -362,6 +362,17 @@ server.registerTool(
     inputSchema: { name: z.string() },
   },
   wrap(async ({ name }: { name: string }) => text(startExport(ROOT, name))),
+);
+
+server.registerTool(
+  'cutout_background',
+  {
+    title: 'Tirar o fundo do vídeo',
+    description:
+      'Recorta a pessoa do vídeo do projeto neste PC, de graça (alguns minutos). Faça uma vez antes de usar um cenário com video "recorte" (padrão do scenePlace); acompanhe com job_status até "done".',
+    inputSchema: { name: z.string() },
+  },
+  wrap(async ({ name }: { name: string }) => text(startCutout(ROOT, name))),
 );
 
 server.registerTool(

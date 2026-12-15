@@ -13,7 +13,7 @@ import type { Project } from '../project/schema';
 import { mapCuts, outputWords } from '../project/time';
 import { musicDuck } from '../project/duck';
 import { placeTransform } from '../project/place';
-import { isScene, joined, sceneList, videoFrame } from '../project/frame';
+import { cutoutAt, isScene, joined, sceneList, videoFrame } from '../project/frame';
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
 import { ease } from '../library/core/motion';
@@ -26,8 +26,8 @@ const src = (s: string) => (/^https?:/.test(s) ? s : staticFile(s));
 
 export type ReelProps = { project: Project };
 
-/** Camada do vídeo bruto com cortes, câmera e transições aplicadas. */
-const VideoLayer: React.FC<{ project: Project }> = ({ project }) => {
+/** Camada do vídeo bruto com cortes, câmera e transições aplicadas. Com `cutout`, a mesma imagem sem o fundo e sem som. */
+const VideoLayer: React.FC<{ project: Project; cutout?: boolean }> = ({ project, cutout = false }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
@@ -89,9 +89,10 @@ const VideoLayer: React.FC<{ project: Project }> = ({ project }) => {
               durationInFrames={Math.max(1, Math.round((c.outEnd - c.outStart) * fps))}
             >
               <OffthreadVideo
-                src={src(project.source!.src)}
+                src={src(cutout ? project.source!.cutoutSrc! : project.source!.src)}
+                transparent={cutout}
                 trimBefore={Math.round(c.start * fps)}
-                muted={Boolean(project.voice.processedSrc)}
+                muted={cutout || Boolean(project.voice.processedSrc)}
                 volume={project.voice.volume}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
@@ -156,6 +157,34 @@ const TransitionOverlays: React.FC<{ project: Project }> = ({ project }) => {
   );
 };
 
+/**
+ * Cenários e vídeo. Na troca de fundo, o vídeo original desce para trás do cenário (segue dando o som)
+ * e o recorte fica na frente. A ordem muda por zIndex para o vídeo não ser desmontado.
+ */
+const Stage: React.FC<{ project: Project }> = ({ project }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const cut = cutoutAt(project, frame / fps);
+  return (
+    <AbsoluteFill style={{ isolation: 'isolate' }}>
+      <AbsoluteFill style={{ zIndex: 1, opacity: cut.opacity }}>
+        <Scenes project={project} side="back" />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ zIndex: cut.active ? 0 : 2 }}>
+        <VideoLayer project={project} />
+      </AbsoluteFill>
+      {cut.mounted ? (
+        <AbsoluteFill style={{ zIndex: 2, opacity: cut.active ? 1 : 0 }}>
+          <VideoLayer project={project} cutout />
+        </AbsoluteFill>
+      ) : null}
+      <AbsoluteFill style={{ zIndex: 3 }}>
+        <Scenes project={project} side="front" />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 /** Composição principal: bruto + legenda + motion + transições + sons. */
 export const Reel: React.FC<ReelProps> = ({ project }) => {
   const { fps } = useVideoConfig();
@@ -166,9 +195,7 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
   return (
     <StyleProvider tokens={tokens}>
       <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>
-        <Scenes project={project} side="back" />
-        <VideoLayer project={project} />
-        <Scenes project={project} side="front" />
+        <Stage project={project} />
 
         {sortedOverlays.map((o) => {
           const def = overlayRegistry[o.type];

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { safeFileName } from './media';
 import { ProjectError } from './store';
 
-export type JobKind = 'prepare' | 'export' | 'claude';
+export type JobKind = 'prepare' | 'export' | 'claude' | 'cutout';
 export type Job = {
   kind: JobKind;
   state: 'running' | 'done' | 'error';
@@ -109,6 +109,16 @@ const requireProject = (root: string, name: string) => {
 export const startExport = (root: string, name: string) => {
   requireProject(root, name);
   return start(root, name, 'export');
+};
+
+/** Tira o fundo do vídeo do projeto, neste PC e de graça. O job.mjs grava o recorte no projeto. */
+export const startCutout = (root: string, name: string) => {
+  requireProject(root, name);
+  const src = JSON.parse(fs.readFileSync(path.join(dirOf(root, name), 'project.json'), 'utf8')).source?.src;
+  const publicDir = path.join(root, 'public');
+  const video = path.resolve(publicDir, String(src ?? ''));
+  if (!src || !video.startsWith(publicDir + path.sep) || !fs.existsSync(video)) throw new ProjectError('Este projeto não tem um vídeo neste PC para recortar', 400);
+  return start(root, name, 'cutout', path.relative(root, video));
 };
 
 export const startClaude = (root: string, name: string, prompt: string) => {

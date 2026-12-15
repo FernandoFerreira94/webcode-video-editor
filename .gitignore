@@ -19,3 +19,6 @@ projects/*/.render-props.json
 !public/sfx/*.wav
 uploads/
 projects/*/.job.*
+
+# Modelos baixados (licença própria, não vão para o repositório público)
+models/

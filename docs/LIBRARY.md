@@ -38,6 +38,8 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo) e `clean` (claro, edito
 ### Cenários (fundo animado atrás do vídeo)
 
 Enquanto duram, o rosto se encaixa num quadro (`video`: `cartao`, `metade`, `circulo` ou `oculto`).
+Com `video: recorte`, o fundo da gravação sai e a pessoa fica dentro do cenário, em tela cheia. Precisa do recorte do vídeo
+(`cutout_background` no MCP ou "Tirar o fundo do meu vídeo" no editor); sem ele, o vídeo aparece no cartão.
 Dois cenários emendados levam o vídeo de um encaixe ao outro (`src/project/frame.ts`).
 
 | type | quando usar |
@@ -53,6 +55,8 @@ Dois cenários emendados levam o vídeo de um encaixe ao outro (`src/project/fra
 | `scenePlace` | situar a fala num lugar de verdade (escritório, café, estúdio) |
 
 #### Lugares do `scenePlace` (`public/scenes`)
+
+`blurBackground` liga ou desliga o desfoque do ambiente e `blur` é a força dele.
 
 Recortes de panorâmicas 360° do [Poly Haven](https://polyhaven.com/license), licença **CC0**: uso comercial livre,
 sem exigir crédito. Gerados por `scripts/make-places.py`, que guarda a direção e a inclinação de cada um. Baixadas em 15/12/2026.
