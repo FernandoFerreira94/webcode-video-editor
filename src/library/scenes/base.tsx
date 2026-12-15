@@ -11,14 +11,16 @@ export const FRAMES = {
   metade: { x: 0, y: 0.4, w: 1, h: 0.6, radius: 64 },
   circulo: { x: 0.11, y: 0.31, w: 0.78, h: 0.43875, radius: 421 },
   oculto: { x: 0, y: 1.03, w: 1, h: 1, radius: 64 },
+  /** Tela cheia, sem o fundo original: precisa de `source.cutoutSrc`. Sem ele, vira `cartao`. */
+  recorte: { x: 0, y: 0, w: 1, h: 1, radius: 0 },
 } as const;
 
 /** Campos que todo cenário tem, além dos seus próprios. */
 export const sceneFields = {
   video: z
-    .enum(['cartao', 'metade', 'circulo', 'oculto'])
+    .enum(['cartao', 'metade', 'circulo', 'oculto', 'recorte'])
     .default('cartao')
-    .describe('Onde fica o seu vídeo enquanto o cenário aparece'),
+    .describe('Onde fica o seu vídeo enquanto o cenário aparece. Recorte tira o fundo original e põe você dentro do cenário'),
   focusY: z.number().min(0).max(1).default(0.5).describe('Altura do rosto no vídeo (0 = topo, 1 = base), para o corte centralizar nele'),
 };
 
