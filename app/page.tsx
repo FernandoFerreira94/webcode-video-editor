@@ -1,35 +1,11 @@
-import Link from 'next/link';
-import { NewVideo } from '../components/home/NewVideo';
-import { listProjects } from '../lib/server/projects';
+import { Gallery } from '../components/home/Gallery';
+import { listGallery } from '../lib/server/gallery';
 
 export const dynamic = 'force-dynamic';
 
-const fmt = (s: number | null) => (s === null ? 'sem vídeo' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`);
+type Search = Promise<Record<string, string | string[] | undefined>>;
 
-export default async function Home() {
-  const projects = await listProjects();
-  return (
-    <main className="home">
-      <header>
-        <h1>
-          WebCode <span>Video Editor</span>
-        </h1>
-        <p>Envie a gravação: as pausas são cortadas e a fala é transcrita aqui no PC.</p>
-      </header>
-      <NewVideo />
-      <ul className="project-list">
-        {projects.map((p) => (
-          <li key={p.name}>
-            <Link href={`/editor/${p.name}`}>
-              <strong>{p.title}</strong>
-              <span>
-                {p.name} · {fmt(p.duration)} · editado {new Date(p.updatedAt).toLocaleString('pt-BR')}
-              </span>
-            </Link>
-          </li>
-        ))}
-        {projects.length === 0 ? <li className="empty">Nenhum vídeo ainda. Envie o primeiro acima.</li> : null}
-      </ul>
-    </main>
-  );
+export default async function Home({ searchParams }: { searchParams: Search }) {
+  const { busca, etapa } = await searchParams;
+  return <Gallery videos={await listGallery()} query={String(busca ?? '')} filter={String(etapa ?? '')} />;
 }

@@ -9,6 +9,7 @@ type Props = {
   maxWords?: number;
   position?: 'bottom' | 'center' | 'top';
   uppercase?: boolean;
+  variant?: 'padrao' | 'karaoke';
 };
 
 type Group = { words: Word[]; start: number; end: number };
@@ -36,6 +37,7 @@ export const KineticCaption: React.FC<Props> = ({
   maxWords = 3,
   position = 'bottom',
   uppercase = false,
+  variant = 'padrao',
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -51,6 +53,39 @@ export const KineticCaption: React.FC<Props> = ({
   const local = Math.round((now - g.start) * fps);
   const pIn = enter(local, fps, 0, 'snappy');
   const top = { bottom: '70%', center: '46%', top: '18%' }[position];
+
+  if (variant === 'karaoke') {
+    const letters = g.words.reduce((n, w) => n + w.text.length + 1, 0);
+    return (
+      <AbsoluteFill style={{ alignItems: 'center' }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: position === 'center' ? '50%' : top,
+            whiteSpace: 'nowrap',
+            fontFamily: t.fonts.body,
+            fontWeight: 900,
+            fontSize: Math.min(88, 940 / (letters * (uppercase ? 0.7 : 0.58))),
+            letterSpacing: '-0.03em',
+            textTransform: uppercase ? 'uppercase' : 'none',
+            textShadow: '0 4px 6px rgba(0,0,0,0.55), 0 10px 34px rgba(0,0,0,0.6)',
+            transform: `translateY(${interpolate(pIn, [0, 1], [14, 0])}px)`,
+          }}
+        >
+          {g.words.map((w, i) => {
+            // A cor acende na palavra falada e esfria para branco depois que ela passa.
+            const cool = interpolate(now - w.end, [0.05, 0.3], [0, 100], clamp01);
+            const color = now < w.start ? t.colors.text : `color-mix(in srgb, ${t.colors.text} ${cool}%, ${t.colors.accent})`;
+            return (
+              <span key={i} style={{ display: 'inline-block', margin: '0 0.13em', color, opacity: now < w.start ? 0.5 : 1 }}>
+                {w.text}
+              </span>
+            );
+          })}
+        </div>
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ alignItems: 'center' }}>

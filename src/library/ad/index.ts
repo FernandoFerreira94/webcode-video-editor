@@ -1,0 +1,82 @@
+import type { OverlayDef } from '../registry';
+import {
+  AdCompare,
+  AdCta,
+  AdHud,
+  AdIdentity,
+  AdPrompt,
+  AdStep,
+  adCompareSchema,
+  adCtaSchema,
+  adHudSchema,
+  adIdentitySchema,
+  adPromptSchema,
+  adStepSchema,
+} from './cards';
+
+/** Cards de anúncio: ficam na faixa de baixo, com a legenda no meio da tela e o rosto livre. */
+export const adCards: Record<string, OverlayDef> = {
+  adStep: {
+    component: AdStep,
+    sfx: 'whoosh',
+    schema: adStepSchema,
+    category: 'grafico',
+    description: 'Card de etapa que deixou de ser necessária: a palavra é riscada e entra o selo. Use em "não precisa de…", "nem de…", "sem…".',
+    defaultDuration: 1.8,
+    example: { title: 'Etapa 1', lead: 'Não precisa de', accent: 'câmera', art: 'camera' },
+  },
+  adCompare: {
+    component: AdCompare,
+    sfx: 'riser',
+    schema: adCompareSchema,
+    category: 'grafico',
+    description: 'Card de antes e depois com número grande e até 3 barras. Use para comparar versões, só com números comprováveis.',
+    defaultDuration: 2.5,
+    example: {
+      title: 'Exemplo',
+      name: 'versão',
+      before: '1',
+      after: '2',
+      rows: [
+        { label: 'Medida A', from: 40, to: 95 },
+        { label: 'Medida B', from: 30, to: 90 },
+      ],
+      unit: '%',
+    },
+  },
+  adIdentity: {
+    component: AdIdentity,
+    sfx: 'tick',
+    schema: adIdentitySchema,
+    category: 'grafico',
+    description: 'Cartão de identidade com foto sendo lida e onda da voz. Use para apresentar quem fala ou avisar que é um clone.',
+    defaultDuration: 2,
+    example: { accent: 'clone digital' },
+  },
+  adPrompt: {
+    component: AdPrompt,
+    sfx: 'typing',
+    schema: adPromptSchema,
+    category: 'grafico',
+    description: 'Card com pedido digitado, clique e etapas que acendem. Use quando a fala diz que algo é feito com IA ou no automático.',
+    defaultDuration: 2.8,
+    example: { text: 'Crie um vídeo com o meu clone' },
+  },
+  adCta: {
+    component: AdCta,
+    sfx: 'ding',
+    schema: adCtaSchema,
+    category: 'texto',
+    description: 'Botão grande do fim com setas. Use uma vez, na chamada para ação.',
+    defaultDuration: 2,
+    example: { text: 'Saiba mais' },
+  },
+  adHud: {
+    component: AdHud,
+    schema: adHudSchema,
+    category: 'grafico',
+    description: 'Visor de câmera com cantos e marcador de gravação. Use no gancho, sozinho, por até 3 s.',
+    defaultDuration: 2.5,
+    example: { label: 'REC' },
+  },
+};

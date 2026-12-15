@@ -101,13 +101,14 @@ export const projectSchema = z.object({
       position: z.enum(['bottom', 'center', 'top']).default('bottom'),
       maxWords: z.number().default(3),
       uppercase: z.boolean().default(false),
+      style: z.enum(['padrao', 'karaoke']).default('padrao').describe('karaoke = uma linha só, palavra falada na cor de destaque e as próximas apagadas'),
     })
     .default({}),
   overlays: z.array(overlaySchema).default([]),
   transitions: z.array(transitionSchema).default([]),
   camera: z.array(cameraSchema).default([]),
   sfx: z.array(sfxSchema).default([]),
-  music: z.object({ src: z.string(), volume: z.number().default(0.15) }).nullable().default(null),
+  music: z.object({ src: z.string(), volume: z.number().default(0.15), duck: z.boolean().default(true).describe('Abaixa a música enquanto há fala') }).nullable().default(null),
   /** Voz: efeito/tom aplicado ao áudio do bruto (local, grátis) ou troca de voz por IA. */
   voice: z
     .object({

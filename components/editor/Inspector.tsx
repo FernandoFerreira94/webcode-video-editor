@@ -25,6 +25,11 @@ const POSITIONS = [
   ['bottom', 'Base'],
 ] as const;
 
+const CAPTION_STYLES = [
+  ['padrao', 'Padrão'],
+  ['karaoke', 'Karaokê'],
+] as const;
+
 /** Ajustes da legenda do vídeo inteiro (aba Legenda da biblioteca). */
 export const CaptionsForm: React.FC<{ store: EditorStore }> = ({ store }) => {
   const { project } = store;
@@ -41,6 +46,16 @@ export const CaptionsForm: React.FC<{ store: EditorStore }> = ({ store }) => {
         <div className="seg" role="group" aria-label="Posição da legenda">
           {POSITIONS.map(([value, label]) => (
             <button key={value} className={c.position === value ? 'on' : ''} aria-pressed={c.position === value} onClick={() => set({ position: value })}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="field">
+        <span className="field-name">Efeito</span>
+        <div className="seg" role="group" aria-label="Efeito da legenda">
+          {CAPTION_STYLES.map(([value, label]) => (
+            <button key={value} className={c.style === value ? 'on' : ''} aria-pressed={c.style === value} onClick={() => set({ style: value })}>
               {label}
             </button>
           ))}
@@ -81,7 +96,7 @@ const PlaceForm: React.FC<{ place: Place; onChange: (p: Place | undefined) => vo
   </div>
 );
 
-const STYLE_NAMES: Record<string, string> = { webcode: 'WebCode (escuro)', clean: 'Limpo (claro)' };
+const STYLE_NAMES: Record<string, string> = { webcode: 'WebCode (escuro)', clean: 'Limpo (claro)', anuncio: 'Anúncio (verde-limão)' };
 
 /** Painel da direita: edita o elemento selecionado, ou o projeto quando nada está selecionado. */
 export const Inspector: React.FC<{ store: EditorStore; time: number; onRemove: () => void }> = ({ store, time, onRemove }) => {

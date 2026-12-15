@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import { ORIGINAL, moveBy, resizeAround, type Place } from '../../src/project/place';
+import { isScene } from '../../src/project/frame';
 import type { EditorStore } from './store';
 
 type Box = { left: number; top: number; width: number; height: number };
@@ -52,7 +53,9 @@ export const PlaceLayer: React.FC<Props> = ({ store, time, ratio, onGrab }) => {
   live.current = store;
   const [box, setBox] = useState<Box | null>(null);
   const [snap, setSnap] = useState({ x: false, y: false });
-  const id = store.selection?.kind === 'overlay' ? store.selection.id : null;
+  const selected = store.selection?.kind === 'overlay' ? store.selection.id : null;
+  // Cenário ocupa a tela toda: não tem moldura nem arraste, escolhe-se pela linha do tempo.
+  const id = store.project.overlays.some((o) => o.id === selected && isScene(o)) ? null : selected;
 
   // A animação se mexe a cada quadro: a moldura acompanha enquanto houver algo selecionado.
   useEffect(() => {
@@ -79,7 +82,7 @@ export const PlaceLayer: React.FC<Props> = ({ store, time, ratio, onGrab }) => {
     const y = (e.clientY - f.top) / f.height;
     const inside = (b: Box) => x >= b.left && x <= b.left + b.width && y >= b.top && y <= b.top + b.height;
     const found = store.project.overlays
-      .filter((o) => time >= o.start - 0.05 && time < o.end)
+      .filter((o) => !isScene(o) && time >= o.start - 0.05 && time < o.end)
       .flatMap((o, i) => {
         const b = measure(ref.current!, o.id);
         return b && inside(b) ? [{ o, i, b }] : [];

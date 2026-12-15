@@ -17,6 +17,40 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo) e `clean` (claro, edito
 | `listReveal` | gráfico | Lista item a item (passos, erros, benefícios) |
 | `imageCard` | imagem | Imagem como cartão, tela cheia ou dentro de um celular |
 
+### Cenários (fundo animado atrás do vídeo)
+
+Enquanto duram, o rosto se encaixa num quadro (`video`: `cartao`, `metade`, `circulo` ou `oculto`).
+Dois cenários emendados levam o vídeo de um encaixe ao outro (`src/project/frame.ts`).
+
+| type | quando usar |
+|---|---|
+| `sceneRays` | abertura e anúncio |
+| `sceneTunnel` | apresentar uma ferramenta |
+| `sceneCode` | programação, IA, automação |
+| `sceneOrbit` | nomes de ferramentas em volta de você |
+| `sceneBlocks` | design e biblioteca de componentes |
+| `sceneEditTrack` | vídeo e edição |
+| `sceneMarquee` | palavra de ordem em letreiro |
+| `sceneAurora` | trecho calmo ou sério |
+| `scenePlace` | situar a fala num lugar de verdade (escritório, café, estúdio) |
+
+#### Lugares do `scenePlace` (`public/scenes`)
+
+Recortes de panorâmicas 360° do [Poly Haven](https://polyhaven.com/license), licença **CC0**: uso comercial livre,
+sem exigir crédito. Gerados por `scripts/make-places.py`, que guarda a direção e a inclinação de cada um. Baixadas em 15/12/2026.
+
+| `location` | original |
+|---|---|
+| `escritorio` | [poly_haven_studio](https://polyhaven.com/a/poly_haven_studio) |
+| `escritorio-verde` | [photo_studio_loft_hall](https://polyhaven.com/a/photo_studio_loft_hall) |
+| `home-office` | [hotel_room](https://polyhaven.com/a/hotel_room) |
+| `cafe` | [comfy_cafe](https://polyhaven.com/a/comfy_cafe) |
+| `loft-claro` | [brown_photostudio_02](https://polyhaven.com/a/brown_photostudio_02) |
+| `lounge` | [wooden_lounge](https://polyhaven.com/a/wooden_lounge) |
+| `bar-azul` | [colorful_studio](https://polyhaven.com/a/colorful_studio) |
+| `estudio-neon`, `estudio-escuro` | [neon_photostudio](https://polyhaven.com/a/neon_photostudio) |
+| `estudio-tv` | [tv_studio](https://polyhaven.com/a/tv_studio) |
+
 Legenda dinâmica (`captions`): palavra a palavra, com a palavra falada em destaque e quebra automática
 em pausas e pontuação.
 
