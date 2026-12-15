@@ -7,7 +7,9 @@ import { cameraMoves } from '../../src/library/camera';
 import { newId, type EditorStore } from './store';
 import { CaptionsForm } from './Inspector';
 import { VoicePanel } from './VoicePanel';
-import { Icon, Thumb, friendly, soundName, type IconName } from './ui';
+import { LibraryTile } from './LibraryTile';
+import type { PreviewKind } from './Preview';
+import { Icon, friendly, soundName, type IconName } from './ui';
 
 type Tab = 'motion' | 'transicoes' | 'camera' | 'sons' | 'midia' | 'legenda' | 'voz';
 type Media = { src: string; kind: 'image' | 'video' | 'audio'; bytes: number };
@@ -79,17 +81,12 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
   const addCamera = (type: string) =>
     store.addItem('camera', { id: newId('c'), type, start: at, end: Math.min(duration, at + 1.5), props: cameraMoves[type].schema.parse({}) });
 
-  const tiles = (defs: Record<string, { description: string }>, add: (type: string) => void, icon: IconName) => (
+  const tiles = (defs: Record<string, { description: string }>, add: (type: string) => void, kind: PreviewKind) => (
     <div className="lib-grid">
       {Object.entries(defs)
         .filter(([n, d]) => match(n, d.description))
         .map(([n, d]) => (
-          <button key={n} className="tile" onClick={() => add(n)} title={d.description}>
-            <span className="tile-box">
-              <Thumb type={n} fallback={icon} />
-            </span>
-            <span className="tile-name">{friendly(n)}</span>
-          </button>
+          <LibraryTile key={n} kind={kind} type={n} description={d.description} onAdd={() => add(n)} />
         ))}
     </div>
   );
@@ -113,9 +110,9 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
           </label>
         ) : null}
 
-        {tab === 'motion' && tiles(overlays, (n) => addOverlay(n), 'motion')}
-        {tab === 'transicoes' && tiles(transitions, addTransition, 'trans')}
-        {tab === 'camera' && tiles(cameraMoves, addCamera, 'cam')}
+        {tab === 'motion' && tiles(overlays, (n) => addOverlay(n), 'overlay')}
+        {tab === 'transicoes' && tiles(transitions, addTransition, 'transition')}
+        {tab === 'camera' && tiles(cameraMoves, addCamera, 'camera')}
 
         {tab === 'sons' && (
           <ul className="lib-list">
