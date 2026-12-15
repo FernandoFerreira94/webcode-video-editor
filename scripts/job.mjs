@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Roda uma tarefa demorada e grava o andamento em projects/<nome>/.job.json.
- * Iniciado por src/project/jobs.ts:  node scripts/job.mjs <nome> prepare|export|claude [entrada]
+ * Iniciado por src/project/jobs.ts:  node scripts/job.mjs <nome> prepare|export|claude|cutout [entrada]
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -25,12 +25,23 @@ const save = (patch) => {
   }
 };
 
+const cutoutSrc = `media/${name}.cutout.webm`;
+/** Lê o projeto só no fim: a pessoa pode ter editado durante o recorte. */
+const saveCutout = () => {
+  const project = path.join(dir, 'project.json');
+  const data = JSON.parse(fs.readFileSync(project, 'utf8'));
+  data.source.cutoutSrc = cutoutSrc;
+  fs.writeFileSync(`${project}.tmp`, JSON.stringify(data, null, 2));
+  fs.renameSync(`${project}.tmp`, project);
+};
+
 const COMMANDS = {
   prepare: () => [process.execPath, ['scripts/prepare.mjs', input, '--name', name], 'Lendo o vídeo'],
   export: () => [process.execPath, ['scripts/render.mjs', path.join(dir, 'project.json')], 'Montando o vídeo'],
   // O pedido vai pela entrada padrão: nenhum argumento tem espaço (seguro também no Windows).
   // O Claude só recebe as ferramentas do MCP do editor, nada de shell ou arquivos.
   claude: () => ['claude', ['-p', '--mcp-config', '.mcp.json', '--strict-mcp-config', '--allowedTools', 'mcp__video-editor', '--output-format', 'text'], 'O Claude está editando'],
+  cutout: () => [process.env.PYTHON ?? 'python', ['scripts/cutout.py', input, path.join('public', cutoutSrc)], 'Tirando o fundo'],
 };
 const [cmd, args, step] = COMMANDS[kind]();
 save({ step });
@@ -70,6 +81,13 @@ for (const stream of [child.stdout, child.stderr]) {
 }
 
 const finish = (error) => {
+  if (kind === 'cutout' && !error) {
+    try {
+      saveCutout();
+    } catch (e) {
+      error = `O recorte ficou pronto, mas não consegui gravar no projeto: ${e.message}`;
+    }
+  }
   // O bruto enviado pelo navegador já foi copiado para public/media; arquivo do próprio PC nunca é apagado.
   if (kind === 'prepare' && !error && path.resolve(input).startsWith(uploads + path.sep)) fs.rmSync(input, { force: true });
   save(error ? { state: 'error', error } : { state: 'done', step: 'Pronto', progress: 100, ...(kind === 'claude' ? { step: tail.join(' ').slice(0, 600) } : {}) });

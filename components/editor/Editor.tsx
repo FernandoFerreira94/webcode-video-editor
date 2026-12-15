@@ -255,7 +255,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
             </button>
           </div>
           {rightTab === 'props' ? (
-            <Inspector store={store} time={time} onRemove={removeSelected} />
+            <Inspector store={store} name={name} time={time} onRemove={removeSelected} />
           ) : (
             <NotesPanel store={store} name={name} time={time} onSeek={seek} pickPoint={(cb) => setPicking(() => cb)} />
           )}

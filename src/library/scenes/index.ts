@@ -79,7 +79,7 @@ export const scenes: Record<string, OverlayDef> = {
     component: Place,
     schema: placeSchema,
     defaultDuration: 5,
-    description: 'Cenário: lugar de verdade no fundo (escritório, café, loft, estúdio), desfocado como lente. Use para situar a fala num ambiente profissional.',
+    description: 'Cenário: lugar de verdade no fundo (escritório, café, loft, estúdio), desfocado como lente ou nítido. Troca o fundo da gravação por ele. Use para situar a fala num ambiente profissional.',
     example: { location: 'escritorio' },
   },
 };

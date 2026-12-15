@@ -8,6 +8,8 @@ import { findCut, findItem, newId, type EditorStore } from './store';
 import { SchemaForm } from './SchemaForm';
 import { mapCuts } from '../../src/project/time';
 import { ORIGINAL, resizeAround, type Place } from '../../src/project/place';
+import { needsCutout } from '../../src/project/frame';
+import { CutoutButton } from './CutoutButton';
 import { Icon, friendly, soundName } from './ui';
 
 const num = (v: string) => Math.round(Number(v) * 1000) / 1000;
@@ -84,7 +86,7 @@ const PlaceForm: React.FC<{ place: Place; onChange: (p: Place | undefined) => vo
 const STYLE_NAMES: Record<string, string> = { webcode: 'WebCode (escuro)', clean: 'Limpo (claro)', anuncio: 'Anúncio (verde-limão)' };
 
 /** Painel da direita: edita o elemento selecionado, ou o projeto quando nada está selecionado. */
-export const Inspector: React.FC<{ store: EditorStore; time: number; onRemove: () => void }> = ({ store, time, onRemove }) => {
+export const Inspector: React.FC<{ store: EditorStore; name: string; time: number; onRemove: () => void }> = ({ store, name, time, onRemove }) => {
   const { project, selection } = store;
 
   if (!selection) {
@@ -170,6 +172,7 @@ export const Inspector: React.FC<{ store: EditorStore; time: number; onRemove: (
         </button>
       </div>
       {def?.description ? <p className="hint">{def.description}</p> : null}
+      {selection.kind === 'overlay' && project.source && needsCutout(project, item) ? <CutoutButton name={name} /> : null}
 
       <div className="form">
         {'start' in item ? (

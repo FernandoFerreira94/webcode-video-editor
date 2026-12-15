@@ -92,6 +92,8 @@ export const projectSchema = z.object({
     .object({
       src: z.string(), // caminho em public/ ou URL
       duration: z.number(),
+      /** O mesmo vídeo sem o fundo (WebM transparente, sem som), feito por scripts/cutout.py. */
+      cutoutSrc: z.string().optional(),
     })
     .nullable()
     .default(null),
