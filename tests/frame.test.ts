@@ -30,6 +30,14 @@ test('cenários emendados levam o vídeo de um encaixe ao outro sem passar pela 
   assert.equal(videoFrame(p, 6).y, FRAMES.metade.y);
 });
 
+test('a legenda sobe só com o rosto na metade de cima, e aos poucos na troca', () => {
+  const p = project([2, 5, 'topo'], [5, 8, 'metade']);
+  assert.equal(videoFrame(p, 4).lift, 1);
+  assert.equal(videoFrame(p, 7).lift, 0);
+  const middle = videoFrame(p, 5.1).lift;
+  assert.ok(middle > 0 && middle < 1);
+});
+
 const place = (cutoutSrc?: string) =>
   projectSchema.parse({
     source: { src: 'media/a.mp4', duration: 20, cutoutSrc },

@@ -161,6 +161,7 @@ const OPTIONS: Record<string, string> = {
   right: 'Direita',
   cartao: 'Cartão no meio',
   metade: 'Metade de baixo',
+  topo: 'Metade de cima',
   circulo: 'Círculo',
   oculto: 'Escondido',
   recorte: 'Dentro do cenário (sem o seu fundo)',

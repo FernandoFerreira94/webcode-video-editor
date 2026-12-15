@@ -53,7 +53,8 @@ const VideoLayer: React.FC<{ project: Project; cutout?: boolean }> = ({ project,
       return transitionRegistry[tr.type].videoStyle!(p, tr.props, { width, height });
     });
   const trTransform = trStyles.map((s) => s.transform).filter(Boolean).join(' ');
-  const trFilter = trStyles.map((s) => s.filter).filter(Boolean).join(' ');
+  const brightness = project.source?.brightness ?? 1;
+  const trFilter = [brightness !== 1 && `brightness(${brightness})`, ...trStyles.map((s) => s.filter)].filter(Boolean).join(' ');
 
   if (!project.source) return null;
   const f = videoFrame(project, t);
@@ -187,6 +188,7 @@ const Stage: React.FC<{ project: Project }> = ({ project }) => {
 
 /** Composição principal: bruto + legenda + motion + transições + sons. */
 export const Reel: React.FC<ReelProps> = ({ project }) => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const tokens = resolveTokens(project.style.preset, project.style.overrides);
   const words = useMemo(() => outputWords(project), [project]);
@@ -223,6 +225,7 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
             style={project.captions.style}
             highlight={project.captions.highlight}
             size={project.captions.size}
+            lift={videoFrame(project, frame / fps).lift}
           />
         ) : null}
 

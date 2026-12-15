@@ -94,6 +94,7 @@ export const projectSchema = z.object({
       duration: z.number(),
       /** O mesmo vídeo sem o fundo (WebM transparente, sem som), feito por scripts/cutout.py. */
       cutoutSrc: z.string().optional(),
+      brightness: z.number().min(0.5).max(1.5).optional().describe('Brilho da gravação (1 = original; 0.85 = mais escuro). Não mexe nos elementos nem na legenda'),
     })
     .nullable()
     .default(null),

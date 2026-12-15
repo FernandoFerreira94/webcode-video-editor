@@ -121,6 +121,20 @@ test('queda durante a espera: retoma o mesmo vídeo sem cobrar outra vez', async
   assert.deepEqual(again.calls, { voice: 0, video: 0 });
 });
 
+test('oscilação curta da internet durante a espera não interrompe o vídeo já pago', async () => {
+  const { root } = await setup();
+  approve(root, 'anuncio', 99);
+  const { deps, calls } = fakes();
+  const status = deps.head.status;
+  let drops = 3;
+  deps.head.status = async (id) => {
+    if (drops-- > 0) throw new Error('rede caiu');
+    return status(id);
+  };
+  await runClone(root, 'anuncio', deps);
+  assert.deepEqual(calls, { voice: 1, video: 1 });
+});
+
 /** Letras com tempo, uma a cada 0,1 s, como a HeyGen devolve. */
 const charactersOf = (text: string) => [...text].map((c, i) => ({ text: c, start_time: i / 10, end_time: (i + 1) / 10 }));
 
