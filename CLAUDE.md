@@ -84,7 +84,8 @@ Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
 3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso e as das marcas, em `brand/colors.ts`).
 4. Use as molas de `core/motion.ts` (`snappy`, `bouncy`, `smooth`) para manter o mesmo "peso".
 5. Registre em `registry.ts` com `description` (quando usar) e `example` (é a prévia animada do card no editor).
-6. Dê nome em português aos campos e opções novos em `components/editor/labels.ts` (o teste cobra).
+6. Dê nome em português aos campos e opções novos em `components/editor/labels.ts` (o teste cobra)
+   e ponha o item em um grupo do painel em `components/editor/groups.ts` (o teste também cobra).
 7. Confira na vitrine: `npm run studio` → composição **Library**.
 
 ## Editor visual (fase 1)

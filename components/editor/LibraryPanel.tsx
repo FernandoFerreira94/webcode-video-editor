@@ -7,6 +7,8 @@ import { cameraMoves } from '../../src/library/camera';
 import { newId, type EditorStore } from './store';
 import { CaptionsForm } from './Inspector';
 import { VoicePanel } from './VoicePanel';
+import { groupTypes } from './groups';
+import { LibraryResizer } from './LibraryResizer';
 import { LibraryTile } from './LibraryTile';
 import type { PreviewKind } from './Preview';
 import { Icon, friendly, soundName, type IconName } from './ui';
@@ -33,6 +35,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
 }) => {
   const [tab, setTab] = useState<Tab>('motion');
   const [q, setQ] = useState('');
+  const [group, setGroup] = useState<string | null>(null); // null = todos
   const [media, setMedia] = useState<Media[]>([]);
   const [uploadMsg, setUploadMsg] = useState<string | null>(null);
   const loadMedia = useCallback(() => {
@@ -81,21 +84,50 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
   const addCamera = (type: string) =>
     store.addItem('camera', { id: newId('c'), type, start: at, end: Math.min(duration, at + 1.5), props: cameraMoves[type].schema.parse({}) });
 
-  const tiles = (defs: Record<string, { description: string }>, add: (type: string) => void, kind: PreviewKind) => (
-    <div className="lib-grid">
-      {Object.entries(defs)
-        .filter(([n, d]) => match(n, d.description))
-        .map(([n, d]) => (
-          <LibraryTile key={n} kind={kind} type={n} description={d.description} onAdd={() => add(n)} />
+  const tiles = (defs: Record<string, { description: string }>, add: (type: string) => void, kind: PreviewKind) => {
+    const groups = groupTypes(kind, Object.keys(defs));
+    const shown = groups
+      .filter((g) => !group || g.name === group)
+      .map((g) => ({ ...g, types: g.types.filter((n) => match(n, defs[n].description)) }))
+      .filter((g) => g.types.length);
+    return (
+      <>
+        <div className="chips" role="group" aria-label="Mostrar só um grupo">
+          {[null, ...groups.map((g) => g.name)].map((name) => (
+            <button key={name ?? 'tudo'} aria-pressed={group === name} onClick={() => setGroup(name)}>
+              {name ?? 'Tudo'}
+            </button>
+          ))}
+        </div>
+        {shown.map((g) => (
+          <section key={g.name} className="lib-group" aria-label={g.name}>
+            <h3>
+              {g.name} <span>{g.types.length}</span>
+            </h3>
+            <div className="lib-grid">
+              {g.types.map((n) => (
+                <LibraryTile key={n} kind={kind} type={n} description={defs[n].description} onAdd={() => add(n)} />
+              ))}
+            </div>
+          </section>
         ))}
-    </div>
-  );
+        {shown.length ? null : (
+          <div className="lib-note">
+            <span>
+              Nada encontrado para “{q}”{group ? ` em ${group}` : ''}.
+            </span>
+            <button onClick={() => (group ? setGroup(null) : setQ(''))}>{group ? 'Buscar em tudo' : 'Limpar busca'}</button>
+          </div>
+        )}
+      </>
+    );
+  };
 
   return (
     <>
       <nav className="rail" aria-label="Biblioteca">
         {TABS.map((t) => (
-          <button key={t.key} className={tab === t.key ? 'on' : ''} aria-pressed={tab === t.key} onClick={() => { setTab(t.key); setQ(''); }}>
+          <button key={t.key} className={tab === t.key ? 'on' : ''} aria-pressed={tab === t.key} onClick={() => { setTab(t.key); setQ(''); setGroup(null); }}>
             <Icon name={t.icon} size={21} />
             {t.label}
           </button>
@@ -163,6 +195,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
 
         {tab !== 'legenda' && tab !== 'voz' ? <p className="hint">O que você escolher entra em {at.toFixed(1).replace('.', ',')} s, onde está o cursor.</p> : null}
       </aside>
+      <LibraryResizer />
     </>
   );
 };
