@@ -108,6 +108,9 @@ export const Gallery: React.FC<{ videos: GalleryVideo[]; query: string; filter: 
         <p className={s.logo}>
           WebCode <b>Vídeo</b>
         </p>
+        <Link className={s.cloneLink} href="/clone">
+          Criar com o clone
+        </Link>
         {videos.length ? (
           <label className={s.search}>
             <Icon name="busca" />

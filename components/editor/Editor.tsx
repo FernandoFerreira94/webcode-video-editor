@@ -14,6 +14,7 @@ import { LibraryPanel } from './LibraryPanel';
 import { NotesPanel } from './NotesPanel';
 import { PlaceLayer } from './PlaceLayer';
 import { ClaudeButton, ExportButton } from './JobButtons';
+import { CloneButton } from '../clone/CloneButton';
 import { Icon, clock } from './ui';
 
 const STATUS_LABEL = {
@@ -194,6 +195,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
         <button className="ib" onClick={store.redo} disabled={!store.future.length} aria-label="Refazer" title="Refazer (Ctrl+Y ou Ctrl+X)">
           <Icon name="redo" />
         </button>
+        <CloneButton name={name} saved={sync.status === 'salvo'} />
         <ClaudeButton name={name} saved={sync.status === 'salvo'} />
         <ExportButton name={name} saved={sync.status === 'salvo'} />
       </header>
