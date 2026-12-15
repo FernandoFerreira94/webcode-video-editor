@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { AbsoluteFill, interpolate, random, useVideoConfig } from 'remotion';
 import { z } from 'zod';
 import { clamp01, ease } from '../core/motion';
 import type { TransitionDef } from '../transitions';
+import { Bolha } from './Bolha';
 import { BUBBLY as C, WEBCODE as W } from './colors';
 import { WebCodeSymbol } from './Symbol';
 
@@ -64,6 +65,76 @@ const SymbolGate: React.FC<{ p: number }> = ({ p }) => {
   );
 };
 
+/** Ondas sobem em camadas com a Bolha surfando na crista, tapam a tela e seguem para cima. */
+const FoamWave: React.FC<{ p: number }> = ({ p }) => {
+  const { width, height } = useVideoConfig();
+  const amp = 70;
+  const crest = (x: number, shift: number) => Math.sin(x / 150 + shift + p * 9) * amp;
+  const edge = (y: number, shift: number) => Array.from({ length: 28 }, (_, i) => (i / 27) * width).map((x) => `${x} ${y + crest(x, shift)}`);
+  const layers = [C.pink, C.lilac, C.violet, C.primary];
+  const rise = (from: number) => interpolate(p, [from, from + 0.36], [height + amp, -amp * 1.5], { ...clamp01, easing: ease.inOut });
+  const x = width * (0.12 + p * 0.75);
+  return (
+    <AbsoluteFill>
+      <svg width={width} height={height} style={{ position: 'absolute' }}>
+        {layers.map((c, i) => {
+          // A última a chegar é a primeira a sair: as cores claras fecham o rastro.
+          const top = rise(i * 0.035);
+          const bottom = rise(0.53 + (layers.length - 1 - i) * 0.035);
+          if (bottom <= top) return null;
+          return <path key={c} d={`M${edge(top, i * 1.3).join('L')}L${edge(bottom, i * 1.3 + 2).reverse().join('L')}Z`} fill={c} />;
+        })}
+      </svg>
+      <div style={{ position: 'absolute', left: x - 150, top: rise(0) - 210 + crest(x, 0), transform: `rotate(${Math.cos(x / 150 + p * 9) * 18}deg)` }}>
+        <Bolha size={300} mood="feliz" wobble={2} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const SLATS = 7;
+/** Lâminas diagonais de vidro escuro com fio de neon entram alternadas, fecham a tela e saem pelo outro lado. */
+const NeonSlats: React.FC<{ p: number }> = ({ p }) => {
+  const id = useId();
+  const { width, height } = useVideoConfig();
+  const skew = width * 0.42;
+  const w = (width + skew) / SLATS;
+  const colors = [W.cyan, W.blue, W.violet, W.magenta];
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
+      <svg width={width} height={height}>
+        <defs>
+          {colors.map((c) => (
+            <linearGradient key={c} id={`${id}${c.slice(1)}`} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={0} y2={height}>
+              <stop offset="0" stopColor={c} stopOpacity="0.12" />
+              <stop offset="0.5" stopColor={c} stopOpacity="0.62" />
+              <stop offset="1" stopColor={c} stopOpacity="0.12" />
+            </linearGradient>
+          ))}
+        </defs>
+        {Array.from({ length: SLATS }, (_, i) => {
+          const late = i * 0.026;
+          const inn = interpolate(p, [late, late + 0.28], [1, 0], { ...clamp01, easing: ease.out });
+          const out = interpolate(p, [0.54 + late, 0.82 + late], [0, 1], { ...clamp01, easing: ease.inOut });
+          const shift = (i % 2 ? 1 : -1) * (inn - out) * (height + 40);
+          const x = i * w - skew;
+          const color = colors[Math.floor((i / SLATS) * colors.length)];
+          return (
+            // A lâmina corre pela própria diagonal: o x acompanha o y na inclinação do corte.
+            <g key={i} transform={`translate(${(-shift / height) * skew} ${shift})`}>
+              {[W.bg, `url(#${id}${color.slice(1)})`].map((fill) => (
+                <path key={fill} d={`M${x + skew} 0h${w + 1}l${-skew} ${height}h${-w - 1}Z`} fill={fill} />
+              ))}
+              <line x1={x + skew + w} y1={0} x2={x + w} y2={height} stroke={color} strokeWidth={26} opacity={0.3} />
+              <line x1={x + skew + w} y1={0} x2={x + w} y2={height} stroke={color} strokeWidth={7} />
+            </g>
+          );
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 export const brandTransitions: Record<string, TransitionDef> = {
   bubblyPop: {
     sfx: 'bolha',
@@ -76,5 +147,17 @@ export const brandTransitions: Record<string, TransitionDef> = {
     description: 'WebCode: a tela fecha em volta do símbolo girando e a próxima cena abre de dentro dele. Use em vídeo da WebCode, uma vez, na virada; peça cerca de 0,8 s.',
     schema: z.object({}),
     Overlay: SymbolGate,
+  },
+  bubblyWave: {
+    sfx: 'gota',
+    description: 'Bubbly: ondas lilás e rosa sobem com a Bolha surfando e levam a tela embora. Use em vídeo da Bubbly, numa virada leve; peça cerca de 0,9 s.',
+    schema: z.object({}),
+    Overlay: FoamWave,
+  },
+  webcodeSlats: {
+    sfx: 'swish-duplo',
+    description: 'WebCode: lâminas diagonais com fio de neon fecham e abrem a tela. Use em vídeo da WebCode, em corte rápido de assunto; peça cerca de 0,7 s.',
+    schema: z.object({}),
+    Overlay: NeonSlats,
   },
 };

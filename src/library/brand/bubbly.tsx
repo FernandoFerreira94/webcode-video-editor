@@ -13,15 +13,15 @@ import { BUBBLY as C } from './colors';
 
 const BRAND = fontFamily('nunito');
 const BODY = fontFamily('quicksand');
-const FILM = `linear-gradient(100deg, ${C.primary}, ${C.violet} 40%, ${C.rose} 78%, ${C.pink})`;
-const glass: React.CSSProperties = {
+export const FILM = `linear-gradient(100deg, ${C.primary}, ${C.violet} 40%, ${C.rose} 78%, ${C.pink})`;
+export const glass: React.CSSProperties = {
   background: 'linear-gradient(160deg, #FFFFFF, #F3EFFF)',
   border: '3px solid rgba(255,255,255,0.95)',
   boxShadow: '0 40px 90px rgba(40,24,110,0.38), inset 0 -10px 30px rgba(185,166,255,0.28)',
 };
 
 /** Luzes da paleta se movendo devagar atrás de tudo. */
-const BubblyBackdrop: React.FC<{ night?: boolean }> = ({ night = false }) => {
+export const BubblyBackdrop: React.FC<{ night?: boolean }> = ({ night = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = frame / fps;

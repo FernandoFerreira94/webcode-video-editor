@@ -2,20 +2,27 @@ import React from 'react';
 import { AbsoluteFill, Sequence, useVideoConfig } from 'remotion';
 import { overlays } from '../library/registry';
 import { brandItems } from '../library/brand';
+import { brandTransitions } from '../library/brand/transitions';
 import { transitions } from '../library/transitions';
 import { cameraMoves } from '../library/camera';
 import { ScreenFx, screenFxKinds } from '../library/graphics/ScreenFx';
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
+import { friendly } from '../../components/editor/ui';
 import { Stage } from './Library';
 
-export const effectsSheetPages = ['transicoes', 'camera', 'elementos', 'efeitos', 'marcas'] as const;
+export const effectsSheetPages = ['transicoes', 'camera', 'elementos', 'efeitos', 'bubbly', 'webcode'] as const;
 export type EffectsSheetPage = (typeof effectsSheetPages)[number];
 
 const HEADER = 130;
 const LABEL = 34;
 
-type Cell = { name: string; node: React.ReactNode };
+type Cell = {
+  name: string;
+  node: React.ReactNode;
+  /** Só quando o nome se repete. */
+  key?: string;
+};
 
 /** Miniatura: a tela inteira (1080x1920) reduzida para caber na célula. */
 const Thumb: React.FC<{ cell: Cell; cols: number }> = ({ cell, cols }) => {
@@ -36,28 +43,51 @@ const Thumb: React.FC<{ cell: Cell; cols: number }> = ({ cell, cols }) => {
 const useCells = (page: EffectsSheetPage): { title: string; cols: number; cells: Cell[] } => {
   const { fps, width, height } = useVideoConfig();
   const tokens = resolveTokens();
-  if (page === 'marcas') {
-    // Cada item em quatro momentos: o que importa aqui é o movimento, não só o quadro parado.
+  if (page === 'bubbly' || page === 'webcode') {
+    const ofBrand = ([name]: [string, unknown]) => name.toLowerCase().includes(page);
+    // Só o primeiro quadro leva o nome, o mesmo do editor e sem repetir a marca ("WebCode: site" vira "site").
+    const label = (name: string, i: number) => (i ? '' : friendly(name).replace(/^.*: /, ''));
     return {
-      title: 'quadros das marcas',
+      title: `quadros da ${page === 'bubbly' ? 'Bubbly' : 'WebCode'}`,
       cols: 8,
-      cells: Object.entries(brandItems).flatMap(([name, def]) => {
-        const Comp = def.component;
-        const Front = def.front;
-        const duration = Math.round(def.defaultDuration * fps);
-        return [0.12, 0.24, 0.42, 0.75].map((at) => ({
-          name: `${name} ${Math.round(at * 100)}%`,
-          node: (
-            <AbsoluteFill>
-              <Stage style={{ opacity: 0.5 }} />
-              <Sequence from={-Math.round(duration * at)}>
-                <Comp {...def.schema.parse(def.example)} durationInFrames={duration} />
-                {Front ? <Front {...def.schema.parse(def.example)} durationInFrames={duration} /> : null}
-              </Sequence>
-            </AbsoluteFill>
-          ),
-        }));
-      }),
+      cells: [
+        // Cada item em quatro momentos: o que importa aqui é o movimento, não só o quadro parado.
+        ...Object.entries(brandItems)
+          .filter(ofBrand)
+          .flatMap(([name, def]) => {
+            const Comp = def.component;
+            const Front = def.front;
+            const duration = Math.round(def.defaultDuration * fps);
+            return [0.12, 0.24, 0.42, 0.75].map((at, i) => ({
+              key: `${name}-${i}`,
+              name: label(name, i),
+              node: (
+                <AbsoluteFill>
+                  <Stage style={{ opacity: 0.5 }} />
+                  <Sequence from={-Math.round(duration * at)}>
+                    <Comp {...def.schema.parse(def.example)} durationInFrames={duration} />
+                    {Front ? <Front {...def.schema.parse(def.example)} durationInFrames={duration} /> : null}
+                  </Sequence>
+                </AbsoluteFill>
+              ),
+            }));
+          }),
+        ...Object.entries(brandTransitions)
+          .filter(ofBrand)
+          .flatMap(([name, def]) => {
+            const Overlay = def.Overlay;
+            return [0.2, 0.35, 0.5, 0.75].map((p, i) => ({
+              key: `${name}-${i}`,
+              name: label(name, i),
+              node: (
+                <AbsoluteFill>
+                  <Stage />
+                  {Overlay ? <Overlay p={p} props={{}} tokens={tokens} /> : null}
+                </AbsoluteFill>
+              ),
+            }));
+          }),
+      ],
     };
   }
   if (page === 'transicoes') {
@@ -157,7 +187,7 @@ export const EffectsSheet: React.FC<{ page: EffectsSheetPage }> = ({ page }) => 
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap' }}>
           {cells.map((cell) => (
-            <Thumb key={cell.name} cell={cell} cols={cols} />
+            <Thumb key={cell.key ?? cell.name} cell={cell} cols={cols} />
           ))}
         </div>
       </AbsoluteFill>

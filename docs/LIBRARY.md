@@ -39,7 +39,7 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo), `clean` (claro, editor
 ### Marcas (`src/library/brand/`)
 
 Logo e mascote têm cor fixa (`brand/colors.ts`): não mudam com o estilo do vídeo. Vitrine em movimento: composição
-`Marcas`; quadros de cada item: `Prancha-marcas`.
+`Marcas`; quadros de cada item: `Prancha-bubbly` e `Prancha-webcode`.
 
 | type | quando usar |
 |---|---|
@@ -47,13 +47,24 @@ Logo e mascote têm cor fixa (`brand/colors.ts`): não mudam com o estilo do ví
 | `bubblyMascot` | A Bolha reage (7 humores, 3 entradas) e pode falar num balão |
 | `bubblyAgenda` | A agenda do app se enchendo, horário por horário |
 | `bubblyTitle` | Título que incha, destaque em pílula furta-cor |
+| `bubblyChat` | Conversa com a cliente que termina num horário marcado |
+| `bubblyAlert` | Avisos do app caindo em bolhas, um empurrando o outro |
+| `bubblyMonth` | O mês se enche de bolhas e a Bolha pousa no dia escolhido |
+| `bubblyCta` | Chamada final: a Bolha cai sentada no botão |
 | `sceneBubbly` | Cenário lavanda com bolhas e a mascote espiando por cima do vídeo |
+| `sceneBubblySky` | Cenário de céu com nuvens, de dia ou de noite, e a Bolha voando |
 | `webcodeLogo` | Abertura ou fechamento: os nós se conectam e o nome aparece |
 | `webcodeTitle` | Título que se decifra a partir de símbolos de código |
 | `webcodeWindow` | Site se construindo, no computador e no celular |
+| `webcodeTerminal` | Pedido digitado, código se escrevendo e etapas fechando até ir ao ar |
+| `webcodeAutomation` | Automação em 2 a 4 passos ligados por um cabo de luz |
+| `webcodeDashboard` | Painel de sistema: número que conta e curva que se desenha |
+| `webcodeLayers` | Sistema aberto em placas: tela, regras, dados e IA |
+| `webcodeCta` | Chamada final: símbolo, frase e botão que recebe o clique |
 | `sceneWebcode` | Cenário com o símbolo gigante sobre o chão de luz |
+| `sceneWebcodeCircuit` | Cenário de trilhas de circuito com pulsos de luz |
 
-Transições: `bubblyPop` e `webcodeGate` (peça cerca de 0,8 s).
+Transições (peça de 0,7 a 0,9 s): `bubblyPop` e `bubblyWave`; `webcodeGate` e `webcodeSlats`.
 
 ### Cenários (fundo animado atrás do vídeo)
 

@@ -8,69 +8,12 @@ import { TopShade, alpha, sceneFields } from '../scenes/base';
 import { fontFamily } from '../type/fonts';
 import { isSpace, longestWord, mergeEm, parseRich } from '../type/rich';
 import { NEON, WEBCODE as W } from './colors';
+import { NeonBackdrop, NeonFrame, WindowDots } from './neon';
 import { NeonC, WebCodeSymbol } from './Symbol';
 
 const DISPLAY = fontFamily('montserrat');
 const TECH = fontFamily('grotesk');
 const BODY = fontFamily('inter');
-
-/** Fundo da marca: luzes azul e magenta, chão em perspectiva correndo e poeira de luz. */
-const NeonBackdrop: React.FC<{ speed?: number; horizon?: number }> = ({ speed = 1, horizon = 0.62 }) => {
-  const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
-  const s = (frame / fps) * speed;
-  const cell = 150;
-  return (
-    <AbsoluteFill style={{ background: W.bg, overflow: 'hidden' }}>
-      <AbsoluteFill
-        style={{
-          background: [
-            `radial-gradient(ellipse 80% 38% at ${22 + Math.sin(s * 0.8) * 12}% ${horizon * 100}%, ${alpha(W.blue, 0.6)}, transparent)`,
-            `radial-gradient(ellipse 75% 36% at ${82 + Math.cos(s * 0.7) * 10}% ${horizon * 100 - 8}%, ${alpha(W.magenta, 0.4)}, transparent)`,
-            `radial-gradient(ellipse 90% 40% at 50% ${8 + Math.sin(s) * 4}%, ${alpha(W.violet, 0.4)}, transparent)`,
-          ].join(','),
-        }}
-      />
-      <div style={{ position: 'absolute', left: 0, right: 0, top: `${horizon * 100}%`, bottom: 0, perspective: 520, perspectiveOrigin: '50% 0%', overflow: 'hidden' }}>
-        <div
-          style={{
-            position: 'absolute',
-            left: -width * 1.5,
-            right: -width * 1.5,
-            top: 0,
-            height: height * 1.6,
-            transformOrigin: '50% 0%',
-            transform: 'rotateX(72deg)',
-            backgroundImage: `linear-gradient(${alpha('#9A6BFF', 0.85)} 4px, transparent 4px), linear-gradient(90deg, ${alpha('#5C7BFF', 0.85)} 4px, transparent 4px)`,
-            backgroundSize: `${cell}px ${cell}px`,
-            backgroundPosition: `${width * 2 - cell / 2}px ${(s * 260) % cell}px`,
-          }}
-        />
-        <AbsoluteFill style={{ background: `linear-gradient(180deg, ${W.bg} 0%, transparent 30%, transparent 60%, ${alpha(W.bg, 0.85)} 100%)` }} />
-      </div>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: `${horizon * 100}%`, height: 4, background: `linear-gradient(90deg, transparent, ${W.cyan}, ${W.magenta}, transparent)`, boxShadow: `0 0 40px 8px ${alpha(W.violet, 0.8)}` }} />
-      {Array.from({ length: 46 }, (_, i) => {
-        const size = 3 + random(`po-s${i}`) * 7;
-        const y = (random(`po-y${i}`) * 1.1 - (s * (0.02 + size * 0.006)) % 1.1 + 1.1) % 1.1;
-        return (
-          <span
-            key={i}
-            style={{
-              position: 'absolute',
-              left: `${random(`po-x${i}`) * 100}%`,
-              top: `${y * 100 - 5}%`,
-              width: size,
-              height: size,
-              borderRadius: 9,
-              background: i % 3 ? '#B9C6FF' : W.magenta,
-              opacity: 0.25 + 0.6 * Math.abs(Math.sin(s * 1.6 + i)),
-            }}
-          />
-        );
-      })}
-    </AbsoluteFill>
-  );
-};
 
 /* ------------------------------------------------------------------ logo */
 
@@ -106,7 +49,7 @@ export const WebcodeLogo: React.FC<z.infer<typeof webcodeLogoSchema> & BaseMotio
     <AbsoluteFill style={{ opacity: 1 - out, overflow: 'hidden' }}>
       {full ? (
         <AbsoluteFill style={{ opacity: Math.min(1, frame / 6) }}>
-          <NeonBackdrop horizon={0.7} />
+          <NeonBackdrop horizon={0.72} />
         </AbsoluteFill>
       ) : null}
       <div style={{ position: 'absolute', left: 0, right: 0, top: height * (full ? 0.42 : 0.36), transform: `translateY(-50%) scale(${1 + out * 0.15})`, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -143,6 +86,7 @@ export const WebcodeLogo: React.FC<z.infer<typeof webcodeLogoSchema> & BaseMotio
             rotate={spin}
             pulse={frame > LOCK + 12 ? ((frame - LOCK - 12) / 40) % 1 : undefined}
             glow={18 + Math.sin(frame / 12) * 8}
+            volume
             style={{ position: 'absolute', transform: `scale(${frame < LOCK ? 0.94 : 0.94 + hit * 0.06})` }}
           />
         </div>
@@ -184,7 +128,7 @@ export const WebcodeTitle: React.FC<z.infer<typeof webcodeTitleSchema> & BaseMot
   const out = exit(frame, durationInFrames, 7);
   const lines = parseRich(text).map(mergeEm);
   const full = Math.max(...lines.map((l) => Math.min(13, l.map((w) => w.text).join('').length)));
-  const size = Math.min(150, (width * 0.8) / (Math.max(longestWord(lines), full) * 0.69));
+  const size = Math.min(184, (width * 0.82) / (Math.max(longestWord(lines), full) * 0.66));
   const open = enter(frame, fps, 0, 'snappy');
   let n = 0;
   const letters = (value: string) =>
@@ -214,7 +158,7 @@ export const WebcodeTitle: React.FC<z.infer<typeof webcodeTitleSchema> & BaseMot
         [dir < 0 ? 'left' : 'right']: 0,
         fontFamily: TECH,
         fontWeight: 700,
-        fontSize: 190,
+        fontSize: 250,
         lineHeight: 1,
         backgroundImage: NEON,
         WebkitBackgroundClip: 'text',
@@ -232,10 +176,10 @@ export const WebcodeTitle: React.FC<z.infer<typeof webcodeTitleSchema> & BaseMot
   const line = draw(frame, 6 + total * 0.9, 14);
   return (
     <AbsoluteFill style={{ opacity: 1 - out }}>
-      <div style={{ position: 'absolute', left: 24, right: 24, top: height * y, transform: `translateY(-50%) scale(${1 - out * 0.06})` }}>
+      <div style={{ position: 'absolute', left: 14, right: 14, top: height * y, transform: `translateY(-50%) scale(${1 - out * 0.06})` }}>
         {tag('<', -1)}
         {tag('>', 1)}
-        <div style={{ textAlign: 'center', padding: '0 90px' }}>
+        <div style={{ textAlign: 'center', padding: '0 70px' }}>
           {label ? (
             <div style={{ fontFamily: TECH, fontWeight: 700, fontSize: 38, color: '#B9B2E6', marginBottom: 12, textShadow: '0 2px 14px #000', whiteSpace: 'pre' }}>{`// ${label}`.slice(0, Math.max(0, frame * 2))}</div>
           ) : null}
@@ -307,9 +251,7 @@ const Piece: React.FC<{ x: number; y: number; w: number; h: number; r?: number; 
 
 export const WebcodeWindow: React.FC<z.infer<typeof webcodeWindowSchema> & BaseMotionProps> = ({ url, title, button, status, phone, durationInFrames }) => {
   const frame = useCurrentFrame();
-  const { fps, height } = useVideoConfig();
-  const p = enter(frame, fps, 0, 'smooth');
-  const out = exit(frame, durationInFrames, 8);
+  const { fps } = useVideoConfig();
   const typed = url.slice(0, Math.max(0, Math.floor((frame - 6) * 1.4)));
   // O clique acontece a 60% do tempo, mas nunca antes de o site terminar de montar.
   const CLICK = Math.max(44, Math.round(durationInFrames * 0.6));
@@ -317,79 +259,16 @@ export const WebcodeWindow: React.FC<z.infer<typeof webcodeWindowSchema> & BaseM
   const press = interpolate(frame, [CLICK - 2, CLICK + 1, CLICK + 6], [0, 1, 0], clamp01);
   const ripple = interpolate(frame, [CLICK, CLICK + 16], [0, 1], { ...clamp01, easing: ease.out });
   const badge = enter(frame, fps, CLICK + 6, 'bouncy');
+  const shine = interpolate(frame, [CLICK + 8, CLICK + 28], [-20, 125], clamp01);
   const ph = enter(frame, fps, 24, 'bouncy');
-  const WW = 920;
-  const WH = 800;
   const tilt = Math.sin(frame / 30);
   return (
-    <AbsoluteFill style={{ perspective: 1900, opacity: 1 - out, fontFamily: BODY }}>
-      <div
-        style={{
-          position: 'absolute',
-          left: 80,
-          top: height / 2 - WH / 2,
-          width: WW,
-          height: WH,
-          transformStyle: 'preserve-3d',
-          transform: `translateY(${(1 - p) * 500 - out * 50}px) rotateX(${(1 - p) * 50 + tilt * 2}deg) rotateY(${(1 - p) * 28 - 5 + tilt * 4}deg) scale(${0.8 + p * 0.2})`,
-        }}
-      >
-        {/* Borda de luz girando em volta da janela */}
-        <div style={{ position: 'absolute', inset: -5, borderRadius: 43, background: `conic-gradient(from ${frame * 5}deg, ${W.cyan}, ${W.blue}, ${alpha(W.violet, 0.25)}, ${W.magenta}, ${alpha(W.violet, 0.25)}, ${W.cyan})`, boxShadow: `0 50px 120px ${alpha(W.violet, 0.55)}` }} />
-        <div style={{ position: 'absolute', inset: 0, borderRadius: 38, overflow: 'hidden', background: 'linear-gradient(160deg, #17132E, #0A0817)' }}>
-          <div style={{ height: 88, display: 'flex', alignItems: 'center', gap: 14, padding: '0 30px', background: 'rgba(255,255,255,0.05)', borderBottom: '2px solid rgba(255,255,255,0.08)' }}>
-            {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
-              <span key={c} style={{ width: 22, height: 22, borderRadius: 22, background: c }} />
-            ))}
-            <div style={{ flex: 1, height: 52, marginLeft: 16, borderRadius: 26, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', gap: 12, padding: '0 24px', color: '#D9D5F5', fontWeight: 500, fontSize: 28, whiteSpace: 'nowrap' }}>
-              <svg width={20} height={24} viewBox="0 0 20 24" fill="none" stroke="#6FE3A5" strokeWidth={3}>
-                <rect x={2} y={10} width={16} height={12} rx={3} fill="#6FE3A5" />
-                <path d="M5.500 10V7a4.500 4.500 0 0 1 9 0v3" />
-              </svg>
-              {typed}
-              {typed.length < url.length ? <span style={{ color: W.magenta }}>|</span> : null}
-            </div>
-          </div>
-          <Piece x={36} y={116} w={150} h={40} at={10} r={12} fill={NEON} />
-          {[0, 1, 2].map((i) => (
-            <Piece key={i} x={540 + i * 118} y={122} w={96} h={26} r={13} at={12 + i * 2} fill="rgba(255,255,255,0.22)" />
-          ))}
-          <Piece x={36} y={184} w={848} h={330} r={28} at={15} fill={`radial-gradient(circle at 88% 20%, ${alpha(W.magenta, 0.75)}, transparent 46%), linear-gradient(120deg, #1B3BE0, #5A24D6 60%, #8E1FD0)`} />
-          <Piece x={72} y={222} w={530} h={82} r={14} at={20} fill="transparent">
-            <div style={{ width: '100%', fontFamily: DISPLAY, fontWeight: 900, letterSpacing: '-0.03em', fontSize: fitText(title, 530, 64, 0.64), color: '#fff', whiteSpace: 'nowrap' }}>{title}</div>
-          </Piece>
-          {[430, 340].map((w, i) => (
-            <Piece key={w} x={72} y={322 + i * 32} w={w} h={17} r={9} at={23 + i * 2} fill="rgba(255,255,255,0.5)" />
-          ))}
-          <Piece x={72} y={408} w={300} h={78} r={39} at={27} fill="#fff" scale={1 - press * 0.08}>
-            <span style={{ fontWeight: 900, fontSize: fitText(button, 250, 32, 0.6), color: '#4A1FC4', whiteSpace: 'nowrap' }}>{button}</span>
-          </Piece>
-          {ripple > 0 && ripple < 1 ? (
-            <span style={{ position: 'absolute', left: 222, top: 447, width: 420 * ripple, height: 420 * ripple, borderRadius: '50%', border: `${10 * (1 - ripple)}px solid #fff`, transform: 'translate(-50%,-50%)', opacity: 1 - ripple }} />
-          ) : null}
-          {[0, 1, 2].map((i) => (
-            <Piece key={i} x={36 + i * 290} y={542} w={268} h={222} r={24} at={30 + i * 3} fill="rgba(255,255,255,0.08)">
-              <div style={{ position: 'absolute', left: 26, right: 26, top: 24, bottom: 24 }}>
-                {i === 1 ? (
-                  // Gráfico que cresce
-                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: 14, height: '100%' }}>
-                    {[0.35, 0.55, 0.48, 0.75, 1].map((h, b) => (
-                      <span key={b} style={{ flex: 1, height: `${h * 100 * draw(frame, 40 + b * 2, 14)}%`, borderRadius: 10, background: `linear-gradient(180deg, ${W.magenta}, ${W.blue})` }} />
-                    ))}
-                  </div>
-                ) : (
-                  <>
-                    <div style={{ width: 66, height: 66, borderRadius: 20, background: i ? `linear-gradient(140deg, ${W.violet}, ${W.magenta})` : `linear-gradient(140deg, ${W.cyan}, ${W.blue})` }} />
-                    {[1, 0.8, 0.55].map((w, k) => (
-                      <div key={w} style={{ marginTop: k ? 13 : 26, width: `${w * 100}%`, height: k ? 13 : 19, borderRadius: 9, background: `rgba(255,255,255,${k ? 0.25 : 0.6})` }} />
-                    ))}
-                  </>
-                )}
-              </div>
-            </Piece>
-          ))}
-        </div>
-
+    <NeonFrame
+      width={920}
+      height={800}
+      durationInFrames={durationInFrames}
+      outside={
+        <div style={{ fontFamily: BODY }}>
         {phone ? (
           <div
             style={{
@@ -441,8 +320,62 @@ export const WebcodeWindow: React.FC<z.infer<typeof webcodeWindowSchema> & BaseM
             {status}
           </div>
         ) : null}
+        </div>
+      }
+    >
+      <div style={{ fontFamily: BODY }}>
+          <div style={{ height: 88, display: 'flex', alignItems: 'center', gap: 14, padding: '0 30px', background: 'rgba(255,255,255,0.05)', borderBottom: '2px solid rgba(255,255,255,0.08)' }}>
+            <WindowDots />
+            <div style={{ flex: 1, height: 52, marginLeft: 16, borderRadius: 26, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', gap: 12, padding: '0 24px', color: '#D9D5F5', fontWeight: 500, fontSize: 28, whiteSpace: 'nowrap' }}>
+              <svg width={20} height={24} viewBox="0 0 20 24" fill="none" stroke="#6FE3A5" strokeWidth={3}>
+                <rect x={2} y={10} width={16} height={12} rx={3} fill="#6FE3A5" />
+                <path d="M5.500 10V7a4.500 4.500 0 0 1 9 0v3" />
+              </svg>
+              {typed}
+              {typed.length < url.length ? <span style={{ color: W.magenta }}>|</span> : null}
+            </div>
+          </div>
+          <Piece x={36} y={116} w={150} h={40} at={10} r={12} fill={NEON} />
+          {[0, 1, 2].map((i) => (
+            <Piece key={i} x={540 + i * 118} y={122} w={96} h={26} r={13} at={12 + i * 2} fill="rgba(255,255,255,0.22)" />
+          ))}
+          <Piece x={36} y={184} w={848} h={330} r={28} at={15} fill={`radial-gradient(circle at 88% 20%, ${alpha(W.magenta, 0.75)}, transparent 46%), linear-gradient(120deg, #1B3BE0, #5A24D6 60%, #8E1FD0)`} />
+          <Piece x={72} y={222} w={530} h={82} r={14} at={20} fill="transparent">
+            <div style={{ width: '100%', fontFamily: DISPLAY, fontWeight: 900, letterSpacing: '-0.03em', fontSize: fitText(title, 530, 64, 0.64), color: '#fff', whiteSpace: 'nowrap' }}>{title}</div>
+          </Piece>
+          {[430, 340].map((w, i) => (
+            <Piece key={w} x={72} y={322 + i * 32} w={w} h={17} r={9} at={23 + i * 2} fill="rgba(255,255,255,0.5)" />
+          ))}
+          <Piece x={72} y={408} w={300} h={78} r={39} at={27} fill="#fff" scale={1 - press * 0.08}>
+            <span style={{ fontWeight: 900, fontSize: fitText(button, 250, 32, 0.6), color: '#4A1FC4', whiteSpace: 'nowrap' }}>{button}</span>
+          </Piece>
+          {ripple > 0 && ripple < 1 ? (
+            <span style={{ position: 'absolute', left: 222, top: 447, width: 420 * ripple, height: 420 * ripple, borderRadius: '50%', border: `${10 * (1 - ripple)}px solid #fff`, transform: 'translate(-50%,-50%)', opacity: 1 - ripple }} />
+          ) : null}
+          {[0, 1, 2].map((i) => (
+            <Piece key={i} x={36 + i * 290} y={542} w={268} h={222} r={24} at={30 + i * 3} fill="rgba(255,255,255,0.08)">
+              <div style={{ position: 'absolute', left: 26, right: 26, top: 24, bottom: 24 }}>
+                {i === 1 ? (
+                  // Gráfico que cresce
+                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: 14, height: '100%' }}>
+                    {[0.35, 0.55, 0.48, 0.75, 1].map((h, b) => (
+                      <span key={b} style={{ flex: 1, height: `${h * 100 * draw(frame, 40 + b * 2, 14)}%`, borderRadius: 10, background: `linear-gradient(180deg, ${W.magenta}, ${W.blue})` }} />
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    <div style={{ width: 66, height: 66, borderRadius: 20, background: i ? `linear-gradient(140deg, ${W.violet}, ${W.magenta})` : `linear-gradient(140deg, ${W.cyan}, ${W.blue})` }} />
+                    {[1, 0.8, 0.55].map((w, k) => (
+                      <div key={w} style={{ marginTop: k ? 13 : 26, width: `${w * 100}%`, height: k ? 13 : 19, borderRadius: 9, background: `rgba(255,255,255,${k ? 0.25 : 0.6})` }} />
+                    ))}
+                  </>
+                )}
+              </div>
+            </Piece>
+          ))}
+        {shine > -20 && shine < 125 ? <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(108deg, transparent ${shine - 16}%, rgba(255,255,255,0.28) ${shine}%, transparent ${shine + 16}%)` }} /> : null}
       </div>
-    </AbsoluteFill>
+    </NeonFrame>
   );
 };
 
@@ -464,7 +397,7 @@ export const SceneWebcode: React.FC<SceneProps> = ({ symbol, speed }) => {
       <NeonBackdrop speed={speed} />
       {symbol ? (
         <div style={{ position: 'absolute', left: width / 2, top: height * 0.34, transform: `translate(-50%,-50%) scale(${0.6 + p * 0.4})`, opacity: Math.min(1, p) }}>
-          <WebCodeSymbol size={width * 1.3} draw={p} rotate={frame * 0.5 * speed - (1 - p) * 120} pulse={((frame * speed) / 60) % 1} glow={40} />
+          <WebCodeSymbol size={width * 1.16} draw={p} rotate={frame * 0.5 * speed - (1 - p) * 120} pulse={((frame * speed) / 60) % 1} glow={40} volume />
         </div>
       ) : null}
       <TopShade strength={0.5} />

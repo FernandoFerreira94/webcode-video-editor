@@ -33,8 +33,10 @@ export const WebCodeSymbol: React.FC<{
   /** Pulso de luz correndo pelas hastes, 0 a 1 em laço; ausente = sem pulso. */
   pulse?: number;
   glow?: number;
+  /** Luz e sombra nas hastes e nos nós; use quando o símbolo aparece grande. */
+  volume?: boolean;
   style?: React.CSSProperties;
-}> = ({ size, draw = 1, nodes = 1, rotate = 0, scatter = 0, pulse, glow = 0, style }) => {
+}> = ({ size, draw = 1, nodes = 1, rotate = 0, scatter = 0, pulse, glow = 0, volume = false, style }) => {
   const id = useId();
   const node = (i: number) => (typeof nodes === 'number' ? nodes : nodes[i]);
   return (
@@ -51,6 +53,10 @@ export const WebCodeSymbol: React.FC<{
           <stop offset="0.65" stopColor={W.violet} />
           <stop offset="1" stopColor={W.magenta} />
         </linearGradient>
+        <radialGradient id={`${id}h`}>
+          <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
         {NODES.map((n, i) => (
           <radialGradient key={i} id={`${id}n${i}`} cx="0.68" cy="0.26" r="0.85">
             <stop offset="0" stopColor={n.to} />
@@ -66,6 +72,19 @@ export const WebCodeSymbol: React.FC<{
               ))
             : null}
         </g>
+        {volume && draw >= 1 ? (
+          // Brilho fino no alto da haste e sombra onde ela passa por baixo da vizinha.
+          <>
+            <g fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.34} transform="translate(-5 -6)">
+              {NODES.map((n) => (
+                <path key={n.strand} d={n.strand} pathLength={1} strokeDasharray="0.62 2" strokeDashoffset={-0.16} />
+              ))}
+            </g>
+            <g fill="none" stroke="#0B0524" strokeWidth={29} opacity={0.2}>
+              {[0, 1, 2].map((k) => NODES.map((n) => <path key={`${k}${n.strand}`} d={n.strand} pathLength={1} strokeDasharray={`${0.2 - k * 0.06} 2`} strokeDashoffset={-(0.8 + k * 0.06)} />))}
+            </g>
+          </>
+        ) : null}
         {pulse === undefined
           ? null
           : NODES.map((n, i) => (
@@ -89,8 +108,21 @@ export const WebCodeSymbol: React.FC<{
           const left = (1 - p) * scatter;
           const a = Math.atan2(n.y - CY, n.x - CX) - left * 2.6;
           const d = Math.hypot(n.x - CX, n.y - CY) * (1 + left * 2.2);
+          const x = CX + Math.cos(a) * d;
+          const y = CY + Math.sin(a) * d;
+          const r = n.r * (scatter ? 0.35 + p * 0.65 : p);
+          // A luz vem sempre de cima, mesmo com o símbolo girado.
+          const light = ((-60 - rotate) * Math.PI) / 180;
           return (
-            <circle key={i} cx={CX + Math.cos(a) * d} cy={CY + Math.sin(a) * d} r={n.r * (scatter ? 0.35 + p * 0.65 : p)} fill={`url(#${id}n${i})`} opacity={Math.min(1, p * 3)} />
+            <g key={i} opacity={Math.min(1, p * 3)}>
+              <circle cx={x} cy={y} r={r} fill={`url(#${id}n${i})`} />
+              {volume ? (
+                <>
+                  <circle cx={x} cy={y} r={r - 2} fill="none" stroke="#fff" strokeWidth={3} opacity={0.22} />
+                  <circle cx={x + Math.cos(light) * r * 0.45} cy={y + Math.sin(light) * r * 0.45} r={r * 0.42} fill={`url(#${id}h)`} />
+                </>
+              ) : null}
+            </g>
           );
         })}
       </g>
