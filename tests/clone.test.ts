@@ -135,6 +135,7 @@ test('a voz recebe a pronúncia e a legenda fica com a grafia certa', () => {
   const script = 'Uso o Claude Code, num arquivo chamado CLAUDE.md, com skills e hooks.';
   const spoken = toSpoken(script);
   assert.equal(spoken, 'Uso o Clôd Code, num arquivo chamado Clôd ponto MD, com squíls e ruks.');
+  assert.equal(toSpoken('A Bubbly cuida. Comenta BUBBLY!'), 'A Bâbli cuida. Comenta Bâbli!');
   const heard = wordsFromCharacters(charactersOf(spoken));
   const words = restoreSpelling(script, heard);
   assert.equal(words.map((w) => w.text).join(' '), script);

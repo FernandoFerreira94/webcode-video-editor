@@ -37,6 +37,7 @@ import {
   bubblyMonthSchema,
   sceneBubblySkySchema,
 } from './bubbly-demos';
+import { BubblyCard, BubblyPains, BubblyPhases, bubblyCardSchema, bubblyPainsSchema, bubblyPhasesSchema } from './bubbly-series';
 import {
   SceneWebcodeCircuit,
   WebcodeAutomation,
@@ -158,6 +159,51 @@ export const brandItems: Record<string, OverlayDef> = {
     description: 'Bubbly: chamada final; a Bolha cai sentada no botão, que balança como gelatina. Use no fechamento de vídeo da Bubbly, com uma ação só.',
     defaultDuration: 3.5,
     example: {},
+  },
+  bubblyPains: {
+    component: BubblyPains,
+    sfx: 'pop',
+    schema: bubblyPainsSchema,
+    category: 'marca',
+    description: 'Bubbly: blocos com ícone caem um a um, cada um com um problema do dia a dia. Use quando a fala enumera dores de quem atende com hora marcada. Pede um cenário com o vídeo em metade.',
+    defaultDuration: 4,
+    example: {
+      items: [
+        { icon: 'relogio', title: 'Horário esquecido', at: 0 },
+        { icon: 'mensagem', title: 'Confirmar um a um', at: 0.7 },
+        { icon: 'pix', title: 'Pix pra conferir', at: 1.4 },
+        { icon: 'dinheiro', title: 'Quanto eu ganhei?', at: 2.1 },
+      ],
+    },
+  },
+  bubblyCard: {
+    component: BubblyCard,
+    sfx: 'whoosh-suave',
+    schema: bubblyCardSchema,
+    category: 'marca',
+    description: 'Bubbly: cartão do app que se preenche linha a linha com a fala e fecha com uma faixa de resultado. Use para mostrar mensagem, comprovante, lista ou financeiro. Pede um cenário com o vídeo em metade. Só dados fictícios.',
+    defaultDuration: 4,
+    example: {
+      icon: 'pix',
+      title: 'Comprovante',
+      badge: 'Pix',
+      rows: [
+        { label: 'Valor', value: 'R$ 30,00', check: true, at: 0.4 },
+        { label: 'Data', value: 'hoje, 10:12', check: true, at: 0.9 },
+        { label: 'Destino', value: 'Studio Lumi', check: true, at: 1.4 },
+      ],
+      status: 'Sinal recebido',
+      statusAt: 2.1,
+    },
+  },
+  bubblyPhases: {
+    component: BubblyPhases,
+    sfx: 'pop-duplo',
+    schema: bubblyPhasesSchema,
+    category: 'marca',
+    description: 'Bubbly: trilha de bolhas numeradas em que a etapa da vez se enche de cor. Use para anunciar ou separar 2 a 4 partes de uma explicação.',
+    defaultDuration: 3,
+    example: { items: ['Antes', 'Durante', 'Depois'], times: [0.4, 1.1, 1.8] },
   },
   sceneBubblySky: {
     component: SceneBubblySky,

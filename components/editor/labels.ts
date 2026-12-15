@@ -56,6 +56,9 @@ const FIELDS: Record<string, string> = {
   lit: 'Blocos já acesos',
   next: 'Acender mais um',
   at: 'Destacar no segundo',
+  check: 'Mostrar o visto',
+  statusAt: 'Faixa aparece no segundo',
+  times: 'Segundo em que cada etapa acende',
   variant: 'Marcador',
   stagger: 'Intervalo entre itens (s)',
   src: 'Arquivo da imagem',
@@ -131,6 +134,11 @@ const FIELDS: Record<string, string> = {
 
 const OPTIONS: Record<string, string> = {
   arquivo: 'Arquivo',
+  relogio: 'Relógio',
+  pix: 'Pix',
+  agenda: 'Agenda',
+  lista: 'Lista',
+  retorno: 'Retorno',
   pasta: 'Pasta',
   tarefas: 'Tarefas',
   top: 'Topo',

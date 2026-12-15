@@ -48,6 +48,7 @@ export const BubblyBackdrop: React.FC<{ night?: boolean }> = ({ night = false })
 export const bubblyLogoSchema = z.object({
   background: z.enum(['marca', 'nenhum']).default('marca').describe('marca = tela cheia lavanda; nenhum = logo por cima do vídeo'),
   tagline: z.string().default('sua agenda com carinho').describe('Frase embaixo do nome; vazio = sem frase'),
+  color: z.enum(['branco', 'roxo']).default('branco').describe('Sem o fundo da marca: branco = sobre o vídeo; roxo = sobre fundo claro'),
 });
 
 /** Nome "bubbly" com as duas bolhinhas, letra por letra. */
@@ -103,11 +104,12 @@ const Wordmark: React.FC<{ size: number; delay: number; light?: boolean }> = ({ 
  * "Revelação", a mesma abertura do app: a bolha de sabão cresce na tela roxa, estoura, a Bolha sai de dentro
  * e o fundo claro se abre a partir dela.
  */
-export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionProps> = ({ background, tagline, durationInFrames }) => {
+export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionProps> = ({ background, tagline, color, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const POP = Math.round(fps * 0.6);
   const full = background === 'marca';
+  const onLight = full || color === 'roxo';
   const out = exit(frame, durationInFrames, 9);
   const cy = height * (full ? 0.41 : 0.36);
   const size = 480;
@@ -151,7 +153,7 @@ export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionP
           </div>
         ) : null}
         <div style={{ position: 'absolute', top: size * 0.5, left: 0, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <Wordmark size={214} delay={POP + 5} light={!full} />
+          <Wordmark size={214} delay={POP + 5} light={!onLight} />
           {tagline ? (
             <div
               style={{
@@ -160,8 +162,8 @@ export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionP
                 fontWeight: 700,
                 fontSize: fitText(tagline, width * 0.84, 54, 0.56),
                 whiteSpace: 'nowrap',
-                color: full ? C.muted : '#fff',
-                textShadow: full ? undefined : '0 4px 22px rgba(23,20,43,0.8)',
+                color: onLight ? C.muted : '#fff',
+                textShadow: onLight ? undefined : '0 4px 22px rgba(23,20,43,0.8)',
                 opacity: tag,
                 transform: `translateY(${(1 - tag) * 26}px)`,
               }}

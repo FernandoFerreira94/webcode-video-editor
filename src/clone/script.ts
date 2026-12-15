@@ -23,6 +23,7 @@ const tokens = (text: string) => text.split(/\s+/).filter(Boolean);
 
 /** Como a voz deve ler. Só vai para o texto enviado à voz: legenda e tela ficam com a grafia certa. */
 const SPOKEN: Record<string, string> = {
+  bubbly: 'Bâbli',
   claude: 'Clôd',
   'claude.md': 'Clôd ponto MD',
   skill: 'squíl',
