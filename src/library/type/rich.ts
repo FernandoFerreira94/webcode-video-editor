@@ -32,6 +32,15 @@ const trimSpaces = (l: RichWord[]) => {
 
 export { isSpace };
 
+/** Junta as palavras vizinhas de um mesmo destaque num pedaço só ("*sem caos*" vira uma pílula, não duas). */
+export const mergeEm = (line: RichWord[]): RichWord[] =>
+  line.reduce<RichWord[]>((out, w) => {
+    const last = out[out.length - 1];
+    if (last?.em && w.em) last.text += w.text;
+    else out.push({ ...w });
+    return out;
+  }, []);
+
 /** Maior palavra, em caracteres: é ela que decide se o texto precisa encolher. */
 export const longestWord = (lines: RichWord[][]) =>
   Math.max(

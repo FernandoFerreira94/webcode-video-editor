@@ -45,6 +45,17 @@ export const presets: Record<string, StyleTokens> = {
     fonts: { body: fontFamily('inter'), display: fontFamily('inter'), serif: fontFamily('instrument') },
     radius: 24,
   },
+  /** Estilos das marcas: mesmas cores de brand/colors.ts. */
+  bubbly: {
+    colors: { bg: '#F8F7FC', surface: '#FFFFFF', primary: '#6D4AFF', accent: '#FF8FB1', text: '#17142B', muted: '#5A5670' },
+    fonts: { body: fontFamily('quicksand'), display: fontFamily('nunito'), serif: fontFamily('instrument') },
+    radius: 44,
+  },
+  webcodeNeon: {
+    colors: { bg: '#06050E', surface: '#110E22', primary: '#8A2BFF', accent: '#F52BFF', text: '#FFFFFF', muted: '#A7A3C4' },
+    fonts: { body: fontFamily('inter'), display: fontFamily('montserrat'), serif: fontFamily('instrument') },
+    radius: 30,
+  },
   anuncio: {
     colors: {
       bg: '#08090B',

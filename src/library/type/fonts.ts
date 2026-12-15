@@ -34,6 +34,21 @@ export const fonts = {
       { file: 'montserrat-900-normal.woff2', weight: 900 },
     ],
   },
+  nunito: {
+    label: 'Nunito (marca Bubbly)',
+    family: 'WC Nunito',
+    charWidth: 0.62,
+    faces: [{ file: 'nunito-900-normal.woff2', weight: 900 }],
+  },
+  quicksand: {
+    label: 'Quicksand (Bubbly)',
+    family: 'WC Quicksand',
+    charWidth: 0.6,
+    faces: [
+      { file: 'quicksand-500-normal.ttf', weight: 500 },
+      { file: 'quicksand-700-normal.ttf', weight: 700 },
+    ],
+  },
   poppins: {
     label: 'Poppins (amigável)',
     family: 'WC Poppins',

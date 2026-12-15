@@ -42,7 +42,9 @@ Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direç
 6. Câmera: `punchZoom` nas frases de ênfase (1 a cada ~6–10 s); `slowPush` em trechos sérios.
 7. Transições: só nos cortes que mudam de assunto (`at` = início do trecho em `cuts`, no tempo final).
    `flash`/`whipPan` = energia; `zoomBlur` = virada; `colorWipe` = novo bloco; `glitch` = humor/erro.
-   São 35 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
+   Vídeo da Bubbly ou da WebCode: prefira os itens `bubbly*`/`webcode*`, os cenários `sceneBubbly`/`sceneWebcode` e o
+   `style.preset` `bubbly` ou `webcodeNeon`. Não misture as duas marcas no mesmo trecho.
+   São 37 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
    Não repita a mesma transição duas vezes seguidas.
 8. Quando um overlay ocupa o centro da tela, mude `captions.position` só se necessário — preferir
    posicionar o overlay em `top` e manter a legenda embaixo.
@@ -79,7 +81,7 @@ elemento (`elementId`) e/ou a um ponto da tela (`point`, 0–1).
 Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
 1. Crie o componente em `text/`, `graphics/` (overlays), ou registre em `transitions/` ou `camera/`.
 2. Exporte um `schema` zod com `.describe()` nos campos que não são óbvios.
-3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso).
+3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso e as das marcas, em `brand/colors.ts`).
 4. Use as molas de `core/motion.ts` (`snappy`, `bouncy`, `smooth`) para manter o mesmo "peso".
 5. Registre em `registry.ts` com `description` (quando usar) e `example` (é a prévia animada do card no editor).
 6. Dê nome em português aos campos e opções novos em `components/editor/labels.ts` (o teste cobra).
