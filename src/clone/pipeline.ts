@@ -10,7 +10,7 @@ import { createProjectStore, ProjectError } from '../project/store';
 import { outputWords } from '../project/time';
 import { motionPrompt, videoKey, voiceKey, type VideoReceipt, type VoiceReceipt } from './order';
 import { videoCost, voiceCost } from './pricing';
-import type { TalkingHeadProvider, VoiceProvider } from './providers';
+import type { TalkingHeadProvider, VideoStatus, VoiceProvider } from './providers';
 import { estimateWords, restoreSpelling, toSpoken } from './script';
 import { createCloneStore, scriptOf, spentUsd, type Order } from './store';
 import { applyAdTemplate, cutsFromWords, retime } from './template';
@@ -50,6 +50,7 @@ export type PipelineDeps = {
 
 const POLL_MS = 10_000;
 const MAX_POLLS = 360; // 1 hora
+const MAX_OFFLINE = 30; // 5 minutos seguidos sem resposta
 
 /** `onlyVoice` para depois da voz, para ouvir antes de pagar o vídeo. */
 export const runClone = async (root: string, name: string, deps: PipelineDeps, { onlyVoice = false } = {}): Promise<Project> => {
@@ -121,8 +122,16 @@ export const runClone = async (root: string, name: string, deps: PipelineDeps, {
   if (!video.src || !fs.existsSync(file)) {
     deps.onStep('A HeyGen está gerando o vídeo');
     let url = '';
+    let offline = 0;
     for (let i = 0; !url; i++) {
-      const s = await deps.head.status(video.videoId);
+      let s: VideoStatus = { state: 'running' };
+      try {
+        s = await deps.head.status(video.videoId);
+        offline = 0;
+      } catch (e) {
+        // Consultar não gasta: uma queda de internet no meio da espera não derruba um vídeo já pago.
+        if (++offline > MAX_OFFLINE) throw e;
+      }
       if (s.state === 'failed') {
         clones.writeReceipt(name, receiptFile, { ...video, failed: true });
         throw new Error(`A HeyGen não conseguiu gerar: ${s.reason}. Confira na sua conta se o crédito foi devolvido.`);

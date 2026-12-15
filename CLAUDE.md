@@ -46,6 +46,8 @@ Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direç
    `style.preset` `bubbly` ou `webcodeNeon`. Não misture as duas marcas no mesmo trecho.
    São 37 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
    Não repita a mesma transição duas vezes seguidas.
+   Alterne o lugar do rosto entre os cenários (`video`: `metade`, `topo`, `cartao`): com tudo sempre em cima, o vídeo fica repetitivo.
+   Em `topo` a legenda sobe sozinha e o elemento vai para baixo com `place.y`.
 8. Quando um overlay ocupa o centro da tela, mude `captions.position` só se necessário — preferir
    posicionar o overlay em `top` e manter a legenda embaixo.
 9. Use ids estáveis e legíveis (`o-counter-1`, `t-flash-2`). Ids são referência das notas.

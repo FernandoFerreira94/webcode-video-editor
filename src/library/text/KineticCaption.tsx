@@ -16,10 +16,15 @@ type Props = {
   highlight?: CaptionHighlight;
   /** Tamanho da letra em px (1080 de largura). 0 = automático. */
   size?: number;
+  /** 0 a 1: quanto a legenda sobe para acompanhar o vídeo na metade de cima. */
+  lift?: number;
 };
 
 /** Legenda fica entre o tamanho de leitura e o de título: estilos gigantes (Impacto) são contidos. */
 const captionSize = (look: TextStyle) => Math.min(Math.max(look.size, 64), 132);
+
+/** Altura (%) da legenda com o rosto na metade de cima: logo abaixo do queixo. */
+const LIFTED = 40;
 
 type Group = { words: Word[]; start: number; end: number };
 
@@ -49,6 +54,7 @@ export const KineticCaption: React.FC<Props> = ({
   style = 'contorno',
   highlight = 'cor',
   size = 0,
+  lift = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
@@ -62,7 +68,8 @@ export const KineticCaption: React.FC<Props> = ({
   const g = groups[idx];
   const local = Math.round((now - g.start) * fps);
   const pIn = enter(local, fps, 0, 'snappy');
-  const top = { bottom: '70%', center: '46%', top: '18%' }[position];
+  const rest = { bottom: 70, center: 46, top: 18 }[position];
+  const top = `${rest + (LIFTED - rest) * lift}%`;
 
   const base: TextStyle = textStyles[style];
   const wanted = base.emphasis.marker ?? base.emphasis.color ?? 'accent';

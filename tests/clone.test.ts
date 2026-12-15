@@ -121,6 +121,20 @@ test('queda durante a espera: retoma o mesmo vídeo sem cobrar outra vez', async
   assert.deepEqual(again.calls, { voice: 0, video: 0 });
 });
 
+test('oscilação curta da internet durante a espera não interrompe o vídeo já pago', async () => {
+  const { root } = await setup();
+  approve(root, 'anuncio', 99);
+  const { deps, calls } = fakes();
+  const status = deps.head.status;
+  let drops = 3;
+  deps.head.status = async (id) => {
+    if (drops-- > 0) throw new Error('rede caiu');
+    return status(id);
+  };
+  await runClone(root, 'anuncio', deps);
+  assert.deepEqual(calls, { voice: 1, video: 1 });
+});
+
 /** Letras com tempo, uma a cada 0,1 s, como a HeyGen devolve. */
 const charactersOf = (text: string) => [...text].map((c, i) => ({ text: c, start_time: i / 10, end_time: (i + 1) / 10 }));
 
@@ -135,6 +149,7 @@ test('a voz recebe a pronúncia e a legenda fica com a grafia certa', () => {
   const script = 'Uso o Claude Code, num arquivo chamado CLAUDE.md, com skills e hooks.';
   const spoken = toSpoken(script);
   assert.equal(spoken, 'Uso o Clôd Code, num arquivo chamado Clôd ponto MD, com squíls e ruks.');
+  assert.equal(toSpoken('A Bubbly cuida. Comenta BUBBLY!'), 'A Bâbli cuida. Comenta Bâbli!');
   const heard = wordsFromCharacters(charactersOf(spoken));
   const words = restoreSpelling(script, heard);
   assert.equal(words.map((w) => w.text).join(' '), script);

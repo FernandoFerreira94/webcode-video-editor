@@ -12,9 +12,11 @@ export type VideoFrame = {
   focusY: number;
   /** 0 = tela cheia, 1 = encaixado no cenário */
   p: number;
+  /** 1 = rosto na metade de cima: a legenda sobe junto, para o elemento caber embaixo */
+  lift: number;
 };
 
-const FULL: VideoFrame = { x: 0, y: 0, w: 1, h: 1, radius: 0, focusY: 0.5, p: 0 };
+const FULL: VideoFrame = { x: 0, y: 0, w: 1, h: 1, radius: 0, focusY: 0.5, p: 0, lift: 0 };
 const ENTER = 0.55;
 const EXIT = 0.35;
 /** Cenários mais próximos que isto contam como emendados: o vídeo vai de um encaixe ao outro sem voltar à tela cheia. */
@@ -42,12 +44,12 @@ const fitOf = (project: Project, o: Overlay): keyof typeof FRAMES => {
 
 const frameOf = (project: Project, o: Overlay): VideoFrame => {
   const fit = fitOf(project, o);
-  return { ...FRAMES[fit], focusY: Number(o.props.focusY ?? 0.5), p: fit === 'recorte' ? 0 : 1 };
+  return { ...FRAMES[fit], focusY: Number(o.props.focusY ?? 0.5), p: fit === 'recorte' ? 0 : 1, lift: fit === 'topo' ? 1 : 0 };
 };
 
 const mix = (a: VideoFrame, b: VideoFrame, p: number): VideoFrame => {
   const m = (k: keyof VideoFrame) => a[k] + (b[k] - a[k]) * p;
-  return { x: m('x'), y: m('y'), w: m('w'), h: m('h'), radius: m('radius'), focusY: m('focusY'), p: m('p') };
+  return { x: m('x'), y: m('y'), w: m('w'), h: m('h'), radius: m('radius'), focusY: m('focusY'), p: m('p'), lift: m('lift') };
 };
 
 /** Encaixe do vídeo no segundo `t` do vídeo final. Fora de cenário, tela cheia. */
