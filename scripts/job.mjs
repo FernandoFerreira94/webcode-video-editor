@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Roda uma tarefa demorada e grava o andamento em projects/<nome>/.job.json.
- * Iniciado por src/project/jobs.ts:  node scripts/job.mjs <nome> prepare|export|claude|cutout [entrada]
+ * Iniciado por src/project/jobs.ts:  node scripts/job.mjs <nome> prepare|export|claude|clone|cutout [entrada]
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -42,6 +42,7 @@ const COMMANDS = {
   // O Claude só recebe as ferramentas do MCP do editor, nada de shell ou arquivos.
   claude: () => ['claude', ['-p', '--mcp-config', '.mcp.json', '--strict-mcp-config', '--allowedTools', 'mcp__video-editor', '--output-format', 'text'], 'O Claude está editando'],
   cutout: () => [process.env.PYTHON ?? 'python', ['scripts/cutout.py', input, path.join('public', cutoutSrc)], 'Tirando o fundo'],
+  clone: () => [process.execPath, ['--import', 'tsx', 'scripts/clone.ts', name], 'Conferindo o pedido'],
 };
 const [cmd, args, step] = COMMANDS[kind]();
 save({ step });

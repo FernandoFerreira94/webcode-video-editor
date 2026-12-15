@@ -1,0 +1,46 @@
+/* Tela do Clone. Cores e raio vêm dos tokens de app/globals.css. */
+.page { max-width: 1200px; margin: 0 auto; padding: 0 48px 64px; }
+.page p { margin: 0; }
+.header { display: flex; align-items: center; gap: 8px; height: 72px; margin-left: -10px; }
+.header h1 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; padding-top: 8px; }
+.steps { display: grid; gap: 40px; }
+.steps section { display: grid; gap: 14px; }
+.steps input, .steps select, .steps textarea, .side input, .side select { min-height: 44px; background: var(--panel); }
+.steps h2 { font-size: 18px; }
+
+.profiles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.profile { min-height: 64px; padding: 8px 16px 8px 8px; border-radius: 14px; background: var(--panel); text-align: left; justify-content: flex-start; gap: 12px; white-space: normal; }
+.profile[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--primary); }
+.profile img, .noPhoto { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+.noPhoto { display: grid; place-items: center; background: var(--panel-2); color: var(--muted); }
+.profile strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.profile small { color: var(--muted); font-size: 12px; }
+
+.profileForm, .consent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.consent { grid-column: 1 / -1; margin: 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); }
+.consent legend { float: left; grid-column: 1 / -1; padding: 0; font-weight: 600; }
+.wide { grid-column: 1 / -1; }
+.actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.actions button, .side button { min-height: 44px; }
+
+.script { font: inherit !important; font-size: 16px !important; line-height: 1.5 !important; }
+.phrases { list-style: none; margin: 0; padding: 0; }
+.phrases li { display: grid; grid-template-columns: minmax(0, 1fr) 240px 170px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.phrases p { overflow-wrap: anywhere; }
+
+.side { position: sticky; top: 24px; display: grid; gap: 14px; padding: 24px; border-radius: 20px; background: var(--panel); }
+.side input, .side select { background: var(--bg); }
+.total { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1000px) {
+  .page { padding: 0 24px 48px; }
+  .main { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .side { position: static; }
+}
+@media (max-width: 600px) {
+  .page { padding: 0 16px 40px; }
+  .profileForm, .consent { grid-template-columns: minmax(0, 1fr); }
+  .phrases li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 0; }
+  .steps input, .steps select, .side input, .side select { font-size: 16px; } /* abaixo de 16px o iPhone dá zoom ao tocar */
+}

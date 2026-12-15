@@ -22,3 +22,7 @@ projects/*/.job.*
 
 # Modelos baixados (licença própria, não vão para o repositório público)
 models/
+
+# Clone: rosto, voz e consentimento são dados pessoais
+/clones/
+projects/*/clone/
