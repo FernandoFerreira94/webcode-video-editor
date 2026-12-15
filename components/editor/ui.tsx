@@ -90,26 +90,3 @@ export const soundName = (src: string) => src.replace(/^.*\//, '').replace(/\.\w
 
 /** 71.3 → "1:11" */
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-
-const G = 'font-family="Geist, system-ui" text-anchor="middle"';
-const ART: Record<string, string> = {
-  counter: `<g ${G}><text x="135" y="138" font-size="112" font-weight="800" fill="#fff">3</text><text x="135" y="166" font-size="24" font-weight="700" fill="#FF8A58">segundos</text></g>`,
-  punchTitle: `<g ${G} font-weight="800"><text x="135" y="92" font-size="36" fill="#fff">PERDENDO</text><rect x="38" y="104" width="194" height="46" rx="6" fill="#FF6A2B"/><text x="135" y="139" font-size="36" fill="#190903">CLIENTES</text></g>`,
-  listReveal: [0, 1, 2]
-    .map((i) => `<rect x="36" y="${56 + i * 44}" width="198" height="36" rx="10" fill="#fff"/><circle cx="56" cy="${74 + i * 44}" r="11" fill="#FF6A2B"/><rect x="76" y="${69 + i * 44}" width="${120 - i * 22}" height="10" rx="5" fill="#15151a"/>`)
-    .join(''),
-  imageCard: `<g transform="rotate(-5 135 124)"><rect x="88" y="34" width="94" height="168" rx="16" fill="#0b0b0e" stroke="#fff" stroke-width="3"/><rect x="96" y="43" width="78" height="150" rx="9" fill="#f3f4f6"/><rect x="103" y="52" width="64" height="44" rx="5" fill="#cfd5de"/><rect x="103" y="104" width="50" height="7" rx="3" fill="#8f98a6"/><rect x="103" y="116" width="38" height="7" rx="3" fill="#c3c9d2"/></g>`,
-  drawShape: `<g fill="none" stroke="#FF6A2B" stroke-width="7" stroke-linecap="round"><path d="M50 104c8-46 142-58 170-12s-34 62-100 58-82-24-64-56"/><path d="M204 156c10 14 6 28-12 38M196 176l-5 19 20 2"/></g>`,
-  serifAccent: `<g ${G} fill="#fff"><text x="135" y="94" font-weight="600" font-size="26">Uma página,</text><text x="135" y="140" font-family="Georgia, serif" font-style="italic" font-size="46" fill="#FFB08C">uma ação</text></g>`,
-  barChart: `<rect x="34" y="40" width="202" height="150" rx="16" fill="#101014" opacity=".88"/><rect x="66" y="128" width="50" height="38" rx="6" fill="#70737d"/><rect x="154" y="60" width="50" height="106" rx="6" fill="#FF6A2B"/>`,
-  typeOn: `<rect x="28" y="78" width="214" height="58" rx="18" fill="#fff"/><text x="46" y="115" font-family="Geist, system-ui" font-weight="600" font-size="23" fill="#15151a">SITE<tspan fill="#FF5A1F">|</tspan></text><circle cx="216" cy="107" r="16" fill="#FF6A2B"/>`,
-  iconPop: `<text x="135" y="150" font-size="96" text-anchor="middle">🔥</text>`,
-};
-
-/** Miniatura da biblioteca: mostra o que a animação desenha, sem precisar ler a descrição. */
-export const Thumb: React.FC<{ type: string; fallback: IconName }> = ({ type, fallback }) =>
-  ART[type] ? (
-    <svg className="mini" viewBox="10 26 250 182" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ART[type] }} />
-  ) : (
-    <Icon name={fallback} size={30} />
-  );
