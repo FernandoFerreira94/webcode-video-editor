@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fieldLabel, optionLabel } from '../components/editor/labels';
+import { friendly } from '../components/editor/ui';
 import { cameraMoves } from '../src/library/camera';
 import { fieldsOf, type Field } from '../src/library/describe';
 import { overlays } from '../src/library/registry';
@@ -16,4 +17,9 @@ test('todo campo e opção da biblioteca tem nome em português', () => {
     });
   for (const library of [overlays, transitions, cameraMoves]) Object.values(library).forEach((d) => check(fieldsOf(d.schema)));
   assert.deepEqual([...missing], []);
+});
+
+test('todo card da biblioteca tem nome em português', () => {
+  const types = [overlays, transitions, cameraMoves].flatMap((library) => Object.keys(library));
+  assert.deepEqual(types.filter((type) => friendly(type) === type), []);
 });
