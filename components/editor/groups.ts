@@ -1,0 +1,52 @@
+import type { PreviewKind } from './Preview';
+
+/**
+ * Grupos dos cards da biblioteca, na ordem em que aparecem no painel.
+ * Marca vem antes do tipo: tudo da Bubbly fica em Bubbly, inclusive cenários e transições.
+ * Item novo sem grupo quebra tests/groups.test.ts.
+ */
+const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
+  overlay: {
+    Textos: ['text', 'punchTitle', 'serifAccent', 'lowerThird', 'quote'],
+    Timers: ['countdown', 'progressBar', 'ring'],
+    Números: ['counter', 'barChart', 'versus', 'priceDrop', 'rating', 'listReveal', 'steps'],
+    Conversas: ['typeOn', 'speechBubble', 'chatBubbles', 'notification'],
+    Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape'],
+    Efeitos: ['emojiRain', 'confetti', 'spotlight', 'screenFx'],
+    Anúncio: ['adStep', 'adCompare', 'adIdentity', 'adPrompt', 'adCta', 'adHud'],
+    Cenários: [
+      'scenePlace', 'sceneRays', 'sceneTunnel', 'sceneCode', 'sceneOrbit', 'sceneBlocks', 'sceneEditTrack', 'sceneMarquee', 'sceneAurora',
+    ],
+  },
+  transition: {
+    Suaves: ['fade', 'blurDip', 'dream', 'lightLeak', 'ripple'],
+    Movimento: [
+      'whipPan', 'whipVertical', 'zoomBlur', 'zoomThrough', 'slideUp', 'push', 'spin', 'flip', 'shrink', 'stretch', 'shakeCut', 'speedLines',
+    ],
+    Cortinas: ['colorWipe', 'curtain', 'doors', 'blinds', 'stripes', 'slices', 'iris', 'bubble', 'checker'],
+    Luz: ['flash', 'strobe', 'colorFlash', 'negative', 'glitch', 'rgbSplit', 'tvOff', 'scan', 'burn'],
+  },
+  camera: {
+    Zoom: ['punchZoom', 'crashZoom', 'triplePunch', 'stepZoom', 'zoomOut', 'beat', 'pulse'],
+    Suaves: ['slowPush', 'breathe', 'drift', 'pan', 'sway', 'orbit', 'handheld', 'reframe'],
+    Impacto: ['shake', 'rumble', 'drop', 'wobble', 'nod', 'shakeNo'],
+    Giro: ['tilt', 'dutchRoll', 'vertigo'],
+  },
+};
+
+const BRANDS: [string, RegExp][] = [
+  ['Bubbly', /^(bubbly|sceneBubbly)/],
+  ['WebCode', /^(webcode|sceneWebcode)/],
+];
+export const UNGROUPED = 'Outros';
+
+const groupOf = (kind: PreviewKind, type: string) =>
+  BRANDS.find(([, re]) => re.test(type))?.[0] ??
+  Object.entries(GROUPS[kind]).find(([, types]) => types.includes(type))?.[0] ??
+  UNGROUPED;
+
+/** Separa os tipos nos grupos, na ordem do painel; grupo vazio não aparece. */
+export const groupTypes = (kind: PreviewKind, types: string[]): { name: string; types: string[] }[] =>
+  [...BRANDS.map(([name]) => name), ...Object.keys(GROUPS[kind]), UNGROUPED]
+    .map((name) => ({ name, types: types.filter((t) => groupOf(kind, t) === name) }))
+    .filter((g) => g.types.length);
