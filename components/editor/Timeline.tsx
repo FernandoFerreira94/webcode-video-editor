@@ -10,6 +10,7 @@ type Props = {
   fps: number;
   time: number; // segundos
   pps: number; // pixels por segundo (zoom)
+  removing?: number | null; // início do trecho a retirar; o fim é o cursor
   onSeek: (seconds: number) => void;
   onNoteClick?: (id: string) => void;
 };
@@ -44,7 +45,7 @@ const Row: React.FC<{ label: string; icon?: IconName; width: number; children: R
   </div>
 );
 
-export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onSeek, onNoteClick }) => {
+export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, removing, onSeek, onNoteClick }) => {
   const { project, selection } = store;
   const width = Math.max(1, duration * pps);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -79,15 +80,29 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
     window.addEventListener('pointerup', up);
   };
 
-  /** Arrastar bloco: mode move | start | end. Um checkpoint no início = um passo de desfazer. */
+  /**
+   * Um passo de desfazer por arraste, guardado só quando o ponteiro anda de verdade:
+   * um clique para selecionar não pode ocupar o histórico nem apagar o que dá para refazer.
+   */
+  const startsMoving = (x0: number) => {
+    let moved = false;
+    return (x: number) => {
+      if (!moved && Math.abs(x - x0) < 3) return false;
+      if (!moved) store.checkpoint();
+      return (moved = true);
+    };
+  };
+
+  /** Arrastar bloco: mode move | start | end. */
   const dragBlock = (e: React.PointerEvent, b: Block, mode: 'move' | 'start' | 'end') => {
     e.stopPropagation();
     store.select({ kind: b.kind, id: b.id });
-    store.checkpoint();
     const x0 = e.clientX;
+    const moving = startsMoving(x0);
     const len = b.end - b.start;
     const min = 1 / fps;
     const move = (ev: PointerEvent) => {
+      if (!moving(ev.clientX)) return;
       const dt = (ev.clientX - x0) / pps;
       let start = b.start;
       let end = b.end;
@@ -109,10 +124,12 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
   const dragMarker = (e: React.PointerEvent, kind: 'transition' | 'sfx', id: string, at: number) => {
     e.stopPropagation();
     store.select({ kind, id });
-    store.checkpoint();
     const x0 = e.clientX;
-    const move = (ev: PointerEvent) =>
+    const moving = startsMoving(x0);
+    const move = (ev: PointerEvent) => {
+      if (!moving(ev.clientX)) return;
       store.updateItem(kind, id, { at: snap(Math.min(duration, at + (ev.clientX - x0) / pps)) }, false);
+    };
     const up = () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
@@ -234,6 +251,9 @@ export const Timeline: React.FC<Props> = ({ store, duration, fps, time, pps, onS
           ))}
         </Row>
 
+        {removing != null ? (
+          <div className="tl-removing" style={{ left: LABEL_W + Math.min(removing, time) * pps, width: Math.max(2, Math.abs(time - removing) * pps) }} />
+        ) : null}
         <div className="tl-playhead" style={{ left: LABEL_W + time * pps }}>
           <span>{clock(time)}</span>
         </div>

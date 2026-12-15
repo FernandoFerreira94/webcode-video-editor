@@ -87,7 +87,7 @@ Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
 
 ## Editor visual (fase 1)
 
-"Cortar aqui" e "Apagar trecho" usam `src/project/cuts.ts`: apagar um trecho já desloca overlays, câmera,
+"Cortar aqui", "Retirar trecho" e "Apagar trecho" usam `src/project/cuts.ts`: apagar um trecho já desloca overlays, câmera,
 transições, sons e notas. Não mude `cuts` à mão sem fazer o mesmo.
 
 Next.js 16 na raiz (`app/`, `components/editor/`, `lib/server/`). Ele lê e grava `projects/<nome>/project.json`

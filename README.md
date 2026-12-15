@@ -52,7 +52,7 @@ própria, sem terminal. Depois de mudar o código, `npm run app -- --reiniciar`.
 - **Centro:** preview em tempo real do vídeo final.
 - **Direita:** propriedades do elemento selecionado (geradas do schema de cada componente) ou do projeto/legenda.
 - **Embaixo:** timeline. Arraste blocos para mover, as bordas para mudar a duração, clique na régua para posicionar o cursor.
-- Atalhos: Espaço toca/pausa · ← → um quadro (Shift = 1 s) · Delete apaga · Ctrl+Z / Ctrl+Shift+Z · Esc tira a seleção.
+- Atalhos: Espaço toca/pausa · ← → um quadro (Shift = 1 s) · C corta no cursor · R retira um trecho (marca o início, ande até o fim e aperte de novo) · Delete apaga · Ctrl+Z desfaz · Ctrl+Y, Ctrl+X ou Ctrl+Shift+Z refaz · Esc tira a seleção.
 - Salva sozinho no `project.json`. Se o arquivo mudar por fora (ex.: o Claude editou), o editor recarrega; se você também tinha mudanças, pergunta qual versão manter.
 
 ## Notas de correção e conexão com o Claude

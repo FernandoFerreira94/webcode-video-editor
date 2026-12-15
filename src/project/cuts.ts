@@ -47,3 +47,26 @@ export const removeCut = (project: Project, index: number): Project | null => {
     notes: project.notes.map((n) => ({ ...n, start: move(n.start), ...(n.end === undefined ? {} : { end: move(n.end) }) })),
   };
 };
+
+/**
+ * Retira do vídeo final o que está entre dois momentos, em qualquer ordem, e fecha o buraco.
+ * Retorna null se não há nada ali ou se sobraria um vídeo vazio.
+ */
+export const removeRange = (project: Project, from: number, to: number): Project | null => {
+  const frame = 1 / project.meta.fps;
+  const total = outputDuration(project);
+  const a = Math.max(0, Math.min(from, to));
+  const last = Math.max(from, to);
+  // O cursor para no último quadro: marcar até ele quer dizer "até o fim".
+  const b = last > total - frame * 1.5 ? total : last;
+  if (b - a < frame * 0.9) return null;
+
+  const first = splitAt(project, a) ?? project;
+  const split = splitAt(first, b) ?? first;
+  // splitAt não corta a menos de um quadro de uma emenda; a mesma folga vale aqui.
+  const cuts = mapCuts(split);
+  const inside = cuts.flatMap((c, i) => (c.outStart > a - frame && c.outEnd < b + frame ? [i] : []));
+  if (!inside.length || inside.length === cuts.length) return null;
+  // De trás para a frente, para o índice dos que faltam continuar valendo.
+  return inside.reduceRight<Project>((p, i) => removeCut(p, i) ?? p, split);
+};
