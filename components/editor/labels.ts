@@ -123,6 +123,22 @@ const FIELDS: Record<string, string> = {
   bpm: 'Batidas por minuto',
   seconds: 'Duração do vai e vem (s)',
   gap: 'Intervalo entre zooms (s)',
+  lift: 'Subir o conteúdo (0 a 0,2)',
+  invite: 'Texto do convite',
+  people: 'Equipe',
+  openAt: 'Agendas aparecem em (s)',
+  roles: 'Acessos',
+  allow: 'O que vê',
+  deny: 'O que não vê',
+  options: 'Opções',
+  chosen: 'Opção escolhida (0 = primeira)',
+  total: 'Valor total (R$)',
+  share: 'Parte da profissional (%)',
+  splitAt: 'Divide em (s)',
+  paidAt: 'Selos batem em (s)',
+  receiptAt: 'Recibo sai em (s)',
+  free: 'Texto dos horários vazios',
+  freeAt: 'Vazios acendem em (s)',
 };
 
 const OPTIONS: Record<string, string> = {

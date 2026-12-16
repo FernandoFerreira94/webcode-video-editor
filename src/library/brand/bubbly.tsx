@@ -48,6 +48,7 @@ export const BubblyBackdrop: React.FC<{ night?: boolean }> = ({ night = false })
 export const bubblyLogoSchema = z.object({
   background: z.enum(['marca', 'nenhum']).default('marca').describe('marca = tela cheia lavanda; nenhum = logo por cima do vídeo'),
   tagline: z.string().default('sua agenda com carinho').describe('Frase embaixo do nome; vazio = sem frase'),
+  lift: z.number().min(0).max(0.2).default(0).describe('Sobe o conteúdo sem mexer no fundo (0.05 = 5% da tela), para caber a legenda'),
 });
 
 /** Nome "bubbly" com as duas bolhinhas, letra por letra. */
@@ -103,13 +104,13 @@ const Wordmark: React.FC<{ size: number; delay: number; light?: boolean }> = ({ 
  * "Revelação", a mesma abertura do app: a bolha de sabão cresce na tela roxa, estoura, a Bolha sai de dentro
  * e o fundo claro se abre a partir dela.
  */
-export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionProps> = ({ background, tagline, durationInFrames }) => {
+export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionProps> = ({ background, tagline, lift, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const POP = Math.round(fps * 0.6);
   const full = background === 'marca';
   const out = exit(frame, durationInFrames, 9);
-  const cy = height * (full ? 0.41 : 0.36);
+  const cy = height * ((full ? 0.41 : 0.36) - lift);
   const size = 480;
   const grow = enter(frame, fps, 0, 'smooth');
   // Treme cada vez mais até estourar.
@@ -121,7 +122,7 @@ export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionP
     <AbsoluteFill style={{ opacity: 1 - out, overflow: 'hidden' }}>
       {full ? (
         <>
-          <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 41%, ${C.violet}, ${C.primary} 48%, ${C.eye})`, opacity: Math.min(1, frame / 5) }} />
+          <AbsoluteFill style={{ background: `radial-gradient(circle at 50% ${cy}px, ${C.violet}, ${C.primary} 48%, ${C.eye})`, opacity: Math.min(1, frame / 5) }} />
           <AbsoluteFill style={{ clipPath: `circle(${open * Math.hypot(width, height) * 0.7}px at 50% ${cy}px)` }}>
             <BubblyBackdrop />
             <BubbleField count={14} seed="logo" max={150} />

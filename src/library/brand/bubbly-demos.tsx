@@ -251,10 +251,11 @@ export const bubblyCtaSchema = z.object({
   button: z.string().default('Conhecer a Bubbly').describe('Texto do botão. Sem preço'),
   tagline: z.string().default('link na bio').describe('Linha pequena embaixo do botão; vazio = sem linha'),
   background: z.enum(['marca', 'nenhum']).default('marca').describe('marca = tela cheia lavanda; nenhum = por cima do vídeo'),
+  lift: z.number().min(0).max(0.2).default(0).describe('Sobe o conteúdo sem mexer no fundo (0.05 = 5% da tela), para caber a legenda'),
 });
 
 /** Fechamento: a Bolha cai em cima do botão, que amassa como gelatina e solta bolhas. */
-export const BubblyCta: React.FC<z.infer<typeof bubblyCtaSchema> & BaseMotionProps> = ({ text, button, tagline, background, durationInFrames }) => {
+export const BubblyCta: React.FC<z.infer<typeof bubblyCtaSchema> & BaseMotionProps> = ({ text, button, tagline, background, lift, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const full = background === 'marca';
@@ -276,7 +277,7 @@ export const BubblyCta: React.FC<z.infer<typeof bubblyCtaSchema> & BaseMotionPro
           <BubbleField count={18} seed="chamada" max={190} />
         </AbsoluteFill>
       ) : null}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: height * 0.25, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: BRAND, fontWeight: 900, fontSize: size, lineHeight: 1.14, letterSpacing: '-0.035em', color: full ? C.ink : '#fff', filter: full ? undefined : 'drop-shadow(0 8px 22px rgba(23,17,64,0.7))' }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: height * (0.25 - lift), transform: 'translateY(-50%)', textAlign: 'center', fontFamily: BRAND, fontWeight: 900, fontSize: size, lineHeight: 1.14, letterSpacing: '-0.035em', color: full ? C.ink : '#fff', filter: full ? undefined : 'drop-shadow(0 8px 22px rgba(23,17,64,0.7))' }}>
         {lines.map((l, i) => {
           const p = enter(frame, fps, 2 + i * 5, 'bouncy');
           return (
@@ -290,7 +291,7 @@ export const BubblyCta: React.FC<z.infer<typeof bubblyCtaSchema> & BaseMotionPro
           );
         })}
       </div>
-      <div style={{ position: 'absolute', left: width / 2, top: height * 0.6 }}>
+      <div style={{ position: 'absolute', left: width / 2, top: height * (0.6 - lift) }}>
         <div style={{ position: 'absolute', transform: `translate(-50%,-50%) scale(${btn * (1 + jelly * 0.7)}, ${btn * (1 - jelly)})`, padding: '44px 76px', borderRadius: 999, background: `linear-gradient(100deg, ${C.primary}, #7C5CFF 45%, #C9487A)`, color: '#fff', fontFamily: BRAND, fontWeight: 900, fontSize: fitText(button, 680, 72, 0.56), whiteSpace: 'nowrap', boxShadow: '0 34px 80px rgba(109,74,255,0.55), inset 0 10px 16px rgba(255,255,255,0.5), inset 0 -12px 20px rgba(59,34,184,0.4)', overflow: 'hidden' }}>
           {button}
           {frame > 34 ? <span style={{ position: 'absolute', top: -40, bottom: -40, width: 110, left: `${(((frame - 34) * 3.4) % 190) - 30}%`, transform: 'rotate(18deg)', background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent)' }} /> : null}
