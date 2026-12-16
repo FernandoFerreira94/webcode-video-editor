@@ -114,6 +114,9 @@ personagens nem capas de terceiros. A lista de objetos está em `scripts/estante
 | `estante-azul` | nichos pretos com objetos, luz azul à esquerda e neutra à direita |
 | `estante-roxa`, `estante-ambar` | os mesmos nichos em roxo e azul, ou só com luz quente |
 
+`lightColor` troca só a cor da luz de LED nas estantes e no ripado (vazio = cor original). Usa `<nome>-base.jpg` (LED
+apagado) e `<nome>-luz.jpg` (só o LED, em branco), gerados por `cenarios-3d/scripts/luz.py` (pasta local, fora do repositório).
+
 Legenda dinâmica (`captions`): palavra a palavra, com a palavra falada em destaque e quebra automática
 em pausas e pontuação.
 `screenFx.kind` (14): vinheta, grao, letterbox, scanlines, cor, flicker, poeira, bokeh, neve, chuva, raios,

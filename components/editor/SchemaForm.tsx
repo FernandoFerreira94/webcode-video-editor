@@ -69,7 +69,15 @@ const Fields: React.FC<FieldsProps> = ({ fields, value, onChange }) => (
       return (
         <Box key={f.key} className={`field ${f.kind}`}>
           <span className="field-name">{fieldLabel(f.key)}</span>
-          {f.kind === 'string' ? (
+          {f.kind === 'string' && f.key.endsWith('Color') ? (
+            // Vazio = cor original; o seletor do navegador não aceita vazio, por isso o botão à parte.
+            <span className="color-field">
+              <input type="color" value={String(v || '#ffffff')} onChange={(e) => onChange({ [f.key]: e.target.value })} />
+              <button type="button" onClick={() => onChange({ [f.key]: '' })} disabled={!v}>
+                Original
+              </button>
+            </span>
+          ) : f.kind === 'string' ? (
             <input type="text" value={String(v ?? '')} onChange={(e) => onChange({ [f.key]: e.target.value })} />
           ) : f.kind === 'number' ? (
             <input
