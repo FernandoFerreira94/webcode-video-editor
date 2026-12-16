@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { clamp01, enter, exit } from '../core/motion';
+import { clamp01, enter, exit, leave } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 
 export const serifAccentSchema = z.object({
@@ -28,7 +28,7 @@ export const SerifAccent: React.FC<z.infer<typeof serifAccentSchema> & BaseMotio
   const chars = accent.split('');
 
   return (
-    <AbsoluteFill style={{ alignItems: 'center', opacity: 1 - pOut }}>
+    <AbsoluteFill style={{ alignItems: 'center', ...leave(pOut) }}>
       <div style={{ position: 'absolute', top, textAlign: 'center', width: '86%' }}>
         {lead ? (
           <div

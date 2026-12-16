@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Word } from '../../project/schema';
-import { clamp01, enter } from '../core/motion';
+import { clamp01, ease, enter } from '../core/motion';
 import { customize, fitSize, StyledText, type LiveWord } from '../type/StyledText';
 import type { CaptionHighlight } from '../type/caption-options';
 import { textStyles, type TextStyle, type TextStyleId } from '../type/styles';
@@ -62,6 +62,13 @@ export const KineticCaption: React.FC<Props> = ({
   const g = groups[idx];
   const local = Math.round((now - g.start) * fps);
   const pIn = enter(local, fps, 0, 'snappy');
+  // Fala contínua: o bloco troca quase cheio, sem piscar do zero. Depois de uma pausa, ele entra de verdade.
+  const flowing = idx > 0 && g.start - groups[idx - 1].end < 0.25;
+  const pShow = interpolate(now - g.start, [0, 0.1], [flowing ? 0.7 : 0, 1], clamp01);
+  // Só some devagar quando vem silêncio; se outro bloco entra logo, ele assume o lugar.
+  const vanishAt = g.end + 0.6;
+  const silent = (groups[idx + 1]?.start ?? Infinity) >= vanishAt;
+  const pHide = silent ? interpolate(now, [vanishAt - 0.18, vanishAt], [0, 1], clamp01) : 0;
   const top = { bottom: '70%', center: '46%', top: '18%' }[position];
 
   const base: TextStyle = textStyles[style];
@@ -82,14 +89,19 @@ export const KineticCaption: React.FC<Props> = ({
     const active = now >= w.start && now < w.end + 0.05;
     const spoken = now >= w.start;
     const since = now - w.start;
-    const pop = interpolate(since, [0, 0.12], [1.14, 1], clamp01);
+    const pop = interpolate(since, [0, 0.06, 0.2], [1, 1.1, 1], { ...clamp01, easing: ease.out });
     const lit = highlight === 'karaoke' ? spoken : highlight === 'nenhum' ? false : active;
     const word: LiveWord = {
       text: w.text,
       em: lit,
       marker: interpolate(since, [0, 0.1], [0.3, 1], clamp01),
       css: {
-        opacity: highlight === 'surgir' ? (spoken ? 1 : 0) : spoken || highlight === 'nenhum' ? 1 : 0.5,
+        opacity:
+          highlight === 'surgir'
+            ? interpolate(since, [0, 0.08], [0, 1], clamp01)
+            : highlight === 'nenhum'
+              ? 1
+              : interpolate(since, [-0.05, 0.05], [0.5, 1], clamp01),
         transform: active && highlight !== 'nenhum' && pop !== 1 ? `scale(${pop})` : undefined,
       },
     };
@@ -103,8 +115,8 @@ export const KineticCaption: React.FC<Props> = ({
           position: 'absolute',
           top,
           width: '88%',
-          transform: `scale(${interpolate(pIn, [0, 1], [0.9, 1])})`,
-          opacity: pIn,
+          transform: `translateY(${interpolate(pIn, [0, 1], [flowing ? 6 : 22, 0])}px) scale(${interpolate(pIn, [0, 1], [flowing ? 0.97 : 0.92, 1])})`,
+          opacity: pShow * (1 - pHide),
         }}
       >
         <StyledText lines={[{ words: live }]} look={look} size={fontSize} />

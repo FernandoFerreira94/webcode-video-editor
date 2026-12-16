@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
+import { MotionBlurDefs } from '../library/core/motion-blur';
 import { overlays } from '../library/registry';
 import { transitions } from '../library/transitions';
 import { cameraMoves } from '../library/camera';
@@ -96,6 +97,7 @@ const SlotContent: React.FC<{ slot: ReturnType<typeof librarySlots>[number]; slo
     const Overlay = def.Overlay;
     return (
       <AbsoluteFill>
+        <MotionBlurDefs />
         <AbsoluteFill style={vs}>
           <Stage style={p > 0.5 ? { filter: 'hue-rotate(160deg)' } : undefined} />
         </AbsoluteFill>

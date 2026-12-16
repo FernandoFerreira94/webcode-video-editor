@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { enter, exit } from '../core/motion';
+import { enter, exit, leave } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 
 export const typeOnSchema = z.object({
@@ -33,7 +33,7 @@ export const TypeOn: React.FC<z.infer<typeof typeOnSchema> & BaseMotionProps> = 
   const top = { top: '14%', center: '40%', bottom: '64%' }[position];
 
   return (
-    <AbsoluteFill style={{ alignItems: 'center', opacity: 1 - pOut }}>
+    <AbsoluteFill style={{ alignItems: 'center', ...leave(pOut) }}>
       <div style={{ position: 'absolute', top, width: '82%', textAlign: 'center' }}>
         {label ? (
           <div

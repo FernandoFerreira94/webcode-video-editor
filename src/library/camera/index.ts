@@ -1,6 +1,6 @@
-import { Easing, interpolate, spring } from 'remotion';
+import { Easing, interpolate } from 'remotion';
 import { z } from 'zod';
-import { springs } from '../core/motion';
+import { hold, release } from '../core/motion';
 import { extraCameraMoves } from './extra';
 
 /**
@@ -17,12 +17,6 @@ export type CameraDef = {
   sfx?: string;
 };
 
-const inOut = (frame: number, duration: number, fps: number, preset: keyof typeof springs = 'snappy') => {
-  const pin = spring({ frame, fps, config: springs[preset] });
-  const pout = spring({ frame: frame - (duration - 8), fps, config: springs.smooth });
-  return Math.max(0, pin - pout);
-};
-
 export const cameraMoves: Record<string, CameraDef> = {
   punchZoom: {
     sfx: 'bass-drop',
@@ -33,7 +27,7 @@ export const cameraMoves: Record<string, CameraDef> = {
       focusY: z.number().default(0.38).describe('Ponto de foco 0 a 1 (vertical); rosto costuma estar perto de 0.35'),
     }),
     apply: (frame, duration, fps, props) => {
-      const p = inOut(frame, duration, fps, 'snappy');
+      const p = hold(frame, duration, fps, 'snappy');
       const zoom = props.zoom ?? 1.25;
       const s = 1 + (zoom - 1) * p;
       return {
@@ -46,12 +40,10 @@ export const cameraMoves: Record<string, CameraDef> = {
   slowPush: {
     description: 'Aproximação lenta e contínua. Dá peso a um trecho mais sério ou emocional.',
     schema: z.object({ zoom: z.number().default(1.12) }),
-    apply: (frame, duration, _fps, props) => ({
-      scale: interpolate(frame, [0, duration], [1, Number(props.zoom ?? 1.12)], {
-        extrapolateLeft: 'clamp',
-        extrapolateRight: 'clamp',
-      }),
-    }),
+    apply: (frame, duration, fps, props) => {
+      const p = interpolate(frame, [0, duration], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.sin) });
+      return { scale: 1 + (Number(props.zoom ?? 1.12) - 1) * p * release(frame, duration, fps, 0.5) };
+    },
   },
   shake: {
     sfx: 'impact',
@@ -67,7 +59,7 @@ export const cameraMoves: Record<string, CameraDef> = {
     description: 'Inclinação leve com zoom, estilo câmera na mão. Bom para piadas ou ironia.',
     schema: z.object({ degrees: z.number().default(4), zoom: z.number().default(1.1) }),
     apply: (frame, duration, fps, props) => {
-      const p = inOut(frame, duration, fps, 'bouncy');
+      const p = hold(frame, duration, fps, 'bouncy');
       return { rotate: (props.degrees ?? 4) * p, scale: 1 + ((props.zoom ?? 1.1) - 1) * p };
     },
   },
@@ -88,7 +80,7 @@ export const cameraMoves: Record<string, CameraDef> = {
       const p = interpolate(frame, [0, duration], [-1, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
       const amount = props.amount ?? 3;
       // O zoom cobre o deslocamento: sem ele a borda do vídeo apareceria.
-      const cover = inOut(frame, duration, fps, 'smooth');
+      const cover = hold(frame, duration, fps, 'smooth');
       return { scale: 1 + (amount / 50 + 0.02) * cover, x: (props.direction === 'left' ? -1 : 1) * p * amount * cover };
     },
   },
@@ -108,7 +100,7 @@ export const cameraMoves: Record<string, CameraDef> = {
     schema: z.object({ amount: z.number().default(1).describe('Intensidade (1 = sutil)') }),
     apply: (frame, duration, fps, props) => {
       const s = frame / fps;
-      const a = (props.amount ?? 1) * inOut(frame, duration, fps, 'smooth');
+      const a = (props.amount ?? 1) * hold(frame, duration, fps, 'smooth');
       // Senos de frequências que não se alinham: o movimento não se repete à vista.
       return {
         scale: 1 + 0.04 * a,

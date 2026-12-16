@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { enter, exit } from '../core/motion';
+import { enter, exit, leave } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 
 export const listRevealSchema = z.object({
@@ -26,7 +26,7 @@ export const ListReveal: React.FC<z.infer<typeof listRevealSchema> & BaseMotionP
   const badgeColor = variant === 'error' ? '#EF4444' : variant === 'check' ? '#22C55E' : t.colors.primary;
 
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - pOut }}>
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', ...leave(pOut) }}>
       <div style={{ width: '82%' }}>
         {title ? (
           <div
@@ -37,6 +37,7 @@ export const ListReveal: React.FC<z.infer<typeof listRevealSchema> & BaseMotionP
               color: t.colors.text,
               marginBottom: 32,
               opacity: enter(frame, fps),
+              transform: `translateY(${interpolate(enter(frame, fps), [0, 1], [24, 0])}px)`,
             }}
           >
             {title}
@@ -44,6 +45,8 @@ export const ListReveal: React.FC<z.infer<typeof listRevealSchema> & BaseMotionP
         ) : null}
         {items.map((item, i) => {
           const p = enter(frame, fps, 6 + i * stagger * fps, 'snappy');
+          // O selo estala depois que a linha chega: é ele que marca o item como feito.
+          const badge = enter(frame, fps, 6 + i * stagger * fps + 0.13 * fps, 'bouncy');
           const mark = variant === 'check' ? '✓' : variant === 'error' ? '!' : String(i + 1);
           return (
             <div
@@ -56,6 +59,7 @@ export const ListReveal: React.FC<z.infer<typeof listRevealSchema> & BaseMotionP
                 marginBottom: 18,
                 borderRadius: t.radius,
                 background: t.colors.surface,
+                boxShadow: '0 16px 40px rgba(0,0,0,0.28)',
                 opacity: p,
                 transform: `translateX(${interpolate(p, [0, 1], [-60, 0])}px)`,
               }}
@@ -74,6 +78,7 @@ export const ListReveal: React.FC<z.infer<typeof listRevealSchema> & BaseMotionP
                   fontWeight: 900,
                   fontSize: 32,
                   flexShrink: 0,
+                  transform: `scale(${badge})`,
                 }}
               >
                 {mark}

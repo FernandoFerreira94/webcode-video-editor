@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useVideoConfig } from 'remotion';
+import { MotionBlurDefs } from '../library/core/motion-blur';
 import { overlays } from '../library/registry';
 import { brandItems } from '../library/brand';
 import { brandTransitions } from '../library/brand/transitions';
@@ -103,6 +104,7 @@ const useCells = (page: EffectsSheetPage): { title: string; cols: number; cells:
           name,
           node: (
             <AbsoluteFill>
+              <MotionBlurDefs />
               <AbsoluteFill style={def.videoStyle ? def.videoStyle(p, props, { width, height }) : undefined}>
                 <Stage />
               </AbsoluteFill>

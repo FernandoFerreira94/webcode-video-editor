@@ -1,6 +1,8 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, random } from 'remotion';
 import { z } from 'zod';
+import { bell, through } from '../core/motion';
+import { coverShift, motionBlur } from '../core/motion-blur';
 import type { StyleTokens } from '../core/tokens';
 import type { TransitionDef } from './index';
 
@@ -8,7 +10,6 @@ import type { TransitionDef } from './index';
  * Segunda leva de transições. Mesmas regras de `index.tsx`: p vai de 0 a 1 e o corte é em p = 0.5.
  * `videoStyle` só pode devolver `transform` e `filter` (é o que o renderizador aplica).
  */
-const bell = (p: number) => Math.sin(Math.PI * Math.min(1, Math.max(0, p)));
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const brand = z.enum(['primary', 'accent', 'surface', 'bg', 'text']);
 const pick = (tokens: StyleTokens, name: string | undefined, fallback: keyof StyleTokens['colors']) =>
@@ -16,8 +17,6 @@ const pick = (tokens: StyleTokens, name: string | undefined, fallback: keyof Sty
 /** Fecha até o corte e abre depois, com um patamar no meio para a troca não aparecer. */
 const cover = (p: number, hold = 0.12) =>
   interpolate(p, [0, 0.5 - hold, 0.5 + hold, 1], [0, 1, 1, 0], clamp);
-/** Sai por um lado até o corte e entra pelo lado oposto: devolve de -1 a 1 com salto no corte. */
-const through = (p: number, power = 2) => (p < 0.5 ? -Math.pow(p * 2, power) : Math.pow((1 - p) * 2, power));
 
 export const extraTransitions: Record<string, TransitionDef> = {
   fade: {
@@ -37,10 +36,10 @@ export const extraTransitions: Record<string, TransitionDef> = {
     sfx: 'swish',
     description: 'Chicote vertical com desfoque: a imagem dispara para cima ou para baixo. Energia, troca rápida de cena.',
     schema: z.object({ direction: z.enum(['up', 'down']).default('up') }),
-    videoStyle: (p, props, { height }) => ({
-      transform: `translateY(${through(p) * (props.direction === 'down' ? -1 : 1) * height * 0.7}px)`,
-      filter: `blur(${bell(p) * 42}px)`,
-    }),
+    videoStyle: (p, props, { height }) => {
+      const t = through(p, 2.4) * (props.direction === 'down' ? -1 : 1);
+      return { transform: `translateY(${t * 0.34 * height}px) scale(${coverShift(t, 0.34)})`, filter: motionBlur('y', bell(p) * 64) };
+    },
   },
   push: {
     sfx: 'whoosh',
@@ -217,7 +216,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
       const b = bell(p) * (props.intensity ?? 1);
       const seed = Math.floor(p * 30);
       return {
-        transform: `translate(${(random(`sx${seed}`) - 0.5) * 120 * b}px, ${(random(`sy${seed}`) - 0.5) * 90 * b}px) rotate(${(random(`sr${seed}`) - 0.5) * 8 * b}deg) scale(${1 + b * 0.18})`,
+        transform: `translate(${(random(`sx${seed}`) - 0.5) * 120 * b}px, ${(random(`sy${seed}`) - 0.5) * 90 * b}px) rotate(${(random(`sr${seed}`) - 0.5) * 8 * b}deg) scale(${1 + b * 0.27})`,
         filter: `blur(${b * 10}px) contrast(${1 + b * 0.4})`,
       };
     },
@@ -227,7 +226,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
     description: 'A tela vira como uma carta e o outro lado é a próxima cena. Antes e depois, dois lados de uma ideia.',
     schema: z.object({ axis: z.enum(['y', 'x']).default('y') }),
     videoStyle: (p, props) => {
-      const deg = p < 0.5 ? p * 2 * 90 : -(1 - p) * 2 * 90;
+      const deg = -through(p, 2) * 90;
       return {
         transform: `perspective(1600px) rotate${props.axis === 'x' ? 'X' : 'Y'}(${deg}deg) scale(${1 - bell(p) * 0.12})`,
         filter: `brightness(${1 - bell(p) * 0.45})`,

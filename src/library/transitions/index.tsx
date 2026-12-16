@@ -2,6 +2,8 @@ import React from 'react';
 import { AbsoluteFill, interpolate, random } from 'remotion';
 import { z } from 'zod';
 import type { StyleTokens } from '../core/tokens';
+import { bell, through } from '../core/motion';
+import { coverRotate, coverShift, motionBlur } from '../core/motion-blur';
 import { brandTransitions } from '../brand/transitions';
 import { extraTransitions } from './extra';
 
@@ -20,8 +22,6 @@ export type TransitionDef = {
   sfx?: string;
 };
 
-const bell = (p: number) => Math.sin(Math.PI * Math.min(1, Math.max(0, p))); // 0 → 1 → 0
-
 export const transitions: Record<string, TransitionDef> = {
   flash: {
     sfx: 'impact',
@@ -36,10 +36,8 @@ export const transitions: Record<string, TransitionDef> = {
     description: 'Chicote lateral com desfoque de movimento. Passa sensação de velocidade.',
     schema: z.object({ direction: z.enum(['left', 'right']).default('left') }),
     videoStyle: (p, props, { width }) => {
-      const dir = props.direction === 'right' ? 1 : -1;
-      const dist = width * 0.6;
-      const x = p < 0.5 ? dir * p * 2 * dist : -dir * (1 - p) * 2 * dist;
-      return { transform: `translateX(${x}px)`, filter: `blur(${bell(p) * 40}px)` };
+      const t = through(p, 2.4) * (props.direction === 'right' ? -1 : 1);
+      return { transform: `translateX(${t * 0.34 * width}px) scale(${coverShift(t, 0.34)})`, filter: motionBlur('x', bell(p) * 64) };
     },
   },
   zoomBlur: {
@@ -126,20 +124,21 @@ export const transitions: Record<string, TransitionDef> = {
     description: 'Empurra a imagem para cima e o próximo trecho entra por baixo.',
     schema: z.object({}),
     videoStyle: (p, _props, { height }) => {
-      const y = p < 0.5 ? -p * 2 * height * 0.35 : (1 - p) * 2 * height * 0.35;
-      return { transform: `translateY(${y}px)`, filter: `blur(${bell(p) * 16}px)` };
+      const t = through(p, 2.4);
+      return { transform: `translateY(${t * 0.24 * height}px) scale(${coverShift(t, 0.24)})`, filter: motionBlur('y', bell(p) * 36) };
     },
   },
   spin: {
     sfx: 'whoosh-giro',
     description: 'Giro rápido com zoom e desfoque. Muda de cenário ou de assunto com muita energia.',
     schema: z.object({ turns: z.number().default(0.5).describe('Voltas até o corte (0.5 = meia volta)') }),
-    videoStyle: (p, props) => {
+    videoStyle: (p, props, { width, height }) => {
       // Gira até o corte e chega do outro lado ainda girando no mesmo sentido: parece um movimento só.
       const half = p < 0.5 ? p * 2 : (p - 1) * 2;
       const e = Math.sign(half) * Math.pow(Math.abs(half), 2.2);
+      const deg = e * (props.turns ?? 0.5) * 360;
       return {
-        transform: `rotate(${e * (props.turns ?? 0.5) * 360}deg) scale(${1 + bell(p) * 0.9})`,
+        transform: `rotate(${deg}deg) scale(${coverRotate(deg, width, height) + bell(p) * 0.15})`,
         filter: `blur(${bell(p) * 22}px)`,
       };
     },
