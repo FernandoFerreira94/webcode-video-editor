@@ -124,6 +124,9 @@ const FIELDS: Record<string, string> = {
   bpm: 'Batidas por minuto',
   seconds: 'Duração do vai e vem (s)',
   gap: 'Intervalo entre zooms (s)',
+  result: 'Resultado',
+  resultSub: 'Subtítulo do resultado',
+  resultSrc: 'Imagem do resultado',
 };
 
 const OPTIONS: Record<string, string> = {
@@ -348,6 +351,11 @@ const OPTIONS: Record<string, string> = {
   faixa: 'Faixa',
   nenhuma: 'Nenhuma',
   deslocar: 'Deslocar',
+  rapidas: 'Rápidas',
+  suaves: 'Suaves',
+  lilas: 'Lilás',
+  rosa: 'Rosa',
+  verde: 'Verde',
 };
 
 /** Textos de ajuda que no schema falam com o Claude (nome de campo, pasta) e aqui falam com quem edita. */

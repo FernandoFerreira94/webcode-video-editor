@@ -35,6 +35,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
 };
 
 const BRANDS: [string, RegExp][] = [
+  ['Showreel Bubbly', /^bubblyShow/],
   ['Bubbly', /^(bubbly|sceneBubbly)/],
   ['WebCode', /^(webcode|sceneWebcode)/],
 ];
