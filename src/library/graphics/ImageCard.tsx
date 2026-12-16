@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { enter, exit } from '../core/motion';
+import { enter, exit, leave } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 
 export const imageCardSchema = z.object({
@@ -38,7 +38,7 @@ export const ImageCard: React.FC<z.infer<typeof imageCardSchema> & BaseMotionPro
 
   const isPhone = style === 'phone';
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - pOut }}>
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', ...leave(pOut) }}>
       <div
         style={{
           width: isPhone ? '52%' : '80%',

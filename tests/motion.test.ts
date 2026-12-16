@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { cameraMoves } from '../src/library/camera';
+import { transitions } from '../src/library/transitions';
+import { SFX_PEAK } from '../src/project/auto-sfx';
+
+const FPS = 30;
+
+// Estes terminam fechados de propósito: o corte seco faz parte do efeito.
+const HARD_END = new Set(['crashZoom', 'pulse', 'beat']);
+
+test('a câmera volta ao lugar antes de acabar, sem pulo no último quadro', () => {
+  for (const [name, def] of Object.entries(cameraMoves)) {
+    if (HARD_END.has(name)) continue;
+    for (const seconds of [1.5, 3, 6]) {
+      const duration = seconds * FPS;
+      const s = { scale: 1, x: 0, y: 0, rotate: 0, ...def.apply(duration - 1, duration, FPS, def.schema.parse({})) };
+      const jump = Math.max(Math.abs(s.scale - 1) * 100, Math.abs(s.x), Math.abs(s.y), Math.abs(s.rotate));
+      assert.ok(jump < 1.5, `${name} (${seconds}s) pula ${jump.toFixed(2)}% no fim`);
+    }
+  }
+});
+
+test('transições que deslocam ou giram a imagem não mostram a borda do vídeo', () => {
+  const [width, height] = [1080, 1920];
+  const num = (s: string, re: RegExp) => Number(s.match(re)?.[1] ?? 0);
+  for (const name of ['whipPan', 'whipVertical', 'slideUp', 'spin', 'shakeCut']) {
+    const def = transitions[name];
+    for (let p = 0; p <= 1; p += 0.01) {
+      const tr = String(def.videoStyle!(p, def.schema.parse({}), { width, height }).transform);
+      const both = tr.match(/translate\(([-\d.e]+)px, ([-\d.e]+)px\)/);
+      const x = Math.abs(both ? Number(both[1]) : num(tr, /translateX\(([-\d.e]+)px/));
+      const y = Math.abs(both ? Number(both[2]) : num(tr, /translateY\(([-\d.e]+)px/));
+      const r = (Math.abs(num(tr, /rotate\(([-\d.e]+)deg/)) * Math.PI) / 180;
+      const scale = num(tr, /scale\(([-\d.e]+)\)/);
+      const [c, s] = [Math.abs(Math.cos(r)), Math.abs(Math.sin(r))];
+      // Metade da tela (mais o deslocamento) vista do eixo da imagem girada tem que caber na metade dela.
+      const needX = ((width / 2 + x) * c + (height / 2 + y) * s) / (width / 2);
+      const needY = ((width / 2 + x) * s + (height / 2 + y) * c) / (height / 2);
+      assert.ok(scale + 1e-6 >= Math.max(needX, needY), `${name} mostra a borda em p=${p.toFixed(2)}`);
+    }
+  }
+});
+
+/** Instante mais forte de um WAV mono/estéreo de 16 bits, em janelas de 20 ms. */
+const loudest = (file: string) => {
+  const b = readFileSync(file);
+  const [ch, rate] = [b.readUInt16LE(22), b.readUInt32LE(24)];
+  let i = 12;
+  while (b.toString('ascii', i, i + 4) !== 'data') i += 8 + b.readUInt32LE(i + 4);
+  i += 8;
+  const n = Math.floor((b.length - i) / (ch * 2));
+  const w = Math.floor(rate * 0.02);
+  let best = 0;
+  let at = 0;
+  for (let k = 0; k + w < n; k += w >> 1) {
+    let sum = 0;
+    for (let j = 0; j < w; j++) sum += (b.readInt16LE(i + (k + j) * ch * 2) / 32768) ** 2;
+    if (sum > best) [best, at] = [sum, (k + w / 2) / rate];
+  }
+  return at;
+};
+
+test('o pico de todo som de transição está medido certo, para cair no corte', () => {
+  for (const [name, def] of Object.entries(transitions)) {
+    if (!def.sfx) continue;
+    assert.ok(def.sfx in SFX_PEAK, `${name}: falta o pico de ${def.sfx} em SFX_PEAK`);
+    assert.ok(Math.abs(loudest(`public/sfx/${def.sfx}.wav`) - SFX_PEAK[def.sfx]) < 0.03, `pico de ${def.sfx} mudou`);
+  }
+});

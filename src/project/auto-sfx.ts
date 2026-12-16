@@ -3,6 +3,17 @@ import { overlays } from '../library/registry';
 import { transitions } from '../library/transitions';
 import { cameraMoves } from '../library/camera';
 
+/**
+ * Segundos até o ponto mais forte de cada som de transição. O pico tem que cair no corte:
+ * um impacto bate logo no começo, um whoosh cresce antes. O teste confere com os arquivos.
+ */
+export const SFX_PEAK: Record<string, number> = {
+  bolha: 0.04, boom: 0.16, elastico: 0.02, fogo: 0.59, glitch: 0.05, gota: 0.02, harpa: 0.38, impact: 0.02, laser: 0.02,
+  'obturador-triplo': 0.01, 'pop-grave': 0.02, rufar: 0.6, scanner: 0.18, shimmer: 0.59, 'sub-hit': 0.02, swipe: 0.09, swish: 0.06,
+  'swish-duplo': 0.08, thud: 0.02, 'tv-desliga': 0.01, whoosh: 0.33, 'whoosh-giro': 0.29, 'whoosh-grave': 0.43, 'whoosh-longo': 0.64,
+  'whoosh-suave': 0.49, zap: 0.02,
+};
+
 export const AUTO_PREFIX = 'auto-';
 
 /**
@@ -21,8 +32,7 @@ export const autoSfx = (project: Project, volume = 0.6): Project['sfx'] => {
   }
   for (const t of project.transitions) {
     const sound = transitions[t.type]?.sfx;
-    // o som começa um pouco antes do corte para "puxar" a transição
-    if (sound) candidates.push({ at: Math.max(0, t.at - t.duration / 2), sound, from: t.id });
+    if (sound) candidates.push({ at: Math.max(0, t.at - (SFX_PEAK[sound] ?? t.duration / 2)), sound, from: t.id });
   }
   for (const c of project.camera) {
     const sound = cameraMoves[c.type]?.sfx;

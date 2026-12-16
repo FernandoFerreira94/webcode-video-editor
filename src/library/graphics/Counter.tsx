@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { ease, enter, exit } from '../core/motion';
+import { clamp01, ease, enter, exit, leave } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 
 export const counterSchema = z.object({
@@ -37,6 +37,10 @@ export const Counter: React.FC<z.infer<typeof counterSchema> & BaseMotionProps> 
     extrapolateRight: 'clamp',
     easing: ease.expoOut,
   });
+  // Batida quando o número chega (a curva já está no valor final uns 80% do caminho).
+  const landed = (frame - 4 - countSeconds * 0.8 * fps) / (0.3 * fps);
+  const punch = 1 + 0.08 * Math.sin(Math.PI * Math.min(1, Math.max(0, landed)));
+  const pLabel = enter(frame, fps, 0.25 * fps);
   const formatted = value.toLocaleString('pt-BR', {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
@@ -44,14 +48,15 @@ export const Counter: React.FC<z.infer<typeof counterSchema> & BaseMotionProps> 
   const top = { top: '12%', center: '36%', bottom: '62%' }[position];
 
   return (
-    <AbsoluteFill style={{ alignItems: 'center', opacity: 1 - pOut }}>
-      <div style={{ position: 'absolute', top, textAlign: 'center', transform: `scale(${pIn})` }}>
+    <AbsoluteFill style={{ alignItems: 'center', ...leave(pOut) }}>
+      <div style={{ position: 'absolute', top, textAlign: 'center', opacity: interpolate(pIn, [0, 0.5], [0, 1], clamp01), transform: `scale(${interpolate(pIn, [0, 1], [0.6, 1])})` }}>
         <div
           style={{
             fontFamily: t.fonts.display,
             fontSize: 220,
             lineHeight: 1,
             color: t.colors.primary,
+            transform: `scale(${punch})`,
             fontVariantNumeric: 'tabular-nums',
             textShadow: '0 12px 30px rgba(0,0,0,0.4)',
           }}
@@ -68,6 +73,8 @@ export const Counter: React.FC<z.infer<typeof counterSchema> & BaseMotionProps> 
               fontWeight: 700,
               fontSize: 52,
               color: t.colors.text,
+              opacity: pLabel,
+              transform: `translateY(${interpolate(pLabel, [0, 1], [20, 0])}px)`,
             }}
           >
             {label}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { cameraMoves } from '../../src/library/camera';
+import { MotionBlurDefs } from '../../src/library/core/motion-blur';
 import { StyleProvider } from '../../src/library/core/style-context';
 import { resolveTokens } from '../../src/library/core/tokens';
 import { overlays } from '../../src/library/registry';
@@ -98,6 +99,7 @@ const TransitionPreview: React.FC<{ type: string }> = ({ type }) => {
   const Overlay = def.Overlay;
   return (
     <>
+      <MotionBlurDefs />
       <AbsoluteFill style={on ? def.videoStyle?.(p, props, PREVIEW) : undefined}>
         <Person second={p >= 0.5} />
       </AbsoluteFill>

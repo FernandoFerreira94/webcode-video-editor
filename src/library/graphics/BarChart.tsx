@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
-import { enter, exit } from '../core/motion';
+import { enter, exit, leave } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 
 export const barChartSchema = z.object({
@@ -28,7 +28,7 @@ export const BarChart: React.FC<z.infer<typeof barChartSchema> & BaseMotionProps
   const max = Math.max(...bars.map((b) => b.value), 1);
 
   return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', opacity: 1 - pOut }}>
+    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', ...leave(pOut) }}>
       <div
         style={{
           width: '84%',
@@ -66,7 +66,7 @@ export const BarChart: React.FC<z.infer<typeof barChartSchema> & BaseMotionProps
                   {unit}
                 </span>
               </div>
-              <div style={{ height: 34, borderRadius: 999, background: 'rgba(255,255,255,0.08)' }}>
+              <div style={{ height: 34, borderRadius: 999, background: `color-mix(in srgb, ${t.colors.muted} 20%, transparent)` }}>
                 <div
                   style={{
                     height: '100%',

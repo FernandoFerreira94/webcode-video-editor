@@ -17,6 +17,7 @@ import { cutoutAt, isScene, joined, sceneList, videoFrame } from '../project/fra
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
 import { ease } from '../library/core/motion';
+import { MotionBlurDefs } from '../library/core/motion-blur';
 import { overlays as overlayRegistry } from '../library/registry';
 import { transitions as transitionRegistry } from '../library/transitions';
 import { cameraMoves, combineCamera } from '../library/camera';
@@ -195,6 +196,7 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
   return (
     <StyleProvider tokens={tokens}>
       <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>
+        <MotionBlurDefs />
         <Stage project={project} />
 
         {sortedOverlays.map((o) => {

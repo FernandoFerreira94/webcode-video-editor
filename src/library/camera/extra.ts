@@ -1,6 +1,6 @@
 import { Easing, interpolate, spring } from 'remotion';
 import { z } from 'zod';
-import { springs } from '../core/motion';
+import { hold, release, springs } from '../core/motion';
 import type { CameraDef } from './index';
 
 /**
@@ -8,9 +8,6 @@ import type { CameraDef } from './index';
  * a imagem soma um zoom de cobertura, senão a borda do vídeo apareceria.
  */
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-/** Entra com mola e devolve nos últimos quadros: 0 → 1 → 0. */
-const inOut = (frame: number, duration: number, fps: number, preset: keyof typeof springs = 'smooth', outFrames = 8) =>
-  Math.max(0, spring({ frame, fps, config: springs[preset] }) - spring({ frame: frame - (duration - outFrames), fps, config: springs.smooth }));
 const focus = (s: number, fx = 0.5, fy = 0.38) => ({ x: (0.5 - fx) * 100 * (s - 1), y: (0.5 - fy) * 100 * (s - 1) });
 
 export const extraCameraMoves: Record<string, CameraDef> = {
@@ -37,7 +34,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     description: 'Balanço lento de um lado para o outro, como barco. Conversa descontraída, história sendo contada.',
     schema: z.object({ degrees: z.number().default(2.5), seconds: z.number().default(3).describe('Tempo de um vai e vem') }),
     apply: (frame, duration, fps, props) => {
-      const a = inOut(frame, duration, fps);
+      const a = hold(frame, duration, fps, 'smooth');
       const deg = props.degrees ?? 2.5;
       return { rotate: Math.sin((frame / fps / (props.seconds ?? 3)) * Math.PI * 2) * deg * a, scale: 1 + (0.03 + deg * 0.02) * a };
     },
@@ -47,7 +44,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     schema: z.object({ direction: z.enum(['up', 'down']).default('up'), amount: z.number().default(4).describe('Deslocamento em % da tela') }),
     apply: (frame, duration, fps, props) => {
       const amount = props.amount ?? 4;
-      const cover = inOut(frame, duration, fps);
+      const cover = hold(frame, duration, fps, 'smooth');
       const p = interpolate(frame, [0, duration], [-1, 1], clamp);
       return { scale: 1 + (amount / 50 + 0.02) * cover, y: (props.direction === 'down' ? -1 : 1) * p * amount * cover };
     },
@@ -55,8 +52,8 @@ export const extraCameraMoves: Record<string, CameraDef> = {
   dutchRoll: {
     description: 'A câmera vai inclinando devagar enquanto aproxima. Tensão crescendo, algo errado, suspense.',
     schema: z.object({ degrees: z.number().default(7), zoom: z.number().default(1.22) }),
-    apply: (frame, duration, _fps, props) => {
-      const p = interpolate(frame, [0, duration - 6, duration], [0, 1, 0], { ...clamp, easing: Easing.inOut(Easing.quad) });
+    apply: (frame, duration, fps, props) => {
+      const p = interpolate(frame, [0, duration], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) }) * release(frame, duration, fps);
       return { rotate: (props.degrees ?? 7) * p, scale: 1 + ((props.zoom ?? 1.22) - 1) * p };
     },
   },
@@ -65,7 +62,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     description: 'Tremor contínuo, sem diminuir, enquanto durar. Caos, bronca, coisa grande acontecendo.',
     schema: z.object({ intensity: z.number().default(1) }),
     apply: (frame, duration, fps, props) => {
-      const a = (props.intensity ?? 1) * inOut(frame, duration, fps, 'snappy', 5);
+      const a = (props.intensity ?? 1) * hold(frame, duration, fps, 'snappy', 0.25);
       return {
         scale: 1 + 0.05 * a,
         x: (Math.sin(frame * 2.9) + Math.sin(frame * 5.3)) * 0.45 * a,
@@ -93,8 +90,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
       const each = Math.max(1, (duration - 8) / n);
       let level = 0;
       for (let i = 0; i < n; i++) level += spring({ frame: frame - i * each, fps, config: springs.snappy });
-      const out = spring({ frame: frame - (duration - 8), fps, config: springs.smooth });
-      const s = 1 + ((props.zoom ?? 1.45) - 1) * (level / n) * (1 - out);
+      const s = 1 + ((props.zoom ?? 1.45) - 1) * (level / n) * release(frame, duration, fps);
       return { scale: s, ...focus(s) };
     },
   },
@@ -106,7 +102,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
       amount: z.number().default(12).describe('Deslocamento em % da tela'),
     }),
     apply: (frame, duration, fps, props) => {
-      const p = inOut(frame, duration, fps, 'snappy');
+      const p = hold(frame, duration, fps, 'snappy');
       const amount = (props.amount ?? 12) * p;
       const side = props.side ?? 'left';
       const horizontal = side === 'left' || side === 'right';
@@ -119,7 +115,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     description: 'Aproxima e afasta bem devagar, como respiração. Mantém vivo um trecho longo e calmo.',
     schema: z.object({ amount: z.number().default(0.05), seconds: z.number().default(4).describe('Tempo de um ciclo') }),
     apply: (frame, duration, fps, props) => {
-      const a = inOut(frame, duration, fps);
+      const a = hold(frame, duration, fps, 'smooth');
       return { scale: 1 + (props.amount ?? 0.05) * (0.5 - 0.5 * Math.cos((frame / fps / (props.seconds ?? 4)) * Math.PI * 2)) * a };
     },
   },
@@ -147,8 +143,8 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     sfx: 'suspense',
     description: 'Aproxima girando devagar, em espiral. Confusão, dúvida, a cabeça rodando.',
     schema: z.object({ degrees: z.number().default(10), zoom: z.number().default(1.35) }),
-    apply: (frame, duration, _fps, props) => {
-      const p = interpolate(frame, [0, duration - 8, duration], [0, 1, 0], clamp);
+    apply: (frame, duration, fps, props) => {
+      const p = interpolate(frame, [0, duration], [0, 1], clamp) * release(frame, duration, fps);
       return { rotate: p * (props.degrees ?? 10), scale: 1 + ((props.zoom ?? 1.35) - 1) * p };
     },
   },
@@ -170,7 +166,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
       const gap = (props.gap ?? 0.14) * fps;
       let level = 0;
       for (let i = 0; i < 3; i++) level += spring({ frame: frame - i * gap, fps, config: springs.snappy }) / 3;
-      const s = 1 + ((props.zoom ?? 1.4) - 1) * level * (1 - spring({ frame: frame - (duration - 8), fps, config: springs.smooth }));
+      const s = 1 + ((props.zoom ?? 1.4) - 1) * level * release(frame, duration, fps);
       return { scale: s, ...focus(s) };
     },
   },
@@ -178,7 +174,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     description: 'A câmera faz um oito lento em volta do rosto. Mais presença que o balanço de mão, sem distrair.',
     schema: z.object({ amount: z.number().default(1.5).describe('Raio em % da tela'), seconds: z.number().default(5) }),
     apply: (frame, duration, fps, props) => {
-      const a = (props.amount ?? 1.5) * inOut(frame, duration, fps);
+      const a = (props.amount ?? 1.5) * hold(frame, duration, fps, 'smooth');
       const w = (frame / fps / (props.seconds ?? 5)) * Math.PI * 2;
       return { scale: 1 + a * 0.035 + 0.01, x: Math.sin(w) * a, y: Math.sin(w * 2) * a * 0.5 };
     },
