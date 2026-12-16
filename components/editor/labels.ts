@@ -58,6 +58,7 @@ const FIELDS: Record<string, string> = {
   caption: 'Legenda',
   style: 'Formato',
   kenBurns: 'Zoom lento',
+  lightColor: 'Cor da luz',
   direction: 'Direção',
   amount: 'Força do zoom',
   intensity: 'Intensidade',
