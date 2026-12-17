@@ -52,6 +52,10 @@ const FIELDS: Record<string, string> = {
   icon: 'Ícone',
   ring: 'Anel ao entrar',
   items: 'Itens',
+  shade: 'Escurecer o topo',
+  lit: 'Blocos já acesos',
+  next: 'Acender mais um',
+  at: 'Destacar no segundo',
   variant: 'Marcador',
   stagger: 'Intervalo entre itens (s)',
   src: 'Arquivo da imagem',
@@ -130,6 +134,9 @@ const FIELDS: Record<string, string> = {
 };
 
 const OPTIONS: Record<string, string> = {
+  arquivo: 'Arquivo',
+  pasta: 'Pasta',
+  tarefas: 'Tarefas',
   top: 'Topo',
   center: 'Centro',
   bottom: 'Base',

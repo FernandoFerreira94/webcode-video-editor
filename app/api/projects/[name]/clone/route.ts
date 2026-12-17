@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 type Ctx = { params: Promise<{ name: string }> };
 
-const missingKeys = () => (['ELEVENLABS_API_KEY', 'HEYGEN_API_KEY'] as const).filter((k) => !process.env[k]);
+const missingKeys = () => (['HEYGEN_API_KEY'] as const).filter((k) => !process.env[k]);
 
 /** O que falta pagar para gerar este vídeo. `clone: null` quando o projeto não veio do Clone. */
 export async function GET(_req: Request, { params }: Ctx) {

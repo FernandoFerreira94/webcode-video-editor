@@ -6,8 +6,8 @@ import { test } from 'node:test';
 import { approve, remainingCost } from '../src/clone/order';
 import { buildRehearsal, runClone, type PipelineDeps } from '../src/clone/pipeline';
 import { estimate } from '../src/clone/pricing';
-import { wordsFromAlignment } from '../src/clone/providers';
-import { estimateWords, splitScript, suggestCard } from '../src/clone/script';
+import { heygenVoice, wordsFromCharacters } from '../src/clone/providers';
+import { estimateWords, restoreSpelling, splitScript, suggestCard, toSpoken } from '../src/clone/script';
 import { createCloneStore, orderSchema, scriptOf } from '../src/clone/store';
 import { cutsFromWords } from '../src/clone/template';
 
@@ -121,18 +121,65 @@ test('queda durante a espera: retoma o mesmo vídeo sem cobrar outra vez', async
   assert.deepEqual(again.calls, { voice: 0, video: 0 });
 });
 
-test('letras da ElevenLabs viram palavras com tempo', () => {
-  const t = [0, 1, 2, 3, 4];
-  assert.deepEqual(wordsFromAlignment({ characters: ['O', 'i', ' ', 'e', 'u'], character_start_times_seconds: t, character_end_times_seconds: t.map((x) => x + 1) }), [
-    { text: 'Oi', start: 0, end: 2 },
-    { text: 'eu', start: 3, end: 5 },
+/** Letras com tempo, uma a cada 0,1 s, como a HeyGen devolve. */
+const charactersOf = (text: string) => [...text].map((c, i) => ({ text: c, start_time: i / 10, end_time: (i + 1) / 10 }));
+
+test('letras da HeyGen viram palavras com tempo e pontuação', () => {
+  assert.deepEqual(wordsFromCharacters(charactersOf('Oi, eu')), [
+    { text: 'Oi,', start: 0, end: 0.3 },
+    { text: 'eu', start: 0.4, end: 0.6 },
   ]);
+});
+
+test('a voz recebe a pronúncia e a legenda fica com a grafia certa', () => {
+  const script = 'Uso o Claude Code, num arquivo chamado CLAUDE.md, com skills e hooks.';
+  const spoken = toSpoken(script);
+  assert.equal(spoken, 'Uso o Clôd Code, num arquivo chamado Clôd ponto MD, com squíls e ruks.');
+  const heard = wordsFromCharacters(charactersOf(spoken));
+  const words = restoreSpelling(script, heard);
+  assert.equal(words.map((w) => w.text).join(' '), script);
+  const md = words.find((w) => w.text === 'CLAUDE.md,')!;
+  assert.equal(md.start, heard[7].start);
+  assert.equal(md.end, heard[9].end);
+  assert.throws(() => restoreSpelling(script, heard.slice(1)), /não batem/);
+});
+
+test('voz da HeyGen: pede tempos em português e baixa o áudio de novo se a rede falhar', async () => {
+  process.env.HEYGEN_API_KEY ??= 'chave-de-teste';
+  const sent: { url: string; body?: Record<string, unknown> }[] = [];
+  let drops = 1;
+  const fake = (async (url: string, init?: RequestInit) => {
+    sent.push({ url, body: init?.body ? JSON.parse(String(init.body)) : undefined });
+    if (init?.method === 'POST') return Response.json({ data: { audio_url: 'https://exemplo.test/voz.mp3', duration: 0.2, original_characters: charactersOf('Oi') } });
+    if (drops-- > 0) throw new Error('rede caiu');
+    return new Response('mp3');
+  }) as typeof fetch;
+  const made = await heygenVoice(fake).speak({ text: 'Oi', voiceId: 'vz', model: 'heygen-voice-1' });
+  assert.equal(made.audio.toString(), 'mp3');
+  assert.deepEqual(made.words, [{ text: 'Oi', start: 0, end: 0.2 }]);
+  assert.equal(sent.filter((s) => s.body).length, 1);
+  assert.match(sent[0].url, /\/v3\/models\/audio\/tts$/);
+  assert.equal(sent[0].body!.language, 'pt');
+  assert.equal(sent[0].body!.with_timestamps, true);
+});
+
+test('só a voz: gera e para; o vídeo precisa de outra aprovação', async () => {
+  const { root, clones } = await setup();
+  const { deps, calls } = fakes();
+  approve(root, 'anuncio', 99, { onlyVoice: true });
+  await runClone(root, 'anuncio', deps, { onlyVoice: true });
+  assert.deepEqual(calls, { voice: 1, video: 0 });
+  assert.deepEqual(clones.readOrder('anuncio')!.spent.map((s) => s.step), ['voz']);
+  await assert.rejects(runClone(root, 'anuncio', deps), /aprovado/);
+  approve(root, 'anuncio', 99);
+  await runClone(root, 'anuncio', deps);
+  assert.deepEqual(calls, { voice: 1, video: 1 });
 });
 
 test('pausa longa é cortada e etapa pronta custa zero', () => {
   const cuts = cutsFromWords([{ text: 'a', start: 0.2, end: 0.5 }, { text: 'b', start: 2, end: 2.4 }], 3);
   assert.equal(cuts.length, 2);
-  const o = { script: scriptOf({ phrases: [{ text: SCRIPT, card: 'nenhum', motion: '' }] }), engine: 'heygen-avatar-6-turbo', voiceModel: 'eleven_multilingual_v2' } as const;
+  const o = { script: scriptOf({ phrases: [{ text: SCRIPT, card: 'nenhum', motion: '' }] }), engine: 'heygen-avatar-6-turbo', voiceModel: 'heygen-voice-1' } as const;
   assert.equal(estimate(o, undefined, { seconds: 8, video: true }).total, 0);
   assert.ok(estimate(o).total > 0);
 });
