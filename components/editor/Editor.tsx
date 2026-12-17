@@ -1,5 +1,5 @@
 'use client';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Player, type PlayerRef } from '@remotion/player';
 import { Reel } from '../../src/compositions/Reel';
@@ -211,7 +211,7 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
       <div className="workspace">
         <LibraryPanel store={store} time={time} duration={duration} name={name} />
         <section className="stage">
-          <div className="player-wrap">
+          <div className="player-wrap" style={{ '--ratio': project.meta.width / project.meta.height } as CSSProperties}>
             <Player
               ref={player}
               component={Reel}
@@ -220,13 +220,13 @@ export const Editor: React.FC<{ name: string; initialProject: Project; initialMt
               fps={fps}
               compositionWidth={project.meta.width}
               compositionHeight={project.meta.height}
-              style={{ height: '100%', aspectRatio: `${project.meta.width} / ${project.meta.height}` }}
+              style={{ height: 'var(--fit-h)', aspectRatio: 'var(--ratio)' }}
               clickToPlay={false}
               // Cada som usa a própria tag: com o padrão (5 compartilhadas), o 6º som derruba o preview.
               numberOfSharedAudioTags={0}
               acknowledgeRemotionLicense
             />
-            <div className="pin-layer" style={{ aspectRatio: `${project.meta.width} / ${project.meta.height}` }}>
+            <div className="pin-layer">
               {project.notes
                 .filter((n) => n.point && time >= n.start - 0.5 && time <= (n.end ?? n.start + 1.5))
                 .map((n) => (

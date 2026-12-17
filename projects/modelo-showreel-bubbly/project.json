@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: showreel da Bubbly",
+    "fps": 60,
+    "width": 1920,
+    "height": 1080
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-carregando",
+      "type": "bubblyShowLoading",
+      "start": 0.0,
+      "end": 15.933333,
+      "props": {
+        "words": [
+          "AGENDA",
+          "PIX",
+          "bolha",
+          "LEMBRETE",
+          "bubbly",
+          "CLIENTES",
+          "SINAL",
+          "VAGAS",
+          "IA",
+          "PACOTES"
+        ],
+        "flashes": "rapidas",
+        "label": "carregando"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-virada",
+      "type": "bubblyShowWords",
+      "start": 15.933333,
+      "end": 17.816667,
+      "props": {
+        "items": [
+          {
+            "text": "bubbly",
+            "sub": "a agenda de quem atende com hora marcada"
+          },
+          {
+            "text": "AGENDA.",
+            "sub": "horários · clientes · vagas"
+          },
+          {
+            "text": "LEMBRA.",
+            "sub": "lembrete pelo WhatsApp"
+          },
+          {
+            "text": "RECEBE.",
+            "sub": "Pix · sinal · pacotes"
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-grade",
+      "type": "bubblyShowGrid",
+      "start": 17.816667,
+      "end": 19.683333,
+      "props": {},
+      "layer": 1
+    },
+    {
+      "id": "o-celular",
+      "type": "bubblyShowPhone",
+      "start": 19.683333,
+      "end": 21.566667,
+      "props": {},
+      "layer": 1
+    },
+    {
+      "id": "o-respostas",
+      "type": "bubblyShowRoute",
+      "start": 21.566667,
+      "end": 23.433333,
+      "props": {
+        "items": [
+          {
+            "name": "Bia",
+            "message": "Quer remarcar"
+          },
+          {
+            "name": "Carla",
+            "message": "Sem resposta"
+          },
+          {
+            "name": "Ana",
+            "message": "Confirmou"
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-painel",
+      "type": "bubblyShowPanel",
+      "start": 23.433333,
+      "end": 25.316667,
+      "props": {
+        "items": [
+          {
+            "title": "Recebido hoje",
+            "prefix": "R$ ",
+            "value": 840
+          },
+          {
+            "title": "Atendimentos",
+            "prefix": "",
+            "value": 9
+          },
+          {
+            "title": "Recebido no mês",
+            "prefix": "R$ ",
+            "value": 8430
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-chaves",
+      "type": "bubblyShowSwitches",
+      "start": 25.316667,
+      "end": 27.183333,
+      "props": {
+        "items": [
+          {
+            "title": "Lembrar a cliente",
+            "sub": "Mensagem antes do horário"
+          },
+          {
+            "title": "Ler a resposta",
+            "sub": "E confirmar na agenda"
+          },
+          {
+            "title": "Avisar só o que importa",
+            "sub": "Quem ainda não respondeu"
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-nome",
+      "type": "bubblyShowWords",
+      "start": 27.183333,
+      "end": 28.133333,
+      "props": {
+        "items": [
+          {
+            "text": "bubbly",
+            "sub": ""
+          }
+        ],
+        "background": "claro"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-fecho-1",
+      "type": "bubblyShowWords",
+      "start": 28.133333,
+      "end": 28.6,
+      "props": {
+        "items": [
+          {
+            "text": "TUDO.",
+            "sub": ""
+          },
+          {
+            "text": "NUM",
+            "sub": ""
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-fecho-2",
+      "type": "bubblyShowWords",
+      "start": 28.6,
+      "end": 29.066667,
+      "props": {
+        "items": [
+          {
+            "text": "LUGAR SÓ.",
+            "sub": ""
+          }
+        ],
+        "background": "lilas"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-assinatura",
+      "type": "bubblyShowEnd",
+      "start": 29.066667,
+      "end": 32.816667,
+      "props": {
+        "text": "Seu negócio sob controle."
+      },
+      "layer": 1
+    }
+  ],
+  "music": {
+    "src": "music/showreel-bubbly.mp3",
+    "volume": 1,
+    "duck": false
+  },
+  "durationOverride": 32.816667
+}

@@ -14,7 +14,8 @@ test('todo card da biblioteca aparece uma vez, em um grupo com nome', () => {
 });
 
 test('marca vem antes do tipo, e a transição "bubble" não é da Bubbly', () => {
-  assert.deepEqual(groupTypes('overlay', ['countdown', 'sceneWebcode', 'sceneBubblySky', 'bubblyLogo']), [
+  assert.deepEqual(groupTypes('overlay', ['countdown', 'sceneWebcode', 'sceneBubblySky', 'bubblyLogo', 'bubblyShowEnd']), [
+    { name: 'Showreel Bubbly', types: ['bubblyShowEnd'] },
     { name: 'Bubbly', types: ['sceneBubblySky', 'bubblyLogo'] },
     { name: 'WebCode', types: ['sceneWebcode'] },
     { name: 'Timers', types: ['countdown'] },

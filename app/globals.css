@@ -94,7 +94,8 @@ code { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted
 .hint.warn { color: var(--accent); }
 
 .stage { display: flex; flex-direction: column; align-items: center; padding: 20px 16px 12px; min-width: 0; min-height: 0; }
-.player-wrap { position: relative; flex: 1; min-height: 0; display: flex; justify-content: center; }
+/* --fit-h: maior altura em que o vídeo cabe na área, em pé ou deitado. --ratio vem do projeto. */
+.player-wrap { --fit-h: min(100cqh, 100cqw / var(--ratio)); container-type: size; position: relative; flex: 1; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
 .player-wrap > div { border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px #0008; }
 .transport { display: flex; align-items: center; gap: 6px; margin-top: 14px; flex: none; }
 .tc { width: 96px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -183,11 +184,11 @@ button.link { background: none; border: none; padding: 0; color: var(--accent); 
 
 /* Pinos e captura de ponto sobre o player */
 .player-wrap { position: relative; }
-.pin-layer { position: absolute; inset: 0; pointer-events: none; aspect-ratio: 9 / 16; height: 100%; left: 50%; transform: translateX(-50%); }
+.pin-layer { position: absolute; pointer-events: none; inset: 50% auto auto 50%; transform: translate(-50%, -50%); height: var(--fit-h); aspect-ratio: var(--ratio); }
 .note-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid var(--accent); background: rgba(255,210,63,.25); box-shadow: 0 0 0 4px rgba(0,0,0,.35); }
 .note-pin.applied { border-color: var(--ok); }
 .note-pin.sent { border-color: var(--trans); }
-.pick-layer { position: absolute; inset: 0; aspect-ratio: 9 / 16; height: 100%; left: 50%; transform: translateX(-50%); cursor: crosshair; background: rgba(255,210,63,.08); border: 2px dashed var(--accent); border-radius: 18px; display: flex; align-items: flex-start; justify-content: center; z-index: 10; }
+.pick-layer { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); height: var(--fit-h); aspect-ratio: var(--ratio); cursor: crosshair; background: rgba(255,210,63,.08); border: 2px dashed var(--accent); border-radius: 18px; display: flex; align-items: flex-start; justify-content: center; z-index: 10; }
 .pick-layer span { margin-top: 12px; padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.7); font-size: 12px; }
 
 /* Notas na timeline */
@@ -207,7 +208,7 @@ progress { width: 100%; height: 6px; accent-color: var(--primary); }
 .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 
 /* Arrastar e redimensionar no vídeo */
-.place-layer { position: absolute; inset: 0; height: 100%; left: 50%; transform: translateX(-50%); z-index: 5; touch-action: none; }
+.place-layer { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); height: var(--fit-h); aspect-ratio: var(--ratio); z-index: 5; touch-action: none; }
 .player-wrap > .place-layer { overflow: visible; box-shadow: none; } /* a alça continua ao alcance quando o elemento passa da borda */
 .place-box { position: absolute; outline: 2px solid var(--primary); outline-offset: 4px; cursor: move; }
 .grip { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--primary); }
