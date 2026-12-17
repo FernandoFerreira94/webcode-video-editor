@@ -140,6 +140,9 @@ const FIELDS: Record<string, string> = {
   receiptAt: 'Recibo sai em (s)',
   free: 'Texto dos horários vazios',
   freeAt: 'Vazios acendem em (s)',
+  result: 'Resultado',
+  resultSub: 'Subtítulo do resultado',
+  resultSrc: 'Imagem do resultado',
 };
 
 const OPTIONS: Record<string, string> = {
@@ -364,6 +367,11 @@ const OPTIONS: Record<string, string> = {
   faixa: 'Faixa',
   nenhuma: 'Nenhuma',
   deslocar: 'Deslocar',
+  rapidas: 'Rápidas',
+  suaves: 'Suaves',
+  lilas: 'Lilás',
+  rosa: 'Rosa',
+  verde: 'Verde',
 };
 
 /** Textos de ajuda que no schema falam com o Claude (nome de campo, pasta) e aqui falam com quem edita. */

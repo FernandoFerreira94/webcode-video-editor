@@ -38,6 +38,10 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo), `clean` (claro, editor
 
 ### Marcas (`src/library/brand/`)
 
+Os itens `bubblyShow*` formam o estilo showreel: tela cheia, corte seco, 128 BPM (1 batida = 0,46875 s), em pé ou deitado.
+O vídeo pronto é `projects/modelo-showreel-bubbly`, com a trilha `public/music/showreel-bubbly.mp3` feita por
+`scripts/make-showreel-music.py`.
+
 Logo e mascote têm cor fixa (`brand/colors.ts`): não mudam com o estilo do vídeo. Vitrine em movimento: composição
 `Marcas`; quadros de cada item: `Prancha-bubbly` e `Prancha-webcode`.
 
@@ -51,6 +55,14 @@ Logo e mascote têm cor fixa (`brand/colors.ts`): não mudam com o estilo do ví
 | `bubblyAlert` | Avisos do app caindo em bolhas, um empurrando o outro |
 | `bubblyMonth` | O mês se enche de bolhas e a Bolha pousa no dia escolhido |
 | `bubblyCta` | Chamada final: a Bolha cai sentada no botão |
+| `bubblyShowLoading` | Showreel: a Bolha carrega de 0 a 100% com flashes acelerando |
+| `bubblyShowWords` | Showreel: palavras gigantes em corte seco, uma por tela |
+| `bubblyShowGrid` | Showreel: grade de formas que se junta e vira a Bolha |
+| `bubblyShowPhone` | Showreel: celular recebe o clique e mostra o resultado |
+| `bubblyShowRoute` | Showreel: duas respostas falham, a terceira confirma |
+| `bubblyShowPanel` | Showreel: câmera passeia pelo painel, números contam |
+| `bubblyShowSwitches` | Showreel: palavra gigante e até três chaves que ligam |
+| `bubblyShowEnd` | Showreel: Bolha desenhada em linhas, nome e frase final |
 | `sceneBubbly` | Cenário lavanda com bolhas e a mascote espiando por cima do vídeo |
 | `sceneBubblySky` | Cenário de céu com nuvens, de dia ou de noite, e a Bolha voando |
 | `webcodeLogo` | Abertura ou fechamento: os nós se conectam e o nome aparece |
