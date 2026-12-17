@@ -11,6 +11,7 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Manifesto** | opinião, virada, "chega de" | `sceneMarquee`, `sceneRays` | quase nada além do letreiro | muito rápido, com uma parada total antes da frase final; `glitch` uma vez |
 | **História** | caso real, trecho emocional | `sceneAurora` com `speed: 0.6`, rosto em tela cheia | `serifAccent` | lento; `slowPush`; corte seco ou `iris` no fim |
 | **Showreel** (Bubbly, sem rosto) | divulgar o app só com música | o próprio item, em tela cheia | `bubblyShowWords` | corte seco na batida de 128 BPM; sem transição, câmera ou legenda |
+| **Cinético** (Bubbly, Reel em pé, sem rosto) | contar uma história curta com tipografia cinética, mini-mundos ilustrados e a Bolha | o próprio item, em tela cheia | `bubblyKinWords` | uma palavra gigante por tela, cor chapada trocando seco a cada frase, entrada com desfoque; ~3 batidas (1,4 s) por tela |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
 `bubblyShow*` ocupa a tela toda, um por vez. Não use `auto_sfx`: a trilha já traz os efeitos. Avise que os flashes rápidos podem
@@ -33,3 +34,8 @@ Na paleta Papel, o topo dos cenários ainda escurece para o título: confira a l
 - Até 3 palavras por vez; a palavra falada ganha a cor de destaque.
 - Fica embaixo. Só sobe se algo importante ocupar a base.
 - Corrija nomes próprios e pontuação antes de animar: erro de legenda aparece mais que erro de animação.
+
+No Cinético, parta de `projects/vida-de-quem-atende` (gancho, caos de mensagens, problema, "CALMA!", 4 mini-mundos, pergunta e Bolha no fio).
+A origem é o Reel "Teia de aranha" (catálogo de efeitos E1–E25 em `Projetos/bubbly/referencia-insta/engenharia-reversa.md`).
+Regras: troque a cor do fundo a cada item e não repita a anterior; uma virada metalinguística ou "CALMA!" no meio; a Bolha abre ou fecha.
+Sem voz o texto conta a história sozinho; voz gerada (Marianne) só com o OK do Fernando, porque gasta crédito.
