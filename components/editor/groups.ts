@@ -11,19 +11,22 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
     Timers: ['countdown', 'progressBar', 'ring'],
     Números: ['counter', 'barChart', 'versus', 'priceDrop', 'rating', 'listReveal', 'steps'],
     Conversas: ['typeOn', 'speechBubble', 'chatBubbles', 'notification'],
-    Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape'],
+    Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape', 'layersExplode'],
     Efeitos: ['emojiRain', 'confetti', 'spotlight', 'screenFx'],
+    'Objetos 3D': ['morph3d'],
     Anúncio: ['adStep', 'adCompare', 'adIdentity', 'adPrompt', 'adCta', 'adHud'],
     Cenários: [
       'scenePlace', 'sceneRays', 'sceneTunnel', 'sceneCode', 'sceneOrbit', 'sceneBlocks', 'sceneEditTrack', 'sceneMarquee', 'sceneAurora',
     ],
   },
   transition: {
+    Rápidas: ['fastPhone', 'fastWhip', 'fastCube', 'fastFlip', 'fastDive', 'fastRoll', 'fastDoor', 'fastStack', 'fastJelly', 'fastSwirl'],
     Suaves: ['fade', 'blurDip', 'dream', 'lightLeak', 'ripple'],
     Movimento: [
       'whipPan', 'whipVertical', 'zoomBlur', 'zoomThrough', 'slideUp', 'push', 'spin', 'flip', 'shrink', 'stretch', 'shakeCut', 'speedLines',
     ],
     Cortinas: ['colorWipe', 'curtain', 'doors', 'blinds', 'stripes', 'slices', 'iris', 'bubble', 'checker'],
+    'Camadas e fios': ['spaghetti', 'explodeLayers', 'elasticStrands', 'pixelSmear', 'genieSuck', 'spaceBlocks'],
     Luz: ['flash', 'strobe', 'colorFlash', 'negative', 'glitch', 'rgbSplit', 'tvOff', 'scan', 'burn'],
   },
   camera: {
@@ -36,6 +39,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
 
 const BRANDS: [string, RegExp][] = [
   ['Showreel Bubbly', /^bubblyShow/],
+  ['Cinético Bubbly', /^bubblyKin/],
   ['Bubbly', /^(bubbly|sceneBubbly)/],
   ['WebCode', /^(webcode|sceneWebcode)/],
 ];

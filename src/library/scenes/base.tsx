@@ -29,6 +29,12 @@ export const TopShade: React.FC<{ strength?: number }> = ({ strength = 0.75 }) =
   <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,${strength}) 0%, rgba(0,0,0,${strength * 0.75}) 22%, transparent 40%)` }} />
 );
 
+/** Diz se a cor hex (#RRGGBB) é clara: decide se o que vem por cima é escuro ou branco. */
+export const isLight = (hex: string) => {
+  const n = parseInt(hex.slice(1, 7), 16);
+  return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 150;
+};
+
 /** Cor hex (#RRGGBB) com transparência. */
 export const alpha = (hex: string, a: number) =>
   `${hex}${Math.round(Math.min(1, Math.max(0, a)) * 255)

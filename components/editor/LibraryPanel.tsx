@@ -80,7 +80,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
     });
   };
   const addTransition = (type: string) =>
-    store.addItem('transition', { id: newId('t'), type, at, duration: 0.4, props: transitions[type].schema.parse({}) });
+    store.addItem('transition', { id: newId('t'), type, at, duration: transitions[type].defaultDuration ?? 0.4, props: transitions[type].schema.parse({}) });
   const addCamera = (type: string) =>
     store.addItem('camera', { id: newId('c'), type, start: at, end: Math.min(duration, at + 1.5), props: cameraMoves[type].schema.parse({}) });
 

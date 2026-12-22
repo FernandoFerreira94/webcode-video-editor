@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Vida de quem atende (estilo cinético)",
+    "fps": 60,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-gancho",
+      "type": "bubblyKinWords",
+      "start": 0,
+      "end": 4.21875,
+      "props": {
+        "items": [
+          {
+            "sub": "a vida de quem",
+            "word": "ATENDE",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "é",
+            "word": "CORRIDA",
+            "bg": "roxo",
+            "tag": false,
+            "echo": true
+          },
+          {
+            "sub": "tesoura numa mão,",
+            "word": "CELULAR",
+            "bg": "amarelo",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-mensagens",
+      "type": "bubblyKinChat",
+      "start": 4.21875,
+      "end": 7.03125,
+      "props": {
+        "sub": "e o celular não para",
+        "word": "NO MEIO DO CORTE",
+        "bg": "roxo"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-problema",
+      "type": "bubblyKinWords",
+      "start": 7.03125,
+      "end": 9.84375,
+      "props": {
+        "items": [
+          {
+            "sub": "no fim do dia,",
+            "word": "FALTOU",
+            "bg": "rosa",
+            "tag": false,
+            "echo": true
+          },
+          {
+            "sub": "cliente que",
+            "word": "ESQUECEU",
+            "bg": "preto",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-virada",
+      "type": "bubblyKinLetters",
+      "start": 9.84375,
+      "end": 12.1875,
+      "props": {
+        "word": "CALMA!",
+        "bg": "violeta",
+        "bolha": true,
+        "bubble": "deixa comigo"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-sofa",
+      "type": "bubblyKinWorld",
+      "start": 12.1875,
+      "end": 15.0,
+      "props": {
+        "variant": "sofa",
+        "sub": "23h, do sofá, a Ana",
+        "word": "MARCOU",
+        "bg": "rosa",
+        "clock": "23:14",
+        "when": "sáb · 10h"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-celular",
+      "type": "bubblyKinPhone",
+      "start": 15.0,
+      "end": 18.75,
+      "props": {
+        "sub": "escolhe o serviço e o horário",
+        "word": "SOZINHA",
+        "result": "AGENDADO",
+        "place": "Studio Bia",
+        "service": "Corte + escova",
+        "time": "10:00",
+        "bg": "amarelo"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-salao",
+      "type": "bubblyKinWorld",
+      "start": 18.75,
+      "end": 21.5625,
+      "props": {
+        "variant": "salao",
+        "sub": "e você fica sabendo",
+        "word": "NA HORA",
+        "bg": "lavanda",
+        "name": "Ana",
+        "service": "Corte + escova",
+        "when": "sáb · 10h"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-lembrete",
+      "type": "bubblyKinWorld",
+      "start": 21.5625,
+      "end": 24.375,
+      "props": {
+        "variant": "lembrete",
+        "sub": "um dia antes, a Bubbly",
+        "word": "LEMBRA",
+        "bg": "violeta"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-chegada",
+      "type": "bubblyKinWorld",
+      "start": 24.375,
+      "end": 27.1875,
+      "props": {
+        "variant": "chegada",
+        "sub": "e ela chega",
+        "word": "NO HORÁRIO",
+        "bg": "amarelo",
+        "clock": "10:00",
+        "place": "Studio Bia"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-pergunta",
+      "type": "bubblyKinWords",
+      "start": 27.1875,
+      "end": 28.59375,
+      "props": {
+        "items": [
+          {
+            "sub": "e a sua",
+            "word": "AGENDA?",
+            "bg": "roxo",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-fim",
+      "type": "bubblyKinEnd",
+      "start": 28.59375,
+      "end": 31.875,
+      "props": {
+        "question": "Vida corrida, agenda tranquila.",
+        "cta": "Testa grátis",
+        "handle": "@bubbly.agent",
+        "bubble": "Psiu!",
+        "bg": "lavanda"
+      },
+      "layer": 1
+    }
+  ],
+  "music": {
+    "src": "music/showreel-bubbly.mp3",
+    "volume": 1,
+    "duck": false
+  },
+  "durationOverride": 31.875
+}

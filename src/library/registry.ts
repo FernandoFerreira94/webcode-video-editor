@@ -14,6 +14,7 @@ import { ImageCard, imageCardSchema } from './graphics/ImageCard';
 import { scenes } from './scenes';
 import { adCards } from './ad';
 import { brandItems } from './brand';
+import { LayersExplode, layersExplodeSchema } from './layers/LayersExplode';
 import { LowerThird, lowerThirdSchema } from './graphics/LowerThird';
 import { Countdown, countdownSchema } from './graphics/Countdown';
 import { ProgressBar, progressBarSchema } from './graphics/ProgressBar';
@@ -31,6 +32,7 @@ import { Rating, ratingSchema } from './graphics/Rating';
 import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
 import { Spotlight, spotlightSchema } from './graphics/Spotlight';
 import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
+import { Morph3D, morph3dSchema } from './morph3d/Morph3D';
 
 export type OverlayDef = {
   component: React.FC<any>;
@@ -152,6 +154,16 @@ export const overlays: Record<string, OverlayDef> = {
     description: 'Imagem como cartão, tela cheia ou dentro de um celular. Use para mostrar produto, print ou B-roll.',
     defaultDuration: 2.5,
     example: { src: 'media/exemplo.svg', style: 'phone' },
+  },
+  layersExplode: {
+    component: LayersExplode,
+    sfx: 'whoosh-suave',
+    schema: layersExplodeSchema,
+    category: 'imagem',
+    description:
+      'Tela de aplicativo que abre no espaço em camadas com legenda (fundo, cabeçalho, cartões, dados, botão) e se remonta. Use para explicar como um sistema é por dentro, do que uma tela é feita, "cada detalhe pensado".',
+    defaultDuration: 5,
+    example: {},
   },
   ...adCards,
   ...scenes,
@@ -323,5 +335,15 @@ export const overlays: Record<string, OverlayDef> = {
       'Efeito de imagem sobre o vídeo inteiro: vinheta, grão, barras de cinema, chuva, neve, VHS e outros. Use para dar clima a um trecho; costuma durar o trecho todo.',
     defaultDuration: 4,
     example: { kind: 'vinheta' },
+  },
+  morph3d: {
+    component: Morph3D,
+    sfx: 'whoosh-suave',
+    schema: morph3dSchema,
+    category: 'grafico',
+    description:
+      'Objeto 3D que se deforma e vira outro, sem corte: celular vira notebook, monitor, tablet ou relógio (e a volta), com a tela funcionando o tempo todo. Use quando a fala troca de um assunto para outro ("no celular... e no computador"); ponha morphAt na palavra que faz a troca e um som "whoosh-longo" no mesmo instante.',
+    defaultDuration: 4.5,
+    example: { fromLabel: 'Celular', toLabel: 'Computador', morphAt: 1.1 },
   },
 };

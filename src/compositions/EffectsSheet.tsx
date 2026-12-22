@@ -5,12 +5,13 @@ import { overlays } from '../library/registry';
 import { brandItems } from '../library/brand';
 import { brandTransitions } from '../library/brand/transitions';
 import { transitions } from '../library/transitions';
+import { TransitionView } from '../library/transitions/View';
 import { cameraMoves } from '../library/camera';
 import { ScreenFx, screenFxKinds } from '../library/graphics/ScreenFx';
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
 import { friendly } from '../../components/editor/ui';
-import { Stage } from './Library';
+import { SecondStage, Stage } from './Library';
 
 export const effectsSheetPages = ['transicoes', 'camera', 'elementos', 'efeitos', 'bubbly', 'webcode'] as const;
 export type EffectsSheetPage = (typeof effectsSheetPages)[number];
@@ -76,15 +77,16 @@ const useCells = (page: EffectsSheetPage): { title: string; cols: number; cells:
         ...Object.entries(brandTransitions)
           .filter(ofBrand)
           .flatMap(([name, def]) => {
-            const Overlay = def.Overlay;
             return [0.2, 0.35, 0.5, 0.75].map((p, i) => ({
               key: `${name}-${i}`,
               name: label(name, i),
               node: (
-                <AbsoluteFill>
-                  <Stage />
-                  {Overlay ? <Overlay p={p} props={{}} tokens={tokens} /> : null}
-                </AbsoluteFill>
+                <TransitionView
+                  {...{ def, p, tokens, width: 1080, height: 1920, frames: 24 }}
+                  props={def.schema.parse({})}
+                  before={<Stage />}
+                  after={<Stage />}
+                />
               ),
             }));
           }),
@@ -96,19 +98,15 @@ const useCells = (page: EffectsSheetPage): { title: string; cols: number; cells:
     const p = 0.4;
     return {
       title: 'transições',
-      cols: 7,
+      cols: 9,
       cells: Object.entries(transitions).map(([name, def]) => {
         const props = def.schema.parse({});
-        const Overlay = def.Overlay;
         return {
           name,
           node: (
             <AbsoluteFill>
               <MotionBlurDefs />
-              <AbsoluteFill style={def.videoStyle ? def.videoStyle(p, props, { width, height }) : undefined}>
-                <Stage />
-              </AbsoluteFill>
-              {Overlay ? <Overlay p={p} props={props} tokens={tokens} /> : null}
+              <TransitionView {...{ def, p, props, tokens, width, height, frames: 18 }} before={<Stage />} after={<SecondStage />} />
             </AbsoluteFill>
           ),
         };

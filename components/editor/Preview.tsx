@@ -16,12 +16,20 @@ export const PREVIEW = { width: 1080, height: 1350, fps: 30 };
 const tokens = resolveTokens();
 
 // A transição real dura 0,4 s; aqui um pouco mais, com respiro antes e depois, para dar para ver.
-const TRANSITION = { total: 54, start: 14, length: 22 };
+const TRANSITION = { rest: 32, start: 14, length: 22 };
+const transitionFrames = (type: string) => {
+  const own = transitions[type].defaultDuration;
+  return own ? Math.round(own * 1.4 * PREVIEW.fps) : TRANSITION.length;
+};
 const CAMERA_FRAMES = 60;
 
 /** Duração da prévia e o quadro em que ela fica parada (o efeito no meio do caminho, já reconhecível). */
 export const previewTiming = (kind: PreviewKind, type: string) => {
-  if (kind === 'transition') return { durationInFrames: TRANSITION.total, poster: TRANSITION.start + Math.round(TRANSITION.length * 0.25) };
+  if (kind === 'transition') {
+    const length = transitionFrames(type);
+    // Nas de tela inteira o meio do caminho, com as duas cenas à vista, é o que as distingue.
+    return { durationInFrames: TRANSITION.rest + length, poster: TRANSITION.start + Math.round(length * (transitions[type].Scenes ? 0.42 : 0.25)) };
+  }
   const durationInFrames = kind === 'camera' ? CAMERA_FRAMES : Math.round(overlays[type].defaultDuration * PREVIEW.fps);
   return { durationInFrames, poster: Math.round(durationInFrames * 0.6) };
 };
@@ -93,10 +101,20 @@ const TransitionPreview: React.FC<{ type: string }> = ({ type }) => {
   const frame = useCurrentFrame();
   const def = transitions[type];
   const props = def.schema.parse({});
-  const p = (frame - TRANSITION.start) / TRANSITION.length;
+  const frames = transitionFrames(type);
+  const p = (frame - TRANSITION.start) / frames;
   // Fora da janela o Reel também não aplica nada.
   const on = p >= 0 && p <= 1;
   const Overlay = def.Overlay;
+  const Scenes = def.Scenes;
+  if (on && Scenes) {
+    return (
+      <>
+        <MotionBlurDefs />
+        <Scenes p={p} props={props} tokens={tokens} width={PREVIEW.width} height={PREVIEW.height} frames={frames} before={<Person />} after={<Person second />} />
+      </>
+    );
+  }
   return (
     <>
       <MotionBlurDefs />

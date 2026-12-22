@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Meia-noite (música Mayonaka no Door)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-noite",
+      "type": "bubblyKinMidnight",
+      "start": 0,
+      "end": 17.2,
+      "layer": 1,
+      "props": {
+        "agenda": "media/bubbly-videos/agenda.jpg",
+        "beat": 3.28,
+        "bar": 2.218,
+        "handoff": 12.596
+      }
+    },
+    {
+      "id": "o-vira",
+      "type": "morph3d",
+      "start": 12.596,
+      "end": 17.8,
+      "layer": 2,
+      "place": {
+        "x": 0,
+        "y": 0.02,
+        "scale": 1
+      },
+      "props": {
+        "fromDevice": "celular",
+        "toDevice": "notebook",
+        "morphAt": 0.554,
+        "morphSeconds": 1.7,
+        "fromImage": "media/bubbly-videos/agenda.jpg",
+        "toImage": "media/bubbly-videos/painel.jpg",
+        "entrance": false,
+        "backdrop": "nenhum"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-relogio",
+      "src": "sfx/tick-tock.wav",
+      "at": 0.2,
+      "volume": 0.25
+    },
+    {
+      "id": "s-acende",
+      "src": "sfx/plim.wav",
+      "at": 3.25,
+      "volume": 0.35
+    },
+    {
+      "id": "s-servico",
+      "src": "sfx/click.wav",
+      "at": 4.389,
+      "volume": 0.55
+    },
+    {
+      "id": "s-hora",
+      "src": "sfx/click.wav",
+      "at": 5.498,
+      "volume": 0.55
+    },
+    {
+      "id": "s-ok",
+      "src": "sfx/click.wav",
+      "at": 6.607,
+      "volume": 0.55
+    },
+    {
+      "id": "s-agendado",
+      "src": "sfx/sucesso.wav",
+      "at": 6.667,
+      "volume": 0.3
+    },
+    {
+      "id": "s-abre",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 7.566,
+      "volume": 0.45
+    },
+    {
+      "id": "s-voa",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 8.936,
+      "volume": 0.4
+    },
+    {
+      "id": "s-pousa",
+      "src": "sfx/bolha.wav",
+      "at": 9.934,
+      "volume": 0.55
+    },
+    {
+      "id": "s-amanhece",
+      "src": "sfx/shimmer.wav",
+      "at": 10.821,
+      "volume": 0.25
+    },
+    {
+      "id": "s-vira",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 13.15,
+      "volume": 0.5
+    },
+    {
+      "id": "s-firma",
+      "src": "sfx/thud.wav",
+      "at": 14.37,
+      "volume": 0.4
+    },
+    {
+      "id": "s-marca",
+      "src": "sfx/brilho.wav",
+      "at": 14.47,
+      "volume": 0.25
+    }
+  ],
+  "durationOverride": 17.2
+}

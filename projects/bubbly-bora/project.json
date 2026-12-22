@@ -1,0 +1,599 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Bora (música We On Go)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-gancho",
+      "type": "bubblyKinWords",
+      "start": 0,
+      "end": 1.6,
+      "props": {
+        "items": [
+          {
+            "sub": "hoje é dia de",
+            "word": "BORA",
+            "bg": "roxo",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-lista",
+      "type": "bubblyKinWords",
+      "start": 1.6,
+      "end": 5.264,
+      "props": {
+        "items": [
+          {
+            "sub": "sua",
+            "word": "AGENDA",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "seu",
+            "word": "LEMBRETE",
+            "bg": "rosa",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "seu",
+            "word": "PIX",
+            "bg": "amarelo",
+            "tag": false,
+            "echo": true
+          },
+          {
+            "sub": "num só",
+            "word": "APP",
+            "bg": "violeta",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-celular",
+      "type": "bubblyKinPhone",
+      "start": 5.264,
+      "end": 8.928,
+      "props": {
+        "sub": "ela marca",
+        "word": "SOZINHA",
+        "result": "AGENDADO",
+        "place": "Studio Aurora",
+        "service": "Corte + escova",
+        "time": "10:00",
+        "bg": "amarelo"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-salao",
+      "type": "bubblyKinWorld",
+      "start": 8.928,
+      "end": 10.761,
+      "props": {
+        "variant": "salao",
+        "sub": "você fica sabendo",
+        "word": "NA HORA",
+        "bg": "lavanda",
+        "name": "Ana",
+        "service": "Corte + escova",
+        "when": "sáb · 10h",
+        "place": "Studio Aurora"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-lembrete",
+      "type": "bubblyKinWorld",
+      "start": 10.761,
+      "end": 12.593,
+      "props": {
+        "variant": "lembrete",
+        "sub": "a Bubbly",
+        "word": "LEMBRA",
+        "bg": "violeta",
+        "place": "Studio Aurora"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-confirmou",
+      "type": "bubblyKinWords",
+      "start": 12.593,
+      "end": 14.425,
+      "props": {
+        "items": [
+          {
+            "sub": "ela",
+            "word": "CONFIRMOU",
+            "bg": "rosa",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "o sinal",
+            "word": "CAIU",
+            "bg": "roxo",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-vira-fundo",
+      "type": "bubblyKinWords",
+      "start": 14.425,
+      "end": 19.005,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-dentro-fundo",
+      "type": "bubblyKinWords",
+      "start": 19.005,
+      "end": 23.585,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "",
+            "bg": "roxo",
+            "tag": false,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-vira",
+      "type": "morph3d",
+      "start": 14.425,
+      "end": 19.005,
+      "props": {
+        "fromDevice": "celular",
+        "toDevice": "notebook",
+        "morphAt": 1.732,
+        "morphSeconds": 1.7,
+        "fromLabel": "No celular",
+        "toLabel": "No computador",
+        "fromImage": "media/bubbly-videos/agenda.jpg",
+        "toImage": "media/bubbly-videos/painel.jpg",
+        "backdrop": "estilo",
+        "background": "#CFC2FF"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-dentro",
+      "type": "layersExplode",
+      "start": 19.005,
+      "end": 23.585,
+      "props": {
+        "title": "Studio Aurora",
+        "sub": "Sábado, 6 atendimentos",
+        "cards": [
+          {
+            "title": "Próxima cliente",
+            "value": "Ana · 10h"
+          },
+          {
+            "title": "Clientes",
+            "value": "86"
+          },
+          {
+            "title": "Pix de sinal",
+            "value": "R$ 30"
+          }
+        ],
+        "button": "Novo agendamento",
+        "layers": [
+          "Seu app",
+          "Seu dia",
+          "Agenda",
+          "Clientes e Pix",
+          "Um toque"
+        ],
+        "background": "#2A1773"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-mes-fundo",
+      "type": "sceneBubbly",
+      "start": 23.585,
+      "end": 27.249,
+      "props": {},
+      "layer": 0
+    },
+    {
+      "id": "o-mes",
+      "type": "bubblyMonth",
+      "start": 23.585,
+      "end": 27.249,
+      "props": {
+        "title": "Dezembro",
+        "badge": "tudo no lugar",
+        "startDay": 2,
+        "days": 31,
+        "today": 22
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-refrao",
+      "type": "bubblyKinWords",
+      "start": 27.249,
+      "end": 32.746,
+      "props": {
+        "items": [
+          {
+            "sub": "você",
+            "word": "ATENDE",
+            "bg": "amarelo",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "ela",
+            "word": "LEMBRA",
+            "bg": "violeta",
+            "tag": false,
+            "echo": true
+          },
+          {
+            "sub": "você",
+            "word": "RECEBE",
+            "bg": "rosa",
+            "tag": true,
+            "echo": false
+          },
+          {
+            "sub": "e o dia",
+            "word": "RENDE",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": true
+          },
+          {
+            "sub": "e aí,",
+            "word": "BORA?",
+            "bg": "roxo",
+            "tag": true,
+            "echo": false
+          },
+          {
+            "sub": "",
+            "word": "BORA!",
+            "bg": "violeta",
+            "tag": false,
+            "echo": true
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-fim",
+      "type": "bubblyKinEnd",
+      "start": 32.746,
+      "end": 36.41,
+      "props": {
+        "question": "Seu negócio sob controle.",
+        "cta": "Comente BUBBLY",
+        "handle": "ou link na bio · @bubbly.agent",
+        "bubble": "Bora!",
+        "bg": "lavanda"
+      },
+      "layer": 1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-app",
+      "type": "fastPhone",
+      "at": 5.264,
+      "duration": 0.8,
+      "props": {}
+    },
+    {
+      "id": "t-salao",
+      "type": "fastWhip",
+      "at": 8.928,
+      "duration": 0.45,
+      "props": {
+        "direction": "left"
+      }
+    },
+    {
+      "id": "t-lembrete",
+      "type": "fastCube",
+      "at": 10.761,
+      "duration": 0.55,
+      "props": {
+        "direction": "left"
+      }
+    },
+    {
+      "id": "t-confirmou",
+      "type": "fastFlip",
+      "at": 12.593,
+      "duration": 0.55,
+      "props": {}
+    },
+    {
+      "id": "t-vira",
+      "type": "fastJelly",
+      "at": 14.425,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-dentro",
+      "type": "fastDive",
+      "at": 19.005,
+      "duration": 0.6,
+      "props": {
+        "focusX": 0.5,
+        "focusY": 0.47
+      }
+    },
+    {
+      "id": "t-mes",
+      "type": "spaghetti",
+      "at": 23.585,
+      "duration": 1.2,
+      "props": {}
+    },
+    {
+      "id": "t-refrao",
+      "type": "fastStack",
+      "at": 27.249,
+      "duration": 0.5,
+      "props": {}
+    },
+    {
+      "id": "t-fim",
+      "type": "fastJelly",
+      "at": 32.746,
+      "duration": 0.6,
+      "props": {
+        "direction": "down"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-gancho",
+      "src": "sfx/pop-grave.wav",
+      "at": 0.08,
+      "volume": 0.5
+    },
+    {
+      "id": "s-lista-0",
+      "src": "sfx/pop.wav",
+      "at": 1.6,
+      "volume": 0.4
+    },
+    {
+      "id": "s-lista-1",
+      "src": "sfx/pop.wav",
+      "at": 2.516,
+      "volume": 0.4
+    },
+    {
+      "id": "s-lista-2",
+      "src": "sfx/pop.wav",
+      "at": 3.432,
+      "volume": 0.4
+    },
+    {
+      "id": "s-lista-3",
+      "src": "sfx/pop-grave.wav",
+      "at": 4.348,
+      "volume": 0.4
+    },
+    {
+      "id": "s-app",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 4.914,
+      "volume": 0.45
+    },
+    {
+      "id": "s-toque-0",
+      "src": "sfx/click.wav",
+      "at": 6.164,
+      "volume": 0.6
+    },
+    {
+      "id": "s-toque-1",
+      "src": "sfx/click.wav",
+      "at": 6.964,
+      "volume": 0.6
+    },
+    {
+      "id": "s-toque-2",
+      "src": "sfx/click.wav",
+      "at": 7.764,
+      "volume": 0.6
+    },
+    {
+      "id": "s-agendado",
+      "src": "sfx/sucesso.wav",
+      "at": 7.914,
+      "volume": 0.35
+    },
+    {
+      "id": "s-salao",
+      "src": "sfx/whoosh.wav",
+      "at": 8.728,
+      "volume": 0.4
+    },
+    {
+      "id": "s-aviso",
+      "src": "sfx/notificacao.wav",
+      "at": 9.378,
+      "volume": 0.35
+    },
+    {
+      "id": "s-lembrete",
+      "src": "sfx/swish-duplo.wav",
+      "at": 10.561,
+      "volume": 0.4
+    },
+    {
+      "id": "s-msg",
+      "src": "sfx/mensagem.wav",
+      "at": 11.261,
+      "volume": 0.4
+    },
+    {
+      "id": "s-confirmou",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 12.343,
+      "volume": 0.4
+    },
+    {
+      "id": "s-caiu",
+      "src": "sfx/moeda.wav",
+      "at": 13.523,
+      "volume": 0.45
+    },
+    {
+      "id": "s-vira-entra",
+      "src": "sfx/elastico.wav",
+      "at": 14.225,
+      "volume": 0.25
+    },
+    {
+      "id": "s-sobe",
+      "src": "sfx/riser-curto.wav",
+      "at": 15.407,
+      "volume": 0.35
+    },
+    {
+      "id": "s-vira",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 16.207,
+      "volume": 0.55
+    },
+    {
+      "id": "s-pousa",
+      "src": "sfx/thud.wav",
+      "at": 17.457,
+      "volume": 0.5
+    },
+    {
+      "id": "s-dentro",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 18.755,
+      "volume": 0.45
+    },
+    {
+      "id": "s-abre",
+      "src": "sfx/shimmer.wav",
+      "at": 19.605,
+      "volume": 0.25
+    },
+    {
+      "id": "s-fios",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 23.035,
+      "volume": 0.55
+    },
+    {
+      "id": "s-mes",
+      "src": "sfx/impact.wav",
+      "at": 23.885,
+      "volume": 0.3
+    },
+    {
+      "id": "s-bolha",
+      "src": "sfx/bolha.wav",
+      "at": 25.135,
+      "volume": 0.45
+    },
+    {
+      "id": "s-refrao",
+      "src": "sfx/swish-duplo.wav",
+      "at": 27.049,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-1",
+      "src": "sfx/pop.wav",
+      "at": 28.165,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-2",
+      "src": "sfx/pop.wav",
+      "at": 29.081,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-3",
+      "src": "sfx/pop.wav",
+      "at": 29.997,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-4",
+      "src": "sfx/pop.wav",
+      "at": 30.913,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-5",
+      "src": "sfx/pop.wav",
+      "at": 31.829,
+      "volume": 0.4
+    },
+    {
+      "id": "s-fim",
+      "src": "sfx/elastico.wav",
+      "at": 32.546,
+      "volume": 0.3
+    },
+    {
+      "id": "s-marca",
+      "src": "sfx/plim.wav",
+      "at": 34.046,
+      "volume": 0.4
+    }
+  ],
+  "durationOverride": 36.41
+}
