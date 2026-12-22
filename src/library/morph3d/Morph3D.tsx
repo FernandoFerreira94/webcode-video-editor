@@ -6,6 +6,7 @@ import { enter, release } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 import { fontsReady } from '../type/fonts';
 import { deviceIds, devices } from './devices';
+import { isLight } from '../scenes/base';
 import { drawScene, linear } from './render';
 import { drawScreen, ROWS } from './screen';
 import { legAt, poseAt, springTo, type Leg } from './timeline';
@@ -39,6 +40,7 @@ export const morph3dSchema = z.object({
   turns: z.number().int().min(0).max(2).default(0).describe('Voltas completas durante a transformação (mostra as costas do objeto)'),
   size: z.number().min(0.3).max(2).default(1).describe('1 = ocupa a largura da tela'),
   backdrop: z.enum(['nenhum', 'estilo']).default('nenhum').describe('nenhum = transparente, por cima do vídeo; estilo = fundo de estúdio na cor do vídeo'),
+  background: z.string().default('').describe('Cor do fundo de estúdio, em #RRGGBB (vazio = cor do estilo)'),
 });
 
 type Props = z.infer<typeof morph3dSchema> & BaseMotionProps;
@@ -132,14 +134,16 @@ export const Morph3D: React.FC<Props> = (props) => {
     [frame, assets, tokens, props],
   );
 
-  const { bg, primary, text } = tokens.colors;
+  const { primary } = tokens.colors;
+  const bg = props.background || tokens.colors.bg;
+  const ink = props.background ? (isLight(bg) ? '#17142B' : '#FFFFFF') : tokens.colors.text;
   return (
     <AbsoluteFill>
       {props.backdrop === 'estilo' ? (
         <AbsoluteFill
           style={{
             opacity: Math.min(1, frame / 8) * out,
-            background: `radial-gradient(70% 42% at 50% 47%, ${primary}40, transparent 72%), radial-gradient(80% 20% at 50% 68%, ${text}30, transparent 72%), ${bg}`,
+            background: `radial-gradient(70% 42% at 50% 47%, ${primary}40, transparent 72%), radial-gradient(80% 20% at 50% 68%, ${isLight(bg) && props.background ? '#FFFFFF' : ink}30, transparent 72%), ${bg}`,
           }}
         />
       ) : null}
@@ -151,20 +155,20 @@ export const Morph3D: React.FC<Props> = (props) => {
           style={{ opacity: Math.min(1, introAt(frame) * 1.6) * out, transform: `translateY(${(1 - out) * 60}px) scale(${0.92 + 0.08 * out})` }}
         />
       ) : null}
-      <Labels labels={index ? [props.toLabel, props.fromLabel] : [props.fromLabel, props.toLabel]} p={p} intro={introAt(frame - 6)} out={out} />
+      <Labels labels={index ? [props.toLabel, props.fromLabel] : [props.fromLabel, props.toLabel]} p={p} intro={introAt(frame - 6)} out={out} color={ink} />
     </AbsoluteFill>
   );
 };
 
 /** Nome do assunto: o antigo sobe e sai pela máscara enquanto o novo chega por baixo, letra por letra. */
-const Labels: React.FC<{ labels: [string, string] | string[]; p: number; intro: number; out: number }> = ({ labels, p, intro, out }) => {
+const Labels: React.FC<{ labels: [string, string] | string[]; p: number; intro: number; out: number; color: string }> = ({ labels, p, intro, out, color }) => {
   const { width, height } = useVideoConfig();
   const tokens = useTokens();
   if (!labels.some(Boolean)) return null;
   const longest = Math.max(...labels.map((l) => l.length), 1);
   const fontSize = Math.min(height * 0.066, (width * 0.84) / (longest * 0.62));
   return (
-    <div style={{ position: 'absolute', left: 0, right: 0, top: '13%', height: fontSize * 1.3, opacity: out, overflow: 'hidden', fontFamily: tokens.fonts.display, fontWeight: 900, fontSynthesis: 'none', fontSize, lineHeight: 1.3, color: tokens.colors.text, letterSpacing: '-0.01em' }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: '13%', height: fontSize * 1.3, opacity: out, overflow: 'hidden', fontFamily: tokens.fonts.display, fontWeight: 900, fontSynthesis: 'none', fontSize, lineHeight: 1.3, color, letterSpacing: '-0.01em' }}>
       {labels.map((label, side) => (
         <div key={side} style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center', whiteSpace: 'pre' }}>
           {[...label].map((ch, i) => {

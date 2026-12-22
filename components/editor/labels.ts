@@ -157,7 +157,7 @@ const FIELDS: Record<string, string> = {
   fromImage: 'Imagem da primeira tela',
   toImage: 'Imagem da segunda tela',
   bodyColor: 'Cor do aparelho',
-  backdrop: 'Fundo',
+  backdrop: 'Tipo de fundo',
   strands: 'Quantidade de fios',
   twist: 'Giro dos fios',
   depth: 'Profundidade (px)',

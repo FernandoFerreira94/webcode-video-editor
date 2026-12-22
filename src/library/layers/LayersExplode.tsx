@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { fitText } from '../ad/base';
 import { clamp01, enter, exit } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
-import { alpha } from '../scenes/base';
+import { alpha, isLight } from '../scenes/base';
 
 export const layersExplodeSchema = z.object({
   title: z.string().default('Olá, Marina').describe('Título no alto da tela do aplicativo'),
@@ -26,6 +26,7 @@ export const layersExplodeSchema = z.object({
     .default(['Fundo', 'Cabeçalho', 'Cartões', 'Dados', 'Ação'])
     .describe('Nome de cada camada, do fundo para a frente: fundo, cabeçalho, cartões, textos dos cartões, botão. Vazio esconde a legenda'),
   src: z.string().default('').describe('Imagem em public/ para o fundo da tela (ex: "media/print.png"); vazio = fundo do estilo'),
+  background: z.string().default('').describe('Cor do fundo atrás da tela, em #RRGGBB (vazio = cor do estilo)'),
 });
 
 /** Tela do aplicativo, em px, e a folga das bordas. */
@@ -44,12 +45,19 @@ const project = (x: number, y: number, z: number, turn: number, pitch: number) =
 };
 
 /** Uma tela de aplicativo que abre no espaço, camada por camada, e se remonta. */
-export const LayersExplode: React.FC<z.infer<typeof layersExplodeSchema> & BaseMotionProps> = ({ title, sub, cards, button, layers, src, durationInFrames }) => {
+export const LayersExplode: React.FC<z.infer<typeof layersExplodeSchema> & BaseMotionProps> = ({ title, sub, cards, button, layers, src, background, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = useTokens();
   const { primary, accent, surface, bg, text, muted } = t.colors;
   const scale = Math.min(width / 1080, height / 1700);
+  const back = background || bg;
+  /** Legenda e contorno de vidro ficam sobre o fundo, não sobre a tela: a cor acompanha o fundo. */
+  const line = background ? (isLight(back) ? '#17142B' : '#FFFFFF') : text;
+  // Num estilo claro, misturar texto na superfície dá cinza sujo: os cartões viram brancos e o escurecido fica leve.
+  const light = isLight(surface);
+  const card = (amount: number) => (light ? `color-mix(in srgb, ${primary} ${amount * 0.6}%, #FFFFFF)` : `color-mix(in srgb, ${text} ${amount}%, ${surface})`);
+  const onAccent = light ? text : bg;
 
   const pIn = enter(frame, fps, 0, 'smooth');
   const pOut = exit(frame, durationInFrames, 9);
@@ -102,9 +110,9 @@ export const LayersExplode: React.FC<z.infer<typeof layersExplodeSchema> & BaseM
         </svg>
       </div>
       {small.map((_, i) => (
-        <div key={i} style={{ ...corner, left: PAD + i * (smallWidth + 24), top: 562, width: smallWidth, height: 210, background: `color-mix(in srgb, ${text} 11%, ${surface})` }} />
+        <div key={i} style={{ ...corner, left: PAD + i * (smallWidth + 24), top: 562, width: smallWidth, height: 210, background: card(11) }} />
       ))}
-      <div style={{ ...corner, left: PAD, right: PAD, top: 798, height: 128, background: `color-mix(in srgb, ${text} 7%, ${surface})` }}>
+      <div style={{ ...corner, left: PAD, right: PAD, top: 798, height: 128, background: card(7) }}>
         {[0.62, 0.42].map((w, i) => (
           <div key={w} style={{ position: 'absolute', left: 30, top: 36 + i * 36, height: 18, width: `${w * 100}%`, borderRadius: 9, background: alpha(text, i ? 0.16 : 0.32) }} />
         ))}
@@ -122,13 +130,13 @@ export const LayersExplode: React.FC<z.infer<typeof layersExplodeSchema> & BaseM
         </div>
       ))}
     </React.Fragment>,
-    <div key="acao" style={{ position: 'absolute', left: PAD, right: PAD, top: 968, height: 112, borderRadius: 56, background: accent, color: bg, display: 'grid', placeItems: 'center', fontFamily: t.fonts.body, fontWeight: 800, fontSize: fitText(button, 400, 40), whiteSpace: 'nowrap' }}>{button}</div>,
+    <div key="acao" style={{ position: 'absolute', left: PAD, right: PAD, top: 968, height: 112, borderRadius: 56, background: accent, color: onAccent, display: 'grid', placeItems: 'center', fontFamily: t.fonts.body, fontWeight: 800, fontSize: fitText(button, 400, 40), whiteSpace: 'nowrap' }}>{button}</div>,
   ];
 
   const center = { x: width / 2, y: height / 2 };
   return (
     <AbsoluteFill style={{ opacity: Math.min(1, frame / 6) * (1 - pOut) }}>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 60% at 50% 50%, ${alpha(bg, 0.94)} 40%, ${alpha(bg, 0.55)} 100%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 60% at 50% 50%, ${alpha(back, background ? 1 : 0.94)} 40%, ${alpha(back, background ? 1 : 0.55)} 100%)` }} />
       <AbsoluteFill style={{ opacity: camera * 0.55, background: `radial-gradient(ellipse 55% 32% at 50% 52%, ${primary}, transparent)` }} />
       <div
         style={{
@@ -143,7 +151,7 @@ export const LayersExplode: React.FC<z.infer<typeof layersExplodeSchema> & BaseM
         <div style={{ transformStyle: 'preserve-3d', transformOrigin: '0 0', transform: `rotateX(${pitch}deg) rotateY(${turn}deg)` }}>
           {content.map((node, i) => {
             const lit = focus(i);
-            const dim = camera * (1 - lit) * 0.3;
+            const dim = camera * (1 - lit) * (light ? 0.1 : 0.3);
             return (
               <div
                 key={i}
@@ -155,11 +163,11 @@ export const LayersExplode: React.FC<z.infer<typeof layersExplodeSchema> & BaseM
                   height: H,
                   opacity: 1 - 0.8 * veil(i),
                   transform: `translateZ(${depth(i) + i * 0.6}px)`,
-                  filter: `brightness(${1 - dim}) drop-shadow(${26 * camera}px ${30 * camera}px ${22 * camera}px rgba(0,0,0,${0.55 * camera}))`,
+                  filter: `brightness(${1 - dim}) drop-shadow(${26 * camera}px ${30 * camera}px ${22 * camera}px rgba(0,0,0,${(light ? 0.28 : 0.55) * camera}))`,
                 }}
               >
                 {/* A lâmina de vidro que carrega a camada: só existe com a tela aberta. */}
-                {i ? <div style={{ position: 'absolute', inset: 0, borderRadius: 72, border: `${2 + lit * 3}px solid ${lit > 0.02 ? `color-mix(in srgb, ${accent} ${lit * 100}%, ${alpha(text, 0.35)})` : alpha(text, 0.35)}`, background: `linear-gradient(120deg, ${alpha(text, 0.1)}, ${alpha(text, 0.02)} 45%)`, opacity: camera }} /> : null}
+                {i ? <div style={{ position: 'absolute', inset: 0, borderRadius: 72, border: `${2 + lit * 3}px solid ${lit > 0.02 ? `color-mix(in srgb, ${accent} ${lit * 100}%, ${alpha(line, 0.35)})` : alpha(line, 0.35)}`, background: `linear-gradient(120deg, ${alpha(line, light ? 0.3 : 0.1)}, ${alpha(line, light ? 0.16 : 0.02)} 45%)`, opacity: camera }} /> : null}
                 {node}
               </div>
             );
@@ -182,10 +190,10 @@ export const LayersExplode: React.FC<z.infer<typeof layersExplodeSchema> & BaseM
             const y = at.y + reach + (up ? -34 : 34);
             return (
               <g key={i} opacity={show * (0.72 + 0.28 * lit)}>
-                <line x1={at.x} y1={at.y} x2={at.x} y2={at.y + reach} stroke={lit > 0.3 ? accent : text} strokeWidth={4} strokeLinecap="round" />
-                <circle cx={at.x} cy={at.y} r={8 + lit * 5} fill={lit > 0.3 ? accent : text} />
+                <line x1={at.x} y1={at.y} x2={at.x} y2={at.y + reach} stroke={lit > 0.3 ? accent : line} strokeWidth={4} strokeLinecap="round" />
+                <circle cx={at.x} cy={at.y} r={8 + lit * 5} fill={lit > 0.3 ? accent : line} />
                 <rect x={x - w / 2} y={y - 36} width={w} height={72} rx={36} fill={lit > 0.3 ? accent : surface} stroke={alpha(text, 0.25)} strokeWidth={2} />
-                <text x={x} y={y + size * 0.35} textAnchor="middle" fill={lit > 0.3 ? bg : text} style={{ fontFamily: t.fonts.body, fontWeight: 700, fontSize: size }}>
+                <text x={x} y={y + size * 0.35} textAnchor="middle" fill={lit > 0.3 ? onAccent : text} style={{ fontFamily: t.fonts.body, fontWeight: 700, fontSize: size }}>
                   {name}
                 </text>
               </g>
