@@ -108,6 +108,8 @@ export const poseAt = ({ legs, turn, turns }: PoseOptions, t: number): Pose => {
   // Antecipação: recua, agacha e gira um pouco para o lado contrário antes de ir.
   const windUp = hump(p, 0, 0.13, 0.32);
   const rush = hump(p, 0.12, 0.34, 0.68);
+  // Aparelho apoiado é largo: afasta já no recuo, senão a quina sai do quadro.
+  rig.zoom -= 0.08 * windUp * (1 - rig.float);
   return {
     rig,
     leg,
