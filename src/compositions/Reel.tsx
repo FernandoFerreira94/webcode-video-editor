@@ -20,7 +20,7 @@ import { resolveTokens } from '../library/core/tokens';
 import { ease } from '../library/core/motion';
 import { MotionBlurDefs } from '../library/core/motion-blur';
 import { overlays as overlayRegistry } from '../library/registry';
-import { transitions as transitionRegistry } from '../library/transitions';
+import { transitions as transitionRegistry, type SceneLayer } from '../library/transitions';
 import { cameraMoves, combineCamera } from '../library/camera';
 import { KineticCaption } from '../library/text/KineticCaption';
 
@@ -120,6 +120,10 @@ const SceneReveal: React.FC<{ active: boolean; children: React.ReactNode }> = ({
   return <AbsoluteFill style={{ clipPath: p < 1 ? `circle(${p * 120}% at 50% 50%)` : undefined }}>{children}</AbsoluteFill>;
 };
 
+/** Há uma transição de tela inteira neste instante? Ela já faz a troca, então o cenário novo não abre em círculo por baixo. */
+const screenCutAt = (project: Project, at: number) =>
+  project.transitions.some((tr) => transitionRegistry[tr.type]?.Scenes && Math.abs(tr.at - at) <= tr.duration / 2);
+
 /** Cenários: `back` desenha atrás do vídeo; `front`, a parte que passa na frente dele. */
 const Scenes: React.FC<{ project: Project; side: 'back' | 'front' }> = ({ project, side }) => {
   const { fps } = useVideoConfig();
@@ -135,7 +139,7 @@ const Scenes: React.FC<{ project: Project; side: 'back' | 'front' }> = ({ projec
         const tail = side === 'back' && joined(o, list[i + 1]) ? HANDOFF : 0;
         return (
           <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration + tail} name={`${o.type} · ${o.id}`}>
-            <SceneReveal active={side === 'back' && joined(list[i - 1], o)}>
+            <SceneReveal active={side === 'back' && joined(list[i - 1], o) && !screenCutAt(project, o.start)}>
               <Comp {...(parsed.success ? parsed.data : o.props)} durationInFrames={duration} />
             </SceneReveal>
           </Sequence>
@@ -191,11 +195,22 @@ const Stage: React.FC<{ project: Project }> = ({ project }) => {
   );
 };
 
+/** Os planos do palco num instante, do fundo para a frente, só os que têm imagem. Mesma ordem do `Stage`. */
+const stageLayers = (project: Project, t: number): SceneLayer[] => {
+  const cut = cutoutAt(project, t);
+  const on = sceneList(project).filter((o) => t >= o.start && t < o.end);
+  const layers: SceneLayer[] = [];
+  if (on.length && cut.opacity > 0) layers.push({ key: 'cenario', node: <AbsoluteFill style={{ opacity: cut.opacity }}><Scenes project={project} side="back" /></AbsoluteFill> });
+  if (project.source) layers.push({ key: 'video', node: <VideoLayer project={project} cutout={cut.active} /> });
+  if (on.some((o) => overlayRegistry[o.type].front)) layers.push({ key: 'frente', node: <Scenes project={project} side="front" /> });
+  return layers;
+};
+
 /**
  * Transições que mexem na tela inteira (`Scenes`). A tela original continua montada, só invisível, para o vídeo
  * não recarregar e o som não falhar; a transição desenha cópias congeladas de cada lado do corte.
  */
-const ScreenTransition: React.FC<{ project: Project; children: React.ReactNode }> = ({ project, children }) => {
+const ScreenTransition: React.FC<{ project: Project; layersAt: (frame: number) => SceneLayer[]; children: React.ReactNode }> = ({ project, layersAt, children }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
@@ -206,6 +221,9 @@ const ScreenTransition: React.FC<{ project: Project; children: React.ReactNode }
     const { Scenes: Draw, schema } = transitionRegistry[tr.type];
     const parsed = schema.safeParse(tr.props);
     const cut = Math.round(tr.at * fps);
+    const beforeAt = Math.max(0, Math.min(frame, cut - 1));
+    const afterAt = Math.max(frame, cut);
+    const layers = (at: number) => layersAt(at).map(({ key, node }) => ({ key, node: <Freeze frame={at}>{node}</Freeze> }));
     const side = (at: number) => (
       <Freeze frame={at}>
         <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>{children}</AbsoluteFill>
@@ -221,8 +239,10 @@ const ScreenTransition: React.FC<{ project: Project; children: React.ReactNode }
               tokens={tokens}
               width={width}
               height={height}
-              before={side(Math.max(0, Math.min(frame, cut - 1)))}
-              after={side(Math.max(frame, cut))}
+              before={side(beforeAt)}
+              after={side(afterAt)}
+              beforeLayers={layers(beforeAt)}
+              afterLayers={layers(afterAt)}
             />
           ) : null}
         </AbsoluteFill>
@@ -243,30 +263,39 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
   const tokens = resolveTokens(project.style.preset, project.style.overrides);
   const words = useMemo(() => outputWords(project), [project]);
   const sortedOverlays = project.overlays.filter((o) => !isScene(o)).sort((a, b) => a.layer - b.layer);
+  const overlayNode = (o: Project['overlays'][number]) => {
+    const def = overlayRegistry[o.type];
+    if (!def) return null;
+    const parsed = def.schema.safeParse(o.props);
+    const props = parsed.success ? parsed.data : o.props;
+    const duration = Math.max(1, Math.round((o.end - o.start) * fps));
+    const Comp = def.component;
+    return (
+      <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration} name={`${o.type} · ${o.id}`}>
+        {/* data-overlay-id: é por aqui que o editor acha o elemento para arrastar no vídeo */}
+        <AbsoluteFill data-overlay-id={o.id} style={{ transform: placeTransform(o.place) }}>
+          <Comp {...props} durationInFrames={duration} />
+        </AbsoluteFill>
+      </Sequence>
+    );
+  };
 
   return (
     <StyleProvider tokens={tokens}>
       <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>
         <MotionBlurDefs />
-        <ScreenTransition project={project}>
+        <ScreenTransition
+          project={project}
+          layersAt={(at) => [
+            ...stageLayers(project, at / fps),
+            ...sortedOverlays
+              .filter((o) => at >= Math.round(o.start * fps) && at < Math.round(o.end * fps))
+              .map((o) => ({ key: o.id, node: overlayNode(o) })),
+          ]}
+        >
         <Stage project={project} />
 
-        {sortedOverlays.map((o) => {
-          const def = overlayRegistry[o.type];
-          if (!def) return null;
-          const parsed = def.schema.safeParse(o.props);
-          const props = parsed.success ? parsed.data : o.props;
-          const duration = Math.max(1, Math.round((o.end - o.start) * fps));
-          const Comp = def.component;
-          return (
-            <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration} name={`${o.type} · ${o.id}`}>
-              {/* data-overlay-id: é por aqui que o editor acha o elemento para arrastar no vídeo */}
-              <AbsoluteFill data-overlay-id={o.id} style={{ transform: placeTransform(o.place) }}>
-                <Comp {...props} durationInFrames={duration} />
-              </AbsoluteFill>
-            </Sequence>
-          );
-        })}
+        {sortedOverlays.map(overlayNode)}
         </ScreenTransition>
 
         {project.captions.enabled && words.length > 0 ? (

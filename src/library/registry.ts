@@ -14,6 +14,7 @@ import { ImageCard, imageCardSchema } from './graphics/ImageCard';
 import { scenes } from './scenes';
 import { adCards } from './ad';
 import { brandItems } from './brand';
+import { LayersExplode, layersExplodeSchema } from './layers/LayersExplode';
 import { LowerThird, lowerThirdSchema } from './graphics/LowerThird';
 import { Countdown, countdownSchema } from './graphics/Countdown';
 import { ProgressBar, progressBarSchema } from './graphics/ProgressBar';
@@ -153,6 +154,16 @@ export const overlays: Record<string, OverlayDef> = {
     description: 'Imagem como cartão, tela cheia ou dentro de um celular. Use para mostrar produto, print ou B-roll.',
     defaultDuration: 2.5,
     example: { src: 'media/exemplo.svg', style: 'phone' },
+  },
+  layersExplode: {
+    component: LayersExplode,
+    sfx: 'whoosh-suave',
+    schema: layersExplodeSchema,
+    category: 'imagem',
+    description:
+      'Tela de aplicativo que abre no espaço em camadas com legenda (fundo, cabeçalho, cartões, dados, botão) e se remonta. Use para explicar como um sistema é por dentro, do que uma tela é feita, "cada detalhe pensado".',
+    defaultDuration: 5,
+    example: {},
   },
   ...adCards,
   ...scenes,

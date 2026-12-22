@@ -145,6 +145,12 @@ const FIELDS: Record<string, string> = {
   bodyColor: 'Cor do aparelho',
   turn: 'Giro da câmera (graus)',
   backdrop: 'Fundo',
+  strands: 'Quantidade de fios',
+  twist: 'Giro dos fios',
+  depth: 'Profundidade (px)',
+  angle: 'Giro da câmera (graus)',
+  cards: 'Cartões',
+  layers: 'Nomes das camadas',
 };
 
 const OPTIONS: Record<string, string> = {

@@ -74,6 +74,11 @@ Desenham atrás do vídeo e encaixam o rosto num quadro. Use `layer: 0`.
 - **Contraste de ritmo.** Rápido, parado, rápido. Tudo se mexendo o tempo todo cansa tanto quanto tudo parado.
 - **Transforme em vez de trocar.** Um objeto que vira outro vale mais que um sumir e outro aparecer.
 - **Corte no meio do movimento**, nunca depois que tudo parou. No máximo 3 tipos de transição por vídeo.
+- **Desmontar a tela (grupo "Camadas e fios"):** `spaghetti` é a virada do vídeo, uma vez só; `explodeLayers` para "por dentro"
+  ou capítulo novo (melhor com cenário e 2 a 4 elementos em `layer` diferentes); `spaceBlocks` para montar; `genieSuck` para
+  guardar ou encerrar; `elasticStrands` e `pixelSmear` entre itens. Pedem 0,8 a 1,7 s: deixe a fala respirar nesse trecho e não
+  ponha texto que precise ser lido em cima. No `spaghetti`, `x` e `y` ficam no que some (o rosto, o botão).
+- **Explicar uma tela por partes:** `layersExplode`, 4 a 6 s, com o nome de cada camada seguindo a fala.
 - **Câmera:** `punchZoom` na palavra forte; `slowPush` em trecho sério. Não some zoom com cenário que está abrindo.
 
 ## Texto, fonte e cor

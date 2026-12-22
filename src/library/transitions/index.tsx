@@ -6,6 +6,7 @@ import { bell, through } from '../core/motion';
 import { coverRotate, coverShift, motionBlur } from '../core/motion-blur';
 import { brandTransitions } from '../brand/transitions';
 import { extraTransitions } from './extra';
+import { layerTransitions } from './layers';
 
 /**
  * Transições próprias. Cada uma recebe p de 0 a 1 ao longo da janela;
@@ -14,6 +15,8 @@ import { extraTransitions } from './extra';
  *  - Overlay: desenha por cima (flash, cortina, íris...).
  *  - Scenes: redesenha a tela inteira (vídeo e elementos) com a cena de antes e a de depois ao mesmo tempo.
  */
+/** Um plano da tela, com fundo transparente: cenário, vídeo ou um elemento. */
+export type SceneLayer = { key: string; node: React.ReactNode };
 export type ScenesProps = {
   p: number;
   props: any;
@@ -24,6 +27,9 @@ export type ScenesProps = {
   before: React.ReactNode;
   /** Tela inteira de depois do corte; antes dele fica parada no primeiro quadro. */
   after: React.ReactNode;
+  /** As mesmas telas separadas em planos, do fundo para a frente. Opcional: a prévia da biblioteca não tem. */
+  beforeLayers?: SceneLayer[];
+  afterLayers?: SceneLayer[];
 };
 export type TransitionDef = {
   description: string;
@@ -33,6 +39,8 @@ export type TransitionDef = {
   Scenes?: React.FC<ScenesProps>;
   /** Som padrão em public/sfx (sem extensão) para os sons automáticos. */
   sfx?: string;
+  /** Segundos ao adicionar pelo editor. Sem ele, 0,4 s. */
+  defaultDuration?: number;
 };
 
 export const transitions: Record<string, TransitionDef> = {
@@ -260,4 +268,5 @@ export const transitions: Record<string, TransitionDef> = {
   },
   ...extraTransitions,
   ...brandTransitions,
+  ...layerTransitions,
 };
