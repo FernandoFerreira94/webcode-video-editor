@@ -6,6 +6,7 @@ import { bell, through } from '../core/motion';
 import { coverRotate, coverShift, motionBlur } from '../core/motion-blur';
 import { brandTransitions } from '../brand/transitions';
 import { extraTransitions } from './extra';
+import { fastTransitions } from './fast';
 
 /**
  * Transições próprias. Cada uma recebe p de 0 a 1 ao longo da janela;
@@ -20,6 +21,8 @@ export type ScenesProps = {
   tokens: StyleTokens;
   width: number;
   height: number;
+  /** Duração da janela em quadros: mede quanto se anda por quadro, para o rastro ter o tamanho certo. */
+  frames?: number;
   /** Tela inteira de antes do corte; depois dele fica parada no último quadro. Pode ser desenhada várias vezes. */
   before: React.ReactNode;
   /** Tela inteira de depois do corte; antes dele fica parada no primeiro quadro. */
@@ -33,6 +36,8 @@ export type TransitionDef = {
   Scenes?: React.FC<ScenesProps>;
   /** Som padrão em public/sfx (sem extensão) para os sons automáticos. */
   sfx?: string;
+  /** Segundos ao entrar pelo painel e na prévia. Sem isto, 0.4. */
+  defaultDuration?: number;
 };
 
 export const transitions: Record<string, TransitionDef> = {
@@ -259,5 +264,6 @@ export const transitions: Record<string, TransitionDef> = {
     },
   },
   ...extraTransitions,
+  ...fastTransitions,
   ...brandTransitions,
 };

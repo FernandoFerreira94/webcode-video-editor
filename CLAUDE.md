@@ -44,7 +44,12 @@ Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direç
    `flash`/`whipPan` = energia; `zoomBlur` = virada; `colorWipe` = novo bloco; `glitch` = humor/erro.
    Vídeo da Bubbly ou da WebCode: prefira os itens `bubbly*`/`webcode*`, os cenários `sceneBubbly`/`sceneWebcode` e o
    `style.preset` `bubbly` ou `webcodeNeon`. Não misture as duas marcas no mesmo trecho.
-   São 37 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
+   São 49 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
+   Rápidas (`fast*`) trocam a **tela inteira**, com cenário e elementos juntos: use quando o assunto muda de verdade,
+   de preferência entre duas telas diferentes, com o `at` na batida da música. `fastPhone` = "agora no celular", produto, app;
+   `fastDive` = entrar no detalhe; `fastCube`/`fastFlip` = outro lado do assunto; `fastWhip`/`fastStack` = lista andando.
+   Uma marcante (`fastPhone`, `fastSwirl`, `fastDoor`) por vídeo; as outras até três vezes. Não some movimento de câmera
+   no mesmo instante e use a duração que o painel sugere (0,45 a 0,8 s): esticar tira a força.
    Não repita a mesma transição duas vezes seguidas.
 8. Quando um overlay ocupa o centro da tela, mude `captions.position` só se necessário — preferir
    posicionar o overlay em `top` e manter a legenda embaixo.

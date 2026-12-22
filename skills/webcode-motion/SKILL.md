@@ -74,6 +74,9 @@ Desenham atrás do vídeo e encaixam o rosto num quadro. Use `layer: 0`.
 - **Contraste de ritmo.** Rápido, parado, rápido. Tudo se mexendo o tempo todo cansa tanto quanto tudo parado.
 - **Transforme em vez de trocar.** Um objeto que vira outro vale mais que um sumir e outro aparecer.
 - **Corte no meio do movimento**, nunca depois que tudo parou. No máximo 3 tipos de transição por vídeo.
+- **Rápidas (`fast*`):** mudam a tela inteira, com cenário e elementos. Guarde para a troca de assunto, nunca para um corte
+  dentro da mesma frase. Corte na batida (`60 / bpm` segundos por batida) e o som com o pico no corte (`auto_sfx` já faz).
+  Siga a direção do vídeo: `fastWhip` para a esquerda pede cubo e empilhado no mesmo sentido.
 - **Câmera:** `punchZoom` na palavra forte; `slowPush` em trecho sério. Não some zoom com cenário que está abrindo.
 
 ## Texto, fonte e cor

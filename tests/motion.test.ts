@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cameraMoves } from '../src/library/camera';
 import { transitions } from '../src/library/transitions';
+import { fastTransitions } from '../src/library/transitions/fast';
+import { coverTilt, divePath, glide, jellyBulge, phonePath, smear, travel } from '../src/library/transitions/fast/motion';
 import { SFX_PEAK } from '../src/project/auto-sfx';
 
 const FPS = 30;
@@ -40,6 +42,61 @@ test('transições que deslocam ou giram a imagem não mostram a borda do vídeo
       const needY = ((width / 2 + x) * s + (height / 2 + y) * c) / (height / 2);
       assert.ok(scale + 1e-6 >= Math.max(needX, needY), `${name} mostra a borda em p=${p.toFixed(2)}`);
     }
+  }
+});
+
+const grid = Array.from({ length: 1001 }, (_, i) => i / 1000);
+
+test('rápidas: a curva começa e termina parada, não pula e tem o pico da velocidade no corte', () => {
+  for (const [name, curve] of Object.entries({ travel, glide })) {
+    assert.equal(curve(0), 0, name);
+    assert.equal(curve(1), 1, name);
+    const speed = grid.slice(1).map((p, i) => curve(p) - curve(grid[i]));
+    assert.ok(Math.max(...speed.map(Math.abs)) < 0.005, `${name} dá um salto`);
+    const peak = grid[speed.indexOf(Math.max(...speed)) + 1];
+    assert.ok(Math.abs(peak - 0.5) < 0.02, `${name}: pico em p=${peak}`);
+    // Sem tranco: a velocidade chega e sai do corte igual.
+    assert.ok(Math.abs(speed[499] - speed[500]) < 2e-4, `${name} muda de velocidade no corte`);
+  }
+  const top = Math.max(...grid.map(travel));
+  assert.ok(top > 1.02 && top < 1.05, `sobra de ${top}`);
+});
+
+test('rápidas: o rastro some quando a cena para', () => {
+  assert.equal(smear(travel, 0, 18), 0);
+  assert.equal(smear(travel, 1, 18), 0);
+  assert.ok(smear(travel, 0.5, 18) > 0.05);
+  // Metade dos quadros, o dobro da velocidade por quadro.
+  assert.ok(smear(travel, 0.45, 9) > smear(travel, 0.45, 18) * 1.8);
+});
+
+test('rápidas: celular, mergulho e gelatina não pulam e entregam a cena nova em pé e em tela cheia', () => {
+  for (const lying of [true, false]) {
+    const [a, b] = [phonePath(0, lying), phonePath(1, lying)];
+    assert.deepEqual([a.pull, a.spin, a.tumble + a.camera], [0, 0, 0]);
+    assert.ok(Math.abs(b.pull) < 1e-9 && b.spin === 360 && b.tumble + b.camera === 0);
+    // A troca da tela acontece quando ela está de costas.
+    const cut = phonePath(lying ? 0.41 : 0.48, lying).spin;
+    assert.ok(cut > 90 && cut < 270, `giro de ${cut} graus na troca`);
+  }
+  const end = divePath(1);
+  assert.ok(Math.abs(end.inner - 1) < 1e-9 && end.open === 1 && end.square === 1);
+  // Depois que a abertura virou a tela, a cena nova não pode encolher e mostrar a antiga.
+  for (const p of grid.filter((x) => x > 0.72)) assert.ok(divePath(p).inner > 0.999, `mergulho descobre a borda em p=${p}`);
+  assert.ok(Math.abs(jellyBulge(0.4999) - jellyBulge(0.5)) < 1e-3);
+  for (const deg of [0, 4, 8, 14]) {
+    const [half, depth] = [540, 2000];
+    const r = (deg * Math.PI) / 180;
+    const edge = (half * Math.cos(r) * depth) / (depth + half * Math.sin(r));
+    assert.ok(edge * coverTilt(deg, half, depth) >= half - 1e-6, `face a ${deg} graus descobre a borda`);
+  }
+});
+
+test('rápidas: toda transição do pacote desenha as duas cenas e cabe no ritmo', () => {
+  for (const [name, def] of Object.entries(fastTransitions)) {
+    assert.ok(def.Scenes, `${name} sem Scenes`);
+    assert.ok(def.defaultDuration! >= 0.35 && def.defaultDuration! <= 0.8, `${name} dura ${def.defaultDuration}s`);
+    assert.deepEqual(transitions[name], def);
   }
 });
 

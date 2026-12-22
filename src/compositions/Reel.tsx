@@ -5,12 +5,13 @@ import {
   Freeze,
   OffthreadVideo,
   Sequence,
+  getRemotionEnvironment,
   interpolate,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import type { Project } from '../project/schema';
+import type { Overlay, Project } from '../project/schema';
 import { mapCuts, outputWords } from '../project/time';
 import { musicDuck } from '../project/duck';
 import { placeTransform } from '../project/place';
@@ -31,6 +32,15 @@ export type ReelProps = { project: Project };
 /** Verdadeiro nas cópias da tela feitas por uma transição: só a tela original dá som. */
 const CopyContext = createContext(false);
 
+/**
+ * Na cópia de antes do corte, o que terminaria junto com ele fica parado desde `from` (quadro em que a transição
+ * começa). Sem isto o elemento sairia sozinho nos últimos quadros e a transição levaria embora uma tela vazia.
+ */
+const HoldContext = createContext<{ from: number; cut: number } | null>(null);
+/** Folga, em quadros, para um elemento contar como terminado no corte. */
+const HOLD_SLACK = 2;
+const holdsAt = (hold: { cut: number } | null, end: number, fps: number) => hold !== null && Math.abs(Math.round(end * fps) - hold.cut) <= HOLD_SLACK;
+
 /** Camada do vídeo bruto com cortes, câmera e transições aplicadas. Com `cutout`, a mesma imagem sem o fundo e sem som. */
 const VideoLayer: React.FC<{ project: Project; cutout?: boolean }> = ({ project, cutout = false }) => {
   const frame = useCurrentFrame();
@@ -38,6 +48,7 @@ const VideoLayer: React.FC<{ project: Project; cutout?: boolean }> = ({ project,
   const t = frame / fps;
   const cuts = useMemo(() => mapCuts(project), [project]);
   const copy = useContext(CopyContext);
+  const hold = useContext(HoldContext);
 
   const cam = combineCamera(
     project.camera
@@ -62,7 +73,9 @@ const VideoLayer: React.FC<{ project: Project; cutout?: boolean }> = ({ project,
   const trFilter = trStyles.map((s) => s.filter).filter(Boolean).join(' ');
 
   if (!project.source) return null;
-  const f = videoFrame(project, t);
+  // O cenário que acaba no corte não solta o vídeo antes da hora: o encaixe viaja com a cena.
+  const held = hold && sceneList(project).some((o) => holdsAt(hold, o.end, fps));
+  const f = videoFrame(project, held ? Math.min(t, hold.from / fps) : t);
   const w = f.w * width;
   const h = f.h * height;
   // O vídeo cobre o quadro inteiro e desliza para deixar o rosto (focusY) no centro.
@@ -120,6 +133,10 @@ const SceneReveal: React.FC<{ active: boolean; children: React.ReactNode }> = ({
   return <AbsoluteFill style={{ clipPath: p < 1 ? `circle(${p * 120}% at 50% 50%)` : undefined }}>{children}</AbsoluteFill>;
 };
 
+/** Troca feita por uma transição de tela inteira: ela já é a passagem, então o cenário novo entra pronto. */
+const swappedByScreen = (project: Project, at: number) =>
+  project.transitions.some((tr) => transitionRegistry[tr.type]?.Scenes && Math.abs(tr.at - at) <= 0.05);
+
 /** Cenários: `back` desenha atrás do vídeo; `front`, a parte que passa na frente dele. */
 const Scenes: React.FC<{ project: Project; side: 'back' | 'front' }> = ({ project, side }) => {
   const { fps } = useVideoConfig();
@@ -132,10 +149,11 @@ const Scenes: React.FC<{ project: Project; side: 'back' | 'front' }> = ({ projec
         if (!Comp) return null;
         const parsed = def.schema.safeParse(o.props);
         const duration = Math.max(1, Math.round((o.end - o.start) * fps));
-        const tail = side === 'back' && joined(o, list[i + 1]) ? HANDOFF : 0;
+        const next = list[i + 1];
+        const tail = side === 'back' && joined(o, next) && !swappedByScreen(project, next.start) ? HANDOFF : 0;
         return (
           <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration + tail} name={`${o.type} · ${o.id}`}>
-            <SceneReveal active={side === 'back' && joined(list[i - 1], o)}>
+            <SceneReveal active={side === 'back' && joined(list[i - 1], o) && !swappedByScreen(project, o.start)}>
               <Comp {...(parsed.success ? parsed.data : o.props)} durationInFrames={duration} />
             </SceneReveal>
           </Sequence>
@@ -191,47 +209,85 @@ const Stage: React.FC<{ project: Project }> = ({ project }) => {
   );
 };
 
+/** Elemento da tela, dentro da sua janela de tempo. */
+const OverlayItem: React.FC<{ overlay: Overlay }> = ({ overlay: o }) => {
+  const { fps } = useVideoConfig();
+  const frame = useCurrentFrame();
+  const hold = useContext(HoldContext);
+  const def = overlayRegistry[o.type];
+  if (!def) return null;
+  const parsed = def.schema.safeParse(o.props);
+  const props = parsed.success ? parsed.data : o.props;
+  const start = Math.round(o.start * fps);
+  const duration = Math.max(1, Math.round((o.end - o.start) * fps));
+  const Comp = def.component;
+  const held = holdsAt(hold, o.end, fps) && frame > hold!.from;
+  const item = (
+    <Sequence from={start} durationInFrames={duration} name={`${o.type} · ${o.id}`}>
+      {/* data-overlay-id: é por aqui que o editor acha o elemento para arrastar no vídeo */}
+      <AbsoluteFill data-overlay-id={o.id} style={{ transform: placeTransform(o.place) }}>
+        <Comp {...props} durationInFrames={duration} />
+      </AbsoluteFill>
+    </Sequence>
+  );
+  return hold ? <Freeze frame={Math.max(start, hold.from)} active={held}>{item}</Freeze> : item;
+};
+
+/** No editor, as cópias são montadas um pouco antes da transição, invisíveis, para o vídeo delas já estar carregado. */
+const PREMOUNT_SECONDS = 0.8;
+
 /**
  * Transições que mexem na tela inteira (`Scenes`). A tela original continua montada, só invisível, para o vídeo
- * não recarregar e o som não falhar; a transição desenha cópias congeladas de cada lado do corte.
+ * não recarregar e o som não falhar; a transição desenha uma cópia de cada lado do corte.
+ * A cópia de antes corre até o último quadro dela e para; a de depois espera no primeiro quadro e corre a partir do corte.
  */
 const ScreenTransition: React.FC<{ project: Project; children: React.ReactNode }> = ({ project, children }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
   const tokens = resolveTokens(project.style.preset, project.style.overrides);
-  const tr = project.transitions.find((x) => Math.abs(t - x.at) <= x.duration / 2 && transitionRegistry[x.type]?.Scenes);
+  const early = project.source && !getRemotionEnvironment().isRendering ? PREMOUNT_SECONDS : 0;
+  const full = project.transitions.filter((x) => transitionRegistry[x.type]?.Scenes);
+  const active = full.find((x) => Math.abs(t - x.at) <= x.duration / 2);
+  const tr = active ?? full.find((x) => t < x.at && t >= x.at - x.duration / 2 - early);
   let copies: React.ReactNode = null;
   if (tr) {
     const { Scenes: Draw, schema } = transitionRegistry[tr.type];
     const parsed = schema.safeParse(tr.props);
     const cut = Math.round(tr.at * fps);
-    const side = (at: number) => (
-      <Freeze frame={at}>
+    const frames = tr.duration * fps;
+    const opens = Math.max(0, Math.ceil(cut - frames / 2));
+    const side = (at: number, frozen: boolean) => (
+      <Freeze frame={at} active={frozen}>
         <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>{children}</AbsoluteFill>
       </Freeze>
     );
-    copies = (
+    copies = Draw ? (
       <CopyContext.Provider value>
-        <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>
-          {Draw ? (
-            <Draw
-              p={(t - (tr.at - tr.duration / 2)) / tr.duration}
-              props={parsed.success ? parsed.data : tr.props}
-              tokens={tokens}
-              width={width}
-              height={height}
-              before={side(Math.max(0, Math.min(frame, cut - 1)))}
-              after={side(Math.max(frame, cut))}
-            />
-          ) : null}
+        <AbsoluteFill key={tr.id} style={{ background: tokens.colors.bg, overflow: 'hidden', visibility: active ? undefined : 'hidden' }}>
+          <Draw
+            // Medido em quadros a partir do corte: o pico da velocidade cai no quadro em que a imagem troca.
+            p={Math.min(1, Math.max(0, 0.5 + (frame - cut) / frames))}
+            props={parsed.success ? parsed.data : tr.props}
+            tokens={tokens}
+            width={width}
+            height={height}
+            frames={frames}
+            before={
+              // Enquanto espera, fica parada no quadro em que vai entrar: vídeo já no ponto e sem redesenhar a cada quadro.
+              <HoldContext.Provider value={{ from: opens, cut }}>
+                {active ? side(Math.max(0, cut - 1), frame >= cut) : side(opens, true)}
+              </HoldContext.Provider>
+            }
+            after={side(cut, frame < cut)}
+          />
         </AbsoluteFill>
       </CopyContext.Provider>
-    );
+    ) : null;
   }
   return (
     <>
-      <AbsoluteFill style={{ opacity: tr ? 0 : 1 }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ visibility: active ? 'hidden' : undefined }}>{children}</AbsoluteFill>
       {copies}
     </>
   );
@@ -251,22 +307,9 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
         <ScreenTransition project={project}>
         <Stage project={project} />
 
-        {sortedOverlays.map((o) => {
-          const def = overlayRegistry[o.type];
-          if (!def) return null;
-          const parsed = def.schema.safeParse(o.props);
-          const props = parsed.success ? parsed.data : o.props;
-          const duration = Math.max(1, Math.round((o.end - o.start) * fps));
-          const Comp = def.component;
-          return (
-            <Sequence key={o.id} from={Math.round(o.start * fps)} durationInFrames={duration} name={`${o.type} · ${o.id}`}>
-              {/* data-overlay-id: é por aqui que o editor acha o elemento para arrastar no vídeo */}
-              <AbsoluteFill data-overlay-id={o.id} style={{ transform: placeTransform(o.place) }}>
-                <Comp {...props} durationInFrames={duration} />
-              </AbsoluteFill>
-            </Sequence>
-          );
-        })}
+        {sortedOverlays.map((o) => (
+          <OverlayItem key={o.id} overlay={o} />
+        ))}
         </ScreenTransition>
 
         {project.captions.enabled && words.length > 0 ? (
