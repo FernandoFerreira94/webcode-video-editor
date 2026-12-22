@@ -93,6 +93,7 @@ const NAMES: Record<string, string> = {
   bubblyKinChat: 'Cinético: mensagens',
   bubblyKinPhone: 'Cinético: agendar no celular',
   bubblyKinWorld: 'Cinético: mini-mundos',
+  bubblyKinMidnight: 'Meia-noite Bubbly',
   bubblyKinEnd: 'Cinético: Bolha no fio',
   bubblyWave: 'Bubbly: onda',
   sceneBubblySky: 'Bubbly: céu',

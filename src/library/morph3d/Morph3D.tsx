@@ -40,6 +40,7 @@ export const morph3dSchema = z.object({
   turns: z.number().int().min(0).max(2).default(0).describe('Voltas completas durante a transformação (mostra as costas do objeto)'),
   size: z.number().min(0.3).max(2).default(1).describe('1 = ocupa a largura da tela'),
   backdrop: z.enum(['nenhum', 'estilo']).default('nenhum').describe('nenhum = transparente, por cima do vídeo; estilo = fundo de estúdio na cor do vídeo'),
+  entrance: z.boolean().default(true).describe('Desligue quando já existe um aparelho igual na tela e este só assume o lugar dele'),
   background: z.string().default('').describe('Cor do fundo de estúdio, em #RRGGBB (vazio = cor do estilo)'),
 });
 
@@ -96,7 +97,7 @@ export const Morph3D: React.FC<Props> = (props) => {
   const { leg, index, p } = legAt(legs, t);
 
   const out = release(frame, durationInFrames, fps, 0.35);
-  const introAt = (f: number) => enter(f, fps, 0, 'smooth');
+  const introAt = (f: number) => (props.entrance ? enter(f, fps, 0, 'smooth') : 1);
 
   const draw = useCallback<DrawGl>(
     (scope, w, h) => {

@@ -143,10 +143,46 @@
       "layer": 1
     },
     {
+      "id": "o-vira-fundo",
+      "type": "bubblyKinWords",
+      "start": 14.425,
+      "end": 19.005,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-dentro-fundo",
+      "type": "bubblyKinWords",
+      "start": 19.005,
+      "end": 23.585,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "",
+            "bg": "roxo",
+            "tag": false,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 0
+    },
+    {
       "id": "o-vira",
       "type": "morph3d",
       "start": 14.425,
-      "end": 19.921,
+      "end": 19.005,
       "props": {
         "fromDevice": "celular",
         "toDevice": "notebook",
@@ -156,14 +192,15 @@
         "toLabel": "No computador",
         "fromImage": "media/bubbly-videos/agenda.jpg",
         "toImage": "media/bubbly-videos/painel.jpg",
-        "backdrop": "estilo"
+        "backdrop": "estilo",
+        "background": "#CFC2FF"
       },
       "layer": 1
     },
     {
       "id": "o-dentro",
       "type": "layersExplode",
-      "start": 19.921,
+      "start": 19.005,
       "end": 23.585,
       "props": {
         "title": "Studio Aurora",
@@ -189,7 +226,8 @@
           "Agenda",
           "Clientes e Pix",
           "Um toque"
-        ]
+        ],
+        "background": "#2A1773"
       },
       "layer": 1
     },
@@ -326,7 +364,7 @@
     {
       "id": "t-dentro",
       "type": "fastDive",
-      "at": 19.921,
+      "at": 19.005,
       "duration": 0.6,
       "props": {
         "focusX": 0.5,
@@ -481,13 +519,13 @@
     {
       "id": "s-dentro",
       "src": "sfx/whoosh-grave.wav",
-      "at": 19.671,
+      "at": 18.755,
       "volume": 0.45
     },
     {
       "id": "s-abre",
       "src": "sfx/shimmer.wav",
-      "at": 20.521,
+      "at": 19.605,
       "volume": 0.25
     },
     {

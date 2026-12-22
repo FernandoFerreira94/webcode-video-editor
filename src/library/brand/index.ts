@@ -70,6 +70,7 @@ import {
   bubblyKinWorldSchema,
   bubblyKinEndSchema,
 } from './bubbly-kinetic';
+import { BubblyKinMidnight, bubblyKinMidnightSchema } from './bubbly-midnight';
 import {
   SceneWebcodeCircuit,
   WebcodeAutomation,
@@ -335,6 +336,15 @@ export const brandItems: Record<string, OverlayDef> = {
     category: 'marca',
     description: 'Bubbly, estilo cinético: mini-mundo ilustrado (contorno grosso) com palavra gigante em cima. Cenas: sofá à noite marcando, salão recebendo o aviso, rua com lembrete no WhatsApp, chegada na porta com corações. Use para contar o dia de quem atende.',
     defaultDuration: 2.8,
+    example: {},
+  },
+  bubblyKinMidnight: {
+    component: BubblyKinMidnight,
+    sfx: 'whoosh-suave',
+    schema: bubblyKinMidnightSchema,
+    category: 'marca',
+    description: 'Bubbly, uma tomada só e sem corte (17 s): celular apagado à meia-noite, a cliente agenda, a tela abre em camadas, o horário voa até a agenda no verso e amanhece. Use inteira, em vídeo calmo; com `handoff`, um morph3d por cima assume o celular.',
+    defaultDuration: 17.2,
     example: {},
   },
   bubblyKinEnd: {

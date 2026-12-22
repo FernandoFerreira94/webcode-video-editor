@@ -164,6 +164,13 @@ const FIELDS: Record<string, string> = {
   angle: 'Giro da câmera (graus)',
   cards: 'Cartões',
   layers: 'Nomes das camadas',
+  sleeping: 'Frase com a tela apagada',
+  awake: 'Frase quando acende',
+  morning: 'Frase do amanhecer',
+  agenda: 'Imagem da agenda',
+  beat: 'Entrada do ritmo (s)',
+  bar: 'Compasso (s)',
+  handoff: 'Troca pelo 3D em (s)',
 };
 
 const OPTIONS: Record<string, string> = {

@@ -42,22 +42,22 @@ const bg = (fallback: Bg) => z.enum(KIN_BACKGROUNDS).default(fallback).describe(
 /* ------------------------------------------------------------------ base */
 
 const clamp = (x: number) => Math.min(1, Math.max(0, x));
-const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 /** Progresso 0 a 1 a partir de `from` segundos, durante `length` segundos. */
-const seg = (t: number, from: number, length: number) => clamp((t - from) / length);
-const outExpo = (x: number) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x));
-const backOut = Easing.out(Easing.back(1.7));
-const inOut = Easing.inOut(Easing.cubic);
-const hump = (p: number) => Math.sin(Math.PI * clamp(p));
+export const seg = (t: number, from: number, length: number) => clamp((t - from) / length);
+export const outExpo = (x: number) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x));
+export const backOut = Easing.out(Easing.back(1.7));
+export const inOut = Easing.inOut(Easing.cubic);
+export const hump = (p: number) => Math.sin(Math.PI * clamp(p));
 
-const useTime = () => {
+export const useTime = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return frame / fps;
 };
 
 /** Fundo na tela toda e conteúdo numa prancheta 1080x1920 reduzida para caber (num vídeo deitado, fica no meio). */
-const Board: React.FC<{ background: string; children?: React.ReactNode }> = ({ background, children }) => {
+export const Board: React.FC<{ background: string; children?: React.ReactNode }> = ({ background, children }) => {
   const { width, height } = useVideoConfig();
   const k = Math.min(width / W, height / H);
   return (
