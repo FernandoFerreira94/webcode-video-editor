@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Freeze, Sequence, useCurrentFrame, useVideoConfig } from 'remotion';
 import { brandItems } from '../library/brand';
 import { brandTransitions } from '../library/brand/transitions';
 import { StyleProvider } from '../library/core/style-context';
@@ -53,10 +53,25 @@ const ShotView: React.FC<{ shot: Shot; frames: number }> = ({ shot, frames }) =>
   );
 };
 
-const Transition: React.FC<{ name: string; frames: number }> = ({ name, frames }) => {
+/** `into` é o índice do trecho que entra: as transições de tela inteira redesenham ele e o anterior. */
+const Transition: React.FC<{ name: string; frames: number; into: number }> = ({ name, frames, into }) => {
   const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
   const def = brandTransitions[name];
-  return def.Overlay ? <def.Overlay p={(frame + 0.5) / frames} props={def.schema.parse({})} tokens={resolveTokens()} /> : null;
+  const common = { p: (frame + 0.5) / frames, props: def.schema.parse({}), tokens: resolveTokens() };
+  const shot = (i: number, at: (length: number) => number) => {
+    const length = Math.round(SHOTS[i].seconds * fps);
+    return (
+      <Freeze frame={at(length)}>
+        <ShotView shot={SHOTS[i]} frames={length} />
+      </Freeze>
+    );
+  };
+  if (def.Scenes) {
+    const passed = Math.round(frame - frames / 2);
+    return <def.Scenes {...common} {...{ width, height, frames }} before={shot(into - 1, (n) => n - 1 + Math.min(0, passed))} after={shot(into, () => Math.max(0, passed))} />;
+  }
+  return def.Overlay ? <def.Overlay {...common} /> : null;
 };
 
 export const BrandReel: React.FC = () => {
@@ -73,7 +88,7 @@ export const BrandReel: React.FC = () => {
         ))}
         {Object.entries(CUTS).map(([i, name]) => (
           <Sequence key={name} from={at(startOf(Number(i)) - TRANSITION_SECONDS / 2)} durationInFrames={at(TRANSITION_SECONDS)}>
-            <Transition name={name} frames={at(TRANSITION_SECONDS)} />
+            <Transition name={name} frames={at(TRANSITION_SECONDS)} into={Number(i)} />
           </Sequence>
         ))}
       </AbsoluteFill>

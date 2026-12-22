@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Demo: transições rápidas",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "webcode"
+  },
+  "source": null,
+  "cuts": [],
+  "words": [],
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-cena-1",
+      "type": "sceneRays",
+      "start": 0,
+      "end": 1.875,
+      "props": {
+        "color": "primary",
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-1",
+      "type": "punchTitle",
+      "start": 0,
+      "end": 1.875,
+      "layer": 1,
+      "props": {
+        "text": "SEM CORTE SECO",
+        "position": "center",
+        "color": "text",
+        "size": 118,
+        "rotate": -4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-2",
+      "type": "sceneTunnel",
+      "start": 1.875,
+      "end": 2.8125,
+      "props": {
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-2",
+      "type": "punchTitle",
+      "start": 1.875,
+      "end": 2.8125,
+      "layer": 1,
+      "props": {
+        "text": "CHICOTE",
+        "position": "center",
+        "color": "text",
+        "size": 210,
+        "rotate": 4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-3",
+      "type": "sceneWebcode",
+      "start": 2.8125,
+      "end": 4.6875,
+      "props": {
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-3",
+      "type": "punchTitle",
+      "start": 2.8125,
+      "end": 4.6875,
+      "layer": 1,
+      "props": {
+        "text": "CELULAR",
+        "position": "center",
+        "color": "text",
+        "size": 210,
+        "rotate": -4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-4",
+      "type": "sceneRays",
+      "start": 4.6875,
+      "end": 5.625,
+      "props": {
+        "color": "accent",
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-4",
+      "type": "sticker",
+      "start": 4.6875,
+      "end": 5.625,
+      "layer": 1,
+      "props": {
+        "text": "CUBO",
+        "shape": "circulo",
+        "x": 0.5,
+        "y": 0.45,
+        "size": 620,
+        "rotate": -8
+      }
+    },
+    {
+      "id": "o-cena-5",
+      "type": "sceneAurora",
+      "start": 5.625,
+      "end": 6.5625,
+      "props": {
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-5",
+      "type": "punchTitle",
+      "start": 5.625,
+      "end": 6.5625,
+      "layer": 1,
+      "props": {
+        "text": "MERGULHO",
+        "position": "center",
+        "color": "text",
+        "size": 150,
+        "rotate": -4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-6",
+      "type": "sceneBubblySky",
+      "start": 6.5625,
+      "end": 7.5,
+      "props": {
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-6",
+      "type": "punchTitle",
+      "start": 6.5625,
+      "end": 7.5,
+      "layer": 1,
+      "props": {
+        "text": "PLACA",
+        "position": "center",
+        "color": "text",
+        "size": 210,
+        "rotate": 4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-7",
+      "type": "sceneMarquee",
+      "start": 7.5,
+      "end": 8.4375,
+      "props": {
+        "words": [
+          "Energia",
+          "Ritmo"
+        ],
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-cena-8",
+      "type": "sceneOrbit",
+      "start": 8.4375,
+      "end": 9.375,
+      "props": {
+        "items": [
+          "Vídeo",
+          "Texto",
+          "Som"
+        ],
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-8",
+      "type": "punchTitle",
+      "start": 8.4375,
+      "end": 9.375,
+      "layer": 1,
+      "props": {
+        "text": "GIRO",
+        "position": "center",
+        "color": "text",
+        "size": 210,
+        "rotate": 4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-9",
+      "type": "sceneRays",
+      "start": 9.375,
+      "end": 10.3125,
+      "props": {
+        "color": "primary",
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-9",
+      "type": "punchTitle",
+      "start": 9.375,
+      "end": 10.3125,
+      "layer": 1,
+      "props": {
+        "text": "PORTA",
+        "position": "center",
+        "color": "text",
+        "size": 210,
+        "rotate": -4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-10",
+      "type": "sceneTunnel",
+      "start": 10.3125,
+      "end": 11.25,
+      "props": {
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-10",
+      "type": "punchTitle",
+      "start": 10.3125,
+      "end": 11.25,
+      "layer": 1,
+      "props": {
+        "text": "GELATINA",
+        "position": "center",
+        "color": "text",
+        "size": 150,
+        "rotate": 4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-11",
+      "type": "sceneAurora",
+      "start": 11.25,
+      "end": 13.125,
+      "props": {
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-11",
+      "type": "punchTitle",
+      "start": 11.25,
+      "end": 13.125,
+      "layer": 1,
+      "props": {
+        "text": "CALMA!",
+        "position": "center",
+        "color": "text",
+        "size": 210,
+        "rotate": -4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-12",
+      "type": "sceneWebcodeCircuit",
+      "start": 13.125,
+      "end": 14.0625,
+      "props": {
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-12",
+      "type": "punchTitle",
+      "start": 13.125,
+      "end": 14.0625,
+      "layer": 1,
+      "props": {
+        "text": "SOBE",
+        "position": "center",
+        "color": "text",
+        "size": 210,
+        "rotate": 4,
+        "shake": true
+      }
+    },
+    {
+      "id": "o-cena-13",
+      "type": "sceneRays",
+      "start": 14.0625,
+      "end": 16.875,
+      "props": {
+        "color": "accent",
+        "video": "oculto"
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-titulo-13",
+      "type": "sticker",
+      "start": 14.0625,
+      "end": 16.875,
+      "layer": 1,
+      "props": {
+        "text": "NA BATIDA",
+        "shape": "circulo",
+        "x": 0.5,
+        "y": 0.45,
+        "size": 620,
+        "rotate": -8
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-fastWhip-2",
+      "type": "fastWhip",
+      "at": 1.875,
+      "duration": 0.45,
+      "props": {
+        "direction": "left"
+      }
+    },
+    {
+      "id": "t-fastPhone-3",
+      "type": "fastPhone",
+      "at": 2.8125,
+      "duration": 0.8,
+      "props": {
+        "turn": "deitar"
+      }
+    },
+    {
+      "id": "t-fastCube-4",
+      "type": "fastCube",
+      "at": 4.6875,
+      "duration": 0.55,
+      "props": {
+        "direction": "left"
+      }
+    },
+    {
+      "id": "t-fastDive-5",
+      "type": "fastDive",
+      "at": 5.625,
+      "duration": 0.6,
+      "props": {
+        "focusX": 0.5,
+        "focusY": 0.45
+      }
+    },
+    {
+      "id": "t-fastFlip-6",
+      "type": "fastFlip",
+      "at": 6.5625,
+      "duration": 0.6,
+      "props": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "t-fastStack-7",
+      "type": "fastStack",
+      "at": 7.5,
+      "duration": 0.6,
+      "props": {
+        "direction": "up"
+      }
+    },
+    {
+      "id": "t-fastRoll-8",
+      "type": "fastRoll",
+      "at": 8.4375,
+      "duration": 0.5,
+      "props": {
+        "direction": "right"
+      }
+    },
+    {
+      "id": "t-fastDoor-9",
+      "type": "fastDoor",
+      "at": 9.375,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-fastJelly-10",
+      "type": "fastJelly",
+      "at": 10.3125,
+      "duration": 0.65,
+      "props": {
+        "direction": "up"
+      }
+    },
+    {
+      "id": "t-fastSwirl-11",
+      "type": "fastSwirl",
+      "at": 11.25,
+      "duration": 0.6,
+      "props": {
+        "turns": 0.8,
+        "direction": "right"
+      }
+    },
+    {
+      "id": "t-fastWhip-12",
+      "type": "fastWhip",
+      "at": 13.125,
+      "duration": 0.45,
+      "props": {
+        "direction": "up"
+      }
+    },
+    {
+      "id": "t-fastPhone-13",
+      "type": "fastPhone",
+      "at": 14.0625,
+      "duration": 0.8,
+      "props": {
+        "turn": "lado",
+        "color": "surface"
+      }
+    }
+  ],
+  "camera": [],
+  "sfx": [
+    {
+      "id": "s-fastWhip-2",
+      "src": "sfx/whoosh.wav",
+      "at": 1.545,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastPhone-3",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 2.5225,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastCube-4",
+      "src": "sfx/swish-duplo.wav",
+      "at": 4.6075,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastDive-5",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 5.195,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastFlip-6",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 6.2725,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastStack-7",
+      "src": "sfx/swish-duplo.wav",
+      "at": 7.42,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastRoll-8",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 8.1475,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastDoor-9",
+      "src": "sfx/thud.wav",
+      "at": 9.355,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastJelly-10",
+      "src": "sfx/elastico.wav",
+      "at": 10.2925,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastSwirl-11",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 10.96,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastWhip-12",
+      "src": "sfx/whoosh.wav",
+      "at": 12.795,
+      "volume": 0.55
+    },
+    {
+      "id": "s-fastPhone-13",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 13.7725,
+      "volume": 0.55
+    }
+  ],
+  "music": {
+    "src": "music/showreel-bubbly.mp3",
+    "volume": 0.5,
+    "duck": false
+  },
+  "notes": [],
+  "durationOverride": 16.875
+}

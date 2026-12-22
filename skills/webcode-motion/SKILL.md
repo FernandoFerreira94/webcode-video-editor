@@ -79,6 +79,9 @@ Desenham atrás do vídeo e encaixam o rosto num quadro. Use `layer: 0`.
   guardar ou encerrar; `elasticStrands` e `pixelSmear` entre itens. Pedem 0,8 a 1,7 s: deixe a fala respirar nesse trecho e não
   ponha texto que precise ser lido em cima. No `spaghetti`, `x` e `y` ficam no que some (o rosto, o botão).
 - **Explicar uma tela por partes:** `layersExplode`, 4 a 6 s, com o nome de cada camada seguindo a fala.
+- **Rápidas (`fast*`):** mudam a tela inteira, com cenário e elementos. Guarde para a troca de assunto, nunca para um corte
+  dentro da mesma frase. Corte na batida (`60 / bpm` segundos por batida) e o som com o pico no corte (`auto_sfx` já faz).
+  Siga a direção do vídeo: `fastWhip` para a esquerda pede cubo e empilhado no mesmo sentido.
 - **Câmera:** `punchZoom` na palavra forte; `slowPush` em trecho sério. Não some zoom com cenário que está abrindo.
 
 ## Texto, fonte e cor

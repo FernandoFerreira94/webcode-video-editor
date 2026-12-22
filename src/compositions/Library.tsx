@@ -3,6 +3,7 @@ import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from 'remotio
 import { MotionBlurDefs } from '../library/core/motion-blur';
 import { overlays } from '../library/registry';
 import { transitions } from '../library/transitions';
+import { TransitionView } from '../library/transitions/View';
 import { cameraMoves } from '../library/camera';
 import { StyleProvider } from '../library/core/style-context';
 import { resolveTokens } from '../library/core/tokens';
@@ -44,6 +45,11 @@ export const Stage: React.FC<{ style?: React.CSSProperties }> = ({ style }) => (
       }}
     />
   </AbsoluteFill>
+);
+
+/** O mesmo palco em outra cor: a cena de depois do corte nas vitrines de transição. */
+export const SecondStage: React.FC = () => (
+  <Stage style={{ background: 'radial-gradient(circle at 50% 35%, #2f7f8f 0%, #0c2a38 60%)' }} />
 );
 
 export const librarySlots = () => [
@@ -92,16 +98,12 @@ const SlotContent: React.FC<{ slot: ReturnType<typeof librarySlots>[number]; slo
   if (slot.kind === 'transition') {
     const def = slot.d;
     const props = def.schema.parse({});
-    const p = Math.min(1, Math.max(0, (frame - slotFrames * 0.3) / (fps * 0.5)));
-    const vs = def.videoStyle ? def.videoStyle(p, props, { width, height }) : {};
-    const Overlay = def.Overlay;
+    const frames = Math.round(fps * (def.defaultDuration ?? 0.5));
+    const p = Math.min(1, Math.max(0, (frame - slotFrames * 0.3) / frames));
     return (
       <AbsoluteFill>
         <MotionBlurDefs />
-        <AbsoluteFill style={vs}>
-          <Stage style={p > 0.5 ? { filter: 'hue-rotate(160deg)' } : undefined} />
-        </AbsoluteFill>
-        {Overlay ? <Overlay p={p} props={props} tokens={tokens} /> : null}
+        <TransitionView {...{ def, p, props, tokens, width, height, frames }} before={<Stage />} after={<SecondStage />} />
         <Label group="transição" name={slot.name} description={def.description} />
       </AbsoluteFill>
     );

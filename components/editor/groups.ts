@@ -20,6 +20,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
     ],
   },
   transition: {
+    Rápidas: ['fastPhone', 'fastWhip', 'fastCube', 'fastFlip', 'fastDive', 'fastRoll', 'fastDoor', 'fastStack', 'fastJelly', 'fastSwirl'],
     Suaves: ['fade', 'blurDip', 'dream', 'lightLeak', 'ripple'],
     Movimento: [
       'whipPan', 'whipVertical', 'zoomBlur', 'zoomThrough', 'slideUp', 'push', 'spin', 'flip', 'shrink', 'stretch', 'shakeCut', 'speedLines',
