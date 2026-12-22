@@ -452,16 +452,19 @@ export const drawScreen = (canvas: HTMLCanvasElement, scene: ScreenScene) => {
     navigation();
     header();
   };
-  const face = (image?: ScreenScene['from']['image']) => (image ? picture(image, 1.04 + 0.02 * Math.sin(t * 0.8)) : ui());
+  const face = (image?: ScreenScene['from']['image']) => (image ? picture(image, 1) : ui());
   face(from.image);
   if (from.image !== to.image) {
-    // Conteúdo próprio de um lado só: o novo abre em círculo de dentro da tela, junto com a deformação.
-    const open = smooth((p - 0.18) / 0.5);
+    // Conteúdo próprio de um lado só: o novo se funde ao antigo no trecho mais rápido e assenta de leve no tamanho certo.
+    // Recorte em círculo entre duas telas parecidas dava cara de defeito.
+    const open = smooth((p - 0.2) / 0.32);
     if (open > 0) {
+      const s = 1 + 0.1 * (1 - smooth((p - 0.2) / 0.6));
       c.save();
-      c.beginPath();
-      c.arc(size.w / 2, size.h * 0.55, open * Math.hypot(size.w, size.h) * 0.62, 0, Math.PI * 2);
-      c.clip();
+      c.globalAlpha *= open;
+      c.translate(size.w / 2, size.h / 2);
+      c.scale(s, s);
+      c.translate(-size.w / 2, -size.h / 2);
       face(to.image);
       c.restore();
     }

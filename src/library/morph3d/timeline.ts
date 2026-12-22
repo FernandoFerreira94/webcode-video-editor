@@ -74,6 +74,16 @@ export const rigAt = (from: DeviceId, to: DeviceId, p: number): Rig => {
 
 export type Leg = { from: DeviceId; to: DeviceId; start: number; seconds: number };
 
+/** Liga os objetos em sequência. Um trecho nunca começa antes de o anterior acabar, senão o objeto pularia de forma. */
+export const legsOf = (ids: DeviceId[], starts: number[], seconds: number): Leg[] => {
+  const legs: Leg[] = [];
+  for (let i = 0; i + 1 < ids.length; i++) {
+    const free = i ? legs[i - 1].start + seconds : 0;
+    legs.push({ from: ids[i], to: ids[i + 1], start: Math.max(starts[i], free), seconds });
+  }
+  return legs;
+};
+
 /** Trecho do caminho em que o tempo `t` está. A volta é outra ida, com os objetos trocados. */
 export const legAt = (legs: Leg[], t: number): { leg: Leg; index: number; p: number } => {
   let index = 0;
@@ -114,11 +124,12 @@ export const poseAt = ({ legs, turn, turns }: PoseOptions, t: number): Pose => {
     rig,
     leg,
     p,
-    yaw: side * turn * rig.swing * (1 - 2 * turning) + side * (0.03 + 0.13 * rig.float) * windUp - side * turns * Math.PI * 2 * turning + 0.05 * Math.sin(t * 0.9),
+    yaw: side * turn * rig.swing * (1 - 2 * turning) + side * (0.03 + 0.13 * rig.float) * windUp - side * turns * Math.PI * 2 * turning + 0.085 * Math.sin(t * 0.9),
     twist: -side * 0.2 * rush + side * 0.05 * windUp,
     stretch: 1 - 0.07 * windUp + 0.1 * rush - 0.025 * hump(p, 0.62, 0.74, 0.95),
     hop: -0.1 * windUp * rig.float + 0.12 * rush + 0.05 * rig.float * Math.sin(t * 1.7),
-    roll: side * 0.05 * windUp - side * 0.09 * rush,
+    // O balanço parado é pequeno, mas sem ele o objeto parece foto entre uma troca e outra.
+    roll: side * 0.05 * windUp - side * 0.09 * rush + 0.014 * Math.sin(t * 1.15) * rig.float,
     energy: p > 0 && p < 1 ? 1 - smooth((p - 0.7) / 0.3) : 0,
   };
 };

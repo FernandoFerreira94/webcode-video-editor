@@ -342,7 +342,7 @@ export const overlays: Record<string, OverlayDef> = {
     schema: morph3dSchema,
     category: 'grafico',
     description:
-      'Objeto 3D que se deforma e vira outro, sem corte: celular vira notebook, monitor, tablet ou relógio (e a volta), com a tela funcionando o tempo todo. Use quando a fala troca de um assunto para outro ("no celular... e no computador"); ponha morphAt na palavra que faz a troca e um som "whoosh-longo" no mesmo instante.',
+      'Objeto 3D que se deforma e vira outro, sem corte: celular vira notebook, monitor, tablet ou relógio (e a volta), com a tela funcionando o tempo todo. Com viaDevice ele passa por três aparelhos num movimento só (celular, tablet e computador). Use quando a fala troca de um assunto para outro ("no celular... e no computador"); ponha morphAt na palavra que faz a troca e um som "whoosh-longo" no mesmo instante.',
     defaultDuration: 4.5,
     example: { fromLabel: 'Celular', toLabel: 'Computador', morphAt: 1.1 },
   },

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Demonstração: celular, tablet e computador",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-morph",
+      "type": "morph3d",
+      "start": 0,
+      "end": 8.6,
+      "layer": 1,
+      "props": {
+        "fromDevice": "celular",
+        "viaDevice": "tablet",
+        "toDevice": "notebook",
+        "morphAt": 1.5,
+        "nextAt": 4.2,
+        "morphSeconds": 1.7,
+        "fromLabel": "No celular",
+        "viaLabel": "No tablet",
+        "toLabel": "No computador",
+        "fromImage": "telas/bubbly/celular.jpg",
+        "viaImage": "telas/bubbly/tablet.jpg",
+        "toImage": "telas/bubbly/computador.jpg",
+        "backdrop": "estilo",
+        "background": "#CFC2FF"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-0",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "s-1",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 1.55,
+      "volume": 0.5
+    },
+    {
+      "id": "s-2",
+      "src": "sfx/pop-grave.wav",
+      "at": 2.75,
+      "volume": 0.4
+    },
+    {
+      "id": "s-3",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 4.25,
+      "volume": 0.55
+    },
+    {
+      "id": "s-4",
+      "src": "sfx/thud.wav",
+      "at": 5.45,
+      "volume": 0.5
+    }
+  ],
+  "durationOverride": 8.6
+}
