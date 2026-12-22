@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { createContext, useContext, useMemo } from 'react';
 import {
   AbsoluteFill,
   Audio,
+  Freeze,
   OffthreadVideo,
   Sequence,
   interpolate,
@@ -27,12 +28,16 @@ const src = (s: string) => (/^https?:/.test(s) ? s : staticFile(s));
 
 export type ReelProps = { project: Project };
 
+/** Verdadeiro nas cópias da tela feitas por uma transição: só a tela original dá som. */
+const CopyContext = createContext(false);
+
 /** Camada do vídeo bruto com cortes, câmera e transições aplicadas. Com `cutout`, a mesma imagem sem o fundo e sem som. */
 const VideoLayer: React.FC<{ project: Project; cutout?: boolean }> = ({ project, cutout = false }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
   const cuts = useMemo(() => mapCuts(project), [project]);
+  const copy = useContext(CopyContext);
 
   const cam = combineCamera(
     project.camera
@@ -93,7 +98,7 @@ const VideoLayer: React.FC<{ project: Project; cutout?: boolean }> = ({ project,
                 src={src(cutout ? project.source!.cutoutSrc! : project.source!.src)}
                 transparent={cutout}
                 trimBefore={Math.round(c.start * fps)}
-                muted={cutout || Boolean(project.voice.processedSrc)}
+                muted={copy || cutout || Boolean(project.voice.processedSrc)}
                 volume={project.voice.volume}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
@@ -186,6 +191,52 @@ const Stage: React.FC<{ project: Project }> = ({ project }) => {
   );
 };
 
+/**
+ * Transições que mexem na tela inteira (`Scenes`). A tela original continua montada, só invisível, para o vídeo
+ * não recarregar e o som não falhar; a transição desenha cópias congeladas de cada lado do corte.
+ */
+const ScreenTransition: React.FC<{ project: Project; children: React.ReactNode }> = ({ project, children }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const t = frame / fps;
+  const tokens = resolveTokens(project.style.preset, project.style.overrides);
+  const tr = project.transitions.find((x) => Math.abs(t - x.at) <= x.duration / 2 && transitionRegistry[x.type]?.Scenes);
+  let copies: React.ReactNode = null;
+  if (tr) {
+    const { Scenes: Draw, schema } = transitionRegistry[tr.type];
+    const parsed = schema.safeParse(tr.props);
+    const cut = Math.round(tr.at * fps);
+    const side = (at: number) => (
+      <Freeze frame={at}>
+        <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>{children}</AbsoluteFill>
+      </Freeze>
+    );
+    copies = (
+      <CopyContext.Provider value>
+        <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>
+          {Draw ? (
+            <Draw
+              p={(t - (tr.at - tr.duration / 2)) / tr.duration}
+              props={parsed.success ? parsed.data : tr.props}
+              tokens={tokens}
+              width={width}
+              height={height}
+              before={side(Math.max(0, Math.min(frame, cut - 1)))}
+              after={side(Math.max(frame, cut))}
+            />
+          ) : null}
+        </AbsoluteFill>
+      </CopyContext.Provider>
+    );
+  }
+  return (
+    <>
+      <AbsoluteFill style={{ opacity: tr ? 0 : 1 }}>{children}</AbsoluteFill>
+      {copies}
+    </>
+  );
+};
+
 /** Composição principal: bruto + legenda + motion + transições + sons. */
 export const Reel: React.FC<ReelProps> = ({ project }) => {
   const { fps } = useVideoConfig();
@@ -197,6 +248,7 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
     <StyleProvider tokens={tokens}>
       <AbsoluteFill style={{ background: tokens.colors.bg, overflow: 'hidden' }}>
         <MotionBlurDefs />
+        <ScreenTransition project={project}>
         <Stage project={project} />
 
         {sortedOverlays.map((o) => {
@@ -215,6 +267,7 @@ export const Reel: React.FC<ReelProps> = ({ project }) => {
             </Sequence>
           );
         })}
+        </ScreenTransition>
 
         {project.captions.enabled && words.length > 0 ? (
           <KineticCaption

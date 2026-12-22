@@ -409,7 +409,7 @@ const renderFrame = async ({ name, seconds, scale }: { name: string; seconds: nu
   const inputProps = { project };
   const composition = await selectComposition({ serveUrl, id: 'Reel', inputProps });
   const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(seconds * composition.fps)));
-  const { buffer } = await renderStill({ serveUrl, composition, inputProps, frame, imageFormat: 'jpeg', jpegQuality: 80, scale: scale ?? 0.4 });
+  const { buffer } = await renderStill({ chromiumOptions: { gl: 'angle' }, serveUrl, composition, inputProps, frame, imageFormat: 'jpeg', jpegQuality: 80, scale: scale ?? 0.4 });
   if (!buffer) throw new Error('O render não devolveu imagem');
   return {
     content: [

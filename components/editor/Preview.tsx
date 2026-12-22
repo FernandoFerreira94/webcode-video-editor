@@ -97,6 +97,15 @@ const TransitionPreview: React.FC<{ type: string }> = ({ type }) => {
   // Fora da janela o Reel também não aplica nada.
   const on = p >= 0 && p <= 1;
   const Overlay = def.Overlay;
+  const Scenes = def.Scenes;
+  if (on && Scenes) {
+    return (
+      <>
+        <MotionBlurDefs />
+        <Scenes p={p} props={props} tokens={tokens} width={PREVIEW.width} height={PREVIEW.height} before={<Person />} after={<Person second />} />
+      </>
+    );
+  }
   return (
     <>
       <MotionBlurDefs />

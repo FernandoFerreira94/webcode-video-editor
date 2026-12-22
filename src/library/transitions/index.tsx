@@ -12,12 +12,25 @@ import { extraTransitions } from './extra';
  * p = 0.5 é o instante do corte (onde a imagem troca).
  *  - videoStyle: transforma a camada do vídeo (o rosto/bruto).
  *  - Overlay: desenha por cima (flash, cortina, íris...).
+ *  - Scenes: redesenha a tela inteira (vídeo e elementos) com a cena de antes e a de depois ao mesmo tempo.
  */
+export type ScenesProps = {
+  p: number;
+  props: any;
+  tokens: StyleTokens;
+  width: number;
+  height: number;
+  /** Tela inteira de antes do corte; depois dele fica parada no último quadro. Pode ser desenhada várias vezes. */
+  before: React.ReactNode;
+  /** Tela inteira de depois do corte; antes dele fica parada no primeiro quadro. */
+  after: React.ReactNode;
+};
 export type TransitionDef = {
   description: string;
   schema: z.ZodTypeAny;
   videoStyle?: (p: number, props: any, ctx: { width: number; height: number }) => React.CSSProperties;
   Overlay?: React.FC<{ p: number; props: any; tokens: StyleTokens }>;
+  Scenes?: React.FC<ScenesProps>;
   /** Som padrão em public/sfx (sem extensão) para os sons automáticos. */
   sfx?: string;
 };
