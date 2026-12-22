@@ -114,6 +114,9 @@ const FIELDS: Record<string, string> = {
   sub: 'Subtítulo',
   app: 'Aplicativo',
   message: 'Mensagem',
+  deposit: 'Valor do sinal',
+  pace: 'Ritmo da cena',
+  pulseEvery: 'Pulso na batida (s)',
   time: 'Hora',
   left: 'Lado esquerdo',
   right: 'Lado direito',
@@ -419,6 +422,7 @@ const OPTIONS: Record<string, string> = {
   sofa: 'Sofá à noite',
   salao: 'Salão',
   lembrete: 'Lembrete na rua',
+  comprovante: 'Conferência do Pix',
   chegada: 'Chegada na porta',
 };
 
