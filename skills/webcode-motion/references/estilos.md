@@ -13,6 +13,7 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Showreel** (Bubbly, sem rosto) | divulgar o app só com música | o próprio item, em tela cheia | `bubblyShowWords` | corte seco na batida de 128 BPM; sem transição, câmera ou legenda |
 | **Cinético** (Bubbly, Reel em pé, sem rosto) | contar uma história curta com tipografia cinética, mini-mundos ilustrados e a Bolha | o próprio item, em tela cheia | `bubblyKinWords` | uma palavra gigante por tela, cor chapada trocando seco a cada frase, entrada com desfoque; ~3 batidas (1,4 s) por tela |
 | **Ritmo** (Bubbly, Reel em pé, sem rosto; aprovado no "Bora" e no "Meia-noite") | divulgar o app no compasso de uma música | palavras: o próprio item; aparelho 3D: `bubblyKinWords` vazio atrás | `bubblyKinWords` | tudo na grade da batida; `fast*` só na troca de assunto; a virada é o aparelho 3D que se transforma |
+| **Suspense** (Bubbly, Reel em pé, sem rosto; em avaliação) | vídeo escuro, com música lenta | o próprio item, preto; ponha `style.overrides.bg` em `#07080C`, senão o `morph3d` clareia a tela ao entrar e sair | `bubblyNoir` (`lines`) | uma luz por vez: vermelho, ciano e lavanda só na revelação; corte seco na batida, sem `fast*`. Modelo: `projects/bubbly-suspense` |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
 `bubblyShow*` ocupa a tela toda, um por vez. Não use `auto_sfx`: a trilha já traz os efeitos. Avise que os flashes rápidos podem
