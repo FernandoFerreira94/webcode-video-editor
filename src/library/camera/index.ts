@@ -77,7 +77,8 @@ export const cameraMoves: Record<string, CameraDef> = {
     description: 'Deslize lateral lento com leve zoom, como câmera em trilho. Dá vida a um trecho longo sem chamar atenção.',
     schema: z.object({ direction: z.enum(['left', 'right']).default('right'), amount: z.number().default(3).describe('Deslocamento em % da tela') }),
     apply: (frame, duration, fps, props) => {
-      const p = interpolate(frame, [0, duration], [-1, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+      // Sai do lugar em que o vídeo está. Começar do lado oposto dava um puxão contrário na entrada.
+      const p = interpolate(frame, [0, duration], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin) });
       const amount = props.amount ?? 3;
       // O zoom cobre o deslocamento: sem ele a borda do vídeo apareceria.
       const cover = hold(frame, duration, fps, 'smooth');

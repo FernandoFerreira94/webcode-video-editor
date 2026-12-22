@@ -24,7 +24,7 @@ export const Rating: React.FC<z.infer<typeof ratingSchema> & BaseMotionProps> = 
         <div style={{ display: 'flex', gap: 10, filter: 'drop-shadow(0 10px 18px rgba(0,0,0,0.5))' }}>
           {[0, 1, 2, 3, 4].map((i) => {
             const p = enter(frame, fps, i * 4, 'bouncy');
-            const fill = Math.min(1, Math.max(0, value - i)) * interpolate(frame, [i * 4 + 4, i * 4 + 10], [0, 1], clamp01);
+            const fill = Math.min(1, Math.max(0, value - i)) * interpolate(frame, [i * 4 + 1, i * 4 + 8], [0, 1], clamp01);
             return (
               <svg key={i} width={size} height={size} viewBox="0 0 100 100" style={{ transform: `scale(${p}) rotate(${(1 - p) * -40}deg)` }}>
                 <defs>

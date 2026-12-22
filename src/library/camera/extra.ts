@@ -45,7 +45,8 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     apply: (frame, duration, fps, props) => {
       const amount = props.amount ?? 4;
       const cover = hold(frame, duration, fps, 'smooth');
-      const p = interpolate(frame, [0, duration], [-1, 1], clamp);
+      // Sai do lugar em que o vídeo está, como em `drift`.
+      const p = interpolate(frame, [0, duration], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
       return { scale: 1 + (amount / 50 + 0.02) * cover, y: (props.direction === 'down' ? -1 : 1) * p * amount * cover };
     },
   },
@@ -144,7 +145,7 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     description: 'Aproxima girando devagar, em espiral. Confusão, dúvida, a cabeça rodando.',
     schema: z.object({ degrees: z.number().default(10), zoom: z.number().default(1.35) }),
     apply: (frame, duration, fps, props) => {
-      const p = interpolate(frame, [0, duration], [0, 1], clamp) * release(frame, duration, fps);
+      const p = interpolate(frame, [0, duration], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) }) * release(frame, duration, fps);
       return { rotate: p * (props.degrees ?? 10), scale: 1 + ((props.zoom ?? 1.35) - 1) * p };
     },
   },
@@ -174,9 +175,10 @@ export const extraCameraMoves: Record<string, CameraDef> = {
     description: 'A câmera faz um oito lento em volta do rosto. Mais presença que o balanço de mão, sem distrair.',
     schema: z.object({ amount: z.number().default(1.5).describe('Raio em % da tela'), seconds: z.number().default(5) }),
     apply: (frame, duration, fps, props) => {
-      const a = (props.amount ?? 1.5) * hold(frame, duration, fps, 'smooth');
+      const held = hold(frame, duration, fps, 'smooth');
+      const a = (props.amount ?? 1.5) * held;
       const w = (frame / fps / (props.seconds ?? 5)) * Math.PI * 2;
-      return { scale: 1 + a * 0.035 + 0.01, x: Math.sin(w) * a, y: Math.sin(w * 2) * a * 0.5 };
+      return { scale: 1 + a * 0.035 + 0.01 * held, x: Math.sin(w) * a, y: Math.sin(w * 2) * a * 0.5 };
     },
   },
 };

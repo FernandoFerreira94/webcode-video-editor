@@ -2,11 +2,12 @@ import React from 'react';
 import { AbsoluteFill, interpolate, random } from 'remotion';
 import { z } from 'zod';
 import type { StyleTokens } from '../core/tokens';
-import { bell, through } from '../core/motion';
-import { coverRotate, coverShift, motionBlur } from '../core/motion-blur';
+import { bell, sweep, whip, whipSpeed } from '../core/motion';
+import { coverShift, coverSpin, motionBlur } from '../core/motion-blur';
 import { brandTransitions } from '../brand/transitions';
 import { extraTransitions } from './extra';
 import { fastTransitions } from './fast';
+import { lensFor } from './fast/lens';
 
 /**
  * Transições próprias. Cada uma recebe p de 0 a 1 ao longo da janela;
@@ -40,6 +41,12 @@ export type TransitionDef = {
   defaultDuration?: number;
 };
 
+// Rastro em direção ao centro (zoom) e em arco (giro): o desfoque comum borra igual para todos os lados.
+const zoomLens = lensFor('zoom', (p, props) => bell(p) * 0.6 * (props.amount ?? 0.45));
+// O zoom do mergulho acelera até o corte: o rastro acompanha a velocidade dele, e não a posição.
+const throughLens = lensFor('zoom', (p) => Math.pow(1 - Math.abs(1 - 2 * p), 2) * 0.24);
+const spinLens = lensFor('spin', (p, props) => whipSpeed(p, 2.2) * 0.62 * Math.min(1.5, Math.abs(props.turns ?? 0.5) * 2));
+
 export const transitions: Record<string, TransitionDef> = {
   flash: {
     sfx: 'impact',
@@ -54,8 +61,9 @@ export const transitions: Record<string, TransitionDef> = {
     description: 'Chicote lateral com desfoque de movimento. Passa sensação de velocidade.',
     schema: z.object({ direction: z.enum(['left', 'right']).default('left') }),
     videoStyle: (p, props, { width }) => {
-      const t = through(p, 2.4) * (props.direction === 'right' ? -1 : 1);
-      return { transform: `translateX(${t * 0.34 * width}px) scale(${coverShift(t, 0.34)})`, filter: motionBlur('x', bell(p) * 64) };
+      const { t, cover } = whip(p);
+      const dir = props.direction === 'right' ? -1 : 1;
+      return { transform: `translateX(${dir * t * 0.34 * width}px) scale(${coverShift(cover, 0.34)})`, filter: motionBlur('x', whipSpeed(p) * 64) };
     },
   },
   zoomBlur: {
@@ -64,15 +72,16 @@ export const transitions: Record<string, TransitionDef> = {
     schema: z.object({ amount: z.number().default(0.45) }),
     videoStyle: (p, props) => ({
       transform: `scale(${1 + bell(p) * (props.amount ?? 0.45)})`,
-      filter: `blur(${bell(p) * 24}px) brightness(${1 + bell(p) * 0.4})`,
+      filter: `${zoomLens.filter(p, props)} brightness(${1 + bell(p) * 0.3})`,
     }),
+    Overlay: zoomLens.Defs,
   },
   colorWipe: {
     sfx: 'swipe',
     description: 'Cortina diagonal na cor da marca que atravessa a tela.',
     schema: z.object({ color: z.enum(['primary', 'accent', 'text']).default('primary') }),
     Overlay: ({ p, props, tokens }) => {
-      const x = interpolate(p, [0, 1], [-130, 130]);
+      const x = interpolate(sweep(p), [0, 1], [-96, 96]);
       return (
         <AbsoluteFill style={{ overflow: 'hidden' }}>
           <div
@@ -142,8 +151,8 @@ export const transitions: Record<string, TransitionDef> = {
     description: 'Empurra a imagem para cima e o próximo trecho entra por baixo.',
     schema: z.object({}),
     videoStyle: (p, _props, { height }) => {
-      const t = through(p, 2.4);
-      return { transform: `translateY(${t * 0.24 * height}px) scale(${coverShift(t, 0.24)})`, filter: motionBlur('y', bell(p) * 36) };
+      const { t, cover } = whip(p);
+      return { transform: `translateY(${t * 0.24 * height}px) scale(${coverShift(cover, 0.24)})`, filter: motionBlur('y', whipSpeed(p) * 40) };
     },
   },
   spin: {
@@ -152,14 +161,14 @@ export const transitions: Record<string, TransitionDef> = {
     schema: z.object({ turns: z.number().default(0.5).describe('Voltas até o corte (0.5 = meia volta)') }),
     videoStyle: (p, props, { width, height }) => {
       // Gira até o corte e chega do outro lado ainda girando no mesmo sentido: parece um movimento só.
-      const half = p < 0.5 ? p * 2 : (p - 1) * 2;
-      const e = Math.sign(half) * Math.pow(Math.abs(half), 2.2);
-      const deg = e * (props.turns ?? 0.5) * 360;
+      const { t, cover } = whip(p, 2.2);
+      const turn = (props.turns ?? 0.5) * 360;
       return {
-        transform: `rotate(${deg}deg) scale(${coverRotate(deg, width, height) + bell(p) * 0.15})`,
-        filter: `blur(${bell(p) * 22}px)`,
+        transform: `rotate(${-t * turn}deg) scale(${coverSpin(cover * turn, width, height) + bell(p) * 0.1})`,
+        filter: spinLens.filter(p, props) || undefined,
       };
     },
+    Overlay: spinLens.Defs,
   },
   blurDip: {
     sfx: 'whoosh-grave',
@@ -229,8 +238,8 @@ export const transitions: Record<string, TransitionDef> = {
           {Array.from({ length: n }).map((_, i) => {
             // Cada faixa atrasa um pouco em relação à anterior, na ida e na volta.
             const lag = (i / n) * 0.3;
-            const close = interpolate(p, [lag * 0.5, 0.35 + lag * 0.5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-            const open = interpolate(p, [0.5 + lag * 0.5, 0.85 + lag * 0.5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const close = sweep((p - lag * 0.5) / 0.35);
+            const open = sweep((p - 0.5 - lag * 0.5) / 0.35);
             return (
               <div
                 key={i}
@@ -260,8 +269,9 @@ export const transitions: Record<string, TransitionDef> = {
       // Antes do corte acelera para dentro; depois continua vindo de perto e assenta. Nunca fica
       // menor que a tela, senão a borda do vídeo apareceria.
       const scale = p < 0.5 ? 1 + Math.pow(p * 2, 3) * (a - 1) : 1 + Math.pow((1 - p) * 2, 3) * (a - 1) * 0.35;
-      return { transform: `scale(${scale})`, filter: `blur(${bell(p) * 18}px)` };
+      return { transform: `scale(${scale})`, filter: throughLens.filter(p, props) || undefined };
     },
+    Overlay: throughLens.Defs,
   },
   ...extraTransitions,
   ...fastTransitions,
