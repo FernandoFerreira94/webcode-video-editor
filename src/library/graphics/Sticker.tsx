@@ -29,7 +29,8 @@ export const Sticker: React.FC<z.infer<typeof stickerSchema> & BaseMotionProps> 
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = useTokens();
-  const p = enter(frame, fps, 0, 'bouncy') * (1 - exit(frame, durationInFrames, 6));
+  const out = exit(frame, durationInFrames, 6);
+  const p = enter(frame, fps, 0, 'bouncy');
   const ribbon = shape === 'faixa';
   return (
     <AbsoluteFill>
@@ -38,8 +39,8 @@ export const Sticker: React.FC<z.infer<typeof stickerSchema> & BaseMotionProps> 
           position: 'absolute',
           left: `${x * 100}%`,
           top: `${y * 100}%`,
-          transform: `translate(-50%,-50%) scale(${interpolate(p, [0, 1], [2.2, 1])}) rotate(${rotate + Math.sin(frame / 9) * 3}deg)`,
-          opacity: Math.min(1, p * 3),
+          transform: `translate(-50%,-50%) scale(${interpolate(p, [0, 1], [2.2, 1]) * (1 - out * 0.45)}) rotate(${rotate + Math.sin(frame / 9) * 3}deg)`,
+          opacity: Math.min(1, p * 3) * (1 - out),
           filter: 'drop-shadow(0 14px 22px rgba(0,0,0,0.45))',
         }}
       >

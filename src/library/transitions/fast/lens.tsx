@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useState } from 'react';
-import { AbsoluteFill, continueRender, delayRender } from 'remotion';
+import { AbsoluteFill, continueRender, delayRender, useVideoConfig } from 'remotion';
 
 type Field = 'zoom' | 'spin' | 'twirl';
 type FieldMap = { href: string; reach: number };
@@ -67,24 +67,21 @@ const useDecoded = (href: string) => {
   }, [href, handle]);
 };
 
-/**
- * Desfoque de câmera que o CSS não tem: rastro em direção ao foco (zoom) ou em arco (giro).
- * Cada passada mistura a imagem com ela mesma deslocada, com metade da distância da anterior:
- * 5 passadas dão 32 amostras com uma única cópia da cena, em vez de 32 cenas desenhadas.
- * `amount` é a fração do raio (zoom) ou os radianos (giro) percorridos no quadro.
- * `bend` (radianos no centro, só no redemoinho) torce a imagem sem misturar.
- */
-export const Lens: React.FC<{
+type LensProps = {
   field: Field;
   amount: number;
   bend?: number;
   width: number;
   height: number;
   focus?: [number, number];
-  style?: React.CSSProperties;
-  children: React.ReactNode;
-}> = ({ field, amount, bend = 0, width, height, focus = [0.5, 0.5], style, children }) => {
-  const id = useId();
+};
+
+/**
+ * O filtro da lente, para usar em `filter: url(#id)`. Não desenha nada.
+ * `fit` mede pela caixa do elemento, que pode ser menor que a tela (vídeo encaixado num cenário). Só serve quando nada
+ * vaza dela: num cenário com brilhos maiores que a tela a caixa cresce junto e o mapa sai do lugar.
+ */
+export const LensFilter: React.FC<LensProps & { id: string; fit?: boolean }> = ({ id, field, amount, bend = 0, width, height, focus = [0.5, 0.5], fit = false }) => {
   const twist = Math.abs(bend);
   const { href, reach } = fieldMap(field, bend < 0 ? -1 : 1, width, height, focus[0], focus[1]);
   useDecoded(href);
@@ -93,7 +90,7 @@ export const Lens: React.FC<{
   const move = (radians: number, out: string) => (
     <feDisplacementMap key={out} in={last} in2="map" scale={radians * reach * 2} xChannelSelector="R" yChannelSelector="G" result={out} />
   );
-  if (twist > 0.01) {
+  if (twist > MIN_TWIST) {
     // Várias torções pequenas em vez de uma grande: cada ponto segue a espiral, e não uma reta.
     const turns = Math.ceil(twist / 0.6);
     for (let i = 0; i < turns; i++) {
@@ -101,7 +98,7 @@ export const Lens: React.FC<{
       last = `t${i}`;
     }
   }
-  if (Math.abs(amount) > 0.004) {
+  if (Math.abs(amount) > MIN_AMOUNT) {
     for (let i = 1; i <= 5; i++) {
       steps.push(move(amount / 2 ** i, `m${i}`));
       steps.push(<feComposite key={`b${i}`} in={last} in2={`m${i}`} operator="arithmetic" k2={0.5} k3={0.5} result={`b${i}`} />);
@@ -109,16 +106,57 @@ export const Lens: React.FC<{
     }
   }
   return (
+    <svg width={0} height={0} aria-hidden style={{ position: 'absolute' }}>
+      <filter
+        id={id}
+        filterUnits={fit ? 'objectBoundingBox' : 'userSpaceOnUse'}
+        x={0}
+        y={0}
+        width={fit ? 1 : width}
+        height={fit ? 1 : height}
+        colorInterpolationFilters="sRGB"
+      >
+        <feImage href={href} preserveAspectRatio="none" result="map" />
+        {steps.length ? steps : <feOffset in="SourceGraphic" />}
+      </filter>
+    </svg>
+  );
+};
+
+/** Abaixo disto não dá para ver, e o filtro só custaria tempo. */
+const MIN_TWIST = 0.01;
+const MIN_AMOUNT = 0.004;
+
+/**
+ * Desfoque de câmera que o CSS não tem: rastro em direção ao foco (zoom) ou em arco (giro).
+ * Cada passada mistura a imagem com ela mesma deslocada, com metade da distância da anterior:
+ * 5 passadas dão 32 amostras com uma única cópia da cena, em vez de 32 cenas desenhadas.
+ * `amount` é a fração do raio (zoom) ou os radianos (giro) percorridos no quadro.
+ * `bend` (radianos no centro, só no redemoinho) torce a imagem sem misturar.
+ */
+export const Lens: React.FC<LensProps & { style?: React.CSSProperties; children: React.ReactNode }> = ({ style, children, ...lens }) => {
+  const id = useId();
+  const on = Math.abs(lens.bend ?? 0) > MIN_TWIST || Math.abs(lens.amount) > MIN_AMOUNT;
+  return (
     <>
-      <svg width={0} height={0} aria-hidden style={{ position: 'absolute' }}>
-        <filter id={id} filterUnits="userSpaceOnUse" x={0} y={0} width={width} height={height} colorInterpolationFilters="sRGB">
-          <feImage href={href} x={0} y={0} width={width} height={height} preserveAspectRatio="none" result="map" />
-          {steps}
-        </filter>
-      </svg>
-      <AbsoluteFill style={{ ...style, filter: steps.length ? `url(#${id})` : undefined }}>{children}</AbsoluteFill>
+      <LensFilter id={id} {...lens} />
+      <AbsoluteFill style={{ ...style, filter: on ? `url(#${id})` : undefined }}>{children}</AbsoluteFill>
     </>
   );
+};
+
+/**
+ * Desfoque da lente para `videoStyle`, que só devolve CSS: o estilo aponta para o filtro que o `Overlay` da mesma
+ * transição desenha. O valor faz parte do nome porque a vitrine mostra várias transições na mesma página.
+ */
+export const lensFor = (field: 'zoom' | 'spin', amountAt: (p: number, props: any) => number) => {
+  const name = (amount: number) => `wc-lens-${field}-${Math.round(amount * 1000)}`;
+  const Defs: React.FC<{ p: number; props: any }> = ({ p, props }) => {
+    const { width, height } = useVideoConfig();
+    const amount = amountAt(p, props);
+    return <LensFilter id={name(amount)} field={field} amount={amount} width={width} height={height} fit />;
+  };
+  return { Defs, filter: (p: number, props: any) => (amountAt(p, props) > MIN_AMOUNT ? `url(#${name(amountAt(p, props))})` : '') };
 };
 
 /** Desfoque reto, com força exata em cada eixo (px de sigma). A área cresce para o rastro não morrer na borda. */

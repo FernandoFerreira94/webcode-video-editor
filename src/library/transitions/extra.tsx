@@ -1,9 +1,10 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, random } from 'remotion';
 import { z } from 'zod';
-import { bell, through } from '../core/motion';
+import { bell, sweep, through, whip, whipSpeed } from '../core/motion';
 import { coverShift, motionBlur } from '../core/motion-blur';
 import type { StyleTokens } from '../core/tokens';
+import { glide } from './fast/motion';
 import type { TransitionDef } from './index';
 
 /**
@@ -17,6 +18,9 @@ const pick = (tokens: StyleTokens, name: string | undefined, fallback: keyof Sty
 /** Fecha até o corte e abre depois, com um patamar no meio para a troca não aparecer. */
 const cover = (p: number, hold = 0.12) =>
   interpolate(p, [0, 0.5 - hold, 0.5 + hold, 1], [0, 1, 1, 0], clamp);
+
+/** Quanto as faixas andam para cada lado, em px: a largura do conjunto inclinado mais a tela. */
+const STRIPES_TRAVEL = 2000;
 
 export const extraTransitions: Record<string, TransitionDef> = {
   fade: {
@@ -37,18 +41,25 @@ export const extraTransitions: Record<string, TransitionDef> = {
     description: 'Chicote vertical com desfoque: a imagem dispara para cima ou para baixo. Energia, troca rápida de cena.',
     schema: z.object({ direction: z.enum(['up', 'down']).default('up') }),
     videoStyle: (p, props, { height }) => {
-      const t = through(p, 2.4) * (props.direction === 'down' ? -1 : 1);
-      return { transform: `translateY(${t * 0.34 * height}px) scale(${coverShift(t, 0.34)})`, filter: motionBlur('y', bell(p) * 64) };
+      const { t, cover } = whip(p);
+      const dir = props.direction === 'down' ? -1 : 1;
+      return { transform: `translateY(${dir * t * 0.34 * height}px) scale(${coverShift(cover, 0.34)})`, filter: motionBlur('y', whipSpeed(p) * 64) };
     },
   },
   push: {
     sfx: 'whoosh',
     description: 'Empurrão inteiro para o lado: a cena sai e a próxima entra pelo lado oposto, sem desfoque. Passo a passo, "próximo item".',
     schema: z.object({ direction: z.enum(['left', 'right', 'down']).default('left') }),
-    videoStyle: (p, props, { width, height }) => {
-      const t = through(p, 3);
-      if (props.direction === 'down') return { transform: `translateY(${-t * height}px)` };
-      return { transform: `translateX(${t * (props.direction === 'right' ? -1 : 1) * width}px)` };
+    // As duas cenas coladas: mover só o vídeo deixava a tela vazia bem no corte.
+    Scenes: ({ p, props, width, height, before, after }) => {
+      const [x, y] = { left: [-width, 0], right: [width, 0], down: [0, height] }[(props.direction ?? 'left') as 'left'];
+      const at = (k: number) => ({ transform: `translate(${x * k}px, ${y * k}px)` });
+      return (
+        <>
+          <AbsoluteFill style={at(glide(p))}>{before}</AbsoluteFill>
+          <AbsoluteFill style={at(glide(p) - 1)}>{after}</AbsoluteFill>
+        </>
+      );
     },
   },
   shrink: {
@@ -83,8 +94,9 @@ export const extraTransitions: Record<string, TransitionDef> = {
       return (
         <AbsoluteFill style={{ overflow: 'hidden' }}>
           {Array.from({ length: n }).map((_, i) => {
-            const lag = (i / n) * 0.28;
-            const x = interpolate(p, [lag, 0.72 + lag], [-160, 160], clamp);
+            // Entram espaçadas, com a da frente antes, encostam no corte (a tela fecha) e se separam de novo na saída.
+            const rank = i / (n - 1);
+            const x = (sweep(p) - 0.5) * 2 * (1 + 0.6 * (p < 0.5 ? 1 - rank : rank));
             return (
               <div
                 key={i}
@@ -92,10 +104,10 @@ export const extraTransitions: Record<string, TransitionDef> = {
                   position: 'absolute',
                   top: '-30%',
                   bottom: '-30%',
-                  left: `${(i / n) * 100 - 20}%`,
-                  width: `${100 / n + 40}%`,
+                  left: `${(i / n) * 170 - 35}%`,
+                  width: `${170 / n + 12}%`,
                   background: palette[i % palette.length],
-                  transform: `translateX(${x}%) skewX(-22deg)`,
+                  transform: `translateX(${x * STRIPES_TRAVEL}px) skewX(-22deg)`,
                 }}
               />
             );
@@ -127,7 +139,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
             position: 'absolute',
             inset: 0,
             background: color,
-            transform: `translateY(${dir * interpolate(p, [delay, 0.8 + delay], [-105, 105], clamp)}%)`,
+            transform: `translateY(${dir * interpolate(sweep((p - delay) / 0.8), [0, 1], [-105, 105])}%)`,
           }}
         />
       );
@@ -270,7 +282,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
     videoStyle: (p) => ({ filter: `brightness(${1 + bell(p) * 0.25})` }),
     Overlay: ({ p, props, tokens }) => {
       const c = pick(tokens, props.color, 'accent');
-      const y = interpolate(p, [0.1, 0.9], [-10, 110], clamp);
+      const y = interpolate(sweep((p - 0.1) / 0.8), [0, 1], [-10, 110]);
       return (
         <AbsoluteFill style={{ opacity: Math.min(1, bell(p) * 3) }}>
           <div style={{ position: 'absolute', left: 0, right: 0, top: `${y - 22}%`, height: '22%', background: `linear-gradient(180deg, transparent, ${c}55)` }} />
@@ -290,7 +302,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
         <AbsoluteFill style={{ overflow: 'hidden' }}>
           {Array.from({ length: n }).map((_, i) => {
             const lag = (i / n) * 0.16;
-            const c = interpolate(p, [lag, 0.36 + lag, 0.5 + lag, 0.84 + lag], [0, 1, 1, 2], clamp);
+            const c = sweep((p - lag) / 0.36) + sweep((p - 0.5 - lag) / 0.34);
             const dir = i % 2 ? 1 : -1;
             return (
               <div
@@ -316,13 +328,13 @@ export const extraTransitions: Record<string, TransitionDef> = {
     sfx: 'gota',
     description: 'Anéis se abrem do centro como onda na água e a imagem ondula junto. Ideia que se espalha, alcance, eco.',
     schema: z.object({ color: z.enum(['primary', 'accent', 'text']).default('accent') }),
-    videoStyle: (p) => ({ transform: `scale(${1 + Math.sin(p * Math.PI * 4) * 0.04 * bell(p)})`, filter: `blur(${bell(p) * 8}px)` }),
+    videoStyle: (p) => ({ transform: `scale(${1 + (1 + Math.sin(p * Math.PI * 4)) * 0.04 * bell(p)})`, filter: `blur(${bell(p) * 8}px)` }),
     Overlay: ({ p, props, tokens }) => {
       const c = pick(tokens, props.color, 'accent');
       return (
         <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
           {[0, 0.15, 0.3].map((lag) => {
-            const r = interpolate(p, [lag, lag + 0.7], [0, 1], clamp);
+            const r = 1 - Math.pow(1 - interpolate(p, [lag, lag + 0.7], [0, 1], clamp), 1.5);
             return (
               <div
                 key={lag}

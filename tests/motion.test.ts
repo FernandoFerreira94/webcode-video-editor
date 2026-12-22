@@ -5,6 +5,8 @@ import { cameraMoves } from '../src/library/camera';
 import { transitions } from '../src/library/transitions';
 import { fastTransitions } from '../src/library/transitions/fast';
 import { coverTilt, divePath, glide, jellyBulge, phonePath, smear, travel } from '../src/library/transitions/fast/motion';
+import { sweep, whip, whipSpeed } from '../src/library/core/motion';
+import { coverRotate, coverSpin } from '../src/library/core/motion-blur';
 import { SFX_PEAK } from '../src/project/auto-sfx';
 
 const FPS = 30;
@@ -89,6 +91,35 @@ test('rápidas: celular, mergulho e gelatina não pulam e entregam a cena nova e
     const r = (deg * Math.PI) / 180;
     const edge = (half * Math.cos(r) * depth) / (depth + half * Math.sin(r));
     assert.ok(edge * coverTilt(deg, half, depth) >= half - 1e-6, `face a ${deg} graus descobre a borda`);
+  }
+});
+
+test('chicote e faixas: contínuos dos dois lados, com o zoom sempre cobrindo o deslocamento', () => {
+  for (const p of grid) {
+    const { t, cover } = whip(p);
+    assert.ok(cover >= Math.abs(t) - 0.012, `p=${p}: anda ${t} e cobre ${cover}`);
+  }
+  assert.ok(Math.abs(whip(0).t) < 1e-9 && Math.abs(whip(1).t) < 1e-9 && Math.abs(whip(1).cover) < 1e-9);
+  assert.ok(Math.min(...grid.filter((p) => p > 0.5).map((p) => whip(p).t)) < -0.05, 'o chicote tem que passar do ponto e voltar');
+  assert.ok(whipSpeed(0.5) > 0.99 && whipSpeed(0) === 0 && whipSpeed(1) === 0);
+  assert.deepEqual([sweep(0), sweep(0.5), sweep(1)], [0, 0.5, 1]);
+});
+
+test('giro antigo: o zoom não pulsa depois da diagonal e cobre a tela em qualquer ângulo', () => {
+  let before = 0;
+  for (let deg = 0; deg <= 360; deg += 2) {
+    const s = coverSpin(deg, 1080, 1920);
+    assert.ok(s >= before - 1e-9 && s >= coverRotate(deg, 1080, 1920) - 1e-9, `a ${deg} graus`);
+    before = s;
+  }
+});
+
+test('deslizes lentos de câmera saem do lugar numa direção só', () => {
+  for (const [name, axis] of [['drift', 'x'], ['pan', 'y']] as const) {
+    const def = cameraMoves[name];
+    const props = def.schema.parse({});
+    const at = Array.from({ length: 75 }, (_, f) => def.apply(f, 90, 30, props)[axis] ?? 0);
+    at.forEach((v, f) => assert.ok(f === 0 || v >= at[f - 1] - 1e-6, `${name} volta no quadro ${f}`));
   }
 });
 

@@ -27,6 +27,13 @@ export const MotionBlurDefs: React.FC = () => (
 /** Zoom que esconde a borda ao deslocar a imagem em `t` × `distance` (fração da tela), com folga para o desfoque. */
 export const coverShift = (t: number, distance: number) => 1 + Math.abs(t) * (2 * distance + 0.2);
 
+/** Zoom para um giro que passa de 90 graus: cresce até a diagonal e fica lá, em vez de pulsar a cada quarto de volta. */
+export const coverSpin = (deg: number, width: number, height: number) => {
+  const ratio = Math.max(width / height, height / width);
+  const widest = (Math.atan(ratio) * 180) / Math.PI;
+  return Math.abs(deg) < widest ? coverRotate(deg, width, height) : Math.hypot(1, ratio);
+};
+
 /** Zoom que mantém a tela coberta com a imagem girada em `deg`. */
 export const coverRotate = (deg: number, width: number, height: number) => {
   const r = (deg * Math.PI) / 180;
