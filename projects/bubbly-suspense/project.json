@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Quem está aí? (suspense, música FRAGILE DAY)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly",
+    "overrides": {
+      "bg": "#07080C"
+    }
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-letreiro",
+      "type": "bubblyNoir",
+      "start": 0,
+      "end": 3.39,
+      "props": {
+        "variant": "letreiro",
+        "beat": 0.69,
+        "sign": "ABERTO",
+        "place": "Studio Aurora",
+        "lines": [
+          {
+            "text": "O salão fechou.",
+            "at": 0.2,
+            "highlight": "fechou."
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-celular",
+      "type": "bubblyNoir",
+      "start": 3.39,
+      "end": 13.49,
+      "props": {
+        "variant": "aparelho",
+        "beat": 0.5,
+        "lines": [
+          {
+            "text": "E o celular acendeu.",
+            "at": 0,
+            "highlight": "acendeu."
+          },
+          {
+            "text": "Alguém lembrou a Ana.",
+            "at": 1,
+            "highlight": "lembrou"
+          },
+          {
+            "text": "Leu a resposta.",
+            "at": 1.5,
+            "highlight": "Leu"
+          },
+          {
+            "text": "E conferiu o Pix.",
+            "at": 2,
+            "highlight": "conferiu"
+          }
+        ]
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-aparelhos",
+      "type": "morph3d",
+      "start": 13.49,
+      "end": 19.89,
+      "props": {
+        "fromDevice": "celular",
+        "viaDevice": "tablet",
+        "toDevice": "notebook",
+        "morphAt": 0.7,
+        "nextAt": 3.9,
+        "morphSeconds": 1.5,
+        "fromLabel": "",
+        "viaLabel": "",
+        "toLabel": "",
+        "fromImage": "telas/bubbly/celular.jpg",
+        "viaImage": "telas/bubbly/tablet.jpg",
+        "toImage": "telas/bubbly/computador.jpg",
+        "backdrop": "estilo",
+        "background": "#0A1418",
+        "bodyColor": "#2A3038",
+        "size": 0.86
+      },
+      "layer": 1,
+      "place": {
+        "x": 0,
+        "y": 0.05,
+        "scale": 1.1
+      }
+    },
+    {
+      "id": "o-frase",
+      "type": "bubblyNoir",
+      "start": 13.49,
+      "end": 19.89,
+      "props": {
+        "variant": "legenda",
+        "lines": [
+          {
+            "text": "E cuidou da agenda.",
+            "at": 0,
+            "highlight": "agenda."
+          },
+          {
+            "text": "Sem ninguém lá.",
+            "at": 1,
+            "highlight": "ninguém"
+          }
+        ]
+      },
+      "layer": 2
+    },
+    {
+      "id": "o-bolha",
+      "type": "bubblyNoir",
+      "start": 19.89,
+      "end": 30.1,
+      "props": {
+        "variant": "revelacao",
+        "lines": [
+          {
+            "text": "Quem está aí?",
+            "at": 0,
+            "highlight": "aí?"
+          },
+          {
+            "text": "Calma. É a Bubbly.",
+            "at": 1,
+            "highlight": "Bubbly."
+          },
+          {
+            "text": "Você fecha. Ela continua.",
+            "at": 2,
+            "highlight": "continua."
+          }
+        ]
+      },
+      "layer": 1
+    }
+  ],
+  "transitions": [],
+  "sfx": [
+    {
+      "id": "s-neon",
+      "src": "sfx/estatica.wav",
+      "at": 0.45,
+      "volume": 0.3
+    },
+    {
+      "id": "s-apaga",
+      "src": "sfx/tv-desliga.wav",
+      "at": 0.99,
+      "volume": 0.45
+    },
+    {
+      "id": "s-fechou",
+      "src": "sfx/sub-hit.wav",
+      "at": 0.69,
+      "volume": 0.4
+    },
+    {
+      "id": "s-acende",
+      "src": "sfx/pop-grave.wav",
+      "at": 3.89,
+      "volume": 0.45
+    },
+    {
+      "id": "s-luz",
+      "src": "sfx/shimmer.wav",
+      "at": 3.89,
+      "volume": 0.2
+    },
+    {
+      "id": "s-coracao",
+      "src": "sfx/heartbeat.wav",
+      "at": 5.49,
+      "volume": 0.4
+    },
+    {
+      "id": "s-digita",
+      "src": "sfx/typing.wav",
+      "at": 7.19,
+      "volume": 0.35
+    },
+    {
+      "id": "s-envia",
+      "src": "sfx/enviar.wav",
+      "at": 8.34,
+      "volume": 0.4
+    },
+    {
+      "id": "s-resposta",
+      "src": "sfx/mensagem.wav",
+      "at": 8.69,
+      "volume": 0.35
+    },
+    {
+      "id": "s-ok",
+      "src": "sfx/plim.wav",
+      "at": 9.44,
+      "volume": 0.3
+    },
+    {
+      "id": "s-pix",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 10.14,
+      "volume": 0.4
+    },
+    {
+      "id": "s-le",
+      "src": "sfx/scanner.wav",
+      "at": 10.89,
+      "volume": 0.3
+    },
+    {
+      "id": "s-linha-0",
+      "src": "sfx/tick.wav",
+      "at": 11.351,
+      "volume": 0.5
+    },
+    {
+      "id": "s-linha-1",
+      "src": "sfx/tick.wav",
+      "at": 11.668,
+      "volume": 0.5
+    },
+    {
+      "id": "s-linha-2",
+      "src": "sfx/tick.wav",
+      "at": 11.984,
+      "volume": 0.5
+    },
+    {
+      "id": "s-sinal",
+      "src": "sfx/moeda.wav",
+      "at": 12.04,
+      "volume": 0.4
+    },
+    {
+      "id": "s-mergulho",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 13.19,
+      "volume": 0.4
+    },
+    {
+      "id": "s-vira-1",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 14.19,
+      "volume": 0.45
+    },
+    {
+      "id": "s-pousa-1",
+      "src": "sfx/thud.wav",
+      "at": 15.39,
+      "volume": 0.4
+    },
+    {
+      "id": "s-vira-2",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 17.39,
+      "volume": 0.45
+    },
+    {
+      "id": "s-pousa-2",
+      "src": "sfx/thud.wav",
+      "at": 18.59,
+      "volume": 0.45
+    },
+    {
+      "id": "s-escuro",
+      "src": "sfx/tv-desliga.wav",
+      "at": 19.89,
+      "volume": 0.4
+    },
+    {
+      "id": "s-tensao",
+      "src": "sfx/suspense.wav",
+      "at": 19.99,
+      "volume": 0.35
+    },
+    {
+      "id": "s-olhos",
+      "src": "sfx/pop-duplo.wav",
+      "at": 21.49,
+      "volume": 0.45
+    },
+    {
+      "id": "s-riser",
+      "src": "sfx/riser-curto.wav",
+      "at": 22.59,
+      "volume": 0.35
+    },
+    {
+      "id": "s-revela",
+      "src": "sfx/impact.wav",
+      "at": 23.09,
+      "volume": 0.45
+    },
+    {
+      "id": "s-bolha",
+      "src": "sfx/bolha.wav",
+      "at": 23.39,
+      "volume": 0.4
+    },
+    {
+      "id": "s-marca",
+      "src": "sfx/zap.wav",
+      "at": 26.54,
+      "volume": 0.25
+    },
+    {
+      "id": "s-cta",
+      "src": "sfx/plim.wav",
+      "at": 27.09,
+      "volume": 0.35
+    }
+  ],
+  "durationOverride": 30.1
+}

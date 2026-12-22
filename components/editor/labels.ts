@@ -114,6 +114,9 @@ const FIELDS: Record<string, string> = {
   sub: 'Subtítulo',
   app: 'Aplicativo',
   message: 'Mensagem',
+  lines: 'Frases',
+  sign: 'Palavra do letreiro',
+  at: 'Entrada (compassos)',
   deposit: 'Valor do sinal',
   pace: 'Ritmo da cena',
   pulseEvery: 'Pulso na batida (s)',
@@ -423,6 +426,9 @@ const OPTIONS: Record<string, string> = {
   salao: 'Salão',
   lembrete: 'Lembrete na rua',
   comprovante: 'Conferência do Pix',
+  aparelho: 'Celular no escuro',
+  legenda: 'Só as frases',
+  revelacao: 'Bolha revelada',
   chegada: 'Chegada na porta',
 };
 

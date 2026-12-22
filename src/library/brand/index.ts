@@ -70,6 +70,7 @@ import {
   bubblyKinWorldSchema,
   bubblyKinEndSchema,
 } from './bubbly-kinetic';
+import { BubblyNoir, bubblyNoirSchema } from './bubbly-noir';
 import { BubblyKinMidnight, bubblyKinMidnightSchema } from './bubbly-midnight';
 import {
   SceneWebcodeCircuit,
@@ -345,6 +346,15 @@ export const brandItems: Record<string, OverlayDef> = {
     category: 'marca',
     description: 'Bubbly, uma tomada só e sem corte (17 s): celular apagado à meia-noite, a cliente agenda, a tela abre em camadas, o horário voa até a agenda no verso e amanhece. Use inteira, em vídeo calmo; com `handoff`, um morph3d por cima assume o celular.',
     defaultDuration: 17.2,
+    example: {},
+  },
+  bubblyNoir: {
+    component: BubblyNoir,
+    sfx: 'sub-hit',
+    schema: bubblyNoirSchema,
+    category: 'marca',
+    description: 'Bubbly, estilo suspense: tudo preto com uma luz por vez (vermelho, ciano e, no fim, lavanda). Cenas: letreiro que apaga, celular que trabalha sozinho no escuro, frases por cima de outra peça e a Bolha revelada pela luz. Use em vídeo escuro, com música lenta.',
+    defaultDuration: 9.6,
     example: {},
   },
   bubblyKinEnd: {
