@@ -197,6 +197,9 @@ export const fontIds = Object.keys(fonts) as [FontId, ...FontId[]];
 export const fontFamily = (id: FontId) => `'${fonts[id].family}', system-ui, sans-serif`;
 
 let requested = false;
+const loading: Promise<unknown>[] = [];
+/** Para quem escreve em canvas: ali o texto sai com a fonte que houver na hora e não se corrige sozinho depois. */
+export const fontsReady = () => Promise.all(loading);
 
 /** Carrega tudo uma vez. No servidor (MCP, Next) não há documento, então não faz nada. */
 export const loadFonts = () => {
@@ -205,7 +208,7 @@ export const loadFonts = () => {
   for (const def of Object.values(fonts) as FontDef[]) {
     for (const face of def.faces) {
       const handle = delayRender(`fonte ${face.file}`);
-      new FontFace(def.family, `url('${staticFile(`fonts/${face.file}`)}')`, {
+      const done = new FontFace(def.family, `url('${staticFile(`fonts/${face.file}`)}')`, {
         weight: String(face.weight),
         style: face.style ?? 'normal',
       })
@@ -216,6 +219,7 @@ export const loadFonts = () => {
         })
         // Sem a fonte o vídeo sairia com a letra errada: melhor parar com o motivo.
         .catch((err) => cancelRender(new Error(`Fonte ${face.file} não carregou: ${err}`)));
+      loading.push(done);
     }
   }
 };

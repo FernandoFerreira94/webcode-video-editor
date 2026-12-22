@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Demonstração: objeto 3D que vira outro",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "webcodeNeon"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-morph",
+      "type": "morph3d",
+      "start": 0,
+      "end": 9.5,
+      "layer": 1,
+      "props": {
+        "fromDevice": "celular",
+        "toDevice": "notebook",
+        "morphAt": 1.8,
+        "morphSeconds": 1.8,
+        "goBack": true,
+        "backAt": 6,
+        "fromLabel": "No celular",
+        "toLabel": "No computador",
+        "backdrop": "estilo"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-entrada",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.35
+    },
+    {
+      "id": "s-ida",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 1.85,
+      "volume": 0.6
+    },
+    {
+      "id": "s-estica",
+      "src": "sfx/elastico.wav",
+      "at": 2.05,
+      "volume": 0.25
+    },
+    {
+      "id": "s-pousa",
+      "src": "sfx/thud.wav",
+      "at": 3.05,
+      "volume": 0.5
+    },
+    {
+      "id": "s-teclas",
+      "src": "sfx/typing.wav",
+      "at": 3.0,
+      "volume": 0.3
+    },
+    {
+      "id": "s-volta",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 6.2,
+      "volume": 0.55
+    },
+    {
+      "id": "s-dobra",
+      "src": "sfx/elastico.wav",
+      "at": 6.35,
+      "volume": 0.22
+    },
+    {
+      "id": "s-firma",
+      "src": "sfx/pop-grave.wav",
+      "at": 7.35,
+      "volume": 0.45
+    }
+  ],
+  "durationOverride": 9.5
+}

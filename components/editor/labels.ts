@@ -127,6 +127,24 @@ const FIELDS: Record<string, string> = {
   result: 'Resultado',
   resultSub: 'Subtítulo do resultado',
   resultSrc: 'Imagem do resultado',
+  mode: 'Como transforma',
+  fromDevice: 'Objeto do começo',
+  toDevice: 'Vira',
+  morphAt: 'Começa a virar em (s)',
+  morphSeconds: 'Tempo virando (s)',
+  goBack: 'Voltar ao primeiro',
+  backAt: 'Começa a voltar em (s)',
+  fromLabel: 'Nome do primeiro',
+  toLabel: 'Nome do segundo',
+  valueLabel: 'Nome do número grande',
+  metrics: 'Números pequenos',
+  clients: 'Linhas da lista',
+  menu: 'Itens do menu',
+  fromImage: 'Imagem da primeira tela',
+  toImage: 'Imagem da segunda tela',
+  bodyColor: 'Cor do aparelho',
+  turn: 'Giro da câmera (graus)',
+  backdrop: 'Fundo',
 };
 
 const OPTIONS: Record<string, string> = {
@@ -356,6 +374,13 @@ const OPTIONS: Record<string, string> = {
   lilas: 'Lilás',
   rosa: 'Rosa',
   verde: 'Verde',
+  deformar: 'Deformando',
+  particulas: 'Em blocos que voam',
+  celular: 'Celular',
+  notebook: 'Notebook',
+  monitor: 'Computador de mesa',
+  tablet: 'Tablet',
+  relogio: 'Relógio',
 };
 
 /** Textos de ajuda que no schema falam com o Claude (nome de campo, pasta) e aqui falam com quem edita. */

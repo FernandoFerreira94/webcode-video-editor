@@ -13,6 +13,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
     Conversas: ['typeOn', 'speechBubble', 'chatBubbles', 'notification'],
     Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape'],
     Efeitos: ['emojiRain', 'confetti', 'spotlight', 'screenFx'],
+    'Objetos 3D': ['morph3d'],
     Anúncio: ['adStep', 'adCompare', 'adIdentity', 'adPrompt', 'adCta', 'adHud'],
     Cenários: [
       'scenePlace', 'sceneRays', 'sceneTunnel', 'sceneCode', 'sceneOrbit', 'sceneBlocks', 'sceneEditTrack', 'sceneMarquee', 'sceneAurora',

@@ -132,6 +132,7 @@ const NAMES: Record<string, string> = {
   chatBubbles: 'Conversa',
   spotlight: 'Holofote',
   screenFx: 'Efeito de tela',
+  morph3d: 'Objeto vira outro',
   spin: 'Giro',
   blurDip: 'Mergulho desfocado',
   lightLeak: 'Vazamento de luz',
