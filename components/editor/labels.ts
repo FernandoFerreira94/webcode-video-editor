@@ -3,6 +3,19 @@
  * As chaves do project.json continuam as mesmas. Campo novo sem nome aqui quebra tests/labels.test.ts.
  */
 const FIELDS: Record<string, string> = {
+  word: 'Palavra gigante',
+  bg: 'Cor do fundo',
+  tag: 'Em etiqueta',
+  echo: 'Eco embaixo',
+  bolha: 'Mostrar a Bolha',
+  bubble: 'Fala da Bolha',
+  place: 'Nome do lugar',
+  when: 'Dia e hora',
+  clock: 'Relógio',
+  reply: 'Resposta da cliente',
+  question: 'Pergunta',
+  cta: 'Botão final',
+  handle: 'Perfil ou site',
   text: 'Texto',
   background: 'Fundo',
   tagline: 'Frase embaixo do nome',
@@ -389,6 +402,13 @@ const OPTIONS: Record<string, string> = {
   monitor: 'Computador de mesa',
   tablet: 'Tablet',
   relogio: 'Relógio',
+  lavanda: 'Lavanda',
+  amarelo: 'Amarelo',
+  violeta: 'Violeta',
+  sofa: 'Sofá à noite',
+  salao: 'Salão',
+  lembrete: 'Lembrete na rua',
+  chegada: 'Chegada na porta',
 };
 
 /** Textos de ajuda que no schema falam com o Claude (nome de campo, pasta) e aqui falam com quem edita. */
