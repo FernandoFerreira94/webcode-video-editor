@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Demonstração: camadas e fios",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "webcode"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneRays",
+      "start": 0,
+      "end": 1.7,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-text-1",
+      "type": "text",
+      "start": 0,
+      "end": 1.7,
+      "layer": 1,
+      "props": {
+        "text": "E se a tela|virasse *fio?*",
+        "style": "pesado",
+        "position": "center"
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneWebcode",
+      "start": 1.7,
+      "end": 3.5,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-webcodeDashboard-2",
+      "type": "webcodeDashboard",
+      "start": 1.7,
+      "end": 3.5,
+      "layer": 1,
+      "props": {
+        "rows": [
+          {
+            "name": "Clientes",
+            "value": "86"
+          },
+          {
+            "name": "Hoje",
+            "value": "12"
+          },
+          {
+            "name": "Em aberto",
+            "value": "3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-3",
+      "type": "sceneAurora",
+      "start": 3.5,
+      "end": 5.1,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-barChart-3",
+      "type": "barChart",
+      "start": 3.5,
+      "end": 5.1,
+      "layer": 1,
+      "props": {
+        "title": "Tempo de edição",
+        "bars": [
+          {
+            "label": "Manual",
+            "value": 120
+          },
+          {
+            "label": "Com IA",
+            "value": 15,
+            "highlight": true
+          }
+        ],
+        "unit": " min"
+      }
+    },
+    {
+      "id": "o-text-3",
+      "type": "text",
+      "start": 3.5,
+      "end": 5.1,
+      "layer": 2,
+      "props": {
+        "text": "Cada parte *no lugar*",
+        "style": "limpo",
+        "position": "top"
+      }
+    },
+    {
+      "id": "o-fundo-4",
+      "type": "sceneBlocks",
+      "start": 5.1,
+      "end": 6.5,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-text-4",
+      "type": "text",
+      "start": 5.1,
+      "end": 6.5,
+      "layer": 1,
+      "props": {
+        "text": "Agora os|*pixels correm*",
+        "style": "tarja",
+        "position": "center"
+      }
+    },
+    {
+      "id": "o-fundo-5",
+      "type": "sceneCode",
+      "start": 6.5,
+      "end": 8,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-webcodeTerminal-5",
+      "type": "webcodeTerminal",
+      "start": 6.5,
+      "end": 8,
+      "layer": 1,
+      "props": {}
+    },
+    {
+      "id": "o-fundo-6",
+      "type": "sceneTunnel",
+      "start": 8,
+      "end": 9.5,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-steps-6",
+      "type": "steps",
+      "start": 8,
+      "end": 9.5,
+      "layer": 1,
+      "props": {
+        "items": [
+          "Briefing",
+          "Protótipo",
+          "Entrega"
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-7",
+      "type": "sceneAurora",
+      "start": 9.5,
+      "end": 14.4,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-tela-7",
+      "type": "layersExplode",
+      "start": 9.5,
+      "end": 14.4,
+      "layer": 1,
+      "props": {}
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-spaghetti-1",
+      "type": "spaghetti",
+      "at": 1.7,
+      "duration": 1.4,
+      "props": {}
+    },
+    {
+      "id": "t-elasticStrands-2",
+      "type": "elasticStrands",
+      "at": 3.5,
+      "duration": 1,
+      "props": {}
+    },
+    {
+      "id": "t-explodeLayers-3",
+      "type": "explodeLayers",
+      "at": 5.1,
+      "duration": 1.7,
+      "props": {}
+    },
+    {
+      "id": "t-pixelSmear-4",
+      "type": "pixelSmear",
+      "at": 6.5,
+      "duration": 0.8,
+      "props": {}
+    },
+    {
+      "id": "t-spaceBlocks-5",
+      "type": "spaceBlocks",
+      "at": 8,
+      "duration": 1.3,
+      "props": {}
+    },
+    {
+      "id": "t-genieSuck-6",
+      "type": "genieSuck",
+      "at": 9.5,
+      "duration": 1.1,
+      "props": {}
+    }
+  ],
+  "sfx": [
+    {
+      "id": "auto-t-spaghetti-1",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 1.06,
+      "volume": 0.6
+    },
+    {
+      "id": "auto-t-elasticStrands-2",
+      "src": "sfx/elastico.wav",
+      "at": 3.48,
+      "volume": 0.6
+    },
+    {
+      "id": "auto-t-explodeLayers-3",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 4.67,
+      "volume": 0.6
+    },
+    {
+      "id": "auto-t-pixelSmear-4",
+      "src": "sfx/whoosh.wav",
+      "at": 6.17,
+      "volume": 0.6
+    },
+    {
+      "id": "auto-t-spaceBlocks-5",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 7.71,
+      "volume": 0.6
+    },
+    {
+      "id": "auto-t-genieSuck-6",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 9.01,
+      "volume": 0.6
+    }
+  ],
+  "durationOverride": 14.4
+}
