@@ -12,6 +12,7 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **História** | caso real, trecho emocional | `sceneAurora` com `speed: 0.6`, rosto em tela cheia | `serifAccent` | lento; `slowPush`; corte seco ou `iris` no fim |
 | **Showreel** (Bubbly, sem rosto) | divulgar o app só com música | o próprio item, em tela cheia | `bubblyShowWords` | corte seco na batida de 128 BPM; sem transição, câmera ou legenda |
 | **Cinético** (Bubbly, Reel em pé, sem rosto) | contar uma história curta com tipografia cinética, mini-mundos ilustrados e a Bolha | o próprio item, em tela cheia | `bubblyKinWords` | uma palavra gigante por tela, cor chapada trocando seco a cada frase, entrada com desfoque; ~3 batidas (1,4 s) por tela |
+| **Ritmo** (Bubbly, Reel em pé, sem rosto; aprovado no "Bora" e no "Meia-noite") | divulgar o app no compasso de uma música | palavras: o próprio item; aparelho 3D: `bubblyKinWords` vazio atrás | `bubblyKinWords` | tudo na grade da batida; `fast*` só na troca de assunto; a virada é o aparelho 3D que se transforma |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
 `bubblyShow*` ocupa a tela toda, um por vez. Não use `auto_sfx`: a trilha já traz os efeitos. Avise que os flashes rápidos podem
@@ -39,3 +40,20 @@ No Cinético, parta de `projects/vida-de-quem-atende` (gancho, caos de mensagens
 A origem é o Reel "Teia de aranha" (catálogo de efeitos E1–E25 em `Projetos/bubbly/referencia-insta/engenharia-reversa.md`).
 Regras: troque a cor do fundo a cada item e não repita a anterior; uma virada metalinguística ou "CALMA!" no meio; a Bolha abre ou fecha.
 Sem voz o texto conta a história sozinho; voz gerada (Marianne) só com o OK do Fernando, porque gasta crédito.
+
+## Ritmo: como montar
+
+Parta de `projects/modelo-ritmo-bubbly` (32 s, compasso de 2 s). O "Bora" (`bubbly-bora`) é a versão com mais cenas; o "Meia-noite"
+(`bubbly-meia-noite`) é a versão lenta, numa tela só (`bubblyKinMidnight`), que amanhece e entrega o celular ao objeto 3D.
+
+1. **Meça a música antes de escrever.** Ache o segundo do primeiro tempo forte e o tamanho do compasso, na gravação que o Fernando mandar.
+   Toda troca cai em `início + n × compasso`. No modelo, `início = 0` e `compasso = 2`: recalcule os tempos das cenas, das transições e dos sons.
+2. **Roteiro em blocos de compasso:** gancho (1), lista de palavras (2, uma a cada meio compasso), celular em uso (2), aviso (1),
+   três aparelhos (4), por dentro da tela (2), refrão (2), Bolha com a chamada (2). Música lenta pede menos cenas, não cenas esticadas.
+3. **Três aparelhos:** `morph3d` com `fromDevice: celular`, `viaDevice: tablet`, `toDevice: notebook`. `morphAt` e `nextAt` são contados
+   da entrada do elemento: ponha 0,1 s antes da batida, para o corpo já estar no trecho rápido quando ela bate. Deixe pelo menos 1 s de
+   descanso entre o fim de uma troca e o começo da outra, senão não dá tempo de ler a tela.
+4. **Telas de verdade:** `public/telas/bubbly/{celular,tablet,computador}.jpg` (salão fictício). Imagem de celular precisa trazer uma faixa
+   de status em cima, porque a câmera do aparelho cobre esse pedaço. Nunca use tela com dado de cliente real.
+5. **Sons:** `whoosh-longo` 0,05 s antes da transformação, `pop-grave` quando o tablet firma, `thud` quando o notebook pousa. Não use `auto_sfx`.
+6. **Música:** o MP4 de postar sai sem ela; a faixa entra pelo Instagram, no segundo combinado.

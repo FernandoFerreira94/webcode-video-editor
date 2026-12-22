@@ -92,7 +92,7 @@ export const devices: Record<DeviceId, Rig> = {
     camY: 0.043, camR: 0.012, island: 0, buttonY: 0, buttonLen: 0.1, buttonOut: -0.04, buttonD: 0.03,
     baseW: 3.06, baseL: 2.08, baseD: 0.115, baseR: 0.13, baseAngle: Math.PI / 2, baseY: -0.07, baseZ: -0.03,
     neckW: 2.5, neckD: 0.075, neckR: 0.036, neckY0: 0.035, neckZ0: -0.012, neckY1: -0.05, neckZ1: 0,
-    keys: 1, focusY: 0.98, pitch: 0.36, zoom: 0.92, swing: 0.78, float: 0,
+    keys: 1, focusY: 0.98, pitch: 0.36, zoom: 0.87, swing: 0.74, float: 0,
   },
   monitor: {
     ...phone,

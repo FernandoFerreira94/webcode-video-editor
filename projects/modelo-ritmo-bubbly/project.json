@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: ritmo da Bubbly (celular, tablet e computador)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-gancho",
+      "type": "bubblyKinWords",
+      "start": 0,
+      "end": 2,
+      "layer": 1,
+      "props": {
+        "items": [
+          {
+            "sub": "seu gancho",
+            "word": "AQUI",
+            "bg": "roxo",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-lista",
+      "type": "bubblyKinWords",
+      "start": 2,
+      "end": 6,
+      "layer": 1,
+      "props": {
+        "items": [
+          {
+            "sub": "sua",
+            "word": "AGENDA",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "seu",
+            "word": "LEMBRETE",
+            "bg": "rosa",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "seu",
+            "word": "PIX",
+            "bg": "amarelo",
+            "tag": false,
+            "echo": true
+          },
+          {
+            "sub": "num só",
+            "word": "APP",
+            "bg": "violeta",
+            "tag": true,
+            "echo": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-celular",
+      "type": "bubblyKinPhone",
+      "start": 6,
+      "end": 10,
+      "layer": 1,
+      "props": {
+        "sub": "ela marca",
+        "word": "SOZINHA",
+        "result": "AGENDADO",
+        "place": "Studio Aurora",
+        "service": "Corte + escova",
+        "time": "10:00",
+        "bg": "amarelo"
+      }
+    },
+    {
+      "id": "o-salao",
+      "type": "bubblyKinWorld",
+      "start": 10,
+      "end": 12,
+      "layer": 1,
+      "props": {
+        "variant": "salao",
+        "sub": "você fica sabendo",
+        "word": "NA HORA",
+        "bg": "lavanda",
+        "name": "Ana",
+        "service": "Corte + escova",
+        "when": "sáb · 10h",
+        "place": "Studio Aurora"
+      }
+    },
+    {
+      "id": "o-telas-fundo",
+      "type": "bubblyKinWords",
+      "start": 12,
+      "end": 20,
+      "layer": 0,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-telas",
+      "type": "morph3d",
+      "start": 12,
+      "end": 20,
+      "layer": 1,
+      "props": {
+        "fromDevice": "celular",
+        "viaDevice": "tablet",
+        "toDevice": "notebook",
+        "morphAt": 1.9,
+        "nextAt": 4.9,
+        "morphSeconds": 1.7,
+        "fromLabel": "No celular",
+        "viaLabel": "No tablet",
+        "toLabel": "No computador",
+        "fromImage": "telas/bubbly/celular.jpg",
+        "viaImage": "telas/bubbly/tablet.jpg",
+        "toImage": "telas/bubbly/computador.jpg",
+        "backdrop": "estilo",
+        "background": "#CFC2FF"
+      }
+    },
+    {
+      "id": "o-dentro-fundo",
+      "type": "bubblyKinWords",
+      "start": 20,
+      "end": 24,
+      "layer": 0,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "",
+            "bg": "roxo",
+            "tag": false,
+            "echo": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-dentro",
+      "type": "layersExplode",
+      "start": 20,
+      "end": 24,
+      "layer": 1,
+      "props": {
+        "title": "Studio Aurora",
+        "sub": "Sábado, 6 atendimentos",
+        "cards": [
+          {
+            "title": "Próxima cliente",
+            "value": "Ana · 10h"
+          },
+          {
+            "title": "Clientes",
+            "value": "86"
+          },
+          {
+            "title": "Pix de sinal",
+            "value": "R$ 30"
+          }
+        ],
+        "button": "Novo agendamento",
+        "layers": [
+          "Seu app",
+          "Seu dia",
+          "Agenda",
+          "Clientes e Pix",
+          "Um toque"
+        ],
+        "background": "#2A1773"
+      }
+    },
+    {
+      "id": "o-refrao",
+      "type": "bubblyKinWords",
+      "start": 24,
+      "end": 28,
+      "layer": 1,
+      "props": {
+        "items": [
+          {
+            "sub": "você",
+            "word": "ATENDE",
+            "bg": "amarelo",
+            "tag": false,
+            "echo": false
+          },
+          {
+            "sub": "ela",
+            "word": "LEMBRA",
+            "bg": "violeta",
+            "tag": false,
+            "echo": true
+          },
+          {
+            "sub": "você",
+            "word": "RECEBE",
+            "bg": "rosa",
+            "tag": true,
+            "echo": false
+          },
+          {
+            "sub": "e o dia",
+            "word": "RENDE",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "bubblyKinEnd",
+      "start": 28,
+      "end": 32,
+      "layer": 1,
+      "props": {
+        "question": "Seu negócio sob controle.",
+        "cta": "Comente BUBBLY",
+        "handle": "ou link na bio · @bubbly.agent",
+        "bubble": "Bora!",
+        "bg": "lavanda"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-app",
+      "type": "fastPhone",
+      "at": 6,
+      "duration": 0.8,
+      "props": {}
+    },
+    {
+      "id": "t-salao",
+      "type": "fastWhip",
+      "at": 10,
+      "duration": 0.45,
+      "props": {
+        "direction": "left"
+      }
+    },
+    {
+      "id": "t-telas",
+      "type": "fastJelly",
+      "at": 12,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-dentro",
+      "type": "fastDive",
+      "at": 20,
+      "duration": 0.6,
+      "props": {
+        "focusX": 0.5,
+        "focusY": 0.47
+      }
+    },
+    {
+      "id": "t-refrao",
+      "type": "fastStack",
+      "at": 24,
+      "duration": 0.5,
+      "props": {}
+    },
+    {
+      "id": "t-fim",
+      "type": "fastJelly",
+      "at": 28,
+      "duration": 0.6,
+      "props": {
+        "direction": "down"
+      }
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-gancho",
+      "src": "sfx/pop-grave.wav",
+      "at": 0.08,
+      "volume": 0.5
+    },
+    {
+      "id": "s-lista-0",
+      "src": "sfx/pop.wav",
+      "at": 2,
+      "volume": 0.4
+    },
+    {
+      "id": "s-lista-1",
+      "src": "sfx/pop.wav",
+      "at": 3,
+      "volume": 0.4
+    },
+    {
+      "id": "s-lista-2",
+      "src": "sfx/pop.wav",
+      "at": 4,
+      "volume": 0.4
+    },
+    {
+      "id": "s-lista-3",
+      "src": "sfx/pop.wav",
+      "at": 5,
+      "volume": 0.4
+    },
+    {
+      "id": "s-app",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 5.65,
+      "volume": 0.45
+    },
+    {
+      "id": "s-toque-1",
+      "src": "sfx/click.wav",
+      "at": 6.9,
+      "volume": 0.6
+    },
+    {
+      "id": "s-toque-2",
+      "src": "sfx/click.wav",
+      "at": 7.7,
+      "volume": 0.6
+    },
+    {
+      "id": "s-toque-3",
+      "src": "sfx/click.wav",
+      "at": 8.5,
+      "volume": 0.6
+    },
+    {
+      "id": "s-agendado",
+      "src": "sfx/sucesso.wav",
+      "at": 8.65,
+      "volume": 0.35
+    },
+    {
+      "id": "s-salao",
+      "src": "sfx/whoosh.wav",
+      "at": 9.8,
+      "volume": 0.4
+    },
+    {
+      "id": "s-aviso",
+      "src": "sfx/notificacao.wav",
+      "at": 10.45,
+      "volume": 0.35
+    },
+    {
+      "id": "s-telas",
+      "src": "sfx/elastico.wav",
+      "at": 11.8,
+      "volume": 0.25
+    },
+    {
+      "id": "s-vira-1",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 13.95,
+      "volume": 0.5
+    },
+    {
+      "id": "s-firma",
+      "src": "sfx/pop-grave.wav",
+      "at": 15.15,
+      "volume": 0.4
+    },
+    {
+      "id": "s-vira-2",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 16.95,
+      "volume": 0.55
+    },
+    {
+      "id": "s-pousa",
+      "src": "sfx/thud.wav",
+      "at": 18.15,
+      "volume": 0.5
+    },
+    {
+      "id": "s-dentro",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 19.75,
+      "volume": 0.45
+    },
+    {
+      "id": "s-abre",
+      "src": "sfx/shimmer.wav",
+      "at": 20.6,
+      "volume": 0.25
+    },
+    {
+      "id": "s-refrao",
+      "src": "sfx/swish-duplo.wav",
+      "at": 23.8,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-1",
+      "src": "sfx/pop.wav",
+      "at": 25,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-2",
+      "src": "sfx/pop.wav",
+      "at": 26,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ref-3",
+      "src": "sfx/pop.wav",
+      "at": 27,
+      "volume": 0.4
+    },
+    {
+      "id": "s-fim",
+      "src": "sfx/elastico.wav",
+      "at": 27.8,
+      "volume": 0.3
+    },
+    {
+      "id": "s-marca",
+      "src": "sfx/plim.wav",
+      "at": 29.3,
+      "volume": 0.4
+    }
+  ],
+  "durationOverride": 32
+}

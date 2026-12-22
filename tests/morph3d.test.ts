@@ -4,7 +4,7 @@ import { deviceIds, devices, type Rig } from '../src/library/morph3d/devices';
 import { slabMesh } from '../src/library/morph3d/geometry';
 import { piecesOf } from '../src/library/morph3d/render';
 import { countText, screenSize } from '../src/library/morph3d/screen';
-import { legAt, poseAt, rigAt, springTo } from '../src/library/morph3d/timeline';
+import { legAt, legsOf, poseAt, rigAt, springTo } from '../src/library/morph3d/timeline';
 
 const pairs = deviceIds.flatMap((a) => deviceIds.map((b) => [a, b] as const));
 const close = (a: number, b: number, e = 1e-6) => Math.abs(a - b) < e;
@@ -41,6 +41,17 @@ test('a volta começa na pose em que a ida terminou', () => {
   assert.equal(legAt([...legs], 4.9).p, 1);
   assert.ok(close(at(4.9999).yaw, at(5.0001).yaw, 1e-3));
   assert.deepEqual(at(3.3).rig, at(4.9).rig);
+});
+
+test('com parada no meio, cada trecho começa parado na pose em que o anterior terminou', () => {
+  const legs = legsOf(['celular', 'tablet', 'notebook', 'celular'], [1, 1.5, 9], 1.6);
+  assert.deepEqual(legs.map((l) => l.start), [1, 2.6, 9], 'trecho pedido cedo demais espera o anterior acabar');
+  const at = (t: number) => poseAt({ legs, turn: 0.45, turns: 0 }, t);
+  for (const { start } of legs.slice(1)) {
+    const [before, after] = [at(start - 1e-4), at(start + 1e-4)];
+    assert.ok(close(before.yaw, after.yaw, 1e-3), `giro pula em ${start}`);
+    for (const key of Object.keys(before.rig) as (keyof Rig)[]) assert.ok(close(before.rig[key], after.rig[key], 1e-2), `${key} pula em ${start}`);
+  }
 });
 
 test('a mola passa do ponto, mas sai do zero e para em 1', () => {
