@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Mãos ocupadas (música FRAGILE DAY)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-maos",
+      "type": "bubblyKinWords",
+      "start": 0,
+      "end": 0.69,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "SUAS MÃOS",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          }
+        ],
+        "pulseEvery": 0.8
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-ocupadas",
+      "type": "bubblyKinWords",
+      "start": 0.69,
+      "end": 2.29,
+      "props": {
+        "items": [
+          {
+            "sub": "estão",
+            "word": "OCUPADAS",
+            "bg": "roxo",
+            "tag": false,
+            "echo": false
+          }
+        ],
+        "pulseEvery": 0.8
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-tocando",
+      "type": "bubblyKinWords",
+      "start": 2.29,
+      "end": 3.89,
+      "props": {
+        "items": [
+          {
+            "sub": "e o celular",
+            "word": "TOCANDO",
+            "bg": "rosa",
+            "tag": false,
+            "echo": true
+          }
+        ],
+        "pulseEvery": 0.8
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-assume",
+      "type": "bubblyKinWords",
+      "start": 3.89,
+      "end": 5.49,
+      "props": {
+        "items": [
+          {
+            "sub": "a Bubbly",
+            "word": "ASSUME",
+            "bg": "violeta",
+            "tag": true,
+            "echo": false
+          }
+        ],
+        "pulseEvery": 0.8
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-tocar",
+      "type": "bubblyKinWords",
+      "start": 5.49,
+      "end": 7.09,
+      "props": {
+        "items": [
+          {
+            "sub": "sem você",
+            "word": "TOCAR",
+            "bg": "amarelo",
+            "tag": false,
+            "echo": false
+          }
+        ],
+        "pulseEvery": 0.8
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-lembra",
+      "type": "bubblyKinWorld",
+      "start": 7.09,
+      "end": 10.29,
+      "props": {
+        "variant": "lembrete",
+        "sub": "primeiro, ela",
+        "word": "LEMBRA",
+        "bg": "violeta",
+        "place": "Studio Aurora",
+        "pace": 0.62
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-le",
+      "type": "bubblyKinChat",
+      "start": 10.29,
+      "end": 13.49,
+      "props": {
+        "sub": "chegam as respostas, e ela",
+        "word": "LÊ TODAS",
+        "messages": [
+          "Confirmo! 💜",
+          "Vou sim, até amanhã",
+          "Posso remarcar?",
+          "Confirmado ✂️"
+        ],
+        "bg": "roxo",
+        "pace": 0.7
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-confere",
+      "type": "bubblyKinWorld",
+      "start": 13.49,
+      "end": 16.69,
+      "props": {
+        "variant": "comprovante",
+        "sub": "o Pix chegou, ela",
+        "word": "CONFERE",
+        "bg": "amarelo",
+        "place": "Studio Aurora",
+        "deposit": "R$ 30,00"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-vira-fundo",
+      "type": "bubblyKinWords",
+      "start": 16.69,
+      "end": 24.69,
+      "props": {
+        "items": [
+          {
+            "sub": "",
+            "word": "",
+            "bg": "lavanda",
+            "tag": false,
+            "echo": false
+          }
+        ]
+      },
+      "layer": 0
+    },
+    {
+      "id": "o-vira",
+      "type": "morph3d",
+      "start": 16.69,
+      "end": 24.69,
+      "props": {
+        "fromDevice": "celular",
+        "viaDevice": "tablet",
+        "toDevice": "notebook",
+        "morphAt": 1.6,
+        "nextAt": 4.8,
+        "morphSeconds": 1.5,
+        "fromLabel": "No celular",
+        "viaLabel": "No tablet",
+        "toLabel": "No computador",
+        "fromImage": "telas/bubbly/celular.jpg",
+        "viaImage": "telas/bubbly/tablet.jpg",
+        "toImage": "telas/bubbly/computador.jpg",
+        "backdrop": "estilo",
+        "background": "#CFC2FF"
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-voce",
+      "type": "bubblyKinWords",
+      "start": 24.69,
+      "end": 26.29,
+      "props": {
+        "items": [
+          {
+            "sub": "remarcar? quem decide é",
+            "word": "VOCÊ",
+            "bg": "roxo",
+            "tag": true,
+            "echo": false
+          }
+        ],
+        "pulseEvery": 0.8
+      },
+      "layer": 1
+    },
+    {
+      "id": "o-fim",
+      "type": "bubblyKinEnd",
+      "start": 26.29,
+      "end": 30.1,
+      "props": {
+        "question": "Seu negócio sob controle.",
+        "cta": "Comente BUBBLY",
+        "handle": "ou link na bio · @bubbly.agent",
+        "bubble": "Vai lá!",
+        "bg": "lavanda"
+      },
+      "layer": 1
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-lembra",
+      "type": "fastStack",
+      "at": 7.09,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-le",
+      "type": "fastCube",
+      "at": 10.29,
+      "duration": 0.7,
+      "props": {
+        "direction": "left"
+      }
+    },
+    {
+      "id": "t-confere",
+      "type": "fastStack",
+      "at": 13.49,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-vira",
+      "type": "fastPhone",
+      "at": 16.69,
+      "duration": 0.8,
+      "props": {}
+    },
+    {
+      "id": "t-voce",
+      "type": "fastDive",
+      "at": 24.69,
+      "duration": 0.6,
+      "props": {
+        "focusX": 0.5,
+        "focusY": 0.5
+      }
+    },
+    {
+      "id": "t-fim",
+      "type": "fastStack",
+      "at": 26.29,
+      "duration": 0.6,
+      "props": {}
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-maos",
+      "src": "sfx/pop-grave.wav",
+      "at": 0.05,
+      "volume": 0.45
+    },
+    {
+      "id": "s-ocupadas",
+      "src": "sfx/sub-hit.wav",
+      "at": 0.69,
+      "volume": 0.45
+    },
+    {
+      "id": "s-toca",
+      "src": "sfx/buzz.wav",
+      "at": 2.29,
+      "volume": 0.4
+    },
+    {
+      "id": "s-assume",
+      "src": "sfx/impact.wav",
+      "at": 3.89,
+      "volume": 0.4
+    },
+    {
+      "id": "s-tocar",
+      "src": "sfx/thud.wav",
+      "at": 5.49,
+      "volume": 0.45
+    },
+    {
+      "id": "s-lembra",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 6.84,
+      "volume": 0.4
+    },
+    {
+      "id": "s-lembrete",
+      "src": "sfx/mensagem.wav",
+      "at": 7.49,
+      "volume": 0.35
+    },
+    {
+      "id": "s-resposta",
+      "src": "sfx/pop.wav",
+      "at": 8.71,
+      "volume": 0.4
+    },
+    {
+      "id": "s-confirma",
+      "src": "sfx/sucesso.wav",
+      "at": 9.14,
+      "volume": 0.3
+    },
+    {
+      "id": "s-le",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 10.04,
+      "volume": 0.4
+    },
+    {
+      "id": "s-msg-0",
+      "src": "sfx/pop.wav",
+      "at": 10.5,
+      "volume": 0.35
+    },
+    {
+      "id": "s-msg-1",
+      "src": "sfx/pop.wav",
+      "at": 10.9,
+      "volume": 0.35
+    },
+    {
+      "id": "s-msg-2",
+      "src": "sfx/pop.wav",
+      "at": 11.3,
+      "volume": 0.35
+    },
+    {
+      "id": "s-msg-3",
+      "src": "sfx/pop.wav",
+      "at": 11.7,
+      "volume": 0.35
+    },
+    {
+      "id": "s-le-todas",
+      "src": "sfx/thud.wav",
+      "at": 12.24,
+      "volume": 0.45
+    },
+    {
+      "id": "s-pix",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 13.34,
+      "volume": 0.4
+    },
+    {
+      "id": "s-leitura",
+      "src": "sfx/scanner.wav",
+      "at": 14.24,
+      "volume": 0.3
+    },
+    {
+      "id": "s-linha-0",
+      "src": "sfx/tick.wav",
+      "at": 14.69,
+      "volume": 0.5
+    },
+    {
+      "id": "s-linha-1",
+      "src": "sfx/tick.wav",
+      "at": 15.09,
+      "volume": 0.5
+    },
+    {
+      "id": "s-linha-2",
+      "src": "sfx/tick.wav",
+      "at": 15.49,
+      "volume": 0.5
+    },
+    {
+      "id": "s-sinal",
+      "src": "sfx/moeda.wav",
+      "at": 15.89,
+      "volume": 0.45
+    },
+    {
+      "id": "s-vira",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 16.39,
+      "volume": 0.4
+    },
+    {
+      "id": "s-morph-1",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 18.29,
+      "volume": 0.5
+    },
+    {
+      "id": "s-pousa-1",
+      "src": "sfx/thud.wav",
+      "at": 19.44,
+      "volume": 0.45
+    },
+    {
+      "id": "s-morph-2",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 21.49,
+      "volume": 0.5
+    },
+    {
+      "id": "s-pousa-2",
+      "src": "sfx/thud.wav",
+      "at": 22.64,
+      "volume": 0.5
+    },
+    {
+      "id": "s-voce",
+      "src": "sfx/impact.wav",
+      "at": 24.69,
+      "volume": 0.45
+    },
+    {
+      "id": "s-fim",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 26.04,
+      "volume": 0.35
+    },
+    {
+      "id": "s-marca",
+      "src": "sfx/plim.wav",
+      "at": 27.59,
+      "volume": 0.4
+    }
+  ],
+  "durationOverride": 30.1
+}

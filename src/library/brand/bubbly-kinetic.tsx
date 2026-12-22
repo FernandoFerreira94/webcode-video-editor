@@ -37,6 +37,7 @@ const PALETTE: Record<Bg, Pal> = {
   preto: { bg: INK, ink: '#FFFFFF', sub: C.lilac, tag: '#FFE58A', tagInk: INK, echo: '#2B2647', letters: LIGHT_LETTERS },
   violeta: { bg: C.primary, ink: '#FFFFFF', sub: C.soft, tag: '#FFE58A', tagInk: INK, echo: '#7F5FFF', letters: LIGHT_LETTERS },
 };
+const pace = z.number().min(0.4).max(1.6).default(1).describe('Ritmo da cena: 1 = normal; menor = mais devagar, para música lenta e pesada');
 const bg = (fallback: Bg) => z.enum(KIN_BACKGROUNDS).default(fallback).describe('Cor chapada do fundo; troque a cada frase, sem repetir a anterior');
 
 /* ------------------------------------------------------------------ base */
@@ -225,9 +226,10 @@ export const bubblyKinWordsSchema = z.object({
       { sub: 'é', word: 'CORRIDA', bg: 'roxo', tag: false, echo: true },
     ])
     .describe('Uma tela por item; o tempo do elemento é dividido igual entre eles'),
+  pulseEvery: z.number().min(0).max(4).default(0).describe('Segundos entre batidas da música: a palavra dá um pulso em cada uma, contando da entrada (0 = parada)'),
 });
 
-export const BubblyKinWords: React.FC<z.infer<typeof bubblyKinWordsSchema> & BaseMotionProps> = ({ items, durationInFrames }) => {
+export const BubblyKinWords: React.FC<z.infer<typeof bubblyKinWordsSchema> & BaseMotionProps> = ({ items, pulseEvery, durationInFrames }) => {
   const t = useTime();
   const { fps } = useVideoConfig();
   const each = durationInFrames / fps / items.length;
@@ -235,9 +237,11 @@ export const BubblyKinWords: React.FC<z.infer<typeof bubblyKinWordsSchema> & Bas
   const item = items[i];
   const lt = t - i * each;
   const pal = PALETTE[item.bg];
+  // A primeira batida é a própria entrada da palavra; o pulso só vale da segunda em diante.
+  const pulse = pulseEvery && lt >= pulseEvery ? Math.exp(-7 * (lt % pulseEvery)) : 0;
   return (
     <Board background={pal.bg}>
-      <div style={{ position: 'absolute', inset: 0, paddingBottom: item.echo ? 420 : 160, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 30 }}>
+      <div style={{ position: 'absolute', inset: 0, paddingBottom: item.echo ? 420 : 160, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 30, transform: `scale(${1 + 0.07 * pulse})` }}>
         {item.sub ? <WordByWord text={item.sub} t={lt} color={pal.sub} /> : null}
         <Giant text={item.word} t={lt} pal={pal} tag={item.tag} echo={item.echo} delay={item.sub ? 0.12 : 0} />
       </div>
@@ -349,13 +353,14 @@ export const bubblyKinChatSchema = z.object({
   sub: z.string().default('e o celular não para'),
   word: z.string().default('NO MEIO DO CORTE'),
   messages: z.array(z.string()).default(['tem horário amanhã?', 'oi?????', 'posso remarcar pra sexta?', 'quanto é a escova?', 'esqueci, desculpa 😅']).describe('Mensagens que pipocam, uma a uma'),
+  pace,
   bg: bg('roxo'),
 });
 
 const CHAT_NAMES = ['Ana', 'Carla', 'Júlia', 'Bea', 'Lu'];
 
-export const BubblyKinChat: React.FC<z.infer<typeof bubblyKinChatSchema> & BaseMotionProps> = ({ sub, word, messages, bg: background }) => {
-  const t = useTime();
+export const BubblyKinChat: React.FC<z.infer<typeof bubblyKinChatSchema> & BaseMotionProps> = ({ sub, word, messages, pace: speed, bg: background }) => {
+  const t = useTime() * speed;
   const pal = PALETTE[background];
   const last = 0.15 + messages.length * 0.28;
   const enter = outExpo(seg(t, 0, 0.3));
@@ -712,7 +717,7 @@ const MiniBolha: React.FC<{ size?: number }> = ({ size = 70 }) => (
   </div>
 );
 
-type WorldProps = { t: number; name: string; service: string; when: string; clock: string; place: string; message: string; reply: string };
+type WorldProps = { t: number; name: string; service: string; when: string; clock: string; place: string; message: string; reply: string; deposit: string };
 
 /** Tela de fundo das cenas novas: degradê, brilhos desfocados e conteúdo em HTML (nada de contorno grosso). */
 const Scene: React.FC<{ background: string; children: React.ReactNode }> = ({ background, children }) => (
@@ -977,6 +982,60 @@ const ReminderScene: React.FC<WorldProps> = ({ t, name, when, place, message, re
   );
 };
 
+/** Comprovante: o Pix chega, a leitura desce por ele e cada linha é conferida antes de o sinal ser confirmado. */
+const ReceiptScene: React.FC<WorldProps> = ({ t, name, place, deposit, when }) => {
+  const drop = outExpo(seg(t, 0.1, 0.5));
+  const scan = inOut(seg(t, 0.75, 1.35));
+  const chip = backOut(seg(t, 2.4, 0.4));
+  const rows = [
+    ['Valor', deposit],
+    ['Para', place],
+    ['Data', 'hoje · 14:07'],
+  ];
+  return (
+    <Scene background="linear-gradient(170deg, #FFF6D8 0%, #FFD9E6 100%)">
+      <Glow x={200} y={240} r={300} color="rgba(255,255,255,.8)" />
+      <Glow x={860} y={880} r={340} color="rgba(142,115,255,.3)" />
+      <div style={{ position: 'absolute', left: 170, top: 90 + Math.sin(t * 1.8) * 7, width: 660, height: 740, borderRadius: 48, overflow: 'hidden', background: '#FFFFFF', boxShadow: SHADOW, transform: `translateY(${(1 - drop) * -900}px) rotate(${lerp(-9, -2, drop)}deg)` }}>
+        <div style={{ height: 190, background: C.soft, display: 'flex', alignItems: 'center', gap: 26, padding: '0 44px' }}>
+          <div style={{ width: 92, height: 92, borderRadius: 28, background: C.primary, color: '#FFFFFF', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 38 }}>Pix</div>
+          <div style={{ lineHeight: 1.2 }}>
+            <div style={{ fontWeight: 700, fontSize: 40 }}>Comprovante</div>
+            <div style={{ fontSize: 29, color: C.muted }}>enviado por {name}</div>
+          </div>
+        </div>
+        {rows.map(([label, value], i) => {
+          const at = 1.2 + i * 0.4;
+          const ok = backOut(seg(t, at, 0.3));
+          return (
+            <div key={label} style={{ position: 'absolute', left: 28, right: 28, top: 214 + i * 168, height: 150, borderRadius: 30, padding: '0 22px', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: t > at ? '#E9F9F0' : '#FFFFFF' }}>
+              <div style={{ lineHeight: 1.2 }}>
+                <div style={{ fontSize: 29, fontWeight: 600, color: C.muted }}>{label}</div>
+                <div style={{ fontSize: 50, fontWeight: 700 }}>{value}</div>
+              </div>
+              <div style={{ transform: `scale(${ok})`, opacity: ok > 0 ? 1 : 0 }}>
+                <Check size={76} />
+              </div>
+            </div>
+          );
+        })}
+        {scan > 0 && scan < 1 ? (
+          <div style={{ position: 'absolute', left: 0, right: 0, top: lerp(60, 700, scan), height: 150, background: 'linear-gradient(180deg, transparent, rgba(109,74,255,.28))', borderBottom: `6px solid ${C.primary}` }} />
+        ) : null}
+      </div>
+      <Glass style={{ left: 120, top: 890 + Math.sin(t * 2.1) * 6, width: 760, display: 'flex', alignItems: 'center', gap: 26, transform: `scale(${chip})`, transformOrigin: '50% 0%', opacity: chip > 0 ? 1 : 0 }}>
+        <Check size={84} />
+        <div style={{ fontWeight: 700, fontSize: 46, lineHeight: 1.15 }}>
+          Sinal confirmado
+          <div style={{ fontSize: 32, fontWeight: 600, color: C.muted }}>
+            {name} · {when}
+          </div>
+        </div>
+      </Glass>
+    </Scene>
+  );
+};
+
 /** Porta do salão: no horário a porta abre, saem corações e o app marca a chegada. Sem personagens (pedido do Fernando). */
 const DoorWorld: React.FC<WorldProps> = ({ t, place, clock, name, service }) => {
   const open = outExpo(seg(t, 0.55, 0.4));
@@ -1030,10 +1089,10 @@ const DoorWorld: React.FC<WorldProps> = ({ t, place, clock, name, service }) => 
   );
 };
 
-export const KIN_WORLDS = ['sofa', 'salao', 'lembrete', 'chegada'] as const;
+export const KIN_WORLDS = ['sofa', 'salao', 'lembrete', 'comprovante', 'chegada'] as const;
 
 export const bubblyKinWorldSchema = z.object({
-  variant: z.enum(KIN_WORLDS).default('sofa').describe('sofa = cliente marca à noite; salao = aviso chega no meio do atendimento; lembrete = WhatsApp na rua; chegada = cliente chega no horário'),
+  variant: z.enum(KIN_WORLDS).default('sofa').describe('sofa = cliente marca à noite; salao = aviso chega no meio do atendimento; lembrete = WhatsApp na rua; comprovante = o Pix do sinal é lido e conferido linha a linha; chegada = cliente chega no horário'),
   sub: z.string().default('23h, do sofá, ela'),
   word: z.string().default('MARCOU'),
   bg: bg('rosa'),
@@ -1044,6 +1103,8 @@ export const bubblyKinWorldSchema = z.object({
   place: z.string().default('Studio Bia').describe('Nome do salão (placa da fachada)'),
   message: z.string().default('Oi, Ana! Amanhã às 10h tem Corte + escova com a gente ✂️ Confirma?').describe('Lembrete da cena "lembrete"'),
   reply: z.string().default('Confirmo! 💜').describe('Resposta da cliente na cena "lembrete"'),
+  deposit: z.string().default('R$ 30,00').describe('Valor do sinal na cena "comprovante"'),
+  pace,
 });
 
 export const BubblyKinWorld: React.FC<z.infer<typeof bubblyKinWorldSchema> & BaseMotionProps> = (props) => {
@@ -1051,7 +1112,7 @@ export const BubblyKinWorld: React.FC<z.infer<typeof bubblyKinWorldSchema> & Bas
   const t = useTime();
   const pal = PALETTE[background];
   const enter = outExpo(seg(t, 0, 0.3));
-  const world = { ...props, t };
+  const world = { ...props, t: t * props.pace };
   return (
     <Board background={pal.bg}>
       <Headline sub={sub} word={word} t={t} pal={pal} top={150} />
@@ -1072,7 +1133,7 @@ export const BubblyKinWorld: React.FC<z.infer<typeof bubblyKinWorldSchema> & Bas
           filter: motionBlur('y', 56 * (1 - enter)),
         }}
       >
-        {variant === 'sofa' ? <SofaScene {...world} /> : variant === 'salao' ? <SalonScene {...world} /> : variant === 'lembrete' ? <ReminderScene {...world} /> : <DoorWorld {...world} />}
+        {variant === 'sofa' ? <SofaScene {...world} /> : variant === 'salao' ? <SalonScene {...world} /> : variant === 'lembrete' ? <ReminderScene {...world} /> : variant === 'comprovante' ? <ReceiptScene {...world} /> : <DoorWorld {...world} />}
 
       </div>
     </Board>
