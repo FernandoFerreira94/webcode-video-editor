@@ -9,7 +9,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 type Shared = { gl: WebGL2RenderingContext; canvas: HTMLCanvasElement; cache: Map<string, unknown> };
 let shared: Shared | null = null;
 
-const getShared = (): Shared | null => {
+export const getShared = (): Shared | null => {
   if (shared && !shared.gl.isContextLost()) return shared;
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: true });

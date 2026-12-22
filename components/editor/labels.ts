@@ -127,6 +127,12 @@ const FIELDS: Record<string, string> = {
   result: 'Resultado',
   resultSub: 'Subtítulo do resultado',
   resultSrc: 'Imagem do resultado',
+  strands: 'Quantidade de fios',
+  twist: 'Giro dos fios',
+  depth: 'Profundidade (px)',
+  angle: 'Giro da câmera (graus)',
+  cards: 'Cartões',
+  layers: 'Nomes das camadas',
 };
 
 const OPTIONS: Record<string, string> = {

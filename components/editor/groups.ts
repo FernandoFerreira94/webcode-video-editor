@@ -11,7 +11,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
     Timers: ['countdown', 'progressBar', 'ring'],
     Números: ['counter', 'barChart', 'versus', 'priceDrop', 'rating', 'listReveal', 'steps'],
     Conversas: ['typeOn', 'speechBubble', 'chatBubbles', 'notification'],
-    Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape'],
+    Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape', 'layersExplode'],
     Efeitos: ['emojiRain', 'confetti', 'spotlight', 'screenFx'],
     Anúncio: ['adStep', 'adCompare', 'adIdentity', 'adPrompt', 'adCta', 'adHud'],
     Cenários: [
@@ -24,6 +24,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
       'whipPan', 'whipVertical', 'zoomBlur', 'zoomThrough', 'slideUp', 'push', 'spin', 'flip', 'shrink', 'stretch', 'shakeCut', 'speedLines',
     ],
     Cortinas: ['colorWipe', 'curtain', 'doors', 'blinds', 'stripes', 'slices', 'iris', 'bubble', 'checker'],
+    'Camadas e fios': ['spaghetti', 'explodeLayers', 'elasticStrands', 'pixelSmear', 'genieSuck', 'spaceBlocks'],
     Luz: ['flash', 'strobe', 'colorFlash', 'negative', 'glitch', 'rgbSplit', 'tvOff', 'scan', 'burn'],
   },
   camera: {
