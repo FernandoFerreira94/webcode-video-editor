@@ -33,6 +33,7 @@ import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
 import { Spotlight, spotlightSchema } from './graphics/Spotlight';
 import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 import { Morph3D, morph3dSchema } from './morph3d/Morph3D';
+import { AgendaNatal, agendaNatalSchema } from './natal3d/AgendaNatal';
 import { Natal3D, natal3dSchema } from './natal3d/Natal3D';
 import { Objeto3D, objeto3dSchema } from './objeto3d/Objeto3D';
 import { glassItems } from './glass';
@@ -351,6 +352,15 @@ export const overlays: Record<string, OverlayDef> = {
     category: 'marca',
     description:
       'Reel de Natal da Bubbly inteiro (30 s, em pé, sem voz), de noite e com neve: uma luzinha cai do céu, acende a casa, que vira panetone, presente, coração de bengalas e árvore dentro de um globo com a Bolha de gorro. Use sozinho, com a trilha music/natal-bubbly.mp3; parta de projects/bubbly-natal-luz.',
+    defaultDuration: 30,
+    example: {},
+  },
+  bubblyAgendaNatal: {
+    component: AgendaNatal,
+    schema: agendaNatalSchema,
+    category: 'marca',
+    description:
+      'Reel de Natal da Bubbly inteiro (30 s, em pé), rápido, com uma troca de cena por compasso a 121 bpm: a Bolha de gorro pula na batida e a agenda da noite vira casa, panetone, presente, abraço e árvore; no fim, Topete, Rabo de cavalo, Dino, Boné, Barba e a Bubbly falam em 3D. Use sozinho, com a trilha music/natal-agenda.mp3 e as falas de voz/natal; parta de projects/bubbly-agenda-natal. Aceita "Jingle Bell Rock" a partir de 0:06 no lugar da trilha.',
     defaultDuration: 30,
     example: {},
   },

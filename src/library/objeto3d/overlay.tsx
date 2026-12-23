@@ -11,7 +11,7 @@ const out = (x: number) => 1 - (1 - clamp(x)) ** 4;
 const inn = (x: number) => clamp(x) ** 3;
 
 /** Título curto: cada letra sobe desfocada e firma; na saída, todas vão juntas para cima. */
-export const Title: React.FC<{ t: number; at: number; until: number; text: string; top?: number; size?: number; color?: string }> = ({ t, at, until, text, top = 0.125, size = 96, color = BUBBLY.ink }) => {
+export const Title: React.FC<{ t: number; at: number; until: number; text: string; top?: number; size?: number; color?: string; /** Quantas vezes mais rápido as letras entram. */ pace?: number }> = ({ t, at, until, text, top = 0.125, size = 96, color = BUBBLY.ink, pace = 1 }) => {
   const { width, height } = useVideoConfig();
   if (!text || t < at || t > until + 0.25) return null;
   const u = width / 1080;
@@ -23,7 +23,7 @@ export const Title: React.FC<{ t: number; at: number; until: number; text: strin
       {text.split(' ').map((word, w) => (
         <span key={w} style={{ display: 'inline-block', marginLeft: w ? '0.24em' : 0 }}>
           {[...word].map((ch, i) => {
-            const p = out((t - at - n++ * 0.028) / 0.42);
+            const p = out(((t - at) * pace - n++ * 0.028) / 0.42);
             return (
               <span key={i} style={{ display: 'inline-block', opacity: clamp(p * 1.4), transform: `translateY(${(1 - p) * 0.55}em)`, filter: p < 0.98 ? `blur(${(1 - p) * 14 * u}px)` : undefined }}>
                 {ch}

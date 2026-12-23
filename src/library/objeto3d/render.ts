@@ -23,6 +23,7 @@ export const compile = (gl: GL, fragment: string) => {
     else if (slot.type === gl.FLOAT_VEC3) gl.uniform3fv(slot.at, v);
     else if (slot.type === gl.FLOAT_VEC4) gl.uniform4fv(slot.at, v);
     else if (slot.type === gl.FLOAT_MAT3) gl.uniformMatrix3fv(slot.at, false, v);
+    else if (slot.type === gl.INT_VEC3) gl.uniform3iv(slot.at, v);
     else gl.uniform1iv(slot.at, v);
   };
   return { prog, set };

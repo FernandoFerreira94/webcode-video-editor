@@ -141,6 +141,7 @@ const NAMES: Record<string, string> = {
   screenFx: 'Efeito de tela',
   morph3d: 'Objeto vira outro',
   bubblyNatal3d: 'Reel de Natal: uma luzinha',
+  bubblyAgendaNatal: 'Reel de Natal: a agenda e a turma',
   bubblyObjeto3d: 'Reel: um objeto vira o próximo',
   glassCard: 'Cartão de vidro',
   cameraPath: 'Câmera contínua',

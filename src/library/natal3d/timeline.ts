@@ -5,7 +5,7 @@ import type { NatalScene } from './shaders';
 export const BEAT = 0.625;
 export const DURATION = 30;
 /** Começo de cada cena, sempre numa batida. Nas trocas, o objeto e a câmera são os mesmos dos dois lados. */
-export const CUTS: [number, NatalScene][] = [[0, 'casa'], [8.75, 'panetone'], [12.5, 'presente'], [17.5, 'arvore']];
+export const CUTS: [number, 'casa' | 'panetone' | 'presente' | 'arvore'][] = [[0, 'casa'], [8.75, 'panetone'], [12.5, 'presente'], [17.5, 'arvore']];
 /** Momentos que a trilha, os sons e os textos seguem. */
 export const HITS = { chimney: 3.75, windows: [4.375, 4.6875, 5, 5.3125], panetone: 8.75, raisins: 10.625, gift: 12.5, lid: 13.75, hug: 15.625, light: 16.875, tiers: [18.125, 18.75, 19.375, 20], star: 20, globe: 22.5, bolha: 23.75, shake: 27.5 } as const;
 
@@ -15,7 +15,7 @@ const smooth = (x: number) => x * x * (3 - 2 * x);
 const HOUSE_YAW = -0.42;
 const HEART_Y = 2.35;
 
-type State = { scene: NatalScene; uniforms: Record<string, Uniform> };
+export type State = { scene: NatalScene; uniforms: Record<string, Uniform> };
 const view = (eye: V3, at: V3) => ({ uEye: eye, uAt: at, uTan: 0.25, uFloor: 0 });
 const NIGHT = { uClip: 99, uGlass: 0, uGust: 0, uSpark: [0, 0, 0, 0], uBall: 0, uLit: [1, 1, 1, 1], uRaisin: 0, uLid: 0, uFace: [1, 0, 1], uHeart: [0, 0, 0, 0], uHeartR: [0, 0] };
 /** Volta inteira durante a troca de forma: o giro esconde a passagem de uma para a outra. */

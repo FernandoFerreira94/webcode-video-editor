@@ -6,7 +6,7 @@ import type { BaseMotionProps } from '../core/style-context';
 import { Title } from '../objeto3d/overlay';
 import { fontsReady } from '../type/fonts';
 import { drawNatal } from './render';
-import { DURATION } from './timeline';
+import { DURATION, stateAt } from './timeline';
 
 export const natal3dSchema = z.object({
   hook: z.string().default('Hoje não tem').describe('Primeira linha, enquanto a luzinha cai (0,3 s)'),
@@ -30,7 +30,7 @@ const WHITE = '#FFFFFF';
 const GOLD = '#FFD98A';
 
 /** O nome no globo é desenhado com a fonte da marca: o quadro espera ela chegar. */
-const useFonts = () => {
+export const useFonts = () => {
   const [ready, setReady] = useState(false);
   const [handle] = useState(() => delayRender('natal3d: fontes'));
   useEffect(() => {
@@ -58,7 +58,7 @@ export const Natal3D: React.FC<Props> = (props) => {
   // Na prévia, menos da metade do tamanho e um instante por quadro: o suficiente para tocar sem engasgar.
   const [w, h] = final ? [width, height] : [Math.round(width * 0.4), Math.round(height * 0.4)];
   const fade = Math.min(1, t / 0.35) * Math.min(1, Math.max(0, (DURATION - t) / 0.3));
-  const draw = useCallback<DrawGl>((scope, cw, ch) => drawNatal(scope, cw, ch, { time: t, fps, samples: final ? 10 : 1, fade: 1 }), [t, fps, final]);
+  const draw = useCallback<DrawGl>((scope, cw, ch) => drawNatal(scope, cw, ch, { time: t, fps, samples: final ? 10 : 1, fade: 1, stateAt }), [t, fps, final]);
 
   return (
     <AbsoluteFill style={{ background: '#1A0F45' }}>
