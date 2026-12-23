@@ -16,6 +16,7 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Apple** (sem rosto) | apresentar produto com calma e acabamento | `cameraPath` claro, preset `vidroClaro` | `text` estilo `puro`, entrada `desfoque` | uma tomada só: a câmera viaja entre as telas; `blurDip` só na abertura e no fim |
 | **Talking Head** (com rosto) | opinião ou explicação com dado que prova | rosto; nos dados, `sceneAurora` com `video: oculto` | legenda `foco` + `glassCard` | corte a cada 2 a 4 s entre rosto e dado; `fastWhip`, `flash`, `fastDive` |
 | **Motion Design** (sem rosto) | promo curta de sistema | `cameraPath` com `route: mergulho`, preset `vidroEscuro` | `text` estilo `puro` | uma cor só (`primary` e `accent` iguais); termina num clique de verdade |
+| **Objeto contínuo** (Bubbly, Reel em pé, sem rosto; em avaliação) | apresentar o app inteiro num plano só, em 3D | o próprio item, em tela cheia | já vem no item, um título curto por cena | 120 batidas por minuto, compasso de 2 s; nada entra por corte: cada objeto vira o próximo (`bubblyObjeto3d`) |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
 `bubblyShow*` ocupa a tela toda, um por vez. Não use `auto_sfx`: a trilha já traz os efeitos. Avise que os flashes rápidos podem
@@ -74,3 +75,19 @@ troque todos, e nunca apresente número que o Fernando não confirmou.
 4. **Clique:** o `at` do `tapCursor` cai no mesmo instante do `tapAt` do cartão (some o `start` de cada um). O som é automático.
 5. **Vidro precisa de fundo:** sobre preto liso ele some. Use vídeo, `sceneAurora` ou as luzes do próprio `cameraPath`.
 6. **Sons:** aqui o `auto_sfx` serve; ele põe um som na viagem da câmera e em cada clique.
+
+## Objeto contínuo: como montar
+
+Parta de `projects/modelo-objeto-3d-bubbly` (40 s, trilha `music/objeto-bubbly.mp3`). Roteiro: gota, nome, celular, calendário, esteira
+de recados, rua do dia, caixa com a moeda, mosaico de telas e nome de novo.
+
+1. **Trocar só o texto ou as telas:** campos do `bubblyObjeto3d`. As nove telas ficam em `screensFolder` (`.jpg`, salão fictício).
+   Mantenha os tempos: imagem, trilha e sons seguem a mesma batida.
+2. **Regra do estilo:** nenhum objeto some para outro aparecer. O que sai derrete, estica, abre ou se parte no que entra, e as pontas das
+   duas cenas têm a mesma câmera, luz e posição. Onde não há forma em comum, use a chicotada de câmera (no máximo duas por vídeo).
+3. **Ritmo:** o movimento cai na batida (0,5 s) e a troca de cena no compasso (2 s). Depois de cada troca, pelo menos 1 s para ler.
+4. **Cena nova:** o desenho fica em `src/library/objeto3d/shaders.ts` e o movimento em `timeline.ts` (funções puras do tempo).
+   Para virar um objeto fino, passe antes por uma gota: das letras direto para o celular, a forma vira caco.
+5. **Conferir as emendas:** gere quadros a cada 0,1 s em volta de 4, 14, 20, 26, 32 e 36 s. Procure tela vazia, salto de tamanho e textura
+   da cena anterior reaparecendo.
+6. **Sons:** já estão no modelo, um por gesto. Não use `auto_sfx`.

@@ -94,7 +94,7 @@ const celular = (t: number): State => {
   const back = go(t, 10.35, 11.0);
   const home = go(t, 12.95, 13.55);
   const away = back * (1 - home);
-  const w = whip(t, 14, 11);
+  const w = whip(t, 14, 7);
   const taps: [number, number, number][] = [[7.95, 0.9, 0.945], [8.95, 0.845, 0.54], [9.95, 0.5, 0.943]];
   const [at, x, y] = taps.find(([a]) => t >= a && t < a + 0.5) ?? [0, 0.5, 0.5];
   const ripple = at ? lin(t, at, at + 0.5) : 1;
@@ -126,7 +126,7 @@ const celular = (t: number): State => {
       uCalR: turn(-0.36 + 0.3 * go(t, 11, 13) - 2.6 * (1 - go(t, 10.4, 11.4, out)), 0.08, 0),
       uPage: go(t, 11.45, 12.05, (v) => v * v * (3 - 2 * v)),
       uCheck: go(t, 12.0, 12.5, pop),
-      uNote: [mix(0, 0.45, chat) + 9 * go(t, 13.72, 14.1, (v) => v ** 3), mix(PHONE_Y, -0.3, chat), 2.0 * chat, 1.05 * chat],
+      uNote: [mix(0, 0.45, chat) + 16 * go(t, 13.72, 14.1, (v) => v ** 3), mix(PHONE_Y, -0.3, chat), 2.0 * chat, 1.05 * chat],
       uNoteR: turn(-0.22 * chat, 0, 0.04),
     },
   };
@@ -139,8 +139,8 @@ export const beltAt = (t: number) => {
   return 1.85 * (n + io(clamp((beat - n) / 0.72)));
 };
 const esteira = (t: number): State => {
-  const a = whip(t, 14, 11);
-  const b = whip(t, 20, 14);
+  const a = whip(t, 14, 7);
+  const b = whip(t, 20, 6); // curto: a esteira ainda aparece quando a rua entra
   const orbit = go(t, 16.6, 18.2);
   const yaw = mix(-0.46, 0.4, orbit);
   const at: V3 = [mix(-1.35, 1.75, orbit) + a.shift, 0.5 - b.shift, 0];
