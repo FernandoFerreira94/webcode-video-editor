@@ -10,6 +10,7 @@ import { textStyles, type TextStyle, type TextStyleId } from '../library/type/st
 /** Frase de amostra de cada estilo: curta e com um destaque, para mostrar o que o estilo faz de melhor. */
 const SAMPLE: Record<TextStyleId, string> = {
   limpo: 'Texto *limpo*',
+  puro: 'Letra *pura.*',
   contorno: 'Estilo *Reels*',
   impacto: '*Impacto*',
   caixa: 'Etiqueta|da *marca*',

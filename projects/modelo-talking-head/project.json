@@ -1,0 +1,418 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Talking Head (rosto, dados em vidro e cortes rápidos)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "vidroEscuro"
+  },
+  "captions": {
+    "enabled": true,
+    "position": "bottom",
+    "maxWords": 3,
+    "style": "limpo",
+    "highlight": "foco",
+    "size": 76
+  },
+  "words": [
+    {
+      "text": "Você",
+      "start": 0.2,
+      "end": 0.45
+    },
+    {
+      "text": "ainda",
+      "start": 0.45,
+      "end": 0.7
+    },
+    {
+      "text": "responde",
+      "start": 0.7,
+      "end": 1.1
+    },
+    {
+      "text": "cliente",
+      "start": 1.1,
+      "end": 1.45
+    },
+    {
+      "text": "de",
+      "start": 1.45,
+      "end": 1.6
+    },
+    {
+      "text": "madrugada?",
+      "start": 1.6,
+      "end": 2.05
+    },
+    {
+      "text": "Enquanto",
+      "start": 2.7,
+      "end": 3.05
+    },
+    {
+      "text": "você",
+      "start": 3.05,
+      "end": 3.25
+    },
+    {
+      "text": "dorme,",
+      "start": 3.25,
+      "end": 3.7
+    },
+    {
+      "text": "a",
+      "start": 3.7,
+      "end": 3.85
+    },
+    {
+      "text": "mensagem",
+      "start": 3.85,
+      "end": 4.25
+    },
+    {
+      "text": "chega.",
+      "start": 4.25,
+      "end": 4.7
+    },
+    {
+      "text": "E",
+      "start": 5.1,
+      "end": 5.25
+    },
+    {
+      "text": "quem",
+      "start": 5.25,
+      "end": 5.45
+    },
+    {
+      "text": "demora",
+      "start": 5.45,
+      "end": 5.85
+    },
+    {
+      "text": "perde",
+      "start": 5.85,
+      "end": 6.15
+    },
+    {
+      "text": "venda.",
+      "start": 6.15,
+      "end": 6.6
+    },
+    {
+      "text": "Agora",
+      "start": 7.2,
+      "end": 7.5
+    },
+    {
+      "text": "olha",
+      "start": 7.5,
+      "end": 7.8
+    },
+    {
+      "text": "isso.",
+      "start": 7.8,
+      "end": 8.25
+    },
+    {
+      "text": "O",
+      "start": 8.5,
+      "end": 8.65
+    },
+    {
+      "text": "sistema",
+      "start": 8.65,
+      "end": 9.05
+    },
+    {
+      "text": "responde",
+      "start": 9.05,
+      "end": 9.5
+    },
+    {
+      "text": "na",
+      "start": 9.5,
+      "end": 9.65
+    },
+    {
+      "text": "hora.",
+      "start": 9.65,
+      "end": 10.1
+    },
+    {
+      "text": "E",
+      "start": 10.5,
+      "end": 10.65
+    },
+    {
+      "text": "você",
+      "start": 10.65,
+      "end": 10.9
+    },
+    {
+      "text": "acorda",
+      "start": 10.9,
+      "end": 11.3
+    },
+    {
+      "text": "com",
+      "start": 11.3,
+      "end": 11.45
+    },
+    {
+      "text": "a",
+      "start": 11.45,
+      "end": 11.55
+    },
+    {
+      "text": "agenda",
+      "start": 11.55,
+      "end": 11.95
+    },
+    {
+      "text": "cheia.",
+      "start": 11.95,
+      "end": 12.4
+    }
+  ],
+  "overlays": [
+    {
+      "id": "o-lugar-1",
+      "type": "scenePlace",
+      "start": 0,
+      "end": 5,
+      "layer": 0,
+      "props": {
+        "location": "estante-ambar",
+        "light": 0.7
+      }
+    },
+    {
+      "id": "o-gancho",
+      "type": "text",
+      "start": 0.2,
+      "end": 2.4,
+      "layer": 2,
+      "props": {
+        "text": "Cliente às *3h*|da manhã",
+        "style": "limpo",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "top",
+        "size": 120
+      }
+    },
+    {
+      "id": "o-aviso",
+      "type": "glassCard",
+      "start": 2.9,
+      "end": 4.9,
+      "layer": 1,
+      "props": {
+        "content": "aviso",
+        "title": "Nova mensagem",
+        "sub": "Tem horário amanhã?",
+        "icon": "mensagem",
+        "y": 0.84
+      }
+    },
+    {
+      "id": "o-fundo-1",
+      "type": "sceneAurora",
+      "start": 5,
+      "end": 8.4,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-queda",
+      "type": "glassCard",
+      "start": 5.1,
+      "end": 8.3,
+      "layer": 1,
+      "props": {
+        "content": "numero",
+        "sub": "Vendas sem resposta",
+        "title": "Últimos 30 dias",
+        "icon": "dados",
+        "value": 14200,
+        "prefix": "R$ ",
+        "trend": "desce",
+        "y": 0.38
+      }
+    },
+    {
+      "id": "o-lugar-2",
+      "type": "scenePlace",
+      "start": 8.4,
+      "end": 10.4,
+      "layer": 0,
+      "props": {
+        "location": "estante-ambar",
+        "light": 0.7
+      }
+    },
+    {
+      "id": "o-chave",
+      "type": "glassCard",
+      "start": 8.5,
+      "end": 10.3,
+      "layer": 1,
+      "props": {
+        "content": "chave",
+        "title": "Resposta automática",
+        "sub": "24 horas por dia",
+        "icon": "ia",
+        "tapAt": 1.1,
+        "y": 0.84
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneAurora",
+      "start": 10.4,
+      "end": 13.5,
+      "layer": 0,
+      "props": {
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-cheia",
+      "type": "glassCard",
+      "start": 10.5,
+      "end": 13.5,
+      "layer": 1,
+      "props": {
+        "content": "anel",
+        "title": "Agenda da semana",
+        "icon": "calendario",
+        "value": 94,
+        "suffix": "%",
+        "items": [
+          {
+            "label": "Marcados",
+            "value": 94
+          },
+          {
+            "label": "Livres",
+            "value": 6
+          }
+        ],
+        "y": 0.4
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "fastWhip",
+      "at": 5,
+      "duration": 0.5,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "flash",
+      "at": 8.4,
+      "duration": 0.3,
+      "props": {}
+    },
+    {
+      "id": "t-3",
+      "type": "fastDive",
+      "at": 10.4,
+      "duration": 0.6,
+      "props": {}
+    }
+  ],
+  "camera": [
+    {
+      "id": "c-1",
+      "type": "punchZoom",
+      "start": 1.55,
+      "end": 2.6,
+      "props": {
+        "zoom": 1.15
+      }
+    },
+    {
+      "id": "c-2",
+      "type": "slowPush",
+      "start": 8.4,
+      "end": 10.4,
+      "props": {
+        "zoom": 1.08
+      }
+    }
+  ],
+  "durationOverride": 13.5,
+  "sfx": [
+    {
+      "id": "auto-o-lugar-1",
+      "src": "sfx/whoosh.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-gancho",
+      "src": "sfx/swipe.wav",
+      "at": 0.2,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-c-1",
+      "src": "sfx/bass-drop.wav",
+      "at": 1.55,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-aviso",
+      "src": "sfx/swish.wav",
+      "at": 2.9,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh.wav",
+      "at": 4.67,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh.wav",
+      "at": 5,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/impact.wav",
+      "at": 8.38,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-chave-1",
+      "src": "sfx/chave.wav",
+      "at": 9.6,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-3",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 9.97,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-2",
+      "src": "sfx/whoosh.wav",
+      "at": 10.4,
+      "volume": 0.5
+    }
+  ]
+}

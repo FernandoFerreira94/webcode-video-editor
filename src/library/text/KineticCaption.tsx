@@ -90,19 +90,20 @@ export const KineticCaption: React.FC<Props> = ({
     const spoken = now >= w.start;
     const since = now - w.start;
     const pop = interpolate(since, [0, 0.06, 0.2], [1, 1.1, 1], { ...clamp01, easing: ease.out });
-    const lit = highlight === 'karaoke' ? spoken : highlight === 'nenhum' ? false : active;
+    const lit = highlight === 'karaoke' ? spoken : highlight === 'nenhum' || highlight === 'foco' ? false : active;
     const word: LiveWord = {
       text: w.text,
       em: lit,
       marker: interpolate(since, [0, 0.1], [0.3, 1], clamp01),
       css: {
         opacity:
-          highlight === 'surgir'
+          highlight === 'surgir' || highlight === 'foco'
             ? interpolate(since, [0, 0.08], [0, 1], clamp01)
             : highlight === 'nenhum'
               ? 1
               : interpolate(since, [-0.05, 0.05], [0.5, 1], clamp01),
-        transform: active && highlight !== 'nenhum' && pop !== 1 ? `scale(${pop})` : undefined,
+        filter: highlight === 'foco' && since < 0.2 ? `blur(${interpolate(since, [0, 0.2], [0.2, 0], clamp01) * fontSize}px)` : undefined,
+        transform: active && highlight !== 'nenhum' && highlight !== 'foco' && pop !== 1 ? `scale(${pop})` : undefined,
       },
     };
     return i ? [{ text: ' ', em: false }, word] : [word];

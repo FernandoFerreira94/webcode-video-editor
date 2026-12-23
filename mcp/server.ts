@@ -18,6 +18,7 @@ import { transitions } from '../src/library/transitions';
 import { cameraMoves } from '../src/library/camera';
 import { fieldsOf } from '../src/library/describe';
 import { presets } from '../src/library/core/tokens';
+import { reviewState } from '../src/project/review';
 import { autoSfx } from '../src/project/auto-sfx';
 import { processVoiceLocal, voiceSignature } from '../src/audio/voice';
 import { importFromUrl, listMedia } from '../src/project/media';
@@ -138,7 +139,7 @@ server.registerTool(
       'Notas de correção do Fernando. Por padrão só as "sent" (enviadas em lote e esperando você). Cada nota tem momento (start/end), elemento ligado (elementId) e ponto da tela (point x/y de 0 a 1).',
     inputSchema: {
       name: z.string(),
-      status: z.enum(['draft', 'sent', 'applied', 'rejected', 'all']).default('sent'),
+      status: z.enum(['draft', 'sent', 'applied', 'rejected', 'approved', 'all']).default('sent'),
     },
   },
   wrap(async ({ name, status }: { name: string; status?: string }) => {
@@ -148,6 +149,20 @@ server.registerTool(
       TRACKS.flatMap((t) => (project[t] as { id: string }[]).map((i) => [i.id, { track: t, ...i }])),
     );
     return text(notes.map((n) => ({ ...n, element: n.elementId ? elements[n.elementId] ?? null : null })));
+  }),
+);
+
+server.registerTool(
+  'review_status',
+  {
+    title: 'Situação da revisão',
+    description:
+      'Diz se o Fernando aprovou o vídeo: pendente (há nota sem resposta), conferir (você respondeu e falta ele ver), pronto (nada em aberto), aprovado (a versão atual) ou mudou (o vídeo mudou depois da aprovação). Consulte antes de export_video. Só ele aprova, no editor.',
+    inputSchema: { name: z.string() },
+  },
+  wrap(async ({ name }: { name: string }) => {
+    const { project } = await store.read(name);
+    return text({ state: reviewState(project), approvedAt: project.review?.approvedAt ?? null });
   }),
 );
 
@@ -245,6 +260,8 @@ server.registerTool(
       cuts: project.cuts ?? current.cuts,
       words: project.words ?? current.words,
       notes: project.notes ?? current.notes,
+      // A aprovação é do Fernando: quem substitui o projeto não aprova por ele.
+      review: current.review,
     };
     await store.write(name, merged);
     return text({ ok: true });

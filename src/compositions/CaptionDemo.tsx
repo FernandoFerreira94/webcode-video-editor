@@ -28,9 +28,10 @@ export const captionDemos: { style: TextStyleId; highlight: CaptionHighlight; ma
   { style: 'marcador', highlight: 'caixa', maxWords: 3 },
   { style: 'cartaz', highlight: 'cor', maxWords: 2 },
   { style: 'neon', highlight: 'karaoke', maxWords: 3 },
+  { style: 'limpo', highlight: 'foco', maxWords: 3 },
 ];
 export const CAPTION_SLOT = 120;
-const LABEL: Record<CaptionHighlight, string> = { cor: 'cor', caixa: 'etiqueta', karaoke: 'karaokê', surgir: 'surgir ao falar', nenhum: 'sem destaque' };
+const LABEL: Record<CaptionHighlight, string> = { cor: 'cor', caixa: 'etiqueta', karaoke: 'karaokê', surgir: 'surgir ao falar', foco: 'nascer do desfoque', nenhum: 'sem destaque' };
 
 /** Vitrine das legendas: a mesma fala em cada combinação de estilo e destaque. */
 export const CaptionDemo: React.FC = () => {

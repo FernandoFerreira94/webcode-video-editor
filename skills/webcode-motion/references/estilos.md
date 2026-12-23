@@ -13,6 +13,9 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Showreel** (Bubbly, sem rosto) | divulgar o app só com música | o próprio item, em tela cheia | `bubblyShowWords` | corte seco na batida de 128 BPM; sem transição, câmera ou legenda |
 | **Cinético** (Bubbly, Reel em pé, sem rosto) | contar uma história curta com tipografia cinética, mini-mundos ilustrados e a Bolha | o próprio item, em tela cheia | `bubblyKinWords` | uma palavra gigante por tela, cor chapada trocando seco a cada frase, entrada com desfoque; ~3 batidas (1,4 s) por tela |
 | **Ritmo** (Bubbly, Reel em pé, sem rosto; aprovado no "Bora" e no "Meia-noite") | divulgar o app no compasso de uma música | palavras: o próprio item; aparelho 3D: `bubblyKinWords` vazio atrás | `bubblyKinWords` | tudo na grade da batida; `fast*` só na troca de assunto; a virada é o aparelho 3D que se transforma |
+| **Apple** (sem rosto) | apresentar produto com calma e acabamento | `cameraPath` claro, preset `vidroClaro` | `text` estilo `puro`, entrada `desfoque` | uma tomada só: a câmera viaja entre as telas; `blurDip` só na abertura e no fim |
+| **Talking Head** (com rosto) | opinião ou explicação com dado que prova | rosto; nos dados, `sceneAurora` com `video: oculto` | legenda `foco` + `glassCard` | corte a cada 2 a 4 s entre rosto e dado; `fastWhip`, `flash`, `fastDive` |
+| **Motion Design** (sem rosto) | promo curta de sistema | `cameraPath` com `route: mergulho`, preset `vidroEscuro` | `text` estilo `puro` | uma cor só (`primary` e `accent` iguais); termina num clique de verdade |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
 `bubblyShow*` ocupa a tela toda, um por vez. Não use `auto_sfx`: a trilha já traz os efeitos. Avise que os flashes rápidos podem
@@ -57,3 +60,17 @@ Parta de `projects/modelo-ritmo-bubbly` (32 s, compasso de 2 s). O "Bora" (`bubb
    de status em cima, porque a câmera do aparelho cobre esse pedaço. Nunca use tela com dado de cliente real.
 5. **Sons:** `whoosh-longo` 0,05 s antes da transformação, `pop-grave` quando o tablet firma, `thud` quando o notebook pousa. Não use `auto_sfx`.
 6. **Música:** o MP4 de postar sai sem ela; a faixa entra pelo Instagram, no segundo combinado.
+
+## Vidro: Apple, Talking Head e Motion Design
+
+Partem de `projects/modelo-apple`, `projects/modelo-talking-head` e `projects/modelo-motion-design`. Nomes e números deles são inventados:
+troque todos, e nunca apresente número que o Fernando não confirmou.
+
+1. **Um cartão por vez**, com um dado só. Se a frase não tem dado, não ponha cartão.
+2. **Câmera contínua:** de 2 a 6 paradas, no mínimo 1,8 s cada. Com voz, ponha `at` de cada parada na palavra que a apresenta. O `cameraPath`
+   ocupa a tela toda e não aceita cenário atrás.
+3. **Talking Head:** aplique num projeto com vídeo gravado e tire os `scenePlace` do modelo, que só guardam o lugar do rosto. Aviso e chave cabem
+   embaixo da legenda (`y: 0.84`); número, barras e anel pedem a tela sem rosto. Se o cartão cobrir a mão ou a boca, mude o `y`.
+4. **Clique:** o `at` do `tapCursor` cai no mesmo instante do `tapAt` do cartão (some o `start` de cada um). O som é automático.
+5. **Vidro precisa de fundo:** sobre preto liso ele some. Use vídeo, `sceneAurora` ou as luzes do próprio `cameraPath`.
+6. **Sons:** aqui o `auto_sfx` serve; ele põe um som na viagem da câmera e em cada clique.

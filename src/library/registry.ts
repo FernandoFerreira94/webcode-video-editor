@@ -33,6 +33,10 @@ import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
 import { Spotlight, spotlightSchema } from './graphics/Spotlight';
 import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 import { Morph3D, morph3dSchema } from './morph3d/Morph3D';
+import { glassItems } from './glass';
+
+/** `peak`: o som cresce, e o ponto mais forte dele é que deve cair em `at`. */
+export type SoundCue = { at: number; sfx: string; peak?: boolean };
 
 export type OverlayDef = {
   component: React.FC<any>;
@@ -44,6 +48,8 @@ export type OverlayDef = {
   example: Record<string, unknown>;
   /** Som padrão (arquivo em public/sfx, sem extensão) usado pelos sons automáticos. */
   sfx?: string | ((props: any) => string | undefined);
+  /** Sons no meio do elemento (cliques, viagens da câmera), em segundos depois da entrada. */
+  cues?: (props: any, seconds: number) => SoundCue[];
   /** Cenário: desenha atrás do vídeo e encaixa o rosto num quadro (campo `video` das props). */
   scene?: boolean;
   /** Só em cenários: parte que passa na frente do vídeo. */
@@ -56,6 +62,7 @@ export type OverlayDef = {
  */
 export const overlays: Record<string, OverlayDef> = {
   ...brandItems,
+  ...glassItems,
   text: {
     component: Text,
     // O som acompanha a entrada escolhida: carimbo bate, digitar tecla.

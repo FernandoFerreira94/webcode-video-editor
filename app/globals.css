@@ -168,6 +168,7 @@ code { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted
 .note.sent { border-left-color: var(--trans); }
 .note.applied { border-left-color: var(--ok); opacity: .85; }
 .note.rejected { border-left-color: var(--danger); }
+.note.approved { border-left-color: var(--ok); opacity: .6; }
 .note-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .note-text { margin: 0; }
 .note-res { margin: 0; font-size: 12px; color: #bbf7d0; }
@@ -178,15 +179,18 @@ button.link { background: none; border: none; padding: 0; color: var(--accent); 
 .chip { font-size: 11px; padding: 1px 8px; border-radius: 99px; background: #2a2a35; color: var(--muted); }
 .chip.sent { background: rgba(56,189,248,.18); color: #7dd3fc; }
 .chip.applied { background: rgba(34,197,94,.18); color: #86efac; }
+.chip.approved { background: rgba(34,197,94,.18); color: #86efac; }
 .chip.rejected { background: rgba(239,68,68,.18); color: #fca5a5; }
 .pin-icon { color: var(--accent); }
+.review-aprovado { color: #86efac; }
+.review-mudou { color: var(--accent); }
 .notes-send { position: sticky; bottom: 0; background: var(--panel); padding-top: 8px; display: grid; gap: 6px; }
 
 /* Pinos e captura de ponto sobre o player */
 .player-wrap { position: relative; }
 .pin-layer { position: absolute; pointer-events: none; inset: 50% auto auto 50%; transform: translate(-50%, -50%); height: var(--fit-h); aspect-ratio: var(--ratio); }
 .note-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid var(--accent); background: rgba(255,210,63,.25); box-shadow: 0 0 0 4px rgba(0,0,0,.35); }
-.note-pin.applied { border-color: var(--ok); }
+.note-pin.applied, .note-pin.approved { border-color: var(--ok); }
 .note-pin.sent { border-color: var(--trans); }
 .pick-layer { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); height: var(--fit-h); aspect-ratio: var(--ratio); cursor: crosshair; background: rgba(255,210,63,.08); border: 2px dashed var(--accent); border-radius: 18px; display: flex; align-items: flex-start; justify-content: center; z-index: 10; }
 .pick-layer span { margin-top: 12px; padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.7); font-size: 12px; }

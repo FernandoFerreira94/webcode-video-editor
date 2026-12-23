@@ -23,6 +23,10 @@ const recipes = {
   'whoosh-grave': { src: 'anoisesrc=d=0.8:c=brown:a=0.8', af: 'volume=1.6,lowpass=f=1800,afade=t=in:d=0.4:curve=exp,afade=t=out:st=0.4:d=0.4' },
   pop: { src: "aevalsrc='sin(2*PI*(900-2800*t)*t)*exp(-28*t)':d=0.16" },
   click: { src: "aevalsrc='(random(0)*2-1)*exp(-220*t)':d=0.05", af: 'highpass=f=1500' },
+  // Interface: mouse (aperta e solta), dedo na tela e chave que liga.
+  clique: { src: `aevalsrc='0.9*${noise}*(exp(-420*t)+0.6*exp(-480*max(t-0.075,0))*gte(t,0.075))+0.35*sin(2*PI*1500*t)*exp(-170*t)':d=0.16`, af: 'highpass=f=700,lowpass=f=9000' },
+  toque: { src: "aevalsrc='0.8*sin(2*PI*(420-700*t)*t)*exp(-48*t)+0.15*(random(0)*2-1)*exp(-300*t)':d=0.14" },
+  chave: { src: `aevalsrc='0.5*${noise}*exp(-320*t)+0.45*sin(2*PI*760*t)*exp(-60*t)+0.5*sin(2*PI*1140*(t-0.06))*exp(-42*max(t-0.06,0))*gte(t,0.06)':d=0.24` },
   tick: { src: "aevalsrc='sin(2*PI*2100*t)*exp(-90*t)':d=0.05" },
   impact: { src: "aevalsrc='sin(2*PI*52*t)*exp(-5*t)+0.45*(random(0)*2-1)*exp(-22*t)':d=1.0", af: 'lowpass=f=2200' },
   ding: { src: "aevalsrc='0.7*sin(2*PI*1320*t)*exp(-4*t)+0.35*sin(2*PI*2640*t)*exp(-7*t)':d=1.3" },
