@@ -16,7 +16,7 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Apple** (sem rosto) | apresentar produto com calma e acabamento | `cameraPath` claro, preset `vidroClaro` | `text` estilo `puro`, entrada `desfoque` | uma tomada só: a câmera viaja entre as telas; `blurDip` só na abertura e no fim |
 | **Talking Head** (com rosto) | opinião ou explicação com dado que prova | rosto; nos dados, `sceneAurora` com `video: oculto` | legenda `foco` + `glassCard` | corte a cada 2 a 4 s entre rosto e dado; `fastWhip`, `flash`, `fastDive` |
 | **Motion Design** (sem rosto) | promo curta de sistema | `cameraPath` com `route: mergulho`, preset `vidroEscuro` | `text` estilo `puro` | uma cor só (`primary` e `accent` iguais); termina num clique de verdade |
-| **Objeto contínuo** (Bubbly, Reel em pé, sem rosto; em avaliação) | apresentar o app inteiro num plano só, em 3D | o próprio item, em tela cheia | já vem no item, um título curto por cena | 120 batidas por minuto, compasso de 2 s; nada entra por corte: cada objeto vira o próximo (`bubblyObjeto3d`) |
+| **Objeto contínuo** (Bubbly, Reel em pé, sem rosto; aprovado) | apresentar o app inteiro num plano só, em 3D | o próprio item, em tela cheia | já vem no item, um título curto por cena | 120 batidas por minuto, compasso de 2 s; nada entra por corte: cada objeto vira o próximo (`bubblyObjeto3d`) |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
 `bubblyShow*` ocupa a tela toda, um por vez. Não use `auto_sfx`: a trilha já traz os efeitos. Avise que os flashes rápidos podem
