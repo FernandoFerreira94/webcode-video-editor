@@ -56,6 +56,17 @@ export const presets: Record<string, StyleTokens> = {
     fonts: { body: fontFamily('inter'), display: fontFamily('montserrat'), serif: fontFamily('instrument') },
     radius: 30,
   },
+  /** Vidro: neutros e uma cor só, para os cartões e a câmera contínua. */
+  vidroEscuro: {
+    colors: { bg: '#07080D', surface: '#16181F', primary: '#0A84FF', accent: '#64D2FF', text: '#FFFFFF', muted: '#A1A1A6' },
+    fonts: { body: fontFamily('inter'), display: fontFamily('inter'), serif: fontFamily('instrument') },
+    radius: 44,
+  },
+  vidroClaro: {
+    colors: { bg: '#F2F3F7', surface: '#FFFFFF', primary: '#0071E3', accent: '#5E5CE6', text: '#1D1D1F', muted: '#6E6E73' },
+    fonts: { body: fontFamily('inter'), display: fontFamily('inter'), serif: fontFamily('instrument') },
+    radius: 44,
+  },
   anuncio: {
     colors: {
       bg: '#08090B',

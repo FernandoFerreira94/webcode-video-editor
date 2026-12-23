@@ -33,6 +33,7 @@ Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direç
    - Apontar algo / reforço visual → `drawShape` ou `iconPop`.
    - Mostrar produto, print, tela → `imageCard`.
    - Fundo animado atrás do rosto → um `scene*` (cenário); ele soma com o elemento principal.
+   - Dado que prova a fala sem esconder o rosto → `glassCard`. Várias telas numa tomada só → `cameraPath`. "É só clicar" → `tapCursor`.
    - Apresentar alguém → `lowerThird`. Depoimento → `quote`. Fala do cliente → `speechBubble` ou `chatBubbles`.
    - Oferta, desconto → `priceDrop` ou `sticker`. Nota, prova social → `rating`. Fatia ("7 em 10") → `ring`.
    - Processo em ordem → `steps`. Duas opções frente a frente → `versus`. Meta, andamento → `progressBar`.
@@ -79,6 +80,8 @@ elemento (`elementId`) e/ou a um ponto da tela (`point`, 0–1).
 - Aplique **todas** as notas enviadas de uma vez, depois:
   - `status: "applied"` + `resolution` com uma frase do que mudou; ou
   - `status: "rejected"` + `resolution` explicando por quê (ex.: pedido ambíguo).
+- `approved` e `review` são do Fernando: ele aprova no editor. Nunca escreva nesses campos. `review_status` diz se a versão atual
+  está aprovada; qualquer mudança no vídeo depois disso pede nova aprovação.
 - Não mexa no que nenhuma nota pediu.
 
 ## Biblioteca própria (`src/library/`)
@@ -89,6 +92,7 @@ Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
 3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso e as das marcas, em `brand/colors.ts`).
 4. Use as molas de `core/motion.ts` (`snappy`, `bouncy`, `smooth`) para manter o mesmo "peso".
 5. Registre em `registry.ts` com `description` (quando usar) e `example` (é a prévia animada do card no editor).
+   Ação no meio do elemento (clique, viagem) ganha som pelo campo `cues`.
 6. Dê nome em português aos campos e opções novos em `components/editor/labels.ts` (o teste cobra)
    e ponha o item em um grupo do painel em `components/editor/groups.ts` (o teste também cobra).
 7. Confira na vitrine: `npm run studio` → composição **Library**.

@@ -59,6 +59,17 @@ export const textStyles = {
     emphasis: { color: 'accent', weight: 900 },
     shadow: soft,
   },
+  puro: {
+    label: 'Puro',
+    description: 'Letra limpa e justa, sem sombra nem contorno. Só sobre fundo liso, claro ou escuro (estilo de vidro).',
+    font: 'inter',
+    weight: 700,
+    size: 120,
+    lineHeight: 1.08,
+    tracking: -0.045,
+    color: 'text',
+    emphasis: { color: 'primary' },
+  },
   contorno: {
     label: 'Contorno',
     description: 'Maiúsculas com contorno preto grosso, o clássico dos Reels. Lê bem sobre qualquer imagem.',

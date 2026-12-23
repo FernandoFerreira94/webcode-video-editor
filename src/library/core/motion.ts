@@ -73,7 +73,8 @@ export const clamp01 = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } a
 export const ease = {
   out: Easing.out(Easing.cubic),
   inOut: Easing.inOut(Easing.cubic),
-  expoOut: Easing.out(Easing.exp),
+  /** A exponencial do Remotion para em 0,999: sem este ajuste um contador até 8.420 terminava em 8.412. */
+  expoOut: (x: number) => (x >= 1 ? 1 : Easing.out(Easing.exp)(x)),
 };
 
 /** Tremida curta (para impactos). Determinística: mesmo frame, mesmo resultado. */

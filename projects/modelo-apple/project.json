@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Apple (vidro claro e câmera contínua)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "vidroClaro"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0,
+      "end": 2.2,
+      "layer": 2,
+      "props": {
+        "text": "Sua agenda.|*Sozinha.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 150
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 2.2,
+      "end": 11.2,
+      "layer": 1,
+      "props": {
+        "theme": "claro",
+        "route": "lado",
+        "travelSeconds": 0.9,
+        "stops": [
+          {
+            "headline": "Marca o horário",
+            "content": "lista",
+            "sub": "Hoje",
+            "title": "4 atendimentos",
+            "icon": "calendario",
+            "items": [
+              {
+                "label": "09:00  Ana",
+                "value": 0
+              },
+              {
+                "label": "10:30  Bruno",
+                "value": 0
+              },
+              {
+                "label": "14:00  Carla",
+                "value": 0
+              },
+              {
+                "label": "16:00  Diego",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "headline": "Lembra o cliente",
+            "content": "chave",
+            "title": "Lembretes",
+            "sub": "Um dia antes, sozinho",
+            "icon": "mensagem"
+          },
+          {
+            "headline": "Recebe o sinal",
+            "content": "numero",
+            "sub": "Recebido no mês",
+            "title": "Pagamentos",
+            "icon": "dinheiro",
+            "value": 8420,
+            "prefix": "R$ ",
+            "trend": "sobe"
+          },
+          {
+            "headline": "E enche o dia",
+            "content": "anel",
+            "title": "Agenda cheia",
+            "icon": "tempo",
+            "value": 92,
+            "suffix": "%",
+            "items": [
+              {
+                "label": "Marcados",
+                "value": 92
+              },
+              {
+                "label": "Livres",
+                "value": 8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 11.2,
+      "end": 14,
+      "layer": 2,
+      "props": {
+        "text": "Trabalhe *menos.*|Atenda *melhor.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 130
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "blurDip",
+      "at": 2.2,
+      "duration": 0.5,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "blurDip",
+      "at": 11.2,
+      "duration": 0.5,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 14,
+  "sfx": [
+    {
+      "id": "auto-o-abertura",
+      "src": "sfx/swipe.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 1.77,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 3.96,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/chave.wav",
+      "at": 5.8,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 6.21,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-4",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 8.46,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 10.77,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fim",
+      "src": "sfx/swipe.wav",
+      "at": 11.2,
+      "volume": 0.5
+    }
+  ]
+}

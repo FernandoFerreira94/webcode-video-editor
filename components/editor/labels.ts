@@ -193,6 +193,17 @@ const FIELDS: Record<string, string> = {
   beat: 'Entrada do ritmo (s)',
   bar: 'Compasso (s)',
   handoff: 'Troca pelo 3D em (s)',
+  content: 'O que mostra',
+  trend: 'Linha do gráfico',
+  tilt: 'Inclinação em 3D (graus)',
+  tapAt: 'Tocar em (s)',
+  stops: 'Paradas da câmera',
+  headline: 'Frase grande',
+  at: 'Momento (s)',
+  route: 'Caminho da câmera',
+  travelSeconds: 'Tempo da viagem (s)',
+  pointer: 'Ponteiro',
+  taps: 'Cliques',
 };
 
 const OPTIONS: Record<string, string> = {
@@ -243,6 +254,8 @@ const OPTIONS: Record<string, string> = {
   'estante-roxa': 'Estante escura roxa',
   'estante-ambar': 'Estante escura luz quente',
   limpo: 'Limpo',
+  puro: 'Puro',
+  foco: 'Nascer do desfoque',
   marcador: 'Marcador',
   editorial: 'Editorial',
   elegante: 'Elegante',
@@ -439,6 +452,18 @@ const OPTIONS: Record<string, string> = {
   lembrete: 'Lembrete na rua',
   comprovante: 'Conferência do Pix',
   chegada: 'Chegada na porta',
+  escuro: 'Escuro',
+  numero: 'Número com gráfico',
+  barras: 'Barras',
+  anel: 'Anel de porcentagem',
+  chave: 'Botão que liga',
+  lista: 'Lista com certo',
+  imagem: 'Imagem',
+  sobe: 'Subindo',
+  desce: 'Descendo',
+  mergulho: 'Mergulhar',
+  seta: 'Mouse',
+  toque: 'Dedo na tela',
 };
 
 /** Textos de ajuda que no schema falam com o Claude (nome de campo, pasta) e aqui falam com quem edita. */
