@@ -20,7 +20,7 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Cartaz** (sem rosto) | opinião forte, "chega de" | acabamento `cartaz` | título com `font: anton`, em maiúsculas | rápido; `route: diagonal`; `fastStack`, `fastWhip` |
 | **Neon** (sem rosto) | IA, automação, passo a passo técnico | acabamento `neon` | título com `font: mono` | médio; `route: mergulho`; `glitch` uma vez |
 | **Argila** (sem rosto) | app do dia a dia, tom leve (combina com a Bubbly) | acabamento `argila` | título com `font: fredoka` | calmo; `route: descer`; `bubble` |
-| **Objeto contínuo** (Bubbly, Reel em pé, sem rosto; em avaliação) | apresentar o app inteiro num plano só, em 3D | o próprio item, em tela cheia | já vem no item, um título curto por cena | 120 batidas por minuto, compasso de 2 s; nada entra por corte: cada objeto vira o próximo (`bubblyObjeto3d`) |
+| **Objeto contínuo** (Bubbly, Reel em pé, sem rosto; aprovado) | apresentar o app inteiro num plano só, em 3D | o próprio item, em tela cheia | já vem no item, um título curto por cena | 120 batidas por minuto, compasso de 2 s; nada entra por corte: cada objeto vira o próximo (`bubblyObjeto3d`) |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
 `bubblyShow*` ocupa a tela toda, um por vez. Não use `auto_sfx`: a trilha já traz os efeitos. Avise que os flashes rápidos podem
