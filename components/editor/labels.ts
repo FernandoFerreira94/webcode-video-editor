@@ -119,6 +119,8 @@ const FIELDS: Record<string, string> = {
   at: 'Entrada (compassos)',
   deposit: 'Valor do sinal',
   entry: 'Entrada do salão',
+  body: 'Texto',
+  alerts: 'Avisos na tela bloqueada',
   date: 'Data',
   client: 'Cliente',
   pace: 'Ritmo da cena',

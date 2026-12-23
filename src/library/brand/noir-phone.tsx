@@ -5,7 +5,7 @@ import { backOut, inOut, outExpo, seg } from './bubbly-kinetic';
 
 /**
  * Celular do estilo suspense. As conversas e a agenda são fotos do Bubbly de verdade, uma por momento
- * (`Projetos/bubbly/ritmo-suspense/captura`); só a tela de bloqueio e as barras do aparelho são desenhadas. Medidas em pontos de iPhone (393 x 852).
+ * (`Projetos/bubbly/ritmo-suspense/captura`); só a tela de bloqueio, com os avisos, e as barras do aparelho são desenhadas. Medidas em pontos de iPhone (393 x 852).
  */
 const UI = fontFamily('inter');
 const SCREENS = 'telas/bubbly/noite';
@@ -23,8 +23,9 @@ const ANSWER = [587, 664] as const;
 const PROOF = [546, 585] as const;
 const RECEIVED = [586, 682] as const;
 
-export type PhoneTimes = { wake: number; unlock: number; reminder: number; reply: number; pix: number; proof: number; received: number; agenda: number };
-export type PhoneData = { clock: string; date: string };
+export type PhoneTimes = { wake: number; alerts: number[]; unlock: number; reminder: number; reply: number; pix: number; proof: number; received: number; agenda: number };
+export type Alert = { title: string; body: string };
+export type PhoneData = { clock: string; date: string; alerts: Alert[] };
 /** Ponto da tela do celular (em pontos) que a câmera põe em (540, cy), com escala `s`. */
 export type Shot = { s: number; fx: number; fy: number; cy: number };
 
@@ -45,7 +46,30 @@ const StatusBar: React.FC<{ clock: string; color: string; time?: boolean }> = ({
 
 const HomeBar: React.FC<{ color: string }> = ({ color }) => <div style={abs({ left: 127, bottom: 8, width: 139, height: 5, borderRadius: 3, background: color })} />;
 
-const LockScreen: React.FC<{ d: PhoneData; t: number }> = ({ d, t }) => (
+/** Avisos do Bubbly na tela bloqueada: o mais novo entra em cima e empurra os outros, como no iPhone. */
+const Alerts: React.FC<{ alerts: Alert[]; at: number[]; t: number }> = ({ alerts, at, t }) => {
+  // Texto que passa de uma linha pede o cartão mais alto.
+  const height = (a: Alert) => (a.body.length > 42 ? 86 : 67);
+  return (
+    <>
+      {alerts.map((a, i) => {
+        const p = seg(t, at[i], 0.45);
+        if (p <= 0) return null;
+        const y = alerts.slice(i + 1).reduce((sum, b, j) => sum + (height(b) + 8) * outExpo(seg(t, at[i + 1 + j], 0.45)), 262);
+        return (
+          <div key={i} style={abs({ left: 9, right: 9, top: y, height: height(a), boxSizing: 'border-box', padding: '12px 14px 0 62px', borderRadius: 24, background: 'rgba(44,45,64,.88)', boxShadow: '0 8px 26px rgba(0,0,0,.3), inset 0 0 0 .7px rgba(255,255,255,.18)', opacity: Math.min(1, p * 4), transform: `translateY(${(1 - backOut(p)) * -46}px) scale(${0.86 + 0.14 * backOut(p)})` })}>
+            <Img src={staticFile(`${SCREENS}/icone.png`)} style={abs({ left: 13, top: (height(a) - 39) / 2, width: 39, height: 39, borderRadius: 9.5 })} />
+            <span style={abs({ right: 15, top: 13, fontWeight: 500, fontSize: 12.5, opacity: 0.6 })}>agora</span>
+            <div style={{ fontWeight: 700, fontSize: 15, lineHeight: 1.28, letterSpacing: '-.015em', paddingRight: 40 }}>{a.title}</div>
+            <div style={{ fontWeight: 500, fontSize: 14, lineHeight: 1.32, letterSpacing: '-.012em', marginTop: 2 }}>{a.body}</div>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
+const LockScreen: React.FC<{ d: PhoneData; t: number; at: PhoneTimes }> = ({ d, t, at }) => (
   <div style={abs({ inset: 0, overflow: 'hidden', color: '#fff', fontFamily: UI, background: '#0A0B18' })}>
     {/* Papel de parede: ondas de luz desfocadas, sem imagem de terceiros. */}
     <div style={abs({ left: -120, top: 330, width: 560, height: 420, borderRadius: '50%', background: '#4B35C9', filter: 'blur(70px)', opacity: 0.75 })} />
@@ -58,6 +82,7 @@ const LockScreen: React.FC<{ d: PhoneData; t: number }> = ({ d, t }) => (
     </svg>
     <div style={abs({ left: 0, right: 0, top: 102, textAlign: 'center', fontWeight: 700, fontSize: 20, opacity: 0.92, letterSpacing: '-.01em' })}>{d.date}</div>
     <div style={abs({ left: 0, right: 0, top: 118, textAlign: 'center', fontWeight: 700, fontSize: 98, letterSpacing: '-.045em', lineHeight: 1.15, opacity: 0.94 })}>{d.clock}</div>
+    <Alerts alerts={d.alerts} at={at.alerts} t={t} />
     {[46, 297].map((x, i) => (
       <div key={x} style={abs({ left: x, bottom: 50, width: 50, height: 50, borderRadius: 25, background: 'rgba(255,255,255,.17)', display: 'grid', placeItems: 'center' })}>
         <svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={1.900} strokeLinejoin="round">
@@ -130,7 +155,7 @@ export const NoirPhone: React.FC<{ t: number; at: PhoneTimes; data: PhoneData; s
             <div style={abs({ inset: 0, borderRadius: 55, overflow: 'hidden', background: '#000' })}>
               <div style={abs({ inset: 0, opacity: Math.min(1, lit * 1.4) })}>
                 {t >= at.unlock ? <Chat t={t} at={at} clock={data.clock} /> : null}
-                {open < 1 ? <div style={abs({ inset: 0, transform: `translateY(${-open * PH}px)` })}><LockScreen d={data} t={t} /></div> : null}
+                {open < 1 ? <div style={abs({ inset: 0, transform: `translateY(${-open * PH}px)` })}><LockScreen d={data} t={t} at={at} /></div> : null}
                 {pix > 0 ? <div style={abs({ inset: 0, transform: `translateX(${(1 - pix) * 100}%)` })}><PixChat t={t} at={at} clock={data.clock} /></div> : null}
                 {agenda > 0 ? <div style={abs({ inset: 0, transform: `translateX(${(1 - agenda) * 100}%)` })}><Agenda clock={data.clock} /></div> : null}
               </div>

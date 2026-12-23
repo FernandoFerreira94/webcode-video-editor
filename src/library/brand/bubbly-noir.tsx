@@ -42,6 +42,15 @@ export const bubblyNoirSchema = z.object({
   entry: z.enum(['luzes', 'camera', 'fora']).default('luzes').describe('Como o salão aparece: luzes = de dentro, as lâmpadas apagam uma a uma; camera = câmera de segurança; fora = da calçada, pela porta de vidro'),
   clock: z.string().default('20:47').describe('Hora do celular. O Bubbly não manda mensagem depois das 21h'),
   date: z.string().default('terça-feira, 12 de janeiro'),
+  alerts: z
+    .array(z.object({ title: z.string(), body: z.string() }))
+    .max(3)
+    .default([
+      { title: 'Novo agendamento pelo link', body: 'Novo agendamento pelo link: Larissa, quarta 16h' },
+      { title: 'Camila confirmou o horário', body: 'Confirmado! Até amanhã' },
+      { title: 'Vanessa pagou o sinal 💜', body: 'R$ 20,00 por Pix. Manicure amanhã às 17:30 confirmado.' },
+    ])
+    .describe('Avisos que chegam na tela bloqueada, do primeiro ao último, com os textos que o Bubbly manda (inbound.ts, book.ts e payments/notify.ts)'),
   cta: z.string().default('Comente BUBBLY').describe('Botão da revelação'),
   handle: z.string().default('ou link na bio · @bubbly.agent'),
   beat: z.number().min(-4).default(0).describe('Segundo do primeiro tempo forte dentro da cena; negativo quando a cena entra depois dele'),
@@ -188,24 +197,26 @@ const CctvFrame: React.FC<{ t: number; clock: string; glitch: boolean }> = ({ t,
 
 /** A câmera entra na tela para ler a conversa, desce até o comprovante e fecha no card com o sinal pago. */
 const PhoneScene: React.FC<SceneProps> = (p) => {
-  const { t, at, clock, date } = p;
+  const { t, at, clock, date, alerts } = p;
   const lit = outExpo(seg(t, at(0), 0.7));
-  const times: PhoneTimes = { wake: at(0), unlock: at(1) - 0.35, reminder: at(1) + 0.3, reply: at(1.5), pix: at(2) - 0.12, proof: at(2) + 0.35, received: at(2.25), agenda: at(2.625) };
-  const far = { s: 1.5, fx: 196, fy: 426, cy: 1210 };
+  const times: PhoneTimes = { wake: at(0), alerts: [at(0.25) - 0.1, at(0.4375), at(0.625)], unlock: at(1) - 0.35, reminder: at(1) + 0.3, reply: at(1.5), pix: at(2) - 0.12, proof: at(2) + 0.35, received: at(2.25), agenda: at(2.625) };
+  // No corte o aparelho aparece inteiro e a câmera já chega perto, para dar tempo de ler os avisos.
+  const come = inOut(seg(t, at(0.25), 0.75));
+  const far = { s: lerp(1.6, 2.08, come), fx: 196, fy: lerp(410, 362, come), cy: 1190 };
   const near = { s: 2.12, fx: 196, fy: 436, cy: 1190 };
   const pix = { s: 2.12, fx: 196, fy: 530, cy: 1190 };
   const card = { s: 2.5, fx: 212, fy: 430, cy: 1090 };
   const legs = [inOut(seg(t, at(1) - 0.2, 0.7)), inOut(seg(t, at(2) - 0.2, 0.6)), inOut(seg(t, at(2.625), 0.6))];
   const mix = (k: keyof Shot) => lerp(lerp(lerp(far[k], near[k], legs[0]), pix[k], legs[1]), card[k], legs[2]);
   const shot: Shot = { s: mix('s') * (1 + 0.006 * (t - at(0))), fx: mix('fx'), fy: mix('fy'), cy: mix('cy') + Math.sin(t * 1.3) * 5 };
-  const turn = lerp(-19, 0, legs[0]) + 5 * legs[1] * (1 - legs[2]) + Math.sin(t * 0.8) * 1.6;
-  const tilt = lerp(7, 0, legs[0]) + Math.cos(t * 0.7) * 1.2;
+  const turn = lerp(lerp(-19, -9, come), 0, legs[0]) + 5 * legs[1] * (1 - legs[2]) + Math.sin(t * 0.8) * 1.6;
+  const tilt = lerp(lerp(7, 3, come), 0, legs[0]) + Math.cos(t * 0.7) * 1.2;
   return (
     <>
       {/* A tela é a única luz do salão. */}
       <AbsoluteFill style={{ opacity: lit, background: 'radial-gradient(64% 46% at 50% 60%, rgba(98,150,190,.34), rgba(30,58,96,.22) 55%, transparent 100%)' }} />
       <Dust t={t} color="#CFE6FF" amount={lit * 0.8} />
-      <NoirPhone t={t} at={times} shot={shot} turn={turn} tilt={tilt} lit={lit} data={{ clock, date }} />
+      <NoirPhone t={t} at={times} shot={shot} turn={turn} tilt={tilt} lit={lit} data={{ clock, date, alerts }} />
       {/* A frase mora no escuro: a luz do aparelho morre antes de chegar nela. */}
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, #07080C 0, #07080C 25%, rgba(7,8,12,.7) 27.5%, transparent 31%, transparent 86%, rgba(7,8,12,.7))' }} />
       <Captions {...p} color={CYAN} />

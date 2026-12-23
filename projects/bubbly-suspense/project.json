@@ -198,6 +198,24 @@
       "volume": 0.35
     },
     {
+      "id": "s-aviso-1",
+      "src": "sfx/mensagem.wav",
+      "at": 4.69,
+      "volume": 0.28
+    },
+    {
+      "id": "s-aviso-2",
+      "src": "sfx/mensagem.wav",
+      "at": 5.29,
+      "volume": 0.28
+    },
+    {
+      "id": "s-aviso-3",
+      "src": "sfx/mensagem.wav",
+      "at": 5.89,
+      "volume": 0.28
+    },
+    {
       "id": "s-abre",
       "src": "sfx/swipe.wav",
       "at": 6.74,
