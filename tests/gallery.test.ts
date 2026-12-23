@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { clock, excerpt, galleryItem, searchItem, stageLabel, stageOf, when } from '../src/project/gallery';
 import { projectSchema } from '../src/project/schema';
+import { createProjectStore } from '../src/project/store';
 
 const project = (over: object = {}) =>
   projectSchema.parse({
@@ -51,4 +55,21 @@ test('textos: trecho, relógio e data', () => {
   assert.equal(when(new Date(2026, 11, 14, 8, 5).getTime(), now), 'hoje, 08:05');
   assert.equal(when(new Date(2026, 11, 13, 23, 59).getTime(), now), 'ontem, 23:59');
   assert.equal(when(new Date(2026, 11, 2).getTime(), now), '2 dez');
+});
+
+test('usar um modelo cria uma cópia com nome livre, sem notas, e não mexe no original', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'copia-'));
+  try {
+    const store = createProjectStore(root);
+    await store.write('modelo-neon', { version: 1, meta: { title: 'Modelo: Neon' }, notes: [{ id: 'n-1', start: 0, text: 'oi', status: 'sent', createdAt: '2026-01-01' }] });
+    const before = await store.read('modelo-neon');
+    const names = await Promise.all([store.copy('modelo-neon'), store.copy('modelo-neon')]);
+    assert.deepEqual(names.sort(), ['neon-1', 'neon-2']);
+    const { project } = await store.read('neon-1');
+    assert.equal(project.meta.title, 'Neon 1');
+    assert.equal(project.notes.length, 0);
+    assert.deepEqual(await store.read('modelo-neon'), before);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
 });

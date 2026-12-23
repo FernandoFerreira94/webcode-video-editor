@@ -67,6 +67,27 @@ export const presets: Record<string, StyleTokens> = {
     fonts: { body: fontFamily('inter'), display: fontFamily('inter'), serif: fontFamily('instrument') },
     radius: 44,
   },
+  /** Acabamentos dos cartões (glass/materials.tsx): a letra vem do acabamento; aqui ficam as cores. */
+  papel: {
+    colors: { bg: '#F3ECDF', surface: '#FFFDF8', primary: '#B4431F', accent: '#1F5C4D', text: '#1E1A16', muted: '#6F665B' },
+    fonts: { body: fontFamily('inter'), display: fontFamily('dmserif'), serif: fontFamily('instrument') },
+    radius: 10,
+  },
+  neon: {
+    colors: { bg: '#04050C', surface: '#0B0D1C', primary: '#7A3CFF', accent: '#22E6FF', text: '#F4F7FF', muted: '#A9B2D8' },
+    fonts: { body: fontFamily('inter'), display: fontFamily('mono'), serif: fontFamily('instrument') },
+    radius: 18,
+  },
+  cartaz: {
+    colors: { bg: '#FFD400', surface: '#FFFFFF', primary: '#FFD400', accent: '#FF5A1F', text: '#111111', muted: '#4A4A4A' },
+    fonts: { body: fontFamily('inter'), display: fontFamily('anton'), serif: fontFamily('instrument') },
+    radius: 26,
+  },
+  argila: {
+    colors: { bg: '#F1ECFF', surface: '#FFFFFF', primary: '#6D4AFF', accent: '#FF8FB1', text: '#2A2347', muted: '#6C6488' },
+    fonts: { body: fontFamily('quicksand'), display: fontFamily('fredoka'), serif: fontFamily('instrument') },
+    radius: 80,
+  },
   anuncio: {
     colors: {
       bg: '#08090B',

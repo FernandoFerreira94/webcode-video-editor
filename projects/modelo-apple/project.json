@@ -41,7 +41,7 @@
         "travelSeconds": 0.9,
         "stops": [
           {
-            "headline": "Marca o horário",
+            "headline": "Marca o *horário*",
             "content": "lista",
             "sub": "Hoje",
             "title": "4 atendimentos",
@@ -66,14 +66,14 @@
             ]
           },
           {
-            "headline": "Lembra o cliente",
+            "headline": "*Lembra* o cliente",
             "content": "chave",
             "title": "Lembretes",
             "sub": "Um dia antes, sozinho",
             "icon": "mensagem"
           },
           {
-            "headline": "Recebe o sinal",
+            "headline": "Recebe o *sinal*",
             "content": "numero",
             "sub": "Recebido no mês",
             "title": "Pagamentos",
@@ -83,7 +83,7 @@
             "trend": "sobe"
           },
           {
-            "headline": "E enche o dia",
+            "headline": "E *enche* o dia",
             "content": "anel",
             "title": "Agenda cheia",
             "icon": "tempo",

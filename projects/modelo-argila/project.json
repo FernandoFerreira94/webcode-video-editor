@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Argila (fofo e arredondado, cores da Bubbly)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "argila"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 2.2,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "argila"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0.1,
+      "end": 2.2,
+      "layer": 2,
+      "props": {
+        "text": "Seu dia|*mais leve*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "font": "fredoka",
+        "size": 160
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 2.2,
+      "end": 11,
+      "layer": 1,
+      "props": {
+        "theme": "argila",
+        "route": "descer",
+        "travelSeconds": 0.9,
+        "stops": [
+          {
+            "headline": "Agenda *fácil*",
+            "content": "lista",
+            "sub": "Hoje",
+            "title": "3 horários",
+            "icon": "calendario",
+            "items": [
+              {
+                "label": "09:00  Lia"
+              },
+              {
+                "label": "11:00  Bia"
+              },
+              {
+                "label": "15:30  Rita"
+              }
+            ]
+          },
+          {
+            "headline": "Cliente *feliz*",
+            "content": "conversa",
+            "title": "Lembrete",
+            "icon": "mensagem",
+            "items": [
+              {
+                "label": "Oi, Lia! Amanhã às 9h?",
+                "value": 1
+              },
+              {
+                "label": "Confirmado!",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "headline": "Sinal *na conta*",
+            "content": "aviso",
+            "title": "Pix recebido",
+            "sub": "Lia pagou o sinal",
+            "icon": "dinheiro",
+            "value": 40,
+            "prefix": "R$ "
+          },
+          {
+            "headline": "Semana *cheia*",
+            "content": "anel",
+            "title": "Ocupação",
+            "icon": "coracao",
+            "value": 96,
+            "suffix": "%",
+            "items": [
+              {
+                "label": "Marcados",
+                "value": 96
+              },
+              {
+                "label": "Livres",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 11,
+      "end": 13.5,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "argila"
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 11.1,
+      "end": 13.5,
+      "layer": 2,
+      "props": {
+        "text": "Respira.|*Tá marcado.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "font": "fredoka",
+        "size": 160
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "bubble",
+      "at": 2.2,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "bubble",
+      "at": 11,
+      "duration": 0.6,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 13.5,
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/bolha.wav",
+      "at": 2.16,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 3.91,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 6.11,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 8.31,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/bolha.wav",
+      "at": 10.96,
+      "volume": 0.5
+    }
+  ]
+}

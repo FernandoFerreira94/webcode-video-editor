@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { GalleryVideo } from '../../lib/server/gallery';
-import { clock, excerpt, searchItem, stageLabel, type Bar, type Stage } from '../../src/project/gallery';
+import { clock, excerpt, isModel, modelTitle, searchItem, stageLabel, type Bar, type Stage } from '../../src/project/gallery';
 import type { Job } from '../../src/project/jobs';
 import { Icon } from '../editor/ui';
 import { jobLabel, useJobs } from '../useJob';
@@ -77,8 +77,40 @@ const Card: React.FC<{ video: GalleryVideo; quote?: string; job?: Job }> = ({ vi
   </li>
 );
 
+/** Clicar na capa abre o modelo para ver; o botão cria uma cópia, para o modelo continuar intacto. */
+const ModelCard: React.FC<{ video: GalleryVideo }> = ({ video }) => {
+  const router = useRouter();
+  const [state, setState] = useState<'idle' | 'copying' | 'error'>('idle');
+  const title = modelTitle(video.title);
+  const use = async () => {
+    setState('copying');
+    try {
+      const res = await fetch(`/api/projects/${video.name}/copy`, { method: 'POST' });
+      if (!res.ok) throw new Error();
+      router.push(`/editor/${(await res.json()).name}`);
+    } catch {
+      setState('error');
+    }
+  };
+  return (
+    <li className={s.model}>
+      <Link className={s.card} href={`/editor/${video.name}`}>
+        <span className={s.cover}>
+          <Cover video={video} />
+          <span className={s.duration}>{clock(video.duration)}</span>
+        </span>
+        <strong className={s.modelTitle}>{title}</strong>
+      </Link>
+      <button disabled={state === 'copying'} onClick={use} aria-label={`Usar o modelo ${title}`}>
+        {state === 'copying' ? 'Criando…' : 'Usar modelo'}
+      </button>
+      {state === 'error' ? <p className="job-error" role="alert">Não consegui copiar. Tente de novo.</p> : null}
+    </li>
+  );
+};
+
 /** Primeira tela: continuar o último vídeo, enviar uma gravação e achar os outros. */
-export const Gallery: React.FC<{ videos: GalleryVideo[]; query: string; filter: string }> = ({ videos, ...initial }) => {
+export const Gallery: React.FC<{ videos: GalleryVideo[]; query: string; filter: string }> = ({ videos: all, ...initial }) => {
   const router = useRouter();
   const [query, setQuery] = useState(initial.query);
   const [filter, setFilter] = useState<Filter>(FILTERS.find((f) => f.id === initial.filter)?.id ?? '');
@@ -92,6 +124,8 @@ export const Gallery: React.FC<{ videos: GalleryVideo[]; query: string; filter: 
     window.history.replaceState(null, '', params ? `?${params}` : '/');
   };
 
+  const videos = all.filter((v) => !isModel(v.name));
+  const models = all.filter((v) => isModel(v.name) && searchItem(v, query)).sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
   const [last, ...others] = videos;
   const searching = query.trim() !== '';
   // O vídeo em destaque só se repete na lista quando você está procurando algo.
@@ -111,7 +145,7 @@ export const Gallery: React.FC<{ videos: GalleryVideo[]; query: string; filter: 
         <Link className={s.cloneLink} href="/clone">
           Criar com o clone
         </Link>
-        {videos.length ? (
+        {all.length ? (
           <label className={s.search}>
             <Icon name="busca" />
             <input
@@ -155,6 +189,19 @@ export const Gallery: React.FC<{ videos: GalleryVideo[]; query: string; filter: 
                 <button onClick={() => update('', '')}>Ver todos os vídeos</button>
               </div>
             )}
+          </section>
+        ) : null}
+        {models.length ? (
+          <section aria-labelledby="modelos">
+            <div className={s.bar}>
+              <h2 id="modelos">Modelos</h2>
+              <p className={s.hint}>Abra para assistir. “Usar modelo” cria uma cópia sua para trocar os textos.</p>
+            </div>
+            <ul className={s.grid}>
+              {models.map((video) => (
+                <ModelCard key={video.name} video={video} />
+              ))}
+            </ul>
           </section>
         ) : null}
       </main>

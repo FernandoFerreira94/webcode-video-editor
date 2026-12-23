@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { galleryItem, when, type GalleryItem } from '../../src/project/gallery';
+import { galleryItem, isModel, when, type GalleryItem } from '../../src/project/gallery';
 import { exportPath } from '../../src/project/jobs';
 import type { Project } from '../../src/project/schema';
 import { mapCuts, outputDuration } from '../../src/project/time';
@@ -31,6 +31,12 @@ const coverSource = (name: string, project: Project, updatedAt: number): CoverSo
   return fromExport;
 };
 
+/** Modelo já vem com a capa pronta no repositório: não tem vídeo bruto e quase nunca é exportado. */
+const modelCover = (name: string) => {
+  const mtime = isModel(name) ? mtimeOf(path.join(root, 'public', 'modelos', `${name}.jpg`)) : null;
+  return mtime === null ? null : `/modelos/${name}.jpg?v=${Math.round(mtime)}`;
+};
+
 export const listGallery = async (): Promise<GalleryVideo[]> => {
   const videos = await Promise.all(
     (await listProjects()).map(async ({ name }) => {
@@ -42,7 +48,7 @@ export const listGallery = async (): Promise<GalleryVideo[]> => {
       return {
         ...galleryItem(name, project, mtime, mtimeOf(exportPath(root, name))),
         when: when(mtime),
-        cover: source && `/api/projects/${name}/cover?v=${Math.round(source.mtime)}`,
+        cover: modelCover(name) ?? (source && `/api/projects/${name}/cover?v=${Math.round(source.mtime)}`),
       };
     }),
   );

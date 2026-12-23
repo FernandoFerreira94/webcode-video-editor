@@ -33,7 +33,7 @@ Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direç
    - Apontar algo / reforço visual → `drawShape` ou `iconPop`.
    - Mostrar produto, print, tela → `imageCard`.
    - Fundo animado atrás do rosto → um `scene*` (cenário); ele soma com o elemento principal.
-   - Dado que prova a fala sem esconder o rosto → `glassCard`. Várias telas numa tomada só → `cameraPath`. "É só clicar" → `tapCursor`.
+   - Dado que prova a fala sem esconder o rosto → `glassCard`. Várias telas numa tomada só → `cameraPath`. Acabamento: papel, neon, cartaz, argila ou vidro (`theme`). "É só clicar" → `tapCursor`.
    - Apresentar alguém → `lowerThird`. Depoimento → `quote`. Fala do cliente → `speechBubble` ou `chatBubbles`.
    - Oferta, desconto → `priceDrop` ou `sticker`. Nota, prova social → `rating`. Fatia ("7 em 10") → `ring`.
    - Processo em ordem → `steps`. Duas opções frente a frente → `versus`. Meta, andamento → `progressBar`.

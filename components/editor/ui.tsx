@@ -144,6 +144,7 @@ const NAMES: Record<string, string> = {
   glassCard: 'Cartão de vidro',
   cameraPath: 'Câmera contínua',
   tapCursor: 'Clique na tela',
+  sceneMaterial: 'Cenário: acabamento',
   spin: 'Giro',
   blurDip: 'Mergulho desfocado',
   lightLeak: 'Vazamento de luz',

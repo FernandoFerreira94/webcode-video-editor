@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Motion Design oferta (verde-limão)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "vidroEscuro",
+    "overrides": {
+      "primary": "#B9FF2C",
+      "accent": "#B9FF2C"
+    }
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 1.6,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "escuro"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0,
+      "end": 1.6,
+      "layer": 2,
+      "props": {
+        "text": "Seu app|por *menos.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 160
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 1.6,
+      "end": 8.8,
+      "layer": 1,
+      "props": {
+        "theme": "escuro",
+        "route": "diagonal",
+        "travelSeconds": 0.7,
+        "stops": [
+          {
+            "headline": "Feito para *você*",
+            "content": "lista",
+            "title": "O que vem",
+            "icon": "codigo",
+            "items": [
+              {
+                "label": "Android e iPhone"
+              },
+              {
+                "label": "Painel no computador"
+              },
+              {
+                "label": "Pagamento por Pix"
+              }
+            ]
+          },
+          {
+            "headline": "No ar *rápido*",
+            "content": "comparar",
+            "title": "Prazo de entrega",
+            "icon": "tempo",
+            "suffix": " dias",
+            "items": [
+              {
+                "label": "Comum",
+                "value": 90
+              },
+              {
+                "label": "Aqui",
+                "value": 30
+              }
+            ]
+          },
+          {
+            "headline": "Preço de *abertura*",
+            "content": "oferta",
+            "title": "Pacote inicial",
+            "icon": "foguete",
+            "value": 2900,
+            "prefix": "R$ ",
+            "items": [
+              {
+                "label": "De",
+                "value": 4500
+              },
+              {
+                "label": "Parcela em 10x",
+                "value": 0
+              },
+              {
+                "label": "Suporte incluso",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 8.8,
+      "end": 11.5,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "escuro"
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 8.8,
+      "end": 11.5,
+      "layer": 2,
+      "props": {
+        "text": "Chama|no *direct.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 160
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "zoomBlur",
+      "at": 1.6,
+      "duration": 0.4,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "fastWhip",
+      "at": 8.8,
+      "duration": 0.5,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 11.5,
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 1.17,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 3.51,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 5.91,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/whoosh.wav",
+      "at": 8.47,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 8.8,
+      "volume": 0.5
+    }
+  ]
+}

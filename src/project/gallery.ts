@@ -2,6 +2,10 @@
 import type { Project } from './schema';
 import { mapCuts, outputDuration, outputWords } from './time';
 
+/** Modelo é o projeto de partida: fica em lista própria e é usado por cópia. */
+export const isModel = (name: string) => name.startsWith('modelo-');
+export const modelTitle = (title: string) => title.replace(/^Modelo:\s*/i, '').replace(/^./, (c) => c.toUpperCase());
+
 export type Stage = 'falta' | 'animado' | 'exportado';
 
 /** Posição e largura na linha do tempo, de 0 a 100. */

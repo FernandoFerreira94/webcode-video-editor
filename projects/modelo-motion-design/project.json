@@ -45,7 +45,7 @@
         "travelSeconds": 0.8,
         "stops": [
           {
-            "headline": "Vendas",
+            "headline": "Suas *vendas*",
             "content": "numero",
             "sub": "Este mês",
             "title": "Faturamento",
@@ -54,7 +54,7 @@
             "prefix": "R$ "
           },
           {
-            "headline": "Equipe",
+            "headline": "Sua *equipe*",
             "content": "barras",
             "title": "Atendimentos",
             "icon": "pessoa",
@@ -74,7 +74,7 @@
             ]
           },
           {
-            "headline": "Clientes",
+            "headline": "Seus *clientes*",
             "content": "anel",
             "title": "Voltam sempre",
             "icon": "dados",
@@ -92,7 +92,7 @@
             "suffix": "%"
           },
           {
-            "headline": "Tarefas",
+            "headline": "Suas *tarefas*",
             "content": "lista",
             "title": "Feito hoje",
             "icon": "codigo",

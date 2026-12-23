@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Tone } from './materials';
 
 /** Ícones de traço dos cartões de vidro, na grade de 24. */
 const PATHS = {
@@ -10,15 +11,20 @@ const PATHS = {
   dados: 'M5 20v-7M12 20V5M19 20v-10',
   aviso: 'M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4',
   codigo: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14',
+  carrinho: 'M3 4h2.5l2.2 11h10l2.3-8H6.5M9 20h.01M17 20h.01',
+  casa: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+  coracao: 'M12 20s-8-4.8-8-10.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.4C20 15.2 12 20 12 20z',
+  foguete: 'M12 3c4 3 5 7 5 11H7c0-4 1-8 5-11zM7 12l-3 5h3M17 12l3 5h-3M12 17v4M12 9h.01',
+  cadeado: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
   tempo: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5.5l3.5 2',
 } as const;
 
-export const glassIcons = ['nenhum', 'calendario', 'dinheiro', 'mensagem', 'pessoa', 'ia', 'dados', 'aviso', 'codigo', 'tempo'] as const;
+export const glassIcons = ['nenhum', 'calendario', 'dinheiro', 'mensagem', 'pessoa', 'ia', 'dados', 'aviso', 'codigo', 'tempo', 'carrinho', 'casa', 'coracao', 'foguete', 'cadeado'] as const;
 
-export const GlassIcon: React.FC<{ name: (typeof glassIcons)[number]; size: number; color: string }> = ({ name, size, color }) =>
+export const GlassIcon: React.FC<{ name: (typeof glassIcons)[number]; size: number; tone: Tone }> = ({ name, size, tone }) =>
   name === 'nenhum' ? null : (
-    <div style={{ width: size, height: size, borderRadius: size * 0.28, background: color, boxShadow: `0 10px 26px ${color}55, inset 0 2px 1px rgba(255,255,255,0.4)`, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-      <svg width={size * 0.58} height={size * 0.58} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <div style={{ width: size, height: size, display: 'grid', placeItems: 'center', flexShrink: 0, ...tone.icon.box }}>
+      <svg width={size * 0.58} height={size * 0.58} viewBox="0 0 24 24" fill="none" stroke={tone.icon.stroke} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
         <path d={PATHS[name]} />
       </svg>
     </div>

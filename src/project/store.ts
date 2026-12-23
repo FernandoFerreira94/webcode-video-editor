@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { modelTitle } from './gallery';
 import { projectSchema, type Project } from './schema';
 
 const NAME_RE = /^[\w-]{1,80}$/;
@@ -59,6 +60,24 @@ export const createProjectStore = (root: string) => {
     return (await fs.stat(file)).mtimeMs;
   };
 
+  /** Copia o projeto com um nome livre, sem as notas nem a aprovação do original. Devolve o nome novo. */
+  const copy = async (from: string): Promise<string> => {
+    const { project } = await read(from);
+    const base = from.replace(/^modelo-/, '').slice(0, 70);
+    for (let n = 1; ; n++) {
+      const name = `${base}-${n}`;
+      try {
+        // Sem `recursive`, criar a pasta falha se ela já existe: dois cliques nunca caem no mesmo nome.
+        await fs.mkdir(path.join(projectsDir, name));
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code === 'EEXIST') continue;
+        throw e;
+      }
+      await write(name, { ...project, meta: { ...project.meta, title: `${modelTitle(project.meta.title)} ${n}` }, notes: [], review: null });
+      return name;
+    }
+  };
+
   const list = async () => {
     const dirs = await fs.readdir(projectsDir, { withFileTypes: true }).catch(() => []);
     const out: { name: string; title: string; duration: number | null; updatedAt: number; pendingNotes: number }[] = [];
@@ -80,5 +99,5 @@ export const createProjectStore = (root: string) => {
     return out.sort((a, b) => b.updatedAt - a.updatedAt);
   };
 
-  return { read, write, mtime, list, projectsDir };
+  return { read, write, copy, mtime, list, projectsDir };
 };
