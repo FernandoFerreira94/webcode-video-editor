@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Natal: a agenda e a turma (Bubbly)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-agenda-natal",
+      "type": "bubblyAgendaNatal",
+      "start": 0,
+      "end": 30,
+      "layer": 1,
+      "props": {}
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-queda",
+      "src": "sfx/swish.wav",
+      "at": 0.056,
+      "volume": 0.41
+    },
+    {
+      "id": "s-pouso",
+      "src": "sfx/thud.wav",
+      "at": 0.602,
+      "volume": 0.61
+    },
+    {
+      "id": "s-tela",
+      "src": "sfx/plim.wav",
+      "at": 1.098,
+      "volume": 0.54
+    },
+    {
+      "id": "s-giro-1",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 1.434,
+      "volume": 0.46
+    },
+    {
+      "id": "s-giro-2",
+      "src": "sfx/whoosh.wav",
+      "at": 3.417,
+      "volume": 0.46
+    },
+    {
+      "id": "s-giro-3",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 5.401,
+      "volume": 0.46
+    },
+    {
+      "id": "s-giro-4",
+      "src": "sfx/whoosh.wav",
+      "at": 7.384,
+      "volume": 0.46
+    },
+    {
+      "id": "s-giro-5",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 9.368,
+      "volume": 0.35
+    },
+    {
+      "id": "s-giro-6",
+      "src": "sfx/whoosh.wav",
+      "at": 11.351,
+      "volume": 0.35
+    },
+    {
+      "id": "s-visto-1",
+      "src": "sfx/ding.wav",
+      "at": 2.586,
+      "volume": 0.27
+    },
+    {
+      "id": "s-visto-2",
+      "src": "sfx/ding.wav",
+      "at": 4.569,
+      "volume": 0.27
+    },
+    {
+      "id": "s-visto-3",
+      "src": "sfx/ding.wav",
+      "at": 6.553,
+      "volume": 0.27
+    },
+    {
+      "id": "s-visto-4",
+      "src": "sfx/ding.wav",
+      "at": 8.536,
+      "volume": 0.27
+    },
+    {
+      "id": "s-passas",
+      "src": "sfx/pop-duplo.wav",
+      "at": 4.569,
+      "volume": 0.47
+    },
+    {
+      "id": "s-tampa",
+      "src": "sfx/pop-grave.wav",
+      "at": 6.553,
+      "volume": 0.57
+    },
+    {
+      "id": "s-abraco",
+      "src": "sfx/heartbeat.wav",
+      "at": 8.04,
+      "volume": 0.54
+    },
+    {
+      "id": "s-luz",
+      "src": "sfx/shimmer.wav",
+      "at": 9.032,
+      "volume": 0.3
+    },
+    {
+      "id": "s-galho-0",
+      "src": "sfx/pop.wav",
+      "at": 9.528,
+      "volume": 0.35
+    },
+    {
+      "id": "s-galho-1",
+      "src": "sfx/pop.wav",
+      "at": 10.024,
+      "volume": 0.35
+    },
+    {
+      "id": "s-galho-2",
+      "src": "sfx/pop.wav",
+      "at": 10.52,
+      "volume": 0.35
+    },
+    {
+      "id": "s-galho-3",
+      "src": "sfx/pop.wav",
+      "at": 11.015,
+      "volume": 0.35
+    },
+    {
+      "id": "s-estrela",
+      "src": "sfx/brilho.wav",
+      "at": 11.511,
+      "volume": 0.57
+    },
+    {
+      "id": "s-chega-topete",
+      "src": "sfx/swish-duplo.wav",
+      "at": 13.295,
+      "volume": 0.43
+    },
+    {
+      "id": "s-salta-topete",
+      "src": "sfx/elastico.wav",
+      "at": 13.435,
+      "volume": 0.22
+    },
+    {
+      "id": "s-chega-rabo",
+      "src": "sfx/swish.wav",
+      "at": 15.278,
+      "volume": 0.43
+    },
+    {
+      "id": "s-salta-rabo",
+      "src": "sfx/elastico.wav",
+      "at": 15.418,
+      "volume": 0.22
+    },
+    {
+      "id": "s-chega-dino",
+      "src": "sfx/swish-duplo.wav",
+      "at": 17.262,
+      "volume": 0.43
+    },
+    {
+      "id": "s-salta-dino",
+      "src": "sfx/elastico.wav",
+      "at": 17.402,
+      "volume": 0.22
+    },
+    {
+      "id": "s-chega-bone",
+      "src": "sfx/swish.wav",
+      "at": 19.245,
+      "volume": 0.43
+    },
+    {
+      "id": "s-salta-bone",
+      "src": "sfx/elastico.wav",
+      "at": 19.385,
+      "volume": 0.22
+    },
+    {
+      "id": "s-chega-barba",
+      "src": "sfx/swish-duplo.wav",
+      "at": 21.229,
+      "volume": 0.43
+    },
+    {
+      "id": "s-salta-barba",
+      "src": "sfx/elastico.wav",
+      "at": 21.369,
+      "volume": 0.22
+    },
+    {
+      "id": "s-moedas",
+      "src": "sfx/moeda.wav",
+      "at": 21.679,
+      "volume": 0.41
+    },
+    {
+      "id": "s-moedas-2",
+      "src": "sfx/moeda.wav",
+      "at": 22.329,
+      "volume": 0.3
+    },
+    {
+      "id": "s-palco",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 23.212,
+      "volume": 0.41
+    },
+    {
+      "id": "s-todos",
+      "src": "sfx/impact.wav",
+      "at": 25.396,
+      "volume": 0.3
+    },
+    {
+      "id": "s-globo",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 27.279,
+      "volume": 0.32
+    },
+    {
+      "id": "s-neve",
+      "src": "sfx/shimmer.wav",
+      "at": 28.371,
+      "volume": 0.24
+    },
+    {
+      "id": "s-voz-topete",
+      "src": "voz/natal/topete.mp3",
+      "at": 13.545,
+      "volume": 1
+    },
+    {
+      "id": "s-voz-rabo",
+      "src": "voz/natal/rabo.mp3",
+      "at": 15.528,
+      "volume": 1
+    },
+    {
+      "id": "s-voz-dino",
+      "src": "voz/natal/dino.mp3",
+      "at": 17.512,
+      "volume": 1
+    },
+    {
+      "id": "s-voz-bone",
+      "src": "voz/natal/bone.mp3",
+      "at": 19.495,
+      "volume": 1
+    },
+    {
+      "id": "s-voz-barba",
+      "src": "voz/natal/barba.mp3",
+      "at": 21.479,
+      "volume": 1
+    },
+    {
+      "id": "s-voz-bubbly",
+      "src": "voz/natal/bubbly.mp3",
+      "at": 23.462,
+      "volume": 1
+    },
+    {
+      "id": "s-voz-todos",
+      "src": "voz/natal/todos.mp3",
+      "at": 25.446,
+      "volume": 1
+    }
+  ],
+  "durationOverride": 30,
+  "music": {
+    "src": "music/natal-agenda.mp3",
+    "volume": 0.85,
+    "duck": false
+  }
+}

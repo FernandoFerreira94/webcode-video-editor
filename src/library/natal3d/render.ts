@@ -2,7 +2,7 @@ import type { GlScope } from '../core/gl';
 import { compile } from '../objeto3d/render';
 import { wordField } from '../objeto3d/textures';
 import { FINAL_FS, PROGRAMS, type NatalScene } from './shaders';
-import { stateAt } from './timeline';
+import type { State } from './timeline';
 
 type GL = WebGL2RenderingContext;
 
@@ -26,7 +26,8 @@ const target = (gl: GL, w: number, h: number) => {
 const SHUTTER = 0.5;
 
 /** `samples`: instantes somados por quadro, que dão o borrão de movimento e alisam as bordas. */
-export const drawNatal = ({ gl, memo }: GlScope, w: number, h: number, shot: { time: number; fps: number; samples: number; fade: number }) => {
+export const drawNatal = ({ gl, memo }: GlScope, w: number, h: number, shot: { time: number; fps: number; samples: number; fade: number; stateAt: (t: number) => State }) => {
+  const { stateAt } = shot;
   const vao = memo('natal3d:vao', () => gl.createVertexArray());
   const sum = memo(`natal3d:sum:${w}x${h}`, () => target(gl, w, h));
   const name = memo('objeto3d:word', () => wordField(gl));
@@ -52,6 +53,7 @@ export const drawNatal = ({ gl, memo }: GlScope, w: number, h: number, shot: { t
     gl.useProgram(prog);
     set('uText', 0);
     set('uRes', [w, h]);
+    set('uLoops', [5, 12, 190]);
     set('uJit', shot.samples > 1 ? [((i * 0.618034 + 0.5) % 1) - 0.5, slice] : [0, 0]);
     set('uWeight', 1 / shot.samples);
     for (const [key, value] of Object.entries(use.uniforms)) set(key, value);

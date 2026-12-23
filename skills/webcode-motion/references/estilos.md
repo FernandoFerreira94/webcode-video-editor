@@ -112,3 +112,9 @@ de recados, agenda do dia (a Bolha salta de horário em horário), caixa com a m
 7. **Sons:** já estão no modelo, um por gesto. Não use `auto_sfx`.
 8. **Natal** (em avaliação): `bubblyNatal3d` segue o mesmo princípio, de noite e com neve (30 s, 96 batidas por minuto). Parta de
    `projects/bubbly-natal-luz`; cenas em `src/library/natal3d/`, trilha em `scripts/make-natal-music.py`.
+9. **Natal rápido, com a turma** (em avaliação): `bubblyAgendaNatal` (30 s, 121 bpm, uma troca por compasso) parte de `projects/bubbly-agenda-natal`.
+   A grade está em `natal3d/agenda.ts`: `at(compasso, batida)`; nada tem tempo escrito à mão. A Bolha pula na última batida e a queda dela
+   muda o objeto. Os cinco integrantes em 3D (`INTEGRANTES`, em `shaders.ts`) abrem a boca pelo volume da fala (`vozes.ts`, gerado por
+   `scripts/make-natal-agenda.py`). Para casar com uma música do Instagram, meça a batida e onde cai o primeiro tempo forte do trecho.
+10. **Cena pesada demora para abrir:** o tempo de compilar vem de quantas vezes `map()` aparece no texto do shader, não do desenho em si.
+   Mantenha uma chamada só, dentro do laço, e o limite dos laços vindo de `uLoops`.
