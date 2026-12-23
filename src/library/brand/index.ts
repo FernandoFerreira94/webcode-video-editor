@@ -353,7 +353,7 @@ export const brandItems: Record<string, OverlayDef> = {
     sfx: 'sub-hit',
     schema: bubblyNoirSchema,
     category: 'marca',
-    description: 'Bubbly, estilo suspense: tudo preto com uma luz por vez (vermelho, ciano e, no fim, lavanda). Cenas: letreiro que apaga, celular que trabalha sozinho no escuro, frases por cima de outra peça e a Bolha revelada pela luz. Use em vídeo escuro, com música lenta.',
+    description: 'Bubbly, estilo suspense: tudo preto com uma luz por vez (vermelho, ciano e, no fim, lavanda). Cenas: salão 3D à noite em três entradas (luzes apagando, câmera de segurança, da calçada), letreiro que apaga, celular com as telas reais do Bubbly, frases por cima de outra peça e a Bolha revelada pela luz. Use em vídeo escuro, com música lenta.',
     defaultDuration: 9.6,
     example: {},
   },

@@ -1,11 +1,12 @@
 import React from 'react';
-import { AbsoluteFill, random } from 'remotion';
+import { AbsoluteFill, Img, random, staticFile } from 'remotion';
 import { z } from 'zod';
 import type { BaseMotionProps } from '../core/style-context';
 import { fontFamily } from '../type/fonts';
 import { Bolha, BOLHA_RATIO } from './Bolha';
 import { Board, backOut, hump, inOut, lerp, outExpo, seg, useTime } from './bubbly-kinetic';
 import { BUBBLY as C } from './colors';
+import { NoirPhone, type PhoneTimes, type Shot } from './noir-phone';
 
 /**
  * Estilo "suspense" da Bubbly: tudo preto e uma luz por vez. Vermelho de letreiro enquanto há dúvida,
@@ -20,13 +21,13 @@ const BONE = '#F3EEE6';
 const RED = '#FF4A3D';
 const CYAN = '#4FE3E0';
 
-export const NOIR_SCENES = ['letreiro', 'aparelho', 'legenda', 'revelacao'] as const;
+export const NOIR_SCENES = ['salao', 'letreiro', 'aparelho', 'legenda', 'revelacao'] as const;
 
 export const bubblyNoirSchema = z.object({
   variant: z
     .enum(NOIR_SCENES)
     .default('aparelho')
-    .describe('letreiro = o neon ABERTO apaga; aparelho = o celular acende sozinho, escreve, lê e confere o Pix; legenda = só as frases, por cima de outra peça; revelacao = olhos no escuro, a luz acende e a Bolha assina o vídeo'),
+    .describe('salao = o salão 3D à noite, onde o celular acende sozinho; letreiro = o neon ABERTO apaga; aparelho = a conversa e o Pix em telas reais do Bubbly; legenda = só as frases, por cima de outra peça; revelacao = olhos no escuro, a luz acende e a Bolha assina o vídeo'),
   lines: z
     .array(z.object({ text: z.string(), at: z.number().min(0), highlight: z.string().default('') }))
     .default([
@@ -38,13 +39,16 @@ export const bubblyNoirSchema = z.object({
     .describe('Frases no alto; `at` em compassos depois do primeiro tempo forte e `highlight` é a palavra colorida'),
   sign: z.string().default('ABERTO').describe('Palavra do letreiro de neon'),
   place: z.string().default('Studio Aurora'),
-  name: z.string().default('Ana Souza').describe('Nome da cliente'),
-  message: z.string().default('Oi, Ana! Seu horário é amanhã às 9h. Confirma?').describe('Mensagem que se escreve sozinha'),
-  reply: z.string().default('Confirmo! Até amanhã').describe('Resposta da cliente'),
-  deposit: z.string().default('R$ 30,00').describe('Valor do sinal no comprovante'),
+  entry: z.enum(['luzes', 'camera', 'fora']).default('luzes').describe('Como o salão aparece: luzes = de dentro, as lâmpadas apagam uma a uma; camera = câmera de segurança; fora = da calçada, pela porta de vidro'),
+  clock: z.string().default('20:47').describe('Hora do celular. O Bubbly não manda mensagem depois das 21h'),
+  date: z.string().default('terça-feira, 12 de janeiro'),
+  client: z.string().default('Beatriz Lima').describe('Quem mandou o comprovante'),
+  deposit: z.string().default('R$ 50,00').describe('Valor do sinal no comprovante'),
+  bannerTitle: z.string().default('Beatriz pagou o sinal de R$ 50,00').describe('Título do aviso, igual ao do Bubbly'),
+  bannerBody: z.string().default('Comprovante conferido pela IA. Horário de Coloração amanhã às 10:00 confirmado.'),
   cta: z.string().default('Comente BUBBLY').describe('Botão da revelação'),
   handle: z.string().default('ou link na bio · @bubbly.agent'),
-  beat: z.number().min(0).default(0).describe('Segundo do primeiro tempo forte dentro da cena'),
+  beat: z.number().min(-4).default(0).describe('Segundo do primeiro tempo forte dentro da cena; negativo quando a cena entra depois dele'),
   bar: z.number().min(1).max(4).default(3.2).describe('Duração do compasso, em segundos'),
 });
 type Props = z.infer<typeof bubblyNoirSchema>;
@@ -131,102 +135,83 @@ const SignScene: React.FC<SceneProps> = (p) => {
   );
 };
 
+/* ------------------------------------------------------------------- salao */
+
+const SALON = 'cenas/salao-noite';
+const PHONE_AT = { luzes: [55.8, 65.6], camera: [39.7, 46.6], fora: [50, 68.9] } as const;
+
+/** Salão 3D feito no Blender (cenarios-3d/scripts/salao_noite.py): uma foto por luz, somadas aqui. Assim cada lâmpada apaga na batida sem renderizar vídeo. */
+const SalonScene: React.FC<SceneProps> = (p) => {
+  const { t, at, entry, clock } = p;
+  const off = (bars: number) => neonFail(t - at(bars) + 0.2);
+  const wake = outExpo(seg(t, at(1), 0.35));
+  const dive = inOut(seg(t, at(1) + 0.2, 0.9));
+  const [fx, fy] = PHONE_AT[entry];
+  const cctv = entry === 'camera';
+  const lamps = cctv || entry === 'fora' ? [off(0), off(0), off(0)] : [off(0), off(0.125), off(0.25)];
+  const layers: Array<[string, number]> = [
+    ['rua', 1],
+    ['luz-1', lamps[0]],
+    ['luz-2', lamps[1]],
+    ['luz-3', lamps[2]],
+    ['celular', wake * (0.88 + 0.12 * hump(((t - at(1)) / 0.8) % 1))],
+  ];
+  if (entry === 'fora') layers.push(['neon', off(0.25)]);
+  const zoom = 1 + 0.012 * t + (cctv ? (t > at(1) + 0.32 ? 1.9 : 0) : 1.5 * dive * dive);
+  const jitter = cctv ? (random(`cj${Math.floor(t * 12)}`) - 0.5) * 3 : 0;
+  return (
+    <>
+      <div style={abs({ inset: 0, transformOrigin: `${fx}% ${fy}%`, transform: `translateX(${jitter}px) scale(${zoom})`, filter: cctv ? 'grayscale(1) contrast(1.12) brightness(1.25) sepia(.35) hue-rotate(95deg) saturate(.75)' : undefined })}>
+        {layers.map(([name, amount]) => (amount > 0.003 ? <Img key={name} src={staticFile(`${SALON}/${entry}-${name}.jpg`)} style={abs({ inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: amount, mixBlendMode: name === 'rua' ? undefined : 'screen' })} /> : null))}
+      </div>
+      {cctv ? <CctvFrame t={t} clock={clock} glitch={t > at(1) - 0.12 && t < at(1) + 0.1} /> : null}
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,5,9,.9), rgba(4,5,9,${lerp(0.55, 0.92, dive)}) 26%, transparent 38%, transparent 78%, rgba(4,5,9,.6))` }} />
+      <Captions {...p} color={t < at(1) - 0.1 ? RED : CYAN} />
+    </>
+  );
+};
+
+const CctvFrame: React.FC<{ t: number; clock: string; glitch: boolean }> = ({ t, clock, glitch }) => {
+  const label: React.CSSProperties = { fontFamily: fontFamily('inter'), fontWeight: 700, fontSize: 36, color: '#E6F2EA', letterSpacing: '.04em', textShadow: '0 2px 6px #000' };
+  const sec = String(Math.min(59, 48 + Math.floor(t))).padStart(2, '0');
+  return (
+    <>
+      <AbsoluteFill style={{ background: 'repeating-linear-gradient(180deg, rgba(0,0,0,.26) 0 2px, transparent 2px 5px)' }} />
+      <div style={abs({ left: 0, right: 0, top: ((t * 260) % 2300) - 300, height: 220, background: 'linear-gradient(180deg, transparent, rgba(220,255,235,.07), transparent)' })} />
+      {glitch ? [0, 1, 2].map((i) => <div key={i} style={abs({ left: 0, right: 0, top: 1920 * random(`cg${i}${Math.floor(t * 30)}`), height: 5 + 26 * random(`ch${i}${Math.floor(t * 30)}`), background: 'rgba(225,255,240,.2)' })} />) : null}
+      <div style={abs({ left: 70, top: 1560, ...label, display: 'flex', alignItems: 'center', gap: 16 })}>
+        <span style={{ width: 24, height: 24, borderRadius: 20, background: RED, opacity: t % 1 < 0.6 ? 1 : 0.15 }} /> REC
+      </div>
+      <div style={abs({ left: 70, top: 1618, ...label })}>CÂMERA 2 · SALÃO</div>
+      <div style={abs({ right: 70, top: 1618, ...label })}>{clock}:{sec}</div>
+    </>
+  );
+};
+
 /* ---------------------------------------------------------------- aparelho */
 
-const [SW, SH] = [470, 930];
-
-const Tick: React.FC<{ p: number }> = ({ p }) => (
-  <svg width={50} height={50} viewBox="0 0 50 50" style={{ transform: `scale(${backOut(p)})`, opacity: p > 0 ? 1 : 0 }}>
-    <circle cx={25} cy={25} r={24} fill={CYAN} />
-    <path d="M14 26l8 8 15-17" fill="none" stroke={NIGHT} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
+/** A câmera entra na tela para ler a conversa, recua no comprovante e chega de novo no aviso. */
 const PhoneScene: React.FC<SceneProps> = (p) => {
-  const { t, at, name, place, message, reply, deposit, bar } = p;
-  const [sent, replied, pix] = [at(1.5) - 0.35, at(1.5), at(2)];
+  const { t, at, client, deposit, place, clock, date, bannerTitle, bannerBody, bar } = p;
   const lit = outExpo(seg(t, at(0), 0.7));
-  const chat = outExpo(seg(t, at(1) - 0.1, 0.5));
-  const receipt = inOut(seg(t, pix - 0.1, 0.55));
-  const typed = message.slice(0, Math.floor(message.length * seg(t, at(1) + 0.1, sent - at(1) - 0.25)));
-  const isSent = t >= sent;
-  const scan = seg(t, pix + 0.6, bar * 0.45);
-  const breath = 0.86 + 0.14 * hump(((t - at(0)) / (bar / 4)) % 1);
-  const turn = lerp(-26, 13, seg(t, 0, at(3))) + Math.sin(t * 0.8) * 2;
-  const push = lerp(0.95, 1.07, seg(t, 0, at(3)));
-  const first = name.split(' ')[0];
-
-  const bubble: React.CSSProperties = { maxWidth: 360, padding: '18px 24px', borderRadius: 28, fontWeight: 600, fontSize: 31, lineHeight: 1.25 };
-  const rows = [
-    ['Valor', deposit],
-    ['Para', place],
-    ['Data', 'hoje · 23:47'],
-  ];
+  const times: PhoneTimes = { wake: at(0), unlock: at(1) - 0.35, reminder: at(1) + 0.3, reply: at(1.5), receipt: at(2) - 0.12, scan: at(2) + 0.45, scanFor: bar * 0.38, banner: at(2.5) + 0.1 };
+  const far = { s: 1.5, fx: 196, fy: 426, cy: 1210 };
+  const near = { s: 2.12, fx: 196, fy: 436, cy: 1190 };
+  const paper = { s: 1.95, fx: 196, fy: 330, cy: 1130 };
+  const alert = { s: 2.2, fx: 196, fy: 110, cy: 860 };
+  const legs = [inOut(seg(t, at(1) - 0.2, 0.7)), inOut(seg(t, at(2) - 0.2, 0.6)), inOut(seg(t, at(2.5) - 0.1, 0.55))];
+  const mix = (k: keyof Shot) => lerp(lerp(lerp(far[k], near[k], legs[0]), paper[k], legs[1]), alert[k], legs[2]);
+  const shot: Shot = { s: mix('s') * (1 + 0.006 * (t - at(0))), fx: mix('fx'), fy: mix('fy'), cy: mix('cy') + Math.sin(t * 1.3) * 5 };
+  const turn = lerp(-19, 0, legs[0]) + lerp(0, 9, legs[1]) * (1 - legs[2]) + Math.sin(t * 0.8) * 1.6;
+  const tilt = lerp(7, 0, legs[0]) + Math.cos(t * 0.7) * 1.2;
   return (
     <>
       {/* A tela é a única luz do salão. */}
-      <AbsoluteFill style={{ opacity: lit * breath, background: 'radial-gradient(58% 40% at 50% 55%, rgba(79,227,224,.42), rgba(18,92,104,.24) 52%, transparent 100%)' }} />
-      <div style={abs({ left: -100, right: -100, top: 1500, height: 520, background: `linear-gradient(180deg, rgba(79,227,224,${0.15 * lit}), transparent 60%), #090B10`, borderTop: `2px solid rgba(79,227,224,${0.3 * lit})` })} />
-      <div style={abs({ left: 240, top: 1490, width: 600, height: 190, borderRadius: '50%', background: `radial-gradient(closest-side, rgba(150,250,248,${0.5 * lit}), transparent)`, filter: 'blur(14px)' })} />
-      <Dust t={t} color="#BDFBF9" amount={lit} />
-
-      <div style={abs({ left: 540 - SW / 2, top: 1040 - SH / 2 + Math.sin(t * 1.3) * 6, width: SW, height: SH, perspective: 1700, transform: `scale(${push})` })}>
-        <div style={abs({ inset: 0, transform: `rotateY(${turn}deg)` })}>
-          <div style={abs({ inset: -11, borderRadius: 75, background: 'linear-gradient(140deg, #4B5563, #11141B 34%, #1B2029 70%, #59707A)', boxShadow: `0 0 ${130 * lit}px rgba(79,227,224,${0.42 * lit * breath})` })} />
-          <div style={abs({ inset: 0, borderRadius: 64, overflow: 'hidden', background: 'linear-gradient(170deg, #10262D, #0B151B 60%)' })}>
-            {/* Tela de bloqueio: só o relógio. */}
-            <div style={abs({ inset: 0, opacity: 1 - chat, textAlign: 'center', color: BONE })}>
-              <div style={{ marginTop: 200, fontWeight: 500, fontSize: 136, letterSpacing: '-.02em' }}>23:47</div>
-              <div style={{ fontWeight: 600, fontSize: 32, color: CYAN }}>ninguém no salão</div>
-            </div>
-            {/* Conversa. */}
-            <div style={abs({ inset: 0, opacity: chat, transform: `translateY(${(1 - chat) * 90 - receipt * 80}px)` })}>
-              <div style={abs({ left: 30, top: 74, display: 'flex', alignItems: 'center', gap: 18 })}>
-                <div style={{ width: 66, height: 66, borderRadius: 40, background: CYAN, color: NIGHT, display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 34 }}>{first[0]}</div>
-                <div style={{ fontWeight: 700, fontSize: 36, color: BONE }}>{name}</div>
-              </div>
-              {isSent ? (
-                <div style={abs({ right: 24, top: 190, ...bubble, borderBottomRightRadius: 8, background: '#176E74', color: '#FFFFFF', transform: `translateY(${(1 - outExpo(seg(t, sent, 0.35))) * 420}px)` })}>{message}</div>
-              ) : null}
-              {t >= replied ? (
-                <div style={abs({ left: 24, top: 420, ...bubble, borderBottomLeftRadius: 8, background: BONE, color: NIGHT, transformOrigin: '0% 100%', transform: `scale(${backOut(seg(t, replied, 0.35))})` })}>{reply}</div>
-              ) : null}
-              <div style={abs({ left: 0, right: 0, top: 570, display: 'flex', justifyContent: 'center' })}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 26px 12px 14px', borderRadius: 50, border: `2px solid ${CYAN}`, color: CYAN, fontWeight: 700, fontSize: 30, opacity: seg(t, replied + 0.75, 0.15), transform: `scale(${backOut(seg(t, replied + 0.75, 0.35))})` }}>
-                  <Tick p={seg(t, replied + 0.8, 0.3)} /> Horário confirmado
-                </div>
-              </div>
-              {/* Campo que se escreve sozinho. */}
-              <div style={abs({ left: 22, right: 22, bottom: 42, minHeight: 84, boxSizing: 'border-box', padding: '20px 26px', borderRadius: 40, background: '#16323A', border: `2px solid rgba(79,227,224,${isSent ? 0.2 : 0.75})`, fontWeight: 600, fontSize: 30, lineHeight: 1.3, color: BONE })}>
-                {isSent ? <span style={{ opacity: 0.35 }}>Mensagem</span> : typed}
-                {!isSent && t % 0.5 < 0.28 ? <span style={{ color: CYAN }}>|</span> : null}
-              </div>
-            </div>
-            {/* Comprovante, lido por uma faixa de luz. */}
-            <div style={abs({ inset: 0, background: '#0B151B', transform: `translateY(${(1 - receipt) * 100}%)` })}>
-              <div style={abs({ left: 28, right: 28, top: 82, bottom: 60, borderRadius: 40, overflow: 'hidden', background: '#DDF5F3', color: NIGHT })}>
-                <div style={{ padding: '32px 30px 0', fontWeight: 700, fontSize: 38 }}>Comprovante Pix</div>
-                <div style={{ padding: '4px 30px 0', fontWeight: 600, fontSize: 28, color: '#3F6468' }}>enviado por {name}</div>
-                {rows.map(([label, value], i) => (
-                  <div key={label} style={abs({ left: 20, right: 20, top: 166 + i * 148, height: 130, borderRadius: 26, padding: '0 16px', boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FFFFFF' })}>
-                    <div style={{ lineHeight: 1.2 }}>
-                      <div style={{ fontWeight: 600, fontSize: 25, color: '#3F6468' }}>{label}</div>
-                      <div style={{ fontWeight: 700, fontSize: 37, whiteSpace: 'nowrap' }}>{value}</div>
-                    </div>
-                    <Tick p={seg(scan, 0.32 + i * 0.22, 0.16)} />
-                  </div>
-                ))}
-                <div style={abs({ left: 20, right: 20, bottom: 26, height: 116, borderRadius: 30, display: 'grid', placeItems: 'center', background: '#0E5A5F', color: '#FFFFFF', fontWeight: 700, fontSize: 36, opacity: seg(t, at(2.5) + 0.15, 0.15), transform: `scale(${backOut(seg(t, at(2.5) + 0.15, 0.4))})` })}>Sinal confirmado</div>
-                {scan > 0 && scan < 1 ? <div style={abs({ left: 0, right: 0, top: lerp(-60, 640, scan), height: 150, background: 'linear-gradient(180deg, transparent, rgba(79,227,224,.55))', borderBottom: '6px solid #12A5A2' })} /> : null}
-              </div>
-            </div>
-            <div style={abs({ left: SW / 2 - 56, top: 18, width: 112, height: 30, borderRadius: 20, background: '#000' })} />
-            {/* Vidro apagado. */}
-            {lit < 1 ? <div style={abs({ inset: 0, opacity: 1 - lit, background: 'linear-gradient(118deg, #05070A 34%, #141B22 47%, #0A0E13 56%, #05070A)' })} /> : null}
-          </div>
-        </div>
-      </div>
-      <Vignette />
+      <AbsoluteFill style={{ opacity: lit, background: 'radial-gradient(64% 46% at 50% 60%, rgba(98,150,190,.34), rgba(30,58,96,.22) 55%, transparent 100%)' }} />
+      <Dust t={t} color="#CFE6FF" amount={lit * 0.8} />
+      <NoirPhone t={t} at={times} shot={shot} turn={turn} tilt={tilt} lit={lit} data={{ place, client, amount: deposit, clock, date, bannerTitle, bannerBody }} />
+      {/* A frase mora no escuro: a luz do aparelho morre antes de chegar nela. */}
+      <AbsoluteFill style={{ background: 'linear-gradient(180deg, #07080C 0, #07080C 25%, rgba(7,8,12,.7) 27.5%, transparent 31%, transparent 86%, rgba(7,8,12,.7))' }} />
       <Captions {...p} color={CYAN} />
     </>
   );
@@ -292,7 +277,7 @@ export const BubblyNoir: React.FC<Props & BaseMotionProps> = (props) => {
         <Captions {...scene} color={CYAN} />
       </Board>
     );
-  const Scene = { letreiro: SignScene, aparelho: PhoneScene, revelacao: RevealScene }[props.variant];
+  const Scene = { salao: SalonScene, letreiro: SignScene, aparelho: PhoneScene, revelacao: RevealScene }[props.variant];
   return (
     <Board background={NIGHT}>
       <div style={{ fontFamily: BODY }}>
