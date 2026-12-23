@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Apple à noite (telas em roda)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "vidroEscuro"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 2.2,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "escuro"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0.1,
+      "end": 2.2,
+      "layer": 2,
+      "props": {
+        "text": "Seu site.|*Vendendo.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 150
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 2.2,
+      "end": 11.4,
+      "layer": 1,
+      "props": {
+        "theme": "escuro",
+        "route": "orbita",
+        "travelSeconds": 0.9,
+        "stops": [
+          {
+            "headline": "Chega *visita*",
+            "content": "colunas",
+            "sub": "Visitas por dia",
+            "title": "Esta semana",
+            "icon": "dados",
+            "items": [
+              {
+                "label": "S",
+                "value": 120
+              },
+              {
+                "label": "T",
+                "value": 148
+              },
+              {
+                "label": "Q",
+                "value": 131
+              },
+              {
+                "label": "Q",
+                "value": 176
+              },
+              {
+                "label": "S",
+                "value": 214
+              },
+              {
+                "label": "S",
+                "value": 265
+              },
+              {
+                "label": "D",
+                "value": 240
+              }
+            ]
+          },
+          {
+            "headline": "Vira *conversa*",
+            "content": "conversa",
+            "title": "Atendimento",
+            "icon": "mensagem",
+            "items": [
+              {
+                "label": "Vocês fazem orçamento?",
+                "value": 0
+              },
+              {
+                "label": "Fazemos! Leva 1 minuto.",
+                "value": 1
+              },
+              {
+                "label": "Quero agora",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "headline": "Vira *venda*",
+            "content": "aviso",
+            "title": "Pedido pago",
+            "sub": "Agora mesmo",
+            "icon": "carrinho",
+            "value": 890,
+            "prefix": "R$ "
+          },
+          {
+            "headline": "E *cresce*",
+            "content": "numero",
+            "sub": "Este mês",
+            "title": "Vendas pelo site",
+            "icon": "foguete",
+            "value": 18640,
+            "prefix": "R$ "
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 11.4,
+      "end": 14,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "escuro"
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 11.5,
+      "end": 14,
+      "layer": 2,
+      "props": {
+        "text": "Seu negócio|*aberto 24h.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 130
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "blurDip",
+      "at": 2.2,
+      "duration": 0.5,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "blurDip",
+      "at": 11.4,
+      "duration": 0.5,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 14,
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 1.77,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 4.01,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 6.31,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 8.61,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 10.97,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 11.4,
+      "volume": 0.5
+    }
+  ]
+}

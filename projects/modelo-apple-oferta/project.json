@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Apple oferta (preço e depoimento)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "vidroClaro",
+    "overrides": {
+      "primary": "#E8590C",
+      "accent": "#FFB02E"
+    }
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 2,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "claro"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0.1,
+      "end": 2,
+      "layer": 2,
+      "props": {
+        "text": "Só esta|*semana.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 160
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 2,
+      "end": 10,
+      "layer": 1,
+      "props": {
+        "theme": "claro",
+        "route": "subir",
+        "travelSeconds": 0.9,
+        "stops": [
+          {
+            "headline": "Quem usa, *fica*",
+            "content": "depoimento",
+            "title": "Escreva aqui a frase real do seu cliente.",
+            "sub": "Nome do cliente, profissão",
+            "value": 5
+          },
+          {
+            "headline": "Do jeito *simples*",
+            "content": "comparar",
+            "title": "Tempo por orçamento",
+            "icon": "tempo",
+            "suffix": " min",
+            "items": [
+              {
+                "label": "Antes",
+                "value": 45
+              },
+              {
+                "label": "Agora",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "headline": "Com *preço* menor",
+            "content": "oferta",
+            "title": "Plano completo",
+            "icon": "coracao",
+            "value": 97,
+            "prefix": "R$ ",
+            "suffix": " /mês",
+            "items": [
+              {
+                "label": "De",
+                "value": 197
+              },
+              {
+                "label": "Tudo incluso",
+                "value": 0
+              },
+              {
+                "label": "Sem fidelidade",
+                "value": 0
+              },
+              {
+                "label": "Suporte no WhatsApp",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 10,
+      "end": 12.5,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "claro"
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 10.1,
+      "end": 12.5,
+      "layer": 2,
+      "props": {
+        "text": "Garanta|*o seu.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 150
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "blurDip",
+      "at": 2,
+      "duration": 0.5,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "blurDip",
+      "at": 10,
+      "duration": 0.5,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 12.5,
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 1.57,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 4.177,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 6.843,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 9.57,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 10,
+      "volume": 0.5
+    }
+  ]
+}

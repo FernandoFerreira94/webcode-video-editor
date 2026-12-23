@@ -16,6 +16,10 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Apple** (sem rosto) | apresentar produto com calma e acabamento | `cameraPath` claro, preset `vidroClaro` | `text` estilo `puro`, entrada `desfoque` | uma tomada só: a câmera viaja entre as telas; `blurDip` só na abertura e no fim |
 | **Talking Head** (com rosto) | opinião ou explicação com dado que prova | rosto; nos dados, `sceneAurora` com `video: oculto` | legenda `foco` + `glassCard` | corte a cada 2 a 4 s entre rosto e dado; `fastWhip`, `flash`, `fastDive` |
 | **Motion Design** (sem rosto) | promo curta de sistema | `cameraPath` com `route: mergulho`, preset `vidroEscuro` | `text` estilo `puro` | uma cor só (`primary` e `accent` iguais); termina num clique de verdade |
+| **Editorial** (sem rosto) | história ou dado com cara de revista | acabamento `papel` | título com `font: dmserif` | calmo, 2,4 s por parada; `slideUp` na abertura e no fim |
+| **Cartaz** (sem rosto) | opinião forte, "chega de" | acabamento `cartaz` | título com `font: anton`, em maiúsculas | rápido; `route: diagonal`; `fastStack`, `fastWhip` |
+| **Neon** (sem rosto) | IA, automação, passo a passo técnico | acabamento `neon` | título com `font: mono` | médio; `route: mergulho`; `glitch` uma vez |
+| **Argila** (sem rosto) | app do dia a dia, tom leve (combina com a Bubbly) | acabamento `argila` | título com `font: fredoka` | calmo; `route: descer`; `bubble` |
 | **Objeto contínuo** (Bubbly, Reel em pé, sem rosto; em avaliação) | apresentar o app inteiro num plano só, em 3D | o próprio item, em tela cheia | já vem no item, um título curto por cena | 120 batidas por minuto, compasso de 2 s; nada entra por corte: cada objeto vira o próximo (`bubblyObjeto3d`) |
 
 No Showreel, parta de `projects/modelo-showreel-bubbly`: troque os textos e mantenha os tempos, que seguem a trilha. Cada
@@ -62,10 +66,22 @@ Parta de `projects/modelo-ritmo-bubbly` (32 s, compasso de 2 s). O "Bora" (`bubb
 5. **Sons:** `whoosh-longo` 0,05 s antes da transformação, `pop-grave` quando o tablet firma, `thud` quando o notebook pousa. Não use `auto_sfx`.
 6. **Música:** o MP4 de postar sai sem ela; a faixa entra pelo Instagram, no segundo combinado.
 
-## Vidro: Apple, Talking Head e Motion Design
+## Cartões e câmera: Apple, Talking Head, Motion Design, Editorial, Cartaz, Neon e Argila
 
-Partem de `projects/modelo-apple`, `projects/modelo-talking-head` e `projects/modelo-motion-design`. Nomes e números deles são inventados:
-troque todos, e nunca apresente número que o Fernando não confirmou.
+Parta de um modelo, sempre por cópia:
+
+| Pedido | Modelo |
+|---|---|
+| produto com calma | `modelo-apple` (claro), `modelo-apple-noite` (escuro, telas em roda) |
+| oferta com preço | `modelo-apple-oferta`, `modelo-motion-oferta` |
+| história ou dado | `modelo-editorial`, `modelo-antes-depois` |
+| provocação | `modelo-cartaz` |
+| IA e automação | `modelo-neon`, `modelo-motion-design` |
+| tom leve | `modelo-argila` |
+| Fernando falando | `modelo-talking-head`, `modelo-talking-revista`, `modelo-talking-cartaz` |
+
+Nomes, preços e números deles são inventados: troque todos, e nunca apresente número que o Fernando não confirmou. Depoimento só com frase
+e nome reais, autorizados pelo cliente.
 
 1. **Um cartão por vez**, com um dado só. Se a frase não tem dado, não ponha cartão.
 2. **Câmera contínua:** de 2 a 6 paradas, no mínimo 1,8 s cada. Com voz, ponha `at` de cada parada na palavra que a apresenta. O `cameraPath`
@@ -73,8 +89,9 @@ troque todos, e nunca apresente número que o Fernando não confirmou.
 3. **Talking Head:** aplique num projeto com vídeo gravado e tire os `scenePlace` do modelo, que só guardam o lugar do rosto. Aviso e chave cabem
    embaixo da legenda (`y: 0.84`); número, barras e anel pedem a tela sem rosto. Se o cartão cobrir a mão ou a boca, mude o `y`.
 4. **Clique:** o `at` do `tapCursor` cai no mesmo instante do `tapAt` do cartão (some o `start` de cada um). O som é automático.
-5. **Vidro precisa de fundo:** sobre preto liso ele some. Use vídeo, `sceneAurora` ou as luzes do próprio `cameraPath`.
-6. **Sons:** aqui o `auto_sfx` serve; ele põe um som na viagem da câmera e em cada clique.
+5. **Um acabamento por vídeo:** o mesmo `theme` nos cartões, na câmera e no `sceneMaterial`. A exceção é o antes e depois.
+6. **Vidro precisa de fundo:** sobre preto liso ele some. Use vídeo, `sceneAurora` ou as luzes do próprio `cameraPath`.
+7. **Sons:** aqui o `auto_sfx` serve; ele põe um som na viagem da câmera e em cada clique.
 
 ## Objeto contínuo: como montar
 

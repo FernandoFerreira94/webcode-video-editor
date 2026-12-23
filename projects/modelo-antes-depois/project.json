@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Antes e depois (do papel ao vidro)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "vidroClaro"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 1.8,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "papel"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0,
+      "end": 1.8,
+      "layer": 2,
+      "props": {
+        "text": "*Antes*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "font": "caveat",
+        "size": 300,
+        "emphasisColor": "#B3341F"
+      }
+    },
+    {
+      "id": "o-antes",
+      "type": "cameraPath",
+      "start": 1.8,
+      "end": 5.8,
+      "layer": 1,
+      "props": {
+        "theme": "papel",
+        "route": "lado",
+        "travelSeconds": 0.8,
+        "stops": [
+          {
+            "headline": "Caderno *perdido*",
+            "content": "lista",
+            "title": "Anotações",
+            "icon": "nenhum",
+            "items": [
+              {
+                "label": "Ana, 9h ou 10h?",
+                "value": -1
+              },
+              {
+                "label": "Cobrar o Bruno",
+                "value": -1
+              },
+              {
+                "label": "Ligar para quem?",
+                "value": -1
+              }
+            ]
+          },
+          {
+            "headline": "Dinheiro *sumindo*",
+            "content": "numero",
+            "title": "Faltas no mês",
+            "icon": "nenhum",
+            "value": 1240,
+            "prefix": "R$ ",
+            "trend": "desce"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 5.8,
+      "end": 7.4,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "claro"
+      }
+    },
+    {
+      "id": "o-virada",
+      "type": "text",
+      "start": 5.9,
+      "end": 7.4,
+      "layer": 2,
+      "props": {
+        "text": "*Depois*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 230
+      }
+    },
+    {
+      "id": "o-depois",
+      "type": "cameraPath",
+      "start": 7.4,
+      "end": 11,
+      "layer": 1,
+      "props": {
+        "theme": "claro",
+        "route": "lado",
+        "travelSeconds": 0.8,
+        "stops": [
+          {
+            "headline": "Tudo *no lugar*",
+            "content": "lista",
+            "title": "Agenda de hoje",
+            "icon": "calendario",
+            "items": [
+              {
+                "label": "09:00  Ana"
+              },
+              {
+                "label": "10:30  Bruno"
+              },
+              {
+                "label": "14:00  Carla"
+              }
+            ]
+          },
+          {
+            "headline": "Dinheiro *entrando*",
+            "content": "numero",
+            "title": "Recebido no mês",
+            "icon": "dinheiro",
+            "value": 6980,
+            "prefix": "R$ "
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-3",
+      "type": "sceneMaterial",
+      "start": 11,
+      "end": 13,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "claro"
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 11.1,
+      "end": 13,
+      "layer": 2,
+      "props": {
+        "text": "Qual é|o *seu?*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 170
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "fade",
+      "at": 1.8,
+      "duration": 0.4,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "colorWipe",
+      "at": 5.8,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-3",
+      "type": "blurDip",
+      "at": 7.4,
+      "duration": 0.4,
+      "props": {}
+    },
+    {
+      "id": "t-4",
+      "type": "blurDip",
+      "at": 11,
+      "duration": 0.4,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 13,
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 1.31,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-antes-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 3.31,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/swipe.wav",
+      "at": 5.71,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-virada",
+      "src": "sfx/swipe.wav",
+      "at": 5.9,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-3",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 6.97,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-depois-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 8.71,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-4",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 10.57,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 11,
+      "volume": 0.5
+    }
+  ]
+}

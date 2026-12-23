@@ -9,3 +9,4 @@ export const listProjects = store.list;
 export const readProject = store.read;
 export const projectMtime = store.mtime;
 export const writeProject = store.write;
+export const copyProject = store.copy;

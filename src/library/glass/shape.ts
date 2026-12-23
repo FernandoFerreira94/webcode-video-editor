@@ -11,7 +11,18 @@ export const trendPoints = (down: boolean, count = 40): [number, number][] =>
     return [x, down ? 1.04 - rise : rise];
   });
 
-export type Route = 'lado' | 'descer' | 'mergulho';
+/** Separa as palavras e diz quais estão entre *asteriscos*. O destaque pode ter mais de uma palavra. */
+export const parseEmphasis = (text: string): { word: string; strong: boolean }[] =>
+  text.split(/(\*[^*]+\*)/).flatMap((part) => {
+    const strong = part.length > 2 && part.startsWith('*') && part.endsWith('*');
+    return (strong ? part.slice(1, -1) : part).split(' ').filter(Boolean).map((word) => ({ word, strong }));
+  });
+
+export const routes = ['lado', 'descer', 'subir', 'diagonal', 'mergulho', 'orbita'] as const;
+export type Route = (typeof routes)[number];
+
+/** Na órbita as paradas ficam numa roda, e quem gira é o mundo: `ry` é o ângulo e `x`, o arco andado. */
+export const ORBIT = { radius: 1250, step: 62 };
 export type Pose = { x: number; y: number; z: number; ry: number; rz: number };
 
 /** Lugar de cada parada no mundo, em px. O giro alterna para a câmera chegar sempre por um ângulo novo. */
@@ -19,6 +30,9 @@ export const stopPose = (route: Route, i: number): Pose => {
   const odd = i % 2 === 1;
   if (route === 'descer') return { x: odd ? 240 : -40, y: i * 1750, z: odd ? -200 : 0, ry: odd ? 12 : -9, rz: odd ? -1.5 : 1.5 };
   if (route === 'mergulho') return { x: odd ? 420 : -120, y: odd ? 260 : 0, z: -i * 1900, ry: odd ? -10 : 8, rz: 0 };
+  if (route === 'subir') return { x: odd ? -200 : 60, y: -i * 1750, z: odd ? -200 : 0, ry: odd ? -12 : 9, rz: odd ? 1.5 : -1.5 };
+  if (route === 'diagonal') return { x: i * 1250, y: i * 1150, z: 0, ry: odd ? 9 : -9, rz: odd ? 5 : -5 };
+  if (route === 'orbita') return { x: (i * ORBIT.step * Math.PI * ORBIT.radius) / 180, y: 0, z: 0, ry: i * ORBIT.step, rz: 0 };
   return { x: i * 1350, y: odd ? 300 : 0, z: odd ? -250 : 0, ry: odd ? -14 : 10, rz: odd ? 1.5 : -1.5 };
 };
 

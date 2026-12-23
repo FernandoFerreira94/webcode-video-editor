@@ -40,12 +40,18 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo), `clean` (claro, editor
 
 | type | Para quê |
 |---|---|
-| `glassCard` | cartão translúcido sobre o vídeo. `content`: numero, barras, anel, chave, aviso, lista, imagem. `tapAt` afunda o cartão e faz som |
-| `cameraPath` | 2 a 6 telas num espaço só; a câmera viaja sem corte (`route`: lado, descer, mergulho). `at` em cada parada = segundo da chegada |
+| `glassCard` | cartão translúcido sobre o vídeo. `content`: numero, barras, anel, chave, aviso, lista, conversa, colunas, comparar, depoimento, oferta, imagem. `tapAt` afunda o cartão e faz som |
+| `cameraPath` | 2 a 6 telas num espaço só; a câmera viaja sem corte (`route`: lado, descer, subir, diagonal, mergulho, orbita). `at` em cada parada = segundo da chegada |
 | `tapCursor` | mouse ou dedo que anda e clica, com anel e som no mesmo quadro |
+| `sceneMaterial` | o fundo do acabamento, para título, fecho ou cartão solto |
 
 Os sons do meio desses elementos vêm do campo `cues` do registro e entram com `auto_sfx`.
-Presets de cor: `vidroEscuro` e `vidroClaro`. Modelos: `modelo-apple`, `modelo-talking-head`, `modelo-motion-design`.
+Acabamento (`theme`, em `materials.tsx`): escuro, claro, papel, neon, cartaz, argila. O preset de cor correspondente é `vidroEscuro`,
+`vidroClaro`, `papel`, `neon`, `cartaz` ou `argila`; use os dois juntos. Em `headline`, `*assim*` destaca a palavra. Na lista, `value: -1`
+troca o visto por um X vermelho.
+
+Modelos: todo projeto `modelo-*` aparece na seção Modelos da tela inicial, com a capa de `public/modelos/<nome>.jpg`. "Usar modelo" cria
+uma cópia; o original fica intacto.
 
 ### Marcas (`src/library/brand/`)
 

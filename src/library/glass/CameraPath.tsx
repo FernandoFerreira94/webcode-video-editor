@@ -3,38 +3,32 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { z } from 'zod';
 import { motionBlur, MotionBlurDefs } from '../core/motion-blur';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
-import { cardFields, CardBody, FocusText, GlassPanel, glassThemes, toneOf } from './card';
+import { cardFields, CardBody, FocusText, GlassPanel } from './card';
 import { pressScale, TOGGLE_AT } from './GlassCard';
-import { arrivals, cameraAt, poseBetween, stopPose } from './shape';
+import { Backdrop, glassThemes, themeHelp, toneOf } from './materials';
+import { arrivals, cameraAt, ORBIT, poseBetween, routes, stopPose } from './shape';
 
 export const cameraPathSchema = z.object({
   stops: z
     .array(
       z.object({
-        headline: z.string().default('').describe('Frase grande em cima do cartão, até 4 palavras'),
+        headline: z.string().default('').describe('Frase grande em cima do cartão, até 4 palavras. *Assim* destaca'),
         at: z.number().min(0).default(0).describe('Segundos depois da entrada em que a câmera chega aqui: ponha na palavra falada. 0 = divide o tempo por igual'),
         ...cardFields,
       }),
     )
     .min(1)
     .describe('Paradas da câmera, em ordem (de 2 a 6)'),
-  route: z.enum(['lado', 'descer', 'mergulho']).default('lado').describe('Para onde a câmera viaja: para o lado, para baixo ou para dentro'),
+  route: z.enum(routes).default('lado').describe('Para onde a câmera viaja: lado, descer, subir, diagonal, mergulho (para dentro) ou orbita (as telas numa roda)'),
   travelSeconds: z.number().min(0.4).max(2.5).default(0.9).describe('Tempo da viagem entre duas paradas'),
-  theme: z.enum(glassThemes).default('escuro'),
-  background: z.string().default('').describe('Cor do fundo em #RRGGBB (vazio = do clima)'),
+  theme: z.enum(glassThemes).default('escuro').describe(themeHelp),
+  background: z.string().default('').describe('Cor do fundo em #RRGGBB (vazio = do acabamento)'),
 });
 type Props = z.infer<typeof cameraPathSchema>;
 
 const PERSPECTIVE = 1700;
 /** Quanto a câmera recua no meio da viagem, para mostrar de onde veio e para onde vai. */
 const PULL = 620;
-
-/** Pontos de luz do fundo: x e y em fração da tela, tamanho em px e quanto acompanham a câmera. */
-const LIGHTS = [
-  { x: 0.15, y: 0.2, size: 900, follow: 0.1, color: 'primary' },
-  { x: 0.9, y: 0.75, size: 1100, follow: 0.16, color: 'accent' },
-  { x: 0.55, y: 1.05, size: 800, follow: 0.24, color: 'primary' },
-] as const;
 
 /** Momentos de som: uma viagem por troca de parada e o clique de cada chave. */
 export const cameraPathCues = (props: Props, seconds: number) => {
@@ -60,28 +54,15 @@ export const CameraPath: React.FC<Props & BaseMotionProps> = ({ stops, route, tr
   const trail = { x: Math.abs(cam.x - before.x) / 4, y: Math.abs(cam.y - before.y) / 4 };
   const blur = motionBlur(trail.x >= trail.y ? 'x' : 'y', Math.max(trail.x, trail.y));
   const between = s - Math.floor(s);
+  const orbit = route === 'orbita';
   const pull = route === 'mergulho' ? 0 : PULL * Math.sin(Math.PI * between);
   // Nunca para de todo: um balanço lento mantém a profundidade viva enquanto se lê.
   const sway = Math.sin((frame / fps) * 0.7) * 3;
   const cardWidth = Math.min(900, width * 0.83);
-  const bg = background || (theme === 'claro' ? '#EEF0F5' : '#07080D');
   return (
-    <AbsoluteFill style={{ background: bg, overflow: 'hidden' }}>
+    <AbsoluteFill style={{ overflow: 'hidden' }}>
       <MotionBlurDefs />
-      {LIGHTS.map((l, i) => (
-        <div
-          key={i}
-          style={{
-            position: 'absolute',
-            left: l.x * width - l.size / 2 - ((cam.x * l.follow) % (width * 0.5)),
-            top: l.y * height - l.size / 2 - ((cam.y * l.follow) % (height * 0.3)),
-            width: l.size,
-            height: l.size,
-            background: `radial-gradient(circle, ${tokens.colors[l.color]} 0%, transparent 68%)`,
-            opacity: theme === 'claro' ? 0.16 : 0.24,
-          }}
-        />
-      ))}
+      <Backdrop theme={theme} background={background} x={cam.x} y={cam.y} />
       <AbsoluteFill style={{ perspective: PERSPECTIVE, filter: blur }}>
         <div
           style={{
@@ -89,11 +70,13 @@ export const CameraPath: React.FC<Props & BaseMotionProps> = ({ stops, route, tr
             left: '50%',
             top: '50%',
             transformStyle: 'preserve-3d',
-            transform: `translateZ(${-pull}px) rotateZ(${-cam.rz}deg) rotateY(${sway - cam.ry * 0.55}deg) translate3d(${-cam.x}px, ${-cam.y}px, ${-cam.z}px)`,
+            transform: orbit
+              ? `translateZ(${-pull * 0.6 - ORBIT.radius}px) rotateX(${sway * 0.3}deg) rotateY(${sway * 0.35 - cam.ry}deg)`
+              : `translateZ(${-pull}px) rotateZ(${-cam.rz}deg) rotateY(${sway - cam.ry * 0.55}deg) translate3d(${-cam.x}px, ${-cam.y}px, ${-cam.z}px)`,
           }}
         >
           {stops.map((stop, i) => {
-            if (Math.abs(i - s) > 1.7) return null;
+            if (Math.abs(i - s) > (orbit ? 1.3 : 1.7)) return null;
             const pose = stopPose(route, i);
             const { headline, at: _at, ...card } = stop;
             // O conteúdo acorda um pouco antes de a câmera firmar, para não parecer que esperou por ela.
@@ -111,12 +94,12 @@ export const CameraPath: React.FC<Props & BaseMotionProps> = ({ stops, route, tr
                   left: -cardWidth / 2,
                   opacity: passed,
                   fontFamily: tokens.fonts.body,
-                  transform: `translate3d(${pose.x}px, ${pose.y}px, ${pose.z}px) rotateY(${pose.ry}deg) rotateZ(${pose.rz}deg) translateY(-50%) scale(${pressScale(local, fps, tap)})`,
+                  transform: `${orbit ? `rotateY(${pose.ry}deg) translateZ(${ORBIT.radius}px)` : `translate3d(${pose.x}px, ${pose.y}px, ${pose.z}px) rotateY(${pose.ry}deg) rotateZ(${pose.rz}deg)`} translateY(-50%) scale(${pressScale(local, fps, tap)})`,
                 }}
               >
                 {headline ? (
                   <div style={{ marginBottom: 56 }}>
-                    <FocusText text={headline} frame={local} size={100} color={tone.ink} />
+                    <FocusText text={headline} frame={local} tone={tone} />
                   </div>
                 ) : null}
                 <GlassPanel tone={tone} width={cardWidth} sheen={Math.min(1, Math.max(0, local / 40))}>

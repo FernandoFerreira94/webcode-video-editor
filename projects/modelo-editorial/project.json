@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Editorial (papel de revista)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "papel"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 2.4,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "papel"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0.1,
+      "end": 2.4,
+      "layer": 2,
+      "props": {
+        "text": "O cliente|não *espera.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "font": "dmserif",
+        "size": 170
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 2.4,
+      "end": 12.2,
+      "layer": 1,
+      "props": {
+        "theme": "papel",
+        "route": "lado",
+        "travelSeconds": 1,
+        "stops": [
+          {
+            "headline": "A *demora* custa",
+            "content": "colunas",
+            "sub": "Clientes que desistem",
+            "title": "Por tempo de resposta",
+            "suffix": "%",
+            "items": [
+              {
+                "label": "5 min",
+                "value": 8
+              },
+              {
+                "label": "30 min",
+                "value": 21
+              },
+              {
+                "label": "1 h",
+                "value": 38
+              },
+              {
+                "label": "1 dia",
+                "value": 64
+              }
+            ]
+          },
+          {
+            "headline": "O que *muda*",
+            "content": "lista",
+            "title": "Três hábitos simples",
+            "items": [
+              {
+                "label": "Responder na hora"
+              },
+              {
+                "label": "Confirmar no dia anterior"
+              },
+              {
+                "label": "Cobrar sem constranger"
+              }
+            ]
+          },
+          {
+            "headline": "Na *prática*",
+            "content": "comparar",
+            "title": "Horas no WhatsApp",
+            "suffix": " h",
+            "items": [
+              {
+                "label": "Antes",
+                "value": 14
+              },
+              {
+                "label": "Depois",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "headline": "Nas palavras *dela*",
+            "content": "depoimento",
+            "title": "Escreva aqui a frase real da sua cliente.",
+            "sub": "Nome da cliente, profissão",
+            "value": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 12.2,
+      "end": 15,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "papel"
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 12.3,
+      "end": 15,
+      "layer": 2,
+      "props": {
+        "text": "Menos tela.|Mais *vida.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "font": "dmserif",
+        "size": 170
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "slideUp",
+      "at": 2.4,
+      "duration": 0.6,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "slideUp",
+      "at": 12.2,
+      "duration": 0.6,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 15,
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh.wav",
+      "at": 2.07,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 4.36,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 6.81,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 9.26,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/whoosh.wav",
+      "at": 11.87,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 12.2,
+      "volume": 0.5
+    }
+  ]
+}

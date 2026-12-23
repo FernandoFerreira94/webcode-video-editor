@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Neon (tecnologia e automação)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "neon"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 2,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "neon"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "text",
+      "start": 0,
+      "end": 2,
+      "layer": 2,
+      "props": {
+        "text": "E se tudo|rodasse *sozinho?*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "font": "mono",
+        "size": 118,
+        "emphasisColor": "#22E6FF"
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 2,
+      "end": 11.2,
+      "layer": 1,
+      "props": {
+        "theme": "neon",
+        "route": "mergulho",
+        "travelSeconds": 0.8,
+        "stops": [
+          {
+            "headline": "1. *Recebe*",
+            "content": "conversa",
+            "title": "WhatsApp",
+            "icon": "mensagem",
+            "items": [
+              {
+                "label": "Quero um orçamento",
+                "value": 0
+              },
+              {
+                "label": "Certo! Qual serviço?",
+                "value": 1
+              },
+              {
+                "label": "Site novo",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "headline": "2. *Entende*",
+            "content": "anel",
+            "title": "Pedido lido",
+            "icon": "ia",
+            "value": 98,
+            "suffix": "%",
+            "items": [
+              {
+                "label": "Certeza",
+                "value": 98
+              },
+              {
+                "label": "Revisar",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "headline": "3. *Executa*",
+            "content": "lista",
+            "title": "Fluxo",
+            "icon": "codigo",
+            "items": [
+              {
+                "label": "Cria a proposta"
+              },
+              {
+                "label": "Envia o contrato"
+              },
+              {
+                "label": "Avisa a equipe"
+              }
+            ]
+          },
+          {
+            "headline": "4. *Mede*",
+            "content": "colunas",
+            "title": "Pedidos por dia",
+            "icon": "dados",
+            "items": [
+              {
+                "label": "S",
+                "value": 12
+              },
+              {
+                "label": "T",
+                "value": 17
+              },
+              {
+                "label": "Q",
+                "value": 15
+              },
+              {
+                "label": "Q",
+                "value": 24
+              },
+              {
+                "label": "S",
+                "value": 31
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 11.2,
+      "end": 14,
+      "layer": 0,
+      "props": {
+        "video": "oculto",
+        "theme": "neon"
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 11.2,
+      "end": 14,
+      "layer": 2,
+      "props": {
+        "text": "Automatize|*hoje.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "font": "mono",
+        "size": 118,
+        "emphasisColor": "#22E6FF"
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "zoomThrough",
+      "at": 2,
+      "duration": 0.5,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "glitch",
+      "at": 11.2,
+      "duration": 0.4,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 14,
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/whoosh.wav",
+      "at": 1.67,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 3.81,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 6.11,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 8.41,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/glitch.wav",
+      "at": 11.15,
+      "volume": 0.5
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { arrivals, cameraAt, poseBetween, stopPose, trendPoints } from '../src/library/glass/shape';
+import { arrivals, cameraAt, parseEmphasis, poseBetween, routes, stopPose, trendPoints } from '../src/library/glass/shape';
 import { pointerAt } from '../src/library/glass/TapCursor';
 import { autoSfx, SFX_PEAK } from '../src/project/auto-sfx';
 import { projectSchema } from '../src/project/schema';
@@ -27,7 +27,12 @@ test('a viagem não dá salto: de quadro em quadro a câmera anda pouco e sempre
     assert.ok(s >= last && s - last < 0.09, `quadro ${f}: ${last} → ${s}`);
     last = s;
   }
-  for (const route of ['lado', 'descer', 'mergulho'] as const) assert.deepEqual(poseBetween(route, 2), stopPose(route, 2));
+  for (const route of routes) assert.deepEqual(poseBetween(route, 2), stopPose(route, 2));
+});
+
+test('o destaque vale para todas as palavras entre asteriscos, e asterisco solto fica como texto', () => {
+  assert.deepEqual(parseEmphasis('Recebe *na hora* certa').map((w) => [w.word, w.strong]), [['Recebe', false], ['na', true], ['hora', true], ['certa', false]]);
+  assert.deepEqual(parseEmphasis('2 * 3').map((w) => w.strong), [false, false, false]);
 });
 
 test('o gráfico sobe quando a linha é de alta e desce quando é de queda', () => {

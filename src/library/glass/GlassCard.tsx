@@ -3,14 +3,15 @@ import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from 'remo
 import { z } from 'zod';
 import { enter, exit } from '../core/motion';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
-import { cardFields, CardBody, GlassPanel, glassThemes, toneOf } from './card';
+import { cardFields, CardBody, GlassPanel } from './card';
+import { glassThemes, themeHelp, toneOf } from './materials';
 
 /** Quando a chave liga, se ninguém disser: dá tempo de ler a frase antes. */
 export const TOGGLE_AT = 0.9;
 
 export const glassCardSchema = z.object({
   ...cardFields,
-  theme: z.enum(glassThemes).default('escuro').describe('escuro = sobre vídeo; claro = sobre fundo claro'),
+  theme: z.enum(glassThemes).default('escuro').describe(themeHelp),
   y: z.number().min(0).max(1).default(0.62).describe('Altura do meio do cartão, de 0 (topo) a 1 (base). A legenda costuma ficar em 0.7'),
   tilt: z.number().min(0).max(30).default(10).describe('Inclinação em 3D na chegada, em graus; termina quase de frente'),
   tapAt: z.number().min(0).default(0).describe('Segundos depois da entrada em que o cartão é tocado: afunda e faz som de clique. 0 = sem toque (a chave liga sozinha em 0,9 s)'),

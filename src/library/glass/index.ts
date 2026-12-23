@@ -1,6 +1,7 @@
 import type { OverlayDef } from '../registry';
 import { CameraPath, cameraPathCues, cameraPathSchema } from './CameraPath';
 import { GlassCard, glassCardSchema, tapTime } from './GlassCard';
+import { SceneMaterial, sceneMaterialSchema } from './materials';
 import { TapCursor, tapCursorCues, tapCursorSchema } from './TapCursor';
 
 const glassCardCues: OverlayDef['cues'] = (props) => {
@@ -18,7 +19,7 @@ export const glassItems: Record<string, OverlayDef> = {
     schema: glassCardSchema,
     category: 'grafico',
     description:
-      'Cartão de vidro sobre o vídeo, que desfoca o que está atrás: número com gráfico, barras, anel, botão que liga, aviso ou lista. Use para provar com dado o que a fala diz, sem esconder o rosto. Um por vez.',
+      'Cartão de vidro sobre o vídeo, que desfoca o que está atrás: número com gráfico, barras, anel, botão que liga, aviso, lista, conversa, colunas, antes e depois, depoimento ou oferta. Seis acabamentos em `theme`. Use para provar com dado o que a fala diz, sem esconder o rosto. Um por vez.',
     defaultDuration: 3,
     example: { content: 'numero', title: 'Faturamento do mês', icon: 'dinheiro', value: 48250, prefix: 'R$ ', y: 0.5 },
   },
@@ -37,6 +38,16 @@ export const glassItems: Record<string, OverlayDef> = {
         { headline: 'No automático', content: 'chave', title: 'Lembretes', sub: 'Enviar um dia antes', icon: 'mensagem' },
       ],
     },
+  },
+  sceneMaterial: {
+    component: SceneMaterial,
+    scene: true,
+    sfx: 'whoosh-suave',
+    schema: sceneMaterialSchema,
+    category: 'cenario',
+    description: 'Cenário: o fundo dos cartões e da câmera contínua (vidro, papel, neon, cartaz ou argila). Use atrás de título, fecho ou cartão solto, com o mesmo `theme` do resto do vídeo.',
+    defaultDuration: 3,
+    example: { theme: 'papel' },
   },
   tapCursor: {
     component: TapCursor,
