@@ -33,6 +33,7 @@ import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
 import { Spotlight, spotlightSchema } from './graphics/Spotlight';
 import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 import { Morph3D, morph3dSchema } from './morph3d/Morph3D';
+import { Objeto3D, objeto3dSchema } from './objeto3d/Objeto3D';
 import { glassItems } from './glass';
 
 /** `peak`: o som cresce, e o ponto mais forte dele é que deve cair em `at`. */
@@ -342,6 +343,15 @@ export const overlays: Record<string, OverlayDef> = {
       'Efeito de imagem sobre o vídeo inteiro: vinheta, grão, barras de cinema, chuva, neve, VHS e outros. Use para dar clima a um trecho; costuma durar o trecho todo.',
     defaultDuration: 4,
     example: { kind: 'vinheta' },
+  },
+  bubblyObjeto3d: {
+    component: Objeto3D,
+    schema: objeto3dSchema,
+    category: 'marca',
+    description:
+      'Reel inteiro da Bubbly (40 s, em pé, sem voz) em que um objeto 3D sempre vira o próximo: gota, nome, celular, calendário, esteira de recados, rua do dia, caixa com a moeda, mosaico e nome. Use sozinho, com a trilha music/objeto-bubbly.mp3; parta de projects/modelo-objeto-3d-bubbly.',
+    defaultDuration: 40,
+    example: {},
   },
   morph3d: {
     component: Morph3D,

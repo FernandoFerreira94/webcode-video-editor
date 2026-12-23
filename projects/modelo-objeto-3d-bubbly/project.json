@@ -1,0 +1,471 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: um objeto vira o próximo (Bubbly)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-objeto",
+      "type": "bubblyObjeto3d",
+      "start": 0,
+      "end": 40,
+      "layer": 1,
+      "props": {}
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-gota-1",
+      "src": "sfx/gota.wav",
+      "at": 0.48,
+      "volume": 0.6
+    },
+    {
+      "id": "s-pop-duplo-2",
+      "src": "sfx/pop-duplo.wav",
+      "at": 1.0,
+      "volume": 0.45
+    },
+    {
+      "id": "s-pop-3",
+      "src": "sfx/pop.wav",
+      "at": 1.6,
+      "volume": 0.22
+    },
+    {
+      "id": "s-pop-4",
+      "src": "sfx/pop.wav",
+      "at": 1.725,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pop-5",
+      "src": "sfx/pop.wav",
+      "at": 1.85,
+      "volume": 0.26
+    },
+    {
+      "id": "s-pop-6",
+      "src": "sfx/pop.wav",
+      "at": 1.975,
+      "volume": 0.28
+    },
+    {
+      "id": "s-pop-7",
+      "src": "sfx/pop.wav",
+      "at": 2.1,
+      "volume": 0.3
+    },
+    {
+      "id": "s-pop-8",
+      "src": "sfx/pop.wav",
+      "at": 2.225,
+      "volume": 0.32
+    },
+    {
+      "id": "s-elastico-9",
+      "src": "sfx/elastico.wav",
+      "at": 3.95,
+      "volume": 0.35
+    },
+    {
+      "id": "s-whoosh-giro-10",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 4.35,
+      "volume": 0.45
+    },
+    {
+      "id": "s-plim-11",
+      "src": "sfx/plim.wav",
+      "at": 5.4,
+      "volume": 0.35
+    },
+    {
+      "id": "s-pop-12",
+      "src": "sfx/pop.wav",
+      "at": 6.15,
+      "volume": 0.2
+    },
+    {
+      "id": "s-pop-13",
+      "src": "sfx/pop.wav",
+      "at": 6.24,
+      "volume": 0.2
+    },
+    {
+      "id": "s-pop-14",
+      "src": "sfx/pop.wav",
+      "at": 6.33,
+      "volume": 0.2
+    },
+    {
+      "id": "s-pop-15",
+      "src": "sfx/pop.wav",
+      "at": 6.42,
+      "volume": 0.2
+    },
+    {
+      "id": "s-pop-16",
+      "src": "sfx/pop.wav",
+      "at": 6.51,
+      "volume": 0.2
+    },
+    {
+      "id": "s-pop-17",
+      "src": "sfx/pop.wav",
+      "at": 6.6,
+      "volume": 0.2
+    },
+    {
+      "id": "s-click-18",
+      "src": "sfx/click.wav",
+      "at": 7.0,
+      "volume": 0.45
+    },
+    {
+      "id": "s-whoosh-suave-19",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 7.65,
+      "volume": 0.25
+    },
+    {
+      "id": "s-click-20",
+      "src": "sfx/click.wav",
+      "at": 7.95,
+      "volume": 0.55
+    },
+    {
+      "id": "s-click-21",
+      "src": "sfx/click.wav",
+      "at": 8.95,
+      "volume": 0.55
+    },
+    {
+      "id": "s-click-22",
+      "src": "sfx/click.wav",
+      "at": 9.95,
+      "volume": 0.55
+    },
+    {
+      "id": "s-sucesso-23",
+      "src": "sfx/sucesso.wav",
+      "at": 10.1,
+      "volume": 0.35
+    },
+    {
+      "id": "s-swish-24",
+      "src": "sfx/swish.wav",
+      "at": 10.4,
+      "volume": 0.35
+    },
+    {
+      "id": "s-swipe-25",
+      "src": "sfx/swipe.wav",
+      "at": 11.5,
+      "volume": 0.4
+    },
+    {
+      "id": "s-ding-26",
+      "src": "sfx/ding.wav",
+      "at": 12.05,
+      "volume": 0.3
+    },
+    {
+      "id": "s-whoosh-suave-27",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 13.0,
+      "volume": 0.3
+    },
+    {
+      "id": "s-mensagem-28",
+      "src": "sfx/mensagem.wav",
+      "at": 13.4,
+      "volume": 0.45
+    },
+    {
+      "id": "s-whoosh-29",
+      "src": "sfx/whoosh.wav",
+      "at": 13.67,
+      "volume": 0.6
+    },
+    {
+      "id": "s-thud-30",
+      "src": "sfx/thud.wav",
+      "at": 14.32,
+      "volume": 0.16
+    },
+    {
+      "id": "s-scanner-36",
+      "src": "sfx/scanner.wav",
+      "at": 15.2,
+      "volume": 0.14
+    },
+    {
+      "id": "s-thud-31",
+      "src": "sfx/thud.wav",
+      "at": 15.32,
+      "volume": 0.16
+    },
+    {
+      "id": "s-scanner-37",
+      "src": "sfx/scanner.wav",
+      "at": 16.2,
+      "volume": 0.14
+    },
+    {
+      "id": "s-thud-32",
+      "src": "sfx/thud.wav",
+      "at": 16.32,
+      "volume": 0.16
+    },
+    {
+      "id": "s-notificacao-41",
+      "src": "sfx/notificacao.wav",
+      "at": 17.1,
+      "volume": 0.3
+    },
+    {
+      "id": "s-scanner-38",
+      "src": "sfx/scanner.wav",
+      "at": 17.2,
+      "volume": 0.14
+    },
+    {
+      "id": "s-thud-33",
+      "src": "sfx/thud.wav",
+      "at": 17.32,
+      "volume": 0.16
+    },
+    {
+      "id": "s-scanner-39",
+      "src": "sfx/scanner.wav",
+      "at": 18.2,
+      "volume": 0.14
+    },
+    {
+      "id": "s-thud-34",
+      "src": "sfx/thud.wav",
+      "at": 18.32,
+      "volume": 0.16
+    },
+    {
+      "id": "s-scanner-40",
+      "src": "sfx/scanner.wav",
+      "at": 19.2,
+      "volume": 0.14
+    },
+    {
+      "id": "s-thud-35",
+      "src": "sfx/thud.wav",
+      "at": 19.32,
+      "volume": 0.16
+    },
+    {
+      "id": "s-whoosh-42",
+      "src": "sfx/whoosh.wav",
+      "at": 19.67,
+      "volume": 0.6
+    },
+    {
+      "id": "s-reverso-43",
+      "src": "sfx/reverso.wav",
+      "at": 25.35,
+      "volume": 0.25
+    },
+    {
+      "id": "s-elastico-44",
+      "src": "sfx/elastico.wav",
+      "at": 26.0,
+      "volume": 0.4
+    },
+    {
+      "id": "s-pop-grave-45",
+      "src": "sfx/pop-grave.wav",
+      "at": 26.95,
+      "volume": 0.4
+    },
+    {
+      "id": "s-thud-46",
+      "src": "sfx/thud.wav",
+      "at": 27.5,
+      "volume": 0.55
+    },
+    {
+      "id": "s-whoosh-suave-47",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 27.95,
+      "volume": 0.35
+    },
+    {
+      "id": "s-pop-duplo-48",
+      "src": "sfx/pop-duplo.wav",
+      "at": 28.0,
+      "volume": 0.4
+    },
+    {
+      "id": "s-shimmer-49",
+      "src": "sfx/shimmer.wav",
+      "at": 28.4,
+      "volume": 0.35
+    },
+    {
+      "id": "s-moeda-50",
+      "src": "sfx/moeda.wav",
+      "at": 29.0,
+      "volume": 0.55
+    },
+    {
+      "id": "s-click-51",
+      "src": "sfx/click.wav",
+      "at": 30.1,
+      "volume": 0.4
+    },
+    {
+      "id": "s-registradora-54",
+      "src": "sfx/registradora.wav",
+      "at": 30.1,
+      "volume": 0.22
+    },
+    {
+      "id": "s-click-52",
+      "src": "sfx/click.wav",
+      "at": 30.6,
+      "volume": 0.4
+    },
+    {
+      "id": "s-click-53",
+      "src": "sfx/click.wav",
+      "at": 31.1,
+      "volume": 0.4
+    },
+    {
+      "id": "s-whoosh-giro-55",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 31.3,
+      "volume": 0.3
+    },
+    {
+      "id": "s-pop-duplo-56",
+      "src": "sfx/pop-duplo.wav",
+      "at": 32.05,
+      "volume": 0.5
+    },
+    {
+      "id": "s-swish-duplo-57",
+      "src": "sfx/swish-duplo.wav",
+      "at": 32.2,
+      "volume": 0.35
+    },
+    {
+      "id": "s-swish-58",
+      "src": "sfx/swish.wav",
+      "at": 33.5,
+      "volume": 0.3
+    },
+    {
+      "id": "s-swish-59",
+      "src": "sfx/swish.wav",
+      "at": 34,
+      "volume": 0.3
+    },
+    {
+      "id": "s-swish-60",
+      "src": "sfx/swish.wav",
+      "at": 34.5,
+      "volume": 0.3
+    },
+    {
+      "id": "s-swish-61",
+      "src": "sfx/swish.wav",
+      "at": 35,
+      "volume": 0.3
+    },
+    {
+      "id": "s-whoosh-suave-62",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 35.75,
+      "volume": 0.35
+    },
+    {
+      "id": "s-bolha-63",
+      "src": "sfx/bolha.wav",
+      "at": 36.2,
+      "volume": 0.5
+    },
+    {
+      "id": "s-pop-64",
+      "src": "sfx/pop.wav",
+      "at": 36.6,
+      "volume": 0.22
+    },
+    {
+      "id": "s-pop-65",
+      "src": "sfx/pop.wav",
+      "at": 36.69,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pop-66",
+      "src": "sfx/pop.wav",
+      "at": 36.78,
+      "volume": 0.26
+    },
+    {
+      "id": "s-pop-67",
+      "src": "sfx/pop.wav",
+      "at": 36.87,
+      "volume": 0.28
+    },
+    {
+      "id": "s-pop-68",
+      "src": "sfx/pop.wav",
+      "at": 36.96,
+      "volume": 0.3
+    },
+    {
+      "id": "s-pop-69",
+      "src": "sfx/pop.wav",
+      "at": 37.05,
+      "volume": 0.32
+    },
+    {
+      "id": "s-pop-grave-70",
+      "src": "sfx/pop-grave.wav",
+      "at": 37.5,
+      "volume": 0.4
+    },
+    {
+      "id": "s-brilho-72",
+      "src": "sfx/brilho.wav",
+      "at": 38.0,
+      "volume": 0.3
+    },
+    {
+      "id": "s-click-71",
+      "src": "sfx/click.wav",
+      "at": 38.5,
+      "volume": 0.5
+    },
+    {
+      "id": "s-click-73",
+      "src": "sfx/click.wav",
+      "at": 39.5,
+      "volume": 0.4
+    }
+  ],
+  "music": {
+    "src": "music/objeto-bubbly.mp3",
+    "volume": 0.6,
+    "duck": false
+  },
+  "durationOverride": 40
+}

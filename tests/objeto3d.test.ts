@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { test } from 'node:test';
+import { CUTS, DURATION, stateAt, STOPS, stopTime, type Cells } from '../src/library/objeto3d/timeline';
+
+const cells: Cells = [-2.2, -1.3, -0.4, 0.5, 1.2, 1.9].map((x) => [x, 0.4]);
+const numbers = (t: number) => Object.entries(stateAt(t, cells).uniforms).flatMap(([k, v]) => [v].flat().map((n) => [k, n] as const));
+
+test('toda cena entrega só números válidos em todos os quadros', () => {
+  for (let f = 0; f <= DURATION * 30; f++) for (const [key, n] of numbers(f / 30)) assert.ok(Number.isFinite(n), `${key} em ${f / 30}s`);
+});
+
+test('as cenas trocam no compasso de 2 s', () => {
+  for (const [at, scene] of CUTS) {
+    assert.equal(at % 2, 0);
+    assert.equal(stateAt(at, cells).scene, scene);
+  }
+});
+
+test('nenhum objeto pula fora da chicotada: a cada quadro o celular anda pouco', () => {
+  const place = (t: number) => stateAt(t, cells).uniforms.uPhoneP as number[];
+  for (let f = 1; f < 14 * 30; f++) {
+    const [a, b] = [place((f - 1) / 30), place(f / 30)];
+    assert.ok(Math.hypot(...a.map((v, i) => v - b[i])) < 0.35, `salto em ${f / 30}s`);
+  }
+});
+
+test('os marcos da rua são alcançados em ordem, dentro da cena', () => {
+  const times = STOPS.map((_, i) => stopTime(i));
+  assert.deepEqual(times, [...times].sort((a, b) => a - b));
+  assert.ok(times[0] > 20 && times.at(-1)! < 25.5);
+});
+
+test('o modelo só usa arquivos que existem', () => {
+  const project = JSON.parse(fs.readFileSync('projects/modelo-objeto-3d-bubbly/project.json', 'utf8'));
+  const missing = [...project.sfx.map((s: { src: string }) => s.src), project.music?.src].filter((src) => src && !fs.existsSync(`public/${src}`));
+  assert.deepEqual(missing, []);
+});
