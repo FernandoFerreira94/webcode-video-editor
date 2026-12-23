@@ -60,30 +60,57 @@ const vec3 PINK = vec3(1.0, 0.274, 0.44);
 const vec3 INK = vec3(0.009, 0.007, 0.024);
 const vec3 WHITE = vec3(0.93, 0.92, 0.97);
 
-/** A Bolha: nuvem de esferas fundidas, com o rosto pintado na frente. */
+uniform vec3 uFace; // olhos abertos (0 a 1), sorriso de olhos fechados (0 ou 1), altura do corpo (1 = normal)
+/** A Bolha, com as medidas do desenho oficial (brand/Bolha.tsx): 155 unidades do desenho = 1 daqui, centro em 240, 250. */
+const float FOOT = 0.9;
+vec3 squash(vec3 p){ return vec3(p.x * sqrt(uFace.z), (p.y + FOOT) / uFace.z - FOOT, p.z * sqrt(uFace.z)); }
 float cloud(vec3 p){
-  p.z *= 1.18;
-  float d = length(p - vec3(0.0, 0.02, 0.0)) - 0.62;
-  d = smin(d, length(p - vec3(-0.62, -0.16, 0.0)) - 0.4, 0.16);
-  d = smin(d, length(p - vec3(0.62, -0.16, 0.0)) - 0.4, 0.16);
-  d = smin(d, length(p - vec3(-0.36, 0.36, 0.0)) - 0.37, 0.14);
-  d = smin(d, length(p - vec3(0.32, 0.42, 0.0)) - 0.42, 0.14);
-  d = smin(d, length(p - vec3(0.0, -0.32, 0.0)) - 0.4, 0.2);
-  return d * 0.86;
+  p = squash(p);
+  float d = length(p - vec3(0.0, 0.281, 0.0)) - 0.658;
+  d = smin(d, length(p - vec3(0.0, -0.377, 0.0)) - 0.526, 0.05);
+  d = smin(d, length(p - vec3(-0.526, -0.157, 0.0)) - 0.526, 0.05);
+  d = smin(d, length(p - vec3(0.526, -0.201, 0.0)) - 0.483, 0.05);
+  d = smin(d, length(p - vec3(0.0, -0.08, 0.1)) - 0.6, 0.22); // enche o rosto: no desenho não há dobra entre as bolhas
+  return d * 0.8 * min(uFace.z, 1.0);
 }
 float arc2(vec2 p, float r, float e){ return p.y > 0.0 ? abs(length(p) - r) - e : length(vec2(abs(p.x) - r, p.y)) - e; }
-Mat cloudMat(vec3 q){
-  vec3 c = mix(vec3(0.60, 0.50, 1.0), vec3(0.95, 0.93, 1.0), smoothstep(-0.55, 0.5, q.y));
-  c = mix(c, vec3(1.0, 0.66, 0.78), 0.35 * smoothstep(0.2, 1.0, q.x));
+vec3 rimColor(float t){ // violeta, lilás, rosa, rosa forte, violeta
+  t = clamp(t, 0.0, 1.0) * 4.0;
+  vec3 c = mix(VIOLET, LILAC, clamp(t, 0.0, 1.0));
+  c = mix(c, PINK, clamp(t - 1.0, 0.0, 1.0));
+  c = mix(c, vec3(0.78, 0.089, 0.212), clamp(t - 2.0, 0.0, 1.0));
+  return mix(c, vec3(0.27, 0.171, 1.0), clamp(t - 3.0, 0.0, 1.0));
+}
+Mat cloudMat(vec3 q, vec3 p, vec3 n){
+  q = squash(q);
+  float g = length(q.xy - vec2(-0.284, 0.594)) / 1.74;
+  vec3 c = mix(vec3(0.97, 0.96, 1.0), vec3(0.76, 0.69, 1.0), smoothstep(0.38, 0.78, g));
+  c = mix(c, vec3(0.50, 0.40, 1.0), smoothstep(0.74, 1.0, g));
+  float edge = 1.0 - max(dot(n, normalize(uEye - p)), 0.0);
+  c = mix(c, vec3(1.0, 0.45, 0.62), 0.45 * smoothstep(0.45, 0.8, edge) * smoothstep(-0.3, -0.8, q.y));
+  float rim = smoothstep(0.54, 0.64, edge);
+  c = mix(c, rimColor(0.42 - 0.36 * q.x - 0.1 * q.y), rim);
+  float gloss = 0.75;
   if (q.z > 0.0) {
-    vec2 a = vec2(abs(q.x), q.y);
-    float w = 0.012;
-    c = mix(c, vec3(1.0, 0.36, 0.52), 0.75 * smoothstep(0.13, 0.05, length((a - vec2(0.42, -0.12)) * vec2(1.0, 1.35))));
-    float eye = arc2(a - vec2(0.23, 0.03), 0.085, 0.024);
-    float mouth = arc2(vec2(q.x, -(q.y + 0.1)), 0.075, 0.021);
-    c = mix(c, vec3(0.05, 0.02, 0.42), smoothstep(w, -w, min(eye, mouth)));
+    const float w = 0.008;
+    c = mix(c, PINK, 0.7 * smoothstep(0.155, 0.0, length(vec2(abs(q.x) - 0.439, q.y + 0.297))));
+    vec2 b = q.xy - vec2(q.x < 0.0 ? -0.245 : 0.245, -0.026);
+    float open = max(uFace.x, 0.08);
+    vec2 a = vec2(b.x, b.y / open);
+    if (uFace.y < 0.5) {
+      float e = (length(a / vec2(0.103, 0.161)) - 1.0) * 0.103;
+      vec3 iris = mix(vec3(0.0437, 0.016, 0.479), vec3(0.0144, 0.0065, 0.13), smoothstep(-0.02, 0.161, a.y));
+      iris = mix(iris, vec3(0.20, 0.15, 0.62), smoothstep(-0.02, -0.161, a.y));
+      iris = mix(iris, vec3(1.1), smoothstep(0.1, -0.1, length((a - vec2(-0.032, 0.071)) / vec2(0.047, 0.063)) - 1.0));
+      iris = mix(iris, vec3(1.0), smoothstep(w, -w, length(a - vec2(0.039, -0.077)) - 0.022));
+      float k = smoothstep(w, -w, e);
+      c = mix(c, iris, k); gloss = mix(gloss, 0.1, k);
+    } else c = mix(c, vec3(0.0437, 0.016, 0.479), smoothstep(w, -w, arc2(b + vec2(0.0, 0.03), 0.112, 0.034)));
+    vec2 m = vec2(abs(q.x), -(q.y + 0.232));
+    float mouth = (m.y * 0.0626 > m.x * 0.046 ? abs(length(m) - 0.0777) : length(m - vec2(0.0626, 0.046))) - 0.02;
+    c = mix(c, vec3(0.0437, 0.016, 0.479), smoothstep(w, -w, mouth));
   }
-  return Mat(c, 0.35, 0.0, 0.0);
+  return Mat(c, mix(gloss, 0.25, rim), 0.0, mix(0.45, 0.7, rim)); // luz própria: no desenho o corpo nunca fica cinza
 }
 `;
 
@@ -390,84 +417,42 @@ Mat paint(int id, vec3 q, vec3 p, vec3 n){
 }
 `);
 
-/** A rua do dia: a Bolha passa pelos horários até a última casa, e a cidade encolhe em volta dela. */
-const RUA = build(define(120, '6.0', '0.82'), `
+/** A agenda do dia: cada horário é um degrau, a Bolha salta de um para o outro e conclui o atendimento ao pousar. */
+const AGENDA = build(define(110, '5.0', '0.85'), `
 uniform vec3 uGo;
 uniform mat3 uGoR;
-uniform float uCity, uEnd, uPaint;
-uniform float uStops[5];
-float road(float z){ return 2.1 * sin(z * 0.21) + 0.9 * sin(z * 0.093 + 1.7); }
-// A cidade some, a Bolha e a sombra dela ficam: é com elas que a próxima cena começa.
-vec3 haze(vec3 c, vec3 p){
-  float gone = p.y < 0.01 || length(p - uGo) < 1.4 ? 0.0 : 1.0 - uCity;
-  return mix(c, uBg, max(gone, smoothstep(16.0, 26.0, length(p - uAt))));
-}
-const float S = 3.3;
+uniform vec4 uStep[6]; // x, altura do topo, z, quanto já foi concluído
+${PLAIN}
+const vec2 STEP = vec2(1.42, 0.98);
 float map(vec3 p){
   gD = 1e3; gI = 0; gQ = p;
   vec3 q = uGoR * (p - uGo);
-  put(cloud(q), 1, q);
-  if (uCity > 0.01) {
-    float over = p.y - 3.1;
-    if (over > 0.3) { put(over, 0, p); return gD; }
-    vec2 id = floor(p.xz / S); vec2 c = (id + 0.5) * S; vec2 l = p.xz - c;
-    float h1 = hash(id + 7.3), h2 = hash(id * 1.7 + 2.1);
-    float side = abs(c.x - road(c.y));
-    if (side > 2.75 && h1 > 0.34) {
-      float h = (0.45 + 1.0 * h2 * h2) * uCity;
-      vec2 w = vec2(1.02 + 0.16 * h1, 0.92 + 0.26 * h2);
-      put(box3(vec3(l.x, p.y - h, l.y), vec3(w.x, h, w.y), 0.07), 2, vec3(l.x, p.y - 2.0 * h, l.y));
-      put(box3(vec3(l.x - 0.3, p.y - 2.0 * h - 0.06, l.y + 0.2), vec3(0.32, 0.14 * uCity, 0.26), 0.04), 3, p);
-    } else {
-      vec2 o = (vec2(h1, h2) - 0.5) * 1.5;
-      float far_ = abs(c.x + o.x - road(c.y + o.y));
-      if (far_ > 1.55) {
-        float r = (0.42 + 0.25 * h2) * uCity;
-        vec3 t = vec3(l.x - o.x, p.y, l.y - o.y);
-        float d = length(t - vec3(0.0, 0.35 + r, 0.0)) - r;
-        d = smin(d, length(t - vec3(0.3 * r, 0.3 + 1.7 * r, 0.1)) - 0.66 * r, 0.15);
-        put(d, 4, t);
-        put(cyl((t - vec3(0.0, 0.2, 0.0)).xzy, 0.08, 0.25, 0.02), 3, t);
-      }
-    }
-    float edge = 0.5 * S - max(abs(l.x), abs(l.y));
-    put(edge + 0.12, 0, p);
-  }
-  for (int i = 0; i < 5; i++) { // marcos dos atendimentos
-    float z = uStops[i], x = road(z) + 1.25;
-    vec3 m = p - vec3(x, 0.0, z);
-    float b = length(m - vec3(0.0, 0.6, 0.0)) - 1.2;
-    if (b > 0.3) { put(b, 0, p); continue; }
-    float done = smoothstep(z - 0.4, z + 0.4, uGo.z), k = uCity * (1.0 + 0.35 * sin(3.14159 * done));
-    put(cyl((m - vec3(0.0, 0.35, 0.0)).xzy, 0.05, 0.4 * uCity, 0.02), 3, m);
-    vec3 s = m - vec3(0.0, 1.0 * uCity, 0.0);
-    put(length(s) - 0.33 * k, 5, vec3(done));
+  float near_ = length(p - uGo) - 1.5;
+  if (near_ > 0.3) put(near_, 0, p); else put(cloud(q), 1, q);
+  for (int i = 0; i < 6; i++) {
+    float top = uStep[i].y;
+    if (top < 0.02) continue;
+    vec3 c = p - vec3(uStep[i].x, top, uStep[i].z);
+    float k = smoothstep(0.0, 0.55, top); // nasce e some pelo meio, sem deixar placa no chão
+    put(box3(c + vec3(0.0, 0.5 * top + 0.2, 0.0), vec3(STEP.x * k, 0.5 * top + 0.2, STEP.y * k), 0.16 * k), 2 + i, c);
   }
   return gD;
 }
-vec4 ground(vec3 p){
-  float r = abs(p.x - road(p.z)) / sqrt(1.0 + 0.16);
-  vec3 grass = mix(vec3(0.56, 0.80, 0.58), vec3(0.66, 0.86, 0.66), step(0.5, hash(floor(p.xz / S))));
-  vec3 c = mix(vec3(0.60, 0.57, 0.72), grass, smoothstep(1.02, 1.06, r));
-  c = mix(c, vec3(0.90, 0.89, 0.95), smoothstep(0.0, 0.03, r - 0.98) * smoothstep(0.24, 0.21, r - 0.98));
-  float ahead = step(uGo.z, p.z) * step(p.z, uEnd);
-  vec3 blue = mix(vec3(0.62, 0.52, 1.0), mix(VIOLET, LILAC, 0.12), ahead);
-  float v = fract(p.z * 0.55 - r * 0.5);
-  blue = mix(blue, vec3(1.0), 0.75 * ahead * smoothstep(0.05, 0.0, abs(v - 0.5) - 0.05) * step(r, 0.2));
-  if (p.z < uEnd) c = mix(c, blue, smoothstep(0.36, 0.33, r));
-  return vec4(c, uPaint);
-}
 Mat paint(int id, vec3 q, vec3 p, vec3 n){
-  if (id == 1) return cloudMat(q);
-  if (id == 2) {
-    float h = hash(floor(p.xz / S) + 3.0);
-    vec3 c = h < 0.34 ? vec3(0.86, 0.82, 0.98) : h < 0.67 ? vec3(0.96, 0.95, 0.98) : vec3(1.0, 0.80, 0.86);
-    if (n.y < 0.5) { vec2 w = vec2(abs(n.x) > 0.5 ? p.z : p.x, p.y); vec2 f = abs(fract(w * vec2(1.9, 1.7)) - 0.5); c = mix(c, vec3(0.42, 0.36, 0.72), smoothstep(0.02, -0.02, box2(f, vec2(0.22, 0.26), 0.05))); }
-    return Mat(c, 0.12, 0.0, 0.0);
+  if (id == 1) return cloudMat(q, p, n);
+  int i = id - 2;
+  float done = uStep[i].w;
+  vec3 side = mix(mix(WHITE, LILAC, 0.45), mix(VIOLET, LILAC, 0.55), done);
+  if (i > 0 && n.z > 0.8) { // o cartão do atendimento, na frente do degrau
+    vec2 c = vec2(q.x / 2.6 + 0.5, (-q.y - 0.08) / 1.3);
+    if (box2(c - 0.5, vec2(0.5), 0.0) < 0.0) {
+      vec2 r = vec2(q.x, q.y + 0.73);
+      float k = smoothstep(0.01, -0.01, box2(r, vec2(1.3, 0.65), 0.16));
+      vec3 face = mix(card(c, float(8 + i)), card(c, float(13 + i)), done);
+      return Mat(mix(side, face, k), 0.2, 0.0, 0.15 * k);
+    }
   }
-  if (id == 4) return Mat(mix(vec3(0.16, 0.48, 0.26), vec3(0.30, 0.66, 0.36), clamp(q.y, 0.0, 1.0)), 0.1, 0.0, 0.0);
-  if (id == 5) return Mat(mix(WHITE, vec3(0.02, 0.48, 0.24), q.x), 0.7, 0.0, 0.0);
-  return Mat(vec3(0.62, 0.58, 0.74), 0.2, 0.0, 0.0);
+  return Mat(side, 0.4, 0.0, 0.0);
 }
 `);
 
@@ -498,7 +483,7 @@ float map(vec3 p){
 }
 Mat wrap(vec3 q, float w){ float r = min(abs(q.x), abs(q.z)); return pick(r < w, Mat(vec3(1.0, 0.24, 0.42), 0.6, 0.0, 0.0), Mat(mix(VIOLET, LILAC, 0.45), 0.4, 0.0, 0.0)); }
 Mat paint(int id, vec3 q, vec3 p, vec3 n){
-  if (id == 9) { Mat a = cloudMat(uGoR * (p - uBoxP)), b = wrap(uBoxR * (p - uBoxP) / uBoxS, 0.2); float k = smoothstep(0.25, 0.8, uMorph); return Mat(mix(a.col, b.col, k), 0.4, 0.0, 0.0); }
+  if (id == 9) { Mat a = cloudMat(uGoR * (p - uBoxP), p, n), b = wrap(uBoxR * (p - uBoxP) / uBoxS, 0.2); float k = smoothstep(0.25, 0.8, uMorph); return Mat(mix(a.col, b.col, k), 0.4, 0.0, a.emit * (1.0 - k)); }
   if (id == 1) return pick(abs(q.x) < B.x - 0.05 && abs(q.z) < B.z - 0.05 && q.y > -B.y + 0.05, Mat(vec3(0.80, 0.74, 1.0), 0.1, 0.0, 0.0), wrap(q, 0.2));
   if (id == 2) return wrap(q, 0.2);
   if (id == 3) return Mat(vec3(1.0, 0.24, 0.42), 0.6, 0.0, 0.0);
@@ -559,7 +544,7 @@ Mat paint(int id, vec3 q, vec3 p, vec3 n){
 }
 `);
 
-export const PROGRAMS = { marca: MARCA, celular: CELULAR, esteira: ESTEIRA, rua: RUA, caixa: CAIXA, mosaico: MOSAICO } as const;
+export const PROGRAMS = { marca: MARCA, celular: CELULAR, esteira: ESTEIRA, agenda: AGENDA, caixa: CAIXA, mosaico: MOSAICO } as const;
 export type SceneId = keyof typeof PROGRAMS;
 
 /** Junta as amostras, borra na direção em que a câmera correu e volta para a cor da tela. */

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { CUTS, DURATION, stateAt, STOPS, stopTime, type Cells } from '../src/library/objeto3d/timeline';
+import { CUTS, DURATION, landAt, stateAt, VISITS, type Cells } from '../src/library/objeto3d/timeline';
 
 const cells: Cells = [-2.2, -1.3, -0.4, 0.5, 1.2, 1.9].map((x) => [x, 0.4]);
 const numbers = (t: number) => Object.entries(stateAt(t, cells).uniforms).flatMap(([k, v]) => [v].flat().map((n) => [k, n] as const));
@@ -25,10 +25,24 @@ test('nenhum objeto pula fora da chicotada: a cada quadro o celular anda pouco',
   }
 });
 
-test('os marcos da rua são alcançados em ordem, dentro da cena', () => {
-  const times = STOPS.map((_, i) => stopTime(i));
-  assert.deepEqual(times, [...times].sort((a, b) => a - b));
-  assert.ok(times[0] > 20 && times.at(-1)! < 25.5);
+test('a Bolha pousa em cada atendimento na batida, em cima do degrau', () => {
+  VISITS.forEach((_, i) => {
+    const t = landAt(i);
+    assert.equal(t % 0.5, 0);
+    const { uGo, uStep } = stateAt(t, cells).uniforms as Record<string, number[]>;
+    const [x, top, z] = uStep.slice((i + 1) * 4);
+    assert.ok(Math.hypot(uGo[0] - x, uGo[2] - z) < 1e-6 && uGo[1] > top, `fora do degrau ${i + 1}`);
+  });
+});
+
+test('a agenda entrega a Bolha para a caixa no mesmo lugar e com a mesma câmera', () => {
+  const [a, b] = [stateAt(26 - 1e-6, cells).uniforms, stateAt(26, cells).uniforms] as Record<string, number[]>[];
+  const same = (x: number[], y: number[], what: string) => x.forEach((v, i) => assert.ok(Math.abs(v - y[i]) < 1e-3, what));
+  same(a.uGo, b.uBoxP, 'posição');
+  same(a.uGoR, b.uGoR, 'giro');
+  same(a.uFace, b.uFace, 'rosto');
+  same(a.uEye, b.uEye, 'câmera');
+  same(a.uAt, b.uAt, 'alvo');
 });
 
 test('o modelo só usa arquivos que existem', () => {

@@ -79,7 +79,7 @@ troque todos, e nunca apresente número que o Fernando não confirmou.
 ## Objeto contínuo: como montar
 
 Parta de `projects/modelo-objeto-3d-bubbly` (40 s, trilha `music/objeto-bubbly.mp3`). Roteiro: gota, nome, celular, calendário, esteira
-de recados, rua do dia, caixa com a moeda, mosaico de telas e nome de novo.
+de recados, agenda do dia (a Bolha salta de horário em horário), caixa com a moeda, mosaico de telas e nome de novo.
 
 1. **Trocar só o texto ou as telas:** campos do `bubblyObjeto3d`. As nove telas ficam em `screensFolder` (`.jpg`, salão fictício).
    Mantenha os tempos: imagem, trilha e sons seguem a mesma batida.
@@ -90,4 +90,6 @@ de recados, rua do dia, caixa com a moeda, mosaico de telas e nome de novo.
    Para virar um objeto fino, passe antes por uma gota: das letras direto para o celular, a forma vira caco.
 5. **Conferir as emendas:** gere quadros a cada 0,1 s em volta de 4, 14, 20, 26, 32 e 36 s. Procure tela vazia, salto de tamanho e textura
    da cena anterior reaparecendo.
-6. **Sons:** já estão no modelo, um por gesto. Não use `auto_sfx`.
+6. **Mascote:** a Bolha 3D (`cloud` e `cloudMat`) segue as medidas de `brand/Bolha.tsx`. Mudou lá, mude aqui e compare lado a lado.
+   Ela só aparece onde faz sentido para o app: nada de cenário genérico, como rua ou cidade.
+7. **Sons:** já estão no modelo, um por gesto. Não use `auto_sfx`.
