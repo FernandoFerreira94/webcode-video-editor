@@ -5,7 +5,7 @@ import { cameraMoves } from '../src/library/camera';
 import { transitions } from '../src/library/transitions';
 import { fastTransitions } from '../src/library/transitions/fast';
 import { coverTilt, divePath, glide, jellyBulge, phonePath, smear, travel } from '../src/library/transitions/fast/motion';
-import { sweep, whip, whipSpeed } from '../src/library/core/motion';
+import { ease, sweep, whip, whipSpeed } from '../src/library/core/motion';
 import { coverRotate, coverSpin } from '../src/library/core/motion-blur';
 import { SFX_PEAK } from '../src/project/auto-sfx';
 
@@ -156,4 +156,9 @@ test('o pico de todo som de transição está medido certo, para cair no corte',
     assert.ok(def.sfx in SFX_PEAK, `${name}: falta o pico de ${def.sfx} em SFX_PEAK`);
     assert.ok(Math.abs(loudest(`public/sfx/${def.sfx}.wav`) - SFX_PEAK[def.sfx]) < 0.03, `pico de ${def.sfx} mudou`);
   }
+});
+
+test('contador com freada exponencial termina no número exato', () => {
+  assert.equal(ease.expoOut(0), 0);
+  assert.equal(8420 * ease.expoOut(1), 8420);
 });

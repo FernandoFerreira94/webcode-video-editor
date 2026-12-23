@@ -1,13 +1,24 @@
 'use client';
 import React, { useState } from 'react';
 import type { Note } from '../../src/project/schema';
+import { approve, reviewState } from '../../src/project/review';
 import { findItem, newId, type EditorStore } from './store';
 
 const STATUS = {
   draft: { label: 'rascunho', cls: 'draft' },
   sent: { label: 'enviada, aguardando o Claude', cls: 'sent' },
-  applied: { label: 'aplicada', cls: 'applied' },
+  applied: { label: 'aplicada, falta você conferir', cls: 'applied' },
   rejected: { label: 'recusada', cls: 'rejected' },
+  approved: { label: 'aprovada', cls: 'approved' },
+} as const;
+
+/** O que a revisão diz em cada estado, embaixo do botão de aprovar. */
+const REVIEW = {
+  pendente: 'Há notas sem resposta. Envie ou apague antes de aprovar.',
+  conferir: 'Confira as respostas do Claude. Aprovar o vídeo aprova todas.',
+  pronto: 'Nenhuma nota em aberto.',
+  aprovado: 'Esta versão está aprovada.',
+  mudou: 'O vídeo mudou depois da aprovação. Assista e aprove de novo.',
 } as const;
 
 type Props = {
@@ -29,6 +40,7 @@ export const NotesPanel: React.FC<Props> = ({ store, name, time, onSeek, pickPoi
   const [linkSelection, setLinkSelection] = useState(true);
   const [applyMsg, setApplyMsg] = useState<string | null>(null);
   const notes = [...project.notes].sort((a, b) => a.start - b.start);
+  const review = reviewState(project);
   const drafts = notes.filter((n) => n.status === 'draft');
 
   const setNotes = (next: Note[]) => store.setProject({ ...project, notes: next });
@@ -116,6 +128,9 @@ export const NotesPanel: React.FC<Props> = ({ store, name, time, onSeek, pickPoi
               )}
               {n.resolution ? <p className="note-res">Claude: {n.resolution}</p> : null}
               <div className="note-actions">
+                {n.status === 'applied' || n.status === 'rejected' ? (
+                  <button onClick={() => patch(n.id, { status: 'approved' })}>Aprovar</button>
+                ) : null}
                 {n.status !== 'draft' ? (
                   <button onClick={() => patch(n.id, { status: 'draft', resolution: undefined })}>Reabrir</button>
                 ) : null}
@@ -134,6 +149,10 @@ export const NotesPanel: React.FC<Props> = ({ store, name, time, onSeek, pickPoi
           Enviar {drafts.length} {drafts.length === 1 ? 'nota' : 'notas'} para o Claude
         </button>
         {applyMsg ? <p className="hint">{applyMsg}</p> : null}
+        <button disabled={review === 'pendente' || review === 'aprovado'} onClick={() => store.setProject(approve(project, new Date().toISOString()))}>
+          {review === 'aprovado' ? 'Vídeo aprovado' : 'Aprovar vídeo'}
+        </button>
+        <p className={`hint review-${review}`}>{REVIEW[review]}</p>
       </div>
     </div>
   );

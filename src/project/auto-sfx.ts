@@ -18,6 +18,7 @@ export const AUTO_PREFIX = 'auto-';
 
 /**
  * Sons automáticos: cada elemento ganha o som padrão do seu tipo, no momento em que entra.
+ * Elemento com ação no meio (clique, viagem da câmera) ganha também um som em cada uma.
  * Sons colocados à mão (id sem o prefixo "auto-") são mantidos.
  * Evita empilhar: dois sons automáticos a menos de 0,15 s um do outro viram um só.
  */
@@ -29,6 +30,15 @@ export const autoSfx = (project: Project, volume = 0.6): Project['sfx'] => {
     const def = overlays[o.type];
     const sound = typeof def?.sfx === 'function' ? def.sfx(o.props) : def?.sfx;
     if (sound) candidates.push({ at: o.start, sound, from: o.id });
+    if (!def?.cues) continue;
+    const parsed = def.schema.safeParse(o.props);
+    if (!parsed.success) continue;
+    def.cues(parsed.data, o.end - o.start).forEach((cue, i) => {
+      const at = o.start + cue.at;
+      // Clique marcado para depois que o elemento já saiu não faz som.
+      if (at >= o.end) return;
+      candidates.push({ at: Math.max(0, at - (cue.peak ? SFX_PEAK[cue.sfx] ?? 0 : 0)), sound: cue.sfx, from: `${o.id}-${i + 1}` });
+    });
   }
   for (const t of project.transitions) {
     const sound = transitions[t.type]?.sfx;

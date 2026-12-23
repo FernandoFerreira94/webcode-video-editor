@@ -36,6 +36,17 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo), `clean` (claro, editor
 | `spotlight` | efeito | Holofote: escurece tudo menos um círculo |
 | `screenFx` | efeito | Efeito de imagem sobre o vídeo inteiro (ver abaixo) |
 
+### Vidro e câmera (`src/library/glass/`)
+
+| type | Para quê |
+|---|---|
+| `glassCard` | cartão translúcido sobre o vídeo. `content`: numero, barras, anel, chave, aviso, lista, imagem. `tapAt` afunda o cartão e faz som |
+| `cameraPath` | 2 a 6 telas num espaço só; a câmera viaja sem corte (`route`: lado, descer, mergulho). `at` em cada parada = segundo da chegada |
+| `tapCursor` | mouse ou dedo que anda e clica, com anel e som no mesmo quadro |
+
+Os sons do meio desses elementos vêm do campo `cues` do registro e entram com `auto_sfx`.
+Presets de cor: `vidroEscuro` e `vidroClaro`. Modelos: `modelo-apple`, `modelo-talking-head`, `modelo-motion-design`.
+
 ### Marcas (`src/library/brand/`)
 
 Os itens `bubblyShow*` formam o estilo showreel: tela cheia, corte seco, 128 BPM (1 batida = 0,46875 s), em pé ou deitado.
@@ -136,11 +147,11 @@ vhs, moldura, brilho. É um overlay comum: fica acima do vídeo e abaixo da lege
 
 Legenda dinâmica (`captions`): palavra a palavra, com quebra automática em pausas e pontuação.
 `captions.style` aceita qualquer estilo de texto e `captions.highlight` escolhe o destaque da palavra
-falada: `cor`, `caixa`, `karaoke`, `surgir` ou `nenhum`.
+falada: `cor`, `caixa`, `karaoke`, `surgir`, `foco` (nasce do desfoque) ou `nenhum`.
 
 ## Texto e tipografia (`src/library/type/`)
 
-Estilos (`text.style` e `captions.style`, 36): limpo, contorno, impacto, caixa, marcador, editorial, elegante,
+Estilos (`text.style` e `captions.style`, 37): limpo, puro, contorno, impacto, caixa, marcador, editorial, elegante,
 cartaz, degrade, neon, manuscrito, codigo, manchete, pesado, urgente, quadrinhos, retro, letreiro, tech,
 classico, anos70, pixel, adesivo, revista, largo, caligrafia, futurista, placar, tarja, etiqueta, glitch,
 sombraLonga, ouro, fogo, duplo, discreto.
@@ -230,7 +241,7 @@ As 22 últimas ficam em `transitions/extra.tsx`.
 
 Os 16 últimos ficam em `camera/extra.ts`. Todo movimento que desloca ou gira soma um zoom de cobertura.
 
-## Sons (`public/sfx`, 67, gerados por `npm run make-sfx`)
+## Sons (`public/sfx`, 70, gerados por `npm run make-sfx`)
 
 - Movimento: whoosh, whoosh-grave, whoosh-giro, whoosh-suave, whoosh-longo, swipe, swish, swish-duplo, reverso, enviar, vento.
 - Toques curtos: pop, pop-grave, pop-duplo, bolha, gota, plim, click, tick, tick-tock, relogio, beep, risco, palma, shutter, obturador-triplo, typing.

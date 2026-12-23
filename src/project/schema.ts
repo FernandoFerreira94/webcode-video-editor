@@ -67,7 +67,10 @@ export const noteSchema = z.object({
   elementId: z.string().optional(), // id de overlay/transition/camera marcado
   point: z.object({ x: z.number(), y: z.number() }).optional(), // 0..1 na tela
   text: z.string(),
-  status: z.enum(['draft', 'sent', 'applied', 'rejected']).default('draft'),
+  status: z
+    .enum(['draft', 'sent', 'applied', 'rejected', 'approved'])
+    .default('draft')
+    .describe('approved = o Fernando viu a correção e aprovou'),
   resolution: z.string().optional(), // o que o Claude fez
   createdAt: z.string().optional(),
 });
@@ -109,7 +112,7 @@ export const projectSchema = z.object({
       highlight: z
         .enum(captionHighlights)
         .default('cor')
-        .describe('Destaque da palavra falada: cor, caixa (etiqueta atrás), karaoke (acende e fica), surgir (aparece ao falar), nenhum'),
+        .describe('Destaque da palavra falada: cor, caixa (etiqueta atrás), karaoke (acende e fica), surgir (aparece ao falar), foco (nasce do desfoque ao falar), nenhum'),
       size: z.number().min(0).max(300).default(0).describe('Tamanho da letra em px (1080 de largura). 0 = automático'),
     })
     .default({}),
@@ -131,6 +134,8 @@ export const projectSchema = z.object({
     })
     .default({}),
   notes: z.array(noteSchema).default([]),
+  /** Aprovação do vídeo pelo Fernando. `of` identifica a versão aprovada: ver src/project/review.ts. */
+  review: z.object({ approvedAt: z.string(), of: z.string() }).nullable().default(null),
   /** Duração fixa quando não há vídeo bruto (ex.: vitrine da biblioteca). */
   durationOverride: z.number().optional(),
 });
