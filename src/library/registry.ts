@@ -349,7 +349,7 @@ export const overlays: Record<string, OverlayDef> = {
     schema: objeto3dSchema,
     category: 'marca',
     description:
-      'Reel inteiro da Bubbly (40 s, em pé, sem voz) em que um objeto 3D sempre vira o próximo: gota, nome, celular, calendário, esteira de recados, rua do dia, caixa com a moeda, mosaico e nome. Use sozinho, com a trilha music/objeto-bubbly.mp3; parta de projects/modelo-objeto-3d-bubbly.',
+      'Reel inteiro da Bubbly (40 s, em pé, sem voz) em que um objeto 3D sempre vira o próximo: gota, nome, celular, calendário, esteira de recados, agenda do dia, caixa com a moeda, mosaico e nome. Use sozinho, com a trilha music/objeto-bubbly.mp3; parta de projects/modelo-objeto-3d-bubbly.',
     defaultDuration: 40,
     example: {},
   },

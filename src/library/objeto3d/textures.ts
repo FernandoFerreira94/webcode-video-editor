@@ -1,6 +1,6 @@
 import { fontFamily } from '../type/fonts';
 import { BUBBLY } from '../brand/colors';
-import type { Cells } from './timeline';
+import { VISITS, type Cells } from './timeline';
 
 type GL = WebGL2RenderingContext;
 
@@ -125,7 +125,7 @@ const PEOPLE = [
 const body = fontFamily('quicksand');
 const display = fontFamily('nunito');
 
-/** Recados da esteira (0 a 2 lembretes, 3 a 5 respostas), moeda (6) e folhas do calendário (7 e 8). */
+/** Recados da esteira (0 a 2 lembretes, 3 a 5 respostas), moeda (6), folhas do calendário (7 e 8) e atendimentos (9 a 13 por fazer, 14 a 18 concluídos). */
 export const drawCards = (): HTMLCanvasElement[] => {
   const [w, h] = CARD_SIZE;
   const sheet = (bg: string, paint: (c: CanvasRenderingContext2D) => void) => {
@@ -201,5 +201,28 @@ export const drawCards = (): HTMLCanvasElement[] => {
       c.fill();
       text(c, '11:15 Marina', 198, 466, 40, BUBBLY.primary);
     });
-  return [...reminders, ...replies, coin, page('3', 'quinta-feira', false), page('4', 'sexta-feira', true)];
+  const visit = (done: boolean) => (v: (typeof VISITS)[number]) =>
+    sheet('#FFFFFF', (c) => {
+      text(c, v.time, 64, 222, 190, BUBBLY.ink, display, 900);
+      text(c, v.name, 68, 346, 86, BUBBLY.ink);
+      text(c, done ? 'Concluído' : v.service, 68, 436, 64, done ? BUBBLY.ok : BUBBLY.muted);
+      c.fillStyle = done ? BUBBLY.ok : BUBBLY.soft;
+      c.beginPath();
+      c.arc(838, 160, 104, 0, 7);
+      c.fill();
+      if (!done) {
+        c.textAlign = 'center';
+        text(c, v.name.split(' ').map((n) => n[0]).join(''), 838, 192, 88, BUBBLY.primary);
+        return;
+      }
+      c.strokeStyle = '#fff';
+      c.lineWidth = 24;
+      c.lineCap = c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(788, 164);
+      c.lineTo(824, 200);
+      c.lineTo(890, 124);
+      c.stroke();
+    });
+  return [...reminders, ...replies, coin, page('3', 'quinta-feira', false), page('4', 'sexta-feira', true), ...VISITS.map(visit(false)), ...VISITS.map(visit(true))];
 };

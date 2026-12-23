@@ -276,6 +276,96 @@
       "volume": 0.6
     },
     {
+      "id": "s-salto-1",
+      "src": "sfx/pop.wav",
+      "at": 20.5,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pouso-1",
+      "src": "sfx/pop-grave.wav",
+      "at": 21,
+      "volume": 0.34
+    },
+    {
+      "id": "s-concluido-1",
+      "src": "sfx/ding.wav",
+      "at": 21.06,
+      "volume": 0.16
+    },
+    {
+      "id": "s-salto-2",
+      "src": "sfx/pop.wav",
+      "at": 21.5,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pouso-2",
+      "src": "sfx/pop-grave.wav",
+      "at": 22,
+      "volume": 0.34
+    },
+    {
+      "id": "s-concluido-2",
+      "src": "sfx/ding.wav",
+      "at": 22.06,
+      "volume": 0.16
+    },
+    {
+      "id": "s-salto-3",
+      "src": "sfx/pop.wav",
+      "at": 22.5,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pouso-3",
+      "src": "sfx/pop-grave.wav",
+      "at": 23,
+      "volume": 0.34
+    },
+    {
+      "id": "s-concluido-3",
+      "src": "sfx/ding.wav",
+      "at": 23.06,
+      "volume": 0.16
+    },
+    {
+      "id": "s-salto-4",
+      "src": "sfx/pop.wav",
+      "at": 23.5,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pouso-4",
+      "src": "sfx/pop-grave.wav",
+      "at": 24,
+      "volume": 0.34
+    },
+    {
+      "id": "s-concluido-4",
+      "src": "sfx/ding.wav",
+      "at": 24.06,
+      "volume": 0.16
+    },
+    {
+      "id": "s-salto-5",
+      "src": "sfx/pop.wav",
+      "at": 24.5,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pouso-5",
+      "src": "sfx/pop-grave.wav",
+      "at": 25,
+      "volume": 0.34
+    },
+    {
+      "id": "s-concluido-5",
+      "src": "sfx/sucesso.wav",
+      "at": 25.06,
+      "volume": 0.32
+    },
+    {
       "id": "s-reverso-43",
       "src": "sfx/reverso.wav",
       "at": 25.35,

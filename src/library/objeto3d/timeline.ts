@@ -9,7 +9,7 @@ export type Cells = [number, number][];
 
 export const DURATION = 40;
 /** Começo de cada cena. As telas da Bubbly e os textos entram nestes tempos. */
-export const CUTS: [number, SceneId][] = [[0, 'marca'], [6, 'celular'], [14, 'esteira'], [20, 'rua'], [26, 'caixa'], [32, 'mosaico']];
+export const CUTS: [number, SceneId][] = [[0, 'marca'], [6, 'celular'], [14, 'esteira'], [20, 'agenda'], [26, 'caixa'], [32, 'mosaico']];
 export const SCREENS = ['painel', 'calendario', 'quando', 'certo', 'agendado', 'conversa', 'vagas', 'pagamento', 'financeiro'] as const;
 const S = Object.fromEntries(SCREENS.map((s, i) => [s, i])) as Record<(typeof SCREENS)[number], number>;
 
@@ -140,7 +140,7 @@ export const beltAt = (t: number) => {
 };
 const esteira = (t: number): State => {
   const a = whip(t, 14, 7);
-  const b = whip(t, 20, 6); // curto: a esteira ainda aparece quando a rua entra
+  const b = whip(t, 20, 6); // curto: a esteira ainda aparece quando a agenda entra
   const orbit = go(t, 16.6, 18.2);
   const yaw = mix(-0.46, 0.4, orbit);
   const at: V3 = [mix(-1.35, 1.75, orbit) + a.shift, 0.5 - b.shift, 0];
@@ -156,45 +156,65 @@ const esteira = (t: number): State => {
   };
 };
 
-const RIDE = { from: 20, to: 25.4, start: -29, end: 6 };
-const road = (z: number) => 2.1 * Math.sin(z * 0.21) + 0.9 * Math.sin(z * 0.093 + 1.7);
-export const STOPS = [-24, -17, -10, -3, 4];
-const rideZ = (t: number) => {
-  const x = lin(t, RIDE.from, RIDE.to);
-  // Sai já andando e freia só no fim.
-  return mix(RIDE.start, RIDE.end, x < 0.75 ? x * 1.1429 : 1 - 0.1429 * (1 - (x - 0.75) / 0.25) ** 2);
-};
-/** Instante em que a Bolha passa por um marco (para o painel e os sons). */
-export const stopTime = (i: number) => {
-  let [a, b] = [RIDE.from, RIDE.to];
-  for (let n = 0; n < 24; n++) {
-    const m = (a + b) / 2;
-    if (rideZ(m) < STOPS[i]) a = m;
-    else b = m;
-  }
-  return b;
-};
-const FROM_ABOVE: V3 = [3.2, 14.5, 13.5];
+/** Atendimentos do dia, um por degrau. Nomes fictícios, os mesmos das telas. */
+export const VISITS = [
+  { hour: 9, time: '09:00', name: 'Ana Souza', service: 'Manicure' },
+  { hour: 10.5, time: '10:30', name: 'Rafael Dias', service: 'Corte' },
+  { hour: 13, time: '13:00', name: 'Marina Lopes', service: 'Escova' },
+  { hour: 15.5, time: '15:30', name: 'Camila Rocha', service: 'Esmalte em gel' },
+  { hour: 18, time: '18:00', name: 'Bia Lima', service: 'Hidratação' },
+];
+/** Instante em que a Bolha pousa em cada atendimento: um por segundo, sempre na batida. O salto dura uma batida. */
+export const landAt = (i: number) => 21 + i;
+const HOP = 0.5;
+/** Degrau 0 é a saída; de 1 a 5, os atendimentos. O último fica no centro, onde a próxima cena começa. */
+const STEPS = Array.from({ length: VISITS.length + 1 }, (_, i) => {
+  const left = VISITS.length - i;
+  return { x: left ? (i % 2 ? 0.62 : -0.62) : 0, top: 1.55 + 0.5 * i, z: 2.75 * left };
+});
+const FROM_ABOVE: V3 = [2.4, 7.2, 14.6];
+/** De frente para a câmera, para o rosto aparecer inteiro como no desenho. */
+const FACING = [Math.atan2(FROM_ABOVE[0], FROM_ABOVE[2]), -0.36] as const;
 const BOLHA_Y = 1.0;
-const rua = (t: number): State => {
-  const w = whip(t, 20, 14);
-  const z = rideZ(t);
-  const slope = (road(z + 0.1) - road(z - 0.1)) / 0.2;
-  const moving = 1 - go(t, 25, 25.5);
-  const x = road(z);
-  const at: V3 = [x, BOLHA_Y + 1.2 * moving, z - w.shift * 0.7];
-  const city = 1 - go(t, 25.35, 25.95);
+/** Do topo do degrau até o centro da Bolha. */
+const STAND = 0.88;
+const blink = (t: number, ...at: number[]) => 1 - Math.max(...at.map((a) => bump(t, a, 0.16)));
+const agenda = (t: number): State => {
+  const w = whip(t, 20, 3); // curto: a Bolha já aparece no primeiro quadro
+  const sink = go(t, 25.4, 25.98);
+  const last = STEPS.length - 1;
+  const height = (i: number) => {
+    const grown = i ? go(t, landAt(i - 1) - 1.05, landAt(i - 1) - 0.5, pop) : 1;
+    // Depois que ela sai, o degrau baixa para não tampar o cartão do próximo.
+    const passed = i < last ? 0.95 * go(t, landAt(i) - 0.4, landAt(i) + 0.1) : 0;
+    return STEPS[i].top * grown - passed - 0.2 * (i ? bump(t, landAt(i - 1), 0.34) : 0);
+  };
+  const hops = VISITS.map((_, i) => lin(t, landAt(i) - HOP, landAt(i)));
+  const step = hops.filter((p) => p >= 1).length;
+  const p = hops[step] ?? 0;
+  const next = Math.min(step + 1, last);
+  const ground = mix(height(step), p > 0 ? height(next) : height(step), io(p));
+  const pos: V3 = [mix(STEPS[step].x, STEPS[next].x, p), mix(ground + STAND, BOLHA_Y, sink) + 0.95 * 4 * p * (1 - p), mix(STEPS[step].z, STEPS[next].z, p)];
+  // A câmera acompanha sem pular: desliza de um degrau ao outro, enquanto a Bolha salta.
+  const walk = VISITS.reduce((sum, _, i) => sum + go(t, landAt(i) - 0.62, landAt(i) + 0.2, (v) => v * v * (3 - 2 * v)), 0);
+  const k = Math.min(Math.floor(walk), last - 1);
+  const [a, b] = [STEPS[k], STEPS[k + 1]];
+  const at: V3 = [
+    0.45 * mix(a.x, b.x, walk - k),
+    mix(mix(a.top, b.top, walk - k) + STAND + 0.35, BOLHA_Y, sink) - w.shift,
+    mix(a.z, b.z, walk - k),
+  ];
+  const landed = step ? t - landAt(step - 1) : 9;
+  const body = 1 - 0.17 * bump(landed, 0, 0.2) + 0.08 * bump(landed, 0.2, 0.2) + 0.14 * Math.sin(Math.PI * p) - 0.14 * (step < last ? bump(t, landAt(step) - HOP - 0.16, 0.16) : 0);
   return {
-    scene: 'rua',
-    blur: [0, w.speed * 0.6],
+    scene: 'agenda',
+    blur: [0, 2 * w.speed],
     uniforms: {
-      ...camera([at[0] + FROM_ABOVE[0], at[1] + FROM_ABOVE[1], at[2] + FROM_ABOVE[2]], at, 0, 0.25),
-      uGo: [x, BOLHA_Y + 0.12 * Math.sin(t * Math.PI * 2) * moving, z],
-      uGoR: turn(0.23 + 0.35 * slope * moving, -0.3, -0.18 * slope * moving),
-      uCity: city,
-      uPaint: city,
-      uEnd: RIDE.end + 0.4,
-      uStops: STOPS,
+      ...camera([at[0] + FROM_ABOVE[0], at[1] + FROM_ABOVE[1], at[2] + FROM_ABOVE[2]], at, 0),
+      uGo: pos,
+      uGoR: turn(FACING[0], FACING[1], (STEPS[step].x - STEPS[next].x) * 0.12 * Math.sin(Math.PI * p)),
+      uFace: [blink(t, 20.55, 22.62, 25.66), t >= 25 && t < 25.74 ? 1 : 0, body],
+      uStep: STEPS.flatMap(({ x, z }, i) => [x, height(i) * (1 - sink), z, i ? go(t, landAt(i - 1), landAt(i - 1) + 0.14) : 0]),
     },
   };
 };
@@ -221,8 +241,9 @@ const caixa = (t: number): State => {
       uMorph: box,
       uBoxP: [0, mix(BOLHA_Y, 1.05, front) + hop - 9 * leave, 0],
       uBoxS: mix(1, 1.18, front),
-      uBoxR: turn(mix(0.23, -0.52, front) + 0.28 * go(t, 28, 29.4) + 0.5 * bump(t, 26.95, 0.55) * 0.3, 0, 0.05 * Math.sin(t * 40) * bump(t, 27.6, 0.4)),
-      uGoR: turn(0.23, -0.3, 0),
+      uBoxR: turn(mix(FACING[0], -0.52, front) + 0.28 * go(t, 28, 29.4) + 0.5 * bump(t, 26.95, 0.55) * 0.3, 0, 0.05 * Math.sin(t * 40) * bump(t, 27.6, 0.4)),
+      uGoR: turn(FACING[0], FACING[1], 0),
+      uFace: [1, 0, 1],
       uLid: 2.05 * go(t, 27.95, 28.6, pop),
       uCoinP: [0, mix(coin[1] + 0.35 * list, 1.9, end), mix(coin[2], 0, end)],
       uCoinS: mix(mix(0.35, 1.25, rise), 1, end) * go(t, 28.25, 28.4),
@@ -280,7 +301,7 @@ export const stateAt = (time: number, cells: Cells): State => {
     case 'marca': return marca(t, cells);
     case 'celular': return celular(t);
     case 'esteira': return esteira(t);
-    case 'rua': return rua(t);
+    case 'agenda': return agenda(t);
     case 'caixa': return caixa(t);
     case 'mosaico': return mosaico(t, cells);
   }

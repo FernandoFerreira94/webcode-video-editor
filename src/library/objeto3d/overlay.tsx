@@ -2,7 +2,7 @@ import React from 'react';
 import { useVideoConfig } from 'remotion';
 import { BUBBLY } from '../brand/colors';
 import { fontFamily } from '../type/fonts';
-import { STOPS, stopTime } from './timeline';
+import { landAt, VISITS } from './timeline';
 
 const display = fontFamily('nunito');
 const body = fontFamily('quicksand');
@@ -36,36 +36,25 @@ export const Title: React.FC<{ t: number; at: number; until: number; text: strin
   );
 };
 
-/** Atendimentos do dia, um por marco da rua. Nomes fictícios, os mesmos das telas. */
-const VISITS = [
-  { hour: 9, time: '09:00', name: 'Ana Souza', service: 'Manicure' },
-  { hour: 10.5, time: '10:30', name: 'Rafael Dias', service: 'Corte' },
-  { hour: 13, time: '13:00', name: 'Marina Lopes', service: 'Escova' },
-  { hour: 15.5, time: '15:30', name: 'Camila Rocha', service: 'Esmaltação em gel' },
-  { hour: 18, time: '18:00', name: 'Bia Lima', service: 'Hidratação' },
-];
 const PANEL = { in: 20.35, out: 25.2 };
 
-/** Painel de vidro: o relógio corre junto com a Bolha e cada marco conclui um atendimento. */
+/** Painel de vidro: o relógio corre junto com a Bolha e cada pouso conclui um atendimento. */
 export const DayPanel: React.FC<{ t: number }> = ({ t }) => {
   const { width, height } = useVideoConfig();
   if (t < PANEL.in || t > PANEL.out + 0.4) return null;
   const u = width / 1080;
   const p = out((t - PANEL.in) / 0.5);
   const bye = inn((t - PANEL.out) / 0.4);
-  const times = STOPS.map((_, i) => stopTime(i));
+  const times = VISITS.map((_, i) => landAt(i));
   const done = times.filter((s) => t >= s).length;
   const next = Math.min(done, VISITS.length - 1);
-  // Antes do primeiro marco, o relógio sai das 8h.
+  // Antes do primeiro pouso, o relógio sai das 8h.
   const [ta, tb] = [done ? times[done - 1] : PANEL.in, times[next]];
   const [ha, hb] = [done ? VISITS[done - 1].hour : 8, VISITS[next].hour];
   const hour = tb > ta ? ha + (hb - ha) * clamp((t - ta) / (tb - ta)) : hb;
   const minutes = Math.min(18 * 60, Math.floor((hour * 60) / 5) * 5);
   const clock = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
   const all = done === VISITS.length;
-  const since = done ? t - times[done - 1] : 9;
-  const shown = VISITS[all ? next : since < 0.45 && done ? done - 1 : next];
-  const finished = all || (since < 0.45 && done > 0);
   return (
     <div
       style={{
@@ -79,7 +68,7 @@ export const DayPanel: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ fontFamily: display, fontWeight: 900, fontSize: 138 * u, lineHeight: 0.95, letterSpacing: '-0.03em', fontVariantNumeric: 'tabular-nums' }}>{clock}</div>
         <div style={{ fontSize: 40 * u, color: BUBBLY.primary, paddingBottom: 12 * u }}>{all ? 'Dia concluído' : `${done} de ${VISITS.length} atendimentos`}</div>
       </div>
-      <div style={{ display: 'flex', gap: 12 * u, margin: `${26 * u}px 0 ${28 * u}px` }}>
+      <div style={{ display: 'flex', gap: 12 * u, marginTop: 26 * u }}>
         {VISITS.map((v, i) => {
           const fill = i < done ? 1 : i === done ? clamp((t - ta) / (tb - ta)) : 0;
           return (
@@ -88,16 +77,6 @@ export const DayPanel: React.FC<{ t: number }> = ({ t }) => {
             </div>
           );
         })}
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 26 * u }}>
-        <div style={{ width: 92 * u, height: 92 * u, borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: 38 * u, color: '#fff', background: finished ? BUBBLY.ok : BUBBLY.primary, transform: `scale(${1 + 0.16 * Math.sin(Math.PI * clamp(since / 0.3))})` }}>
-          {finished ? <Check size={50 * u} /> : shown.name.split(' ').map((s) => s[0]).join('')}
-        </div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 48 * u, lineHeight: 1.15 }}>{shown.name}</div>
-          <div style={{ fontSize: 36 * u, color: BUBBLY.muted }}>{shown.service}</div>
-        </div>
-        <div style={{ fontSize: 42 * u, color: finished ? BUBBLY.ok : BUBBLY.ink }}>{finished ? 'Concluído' : shown.time}</div>
       </div>
     </div>
   );
