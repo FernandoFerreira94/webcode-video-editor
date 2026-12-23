@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Natal: a luzinha (Bubbly)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "overlays": [
+    {
+      "id": "o-natal",
+      "type": "bubblyNatal3d",
+      "start": 0,
+      "end": 30,
+      "layer": 1,
+      "props": {}
+    }
+  ],
+  "sfx": [
+    {
+      "id": "s-vento-1",
+      "src": "sfx/vento.wav",
+      "at": 0,
+      "volume": 0.1
+    },
+    {
+      "id": "s-shimmer-2",
+      "src": "sfx/shimmer.wav",
+      "at": 0.35,
+      "volume": 0.16
+    },
+    {
+      "id": "s-brilho-3",
+      "src": "sfx/brilho.wav",
+      "at": 3.7,
+      "volume": 0.34
+    },
+    {
+      "id": "s-whoosh-suave-4",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 3.45,
+      "volume": 0.22
+    },
+    {
+      "id": "s-plim-5",
+      "src": "sfx/plim.wav",
+      "at": 4.375,
+      "volume": 0.2
+    },
+    {
+      "id": "s-plim-6",
+      "src": "sfx/plim.wav",
+      "at": 4.6875,
+      "volume": 0.23
+    },
+    {
+      "id": "s-plim-7",
+      "src": "sfx/plim.wav",
+      "at": 5,
+      "volume": 0.26
+    },
+    {
+      "id": "s-plim-8",
+      "src": "sfx/plim.wav",
+      "at": 5.3125,
+      "volume": 0.29
+    },
+    {
+      "id": "s-whoosh-giro-9",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 8.72,
+      "volume": 0.28
+    },
+    {
+      "id": "s-pop-grave-10",
+      "src": "sfx/pop-grave.wav",
+      "at": 9.5,
+      "volume": 0.34
+    },
+    {
+      "id": "s-pop-duplo-11",
+      "src": "sfx/pop-duplo.wav",
+      "at": 10.625,
+      "volume": 0.34
+    },
+    {
+      "id": "s-pop-12",
+      "src": "sfx/pop.wav",
+      "at": 11.18,
+      "volume": 0.18
+    },
+    {
+      "id": "s-whoosh-giro-13",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 12.47,
+      "volume": 0.28
+    },
+    {
+      "id": "s-pop-grave-14",
+      "src": "sfx/pop-grave.wav",
+      "at": 13.22,
+      "volume": 0.34
+    },
+    {
+      "id": "s-elastico-15",
+      "src": "sfx/elastico.wav",
+      "at": 13.72,
+      "volume": 0.22
+    },
+    {
+      "id": "s-shimmer-16",
+      "src": "sfx/shimmer.wav",
+      "at": 13.95,
+      "volume": 0.26
+    },
+    {
+      "id": "s-pop-17",
+      "src": "sfx/pop.wav",
+      "at": 15.625,
+      "volume": 0.34
+    },
+    {
+      "id": "s-sucesso-18",
+      "src": "sfx/sucesso.wav",
+      "at": 15.66,
+      "volume": 0.16
+    },
+    {
+      "id": "s-brilho-19",
+      "src": "sfx/brilho.wav",
+      "at": 16.9,
+      "volume": 0.24
+    },
+    {
+      "id": "s-whoosh-suave-20",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 17.5,
+      "volume": 0.26
+    },
+    {
+      "id": "s-pop-21",
+      "src": "sfx/pop.wav",
+      "at": 18.125,
+      "volume": 0.22
+    },
+    {
+      "id": "s-pop-22",
+      "src": "sfx/pop.wav",
+      "at": 18.75,
+      "volume": 0.25
+    },
+    {
+      "id": "s-pop-23",
+      "src": "sfx/pop.wav",
+      "at": 19.375,
+      "volume": 0.28
+    },
+    {
+      "id": "s-pop-24",
+      "src": "sfx/pop.wav",
+      "at": 20,
+      "volume": 0.31
+    },
+    {
+      "id": "s-sino-25",
+      "src": "sfx/sino.wav",
+      "at": 20.02,
+      "volume": 0.3
+    },
+    {
+      "id": "s-shimmer-26",
+      "src": "sfx/shimmer.wav",
+      "at": 20.4,
+      "volume": 0.24
+    },
+    {
+      "id": "s-whoosh-longo-27",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 22.35,
+      "volume": 0.34
+    },
+    {
+      "id": "s-thud-28",
+      "src": "sfx/thud.wav",
+      "at": 23.5,
+      "volume": 0.32
+    },
+    {
+      "id": "s-pop-duplo-29",
+      "src": "sfx/pop-duplo.wav",
+      "at": 23.75,
+      "volume": 0.36
+    },
+    {
+      "id": "s-pop-grave-30",
+      "src": "sfx/pop-grave.wav",
+      "at": 24.32,
+      "volume": 0.22
+    },
+    {
+      "id": "s-pop-31",
+      "src": "sfx/pop.wav",
+      "at": 25,
+      "volume": 0.14
+    },
+    {
+      "id": "s-pop-32",
+      "src": "sfx/pop.wav",
+      "at": 26.25,
+      "volume": 0.14
+    },
+    {
+      "id": "s-chave-33",
+      "src": "sfx/chave.wav",
+      "at": 27.5,
+      "volume": 0.12
+    },
+    {
+      "id": "s-shimmer-34",
+      "src": "sfx/shimmer.wav",
+      "at": 27.6,
+      "volume": 0.24
+    },
+    {
+      "id": "s-pop-35",
+      "src": "sfx/pop.wav",
+      "at": 28.75,
+      "volume": 0.14
+    }
+  ],
+  "durationOverride": 30,
+  "music": {
+    "src": "music/natal-bubbly.mp3",
+    "volume": 0.85,
+    "duck": false
+  }
+}

@@ -33,6 +33,7 @@ import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
 import { Spotlight, spotlightSchema } from './graphics/Spotlight';
 import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 import { Morph3D, morph3dSchema } from './morph3d/Morph3D';
+import { Natal3D, natal3dSchema } from './natal3d/Natal3D';
 import { Objeto3D, objeto3dSchema } from './objeto3d/Objeto3D';
 import { glassItems } from './glass';
 
@@ -343,6 +344,15 @@ export const overlays: Record<string, OverlayDef> = {
       'Efeito de imagem sobre o vídeo inteiro: vinheta, grão, barras de cinema, chuva, neve, VHS e outros. Use para dar clima a um trecho; costuma durar o trecho todo.',
     defaultDuration: 4,
     example: { kind: 'vinheta' },
+  },
+  bubblyNatal3d: {
+    component: Natal3D,
+    schema: natal3dSchema,
+    category: 'marca',
+    description:
+      'Reel de Natal da Bubbly inteiro (30 s, em pé, sem voz), de noite e com neve: uma luzinha cai do céu, acende a casa, que vira panetone, presente, coração de bengalas e árvore dentro de um globo com a Bolha de gorro. Use sozinho, com a trilha music/natal-bubbly.mp3; parta de projects/bubbly-natal-luz.',
+    defaultDuration: 30,
+    example: {},
   },
   bubblyObjeto3d: {
     component: Objeto3D,
