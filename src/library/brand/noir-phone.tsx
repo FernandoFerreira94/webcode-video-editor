@@ -1,11 +1,11 @@
 import React from 'react';
 import { Img, staticFile } from 'remotion';
 import { fontFamily } from '../type/fonts';
-import { backOut, inOut, lerp, outExpo, seg } from './bubbly-kinetic';
+import { backOut, inOut, outExpo, seg } from './bubbly-kinetic';
 
 /**
- * Celular do estilo suspense. A conversa são fotos do Bubbly de verdade, uma por momento
- * (`Projetos/bubbly/ritmo-suspense/captura`); o resto é desenhado por cima. Medidas em pontos de iPhone (393 x 852).
+ * Celular do estilo suspense. As conversas e a agenda são fotos do Bubbly de verdade, uma por momento
+ * (`Projetos/bubbly/ritmo-suspense/captura`); só a tela de bloqueio e as barras do aparelho são desenhadas. Medidas em pontos de iPhone (393 x 852).
  */
 const UI = fontFamily('inter');
 const SCREENS = 'telas/bubbly/noite';
@@ -13,16 +13,18 @@ export const [PW, PH] = [393, 852];
 /** O desenho nasce neste tamanho e a câmera só reduz: assim o texto nunca fica borrado no zoom. */
 const NATIVE = 2.3;
 const FRAME = 9;
-const SCAN = '#22C7C2';
 
 /** Onde cada balão está na foto da conversa: [topo, base], em pontos. */
 const REMINDER = [298, 526] as const;
 const REPLY = [527, 562] as const;
 const BADGE = [562, 587] as const;
 const ANSWER = [587, 664] as const;
+/** O mesmo, na conversa em que a cliente manda o comprovante. */
+const PROOF = [546, 585] as const;
+const RECEIVED = [586, 682] as const;
 
-export type PhoneTimes = { wake: number; unlock: number; reminder: number; reply: number; receipt: number; scan: number; scanFor: number; banner: number };
-export type PhoneData = { place: string; client: string; amount: string; clock: string; date: string; bannerTitle: string; bannerBody: string };
+export type PhoneTimes = { wake: number; unlock: number; reminder: number; reply: number; pix: number; proof: number; received: number; agenda: number };
+export type PhoneData = { clock: string; date: string };
 /** Ponto da tela do celular (em pontos) que a câmera põe em (540, cy), com escala `s`. */
 export type Shot = { s: number; fx: number; fy: number; cy: number };
 
@@ -82,73 +84,37 @@ const Chat: React.FC<{ t: number; at: PhoneTimes; clock: string }> = ({ t, at, c
     <Reveal src="ana-2" band={REPLY} p={seg(t, at.reply, 0.35)} from="4% 100%" />
     <Reveal src="ana-2" band={BADGE} p={seg(t, at.reply + 0.45, 0.3)} from="4% 0%" />
     <Reveal src="ana-3" band={ANSWER} p={seg(t, at.reply + 0.85, 0.35)} from="96% 100%" />
-    <StatusBar clock={t < at.reply ? clock : clock.replace(/\d$/, (m) => String((Number(m) + 1) % 10))} color="#fff" />
+    <StatusBar clock={t < at.reply ? clock : later(clock, 1)} color="#fff" />
     <HomeBar color="#17142B" />
   </>
 );
 
-/** Foto aberta no visor do celular: o comprovante que a cliente mandou, lido campo por campo. */
-const Receipt: React.FC<{ d: PhoneData; t: number; at: PhoneTimes }> = ({ d, t, at }) => {
-  const scan = seg(t, at.scan, at.scanFor);
-  const field = (label: string, value: string, i: number, big = false) => {
-    const hit = i < 0 ? 0 : outExpo(seg(scan, 0.22 + i * 0.25, 0.14));
-    return (
-      <div style={{ position: 'relative', margin: '0 -10px', padding: big ? '7px 10px 9px' : '8px 10px' }}>
-        <div style={abs({ inset: 0, borderRadius: 9, border: `2px solid ${SCAN}`, background: 'rgba(34,199,194,.13)', opacity: hit, transform: `scale(${1.05 - 0.05 * hit})` })} />
-        <div style={{ fontWeight: 500, fontSize: 12.500, color: '#6A7280' }}>{label}</div>
-        <div style={{ fontWeight: 700, fontSize: big ? 33 : 16, letterSpacing: big ? '-.03em' : '-.01em', color: '#14181F', lineHeight: 1.25 }}>{value}</div>
-        <svg width={24} height={24} viewBox="0 0 24 24" style={abs({ right: 11, top: '50%', marginTop: -12, opacity: hit, transform: `scale(${backOut(hit)})` })}>
-          <circle cx={12} cy={12} r={12} fill={SCAN} />
-          <path d="M7 12.400l3.400 3.400 6.800-7.400" fill="none" stroke="#fff" strokeWidth={2.600} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </div>
-    );
-  };
-  return (
-    <div style={abs({ inset: 0, background: '#000', color: '#fff', fontFamily: UI })}>
-      <StatusBar clock={d.clock.replace(/\d$/, (m) => String((Number(m) + 2) % 10))} color="#fff" />
-      <svg width={12} height={20} viewBox="0 0 12 20" style={abs({ left: 18, top: 72 })} fill="none" stroke="#fff" strokeWidth={2.600} strokeLinecap="round" strokeLinejoin="round"><path d="M10 2 2 10l8 8" /></svg>
-      <div style={abs({ left: 0, right: 0, top: 64, textAlign: 'center' })}>
-        <div style={{ fontWeight: 700, fontSize: 16 }}>{d.client}</div>
-        <div style={{ fontWeight: 500, fontSize: 12, opacity: 0.65 }}>hoje, 20:49</div>
-      </div>
-      <div style={abs({ left: 0, right: 0, top: 122, height: 600, background: '#F4F5F7', overflow: 'hidden' })}>
-        <div style={abs({ left: 0, right: 0, top: 0, height: 88, background: '#1E2A44' })} />
-        <div style={abs({ left: 26, top: 22, fontWeight: 700, fontSize: 19, color: '#fff' })}>Comprovante de Pix</div>
-        <div style={abs({ left: 26, top: 47, fontWeight: 500, fontSize: 12.500, color: '#B9C3DA' })}>Transferência concluída</div>
-        <div style={abs({ left: 16, right: 16, top: 74, bottom: 18, borderRadius: 14, padding: '14px 22px', background: '#fff', boxShadow: '0 1px 5px rgba(20,24,31,.14)', display: 'grid', alignContent: 'start', gap: 4 })}>
-          {field('Valor', d.amount, 0, true)}
-          <div style={{ borderTop: '1px dashed #D5D9E0', margin: '4px 0' }} />
-          {field('Para', d.place, 1)}
-          {field('Data e hora', '12/01/2027 às 20:49', 2)}
-          {field('De', d.client, -1)}
-          {field('CPF de quem pagou', '•••.456.789-••', -1)}
-          <div style={{ borderTop: '1px dashed #D5D9E0', margin: '4px 0' }} />
-          <div style={{ padding: '6px 0', fontWeight: 500, fontSize: 12.500, color: '#6A7280' }}>
-            ID da transação
-            <div style={{ color: '#14181F', fontSize: 13, marginTop: 3 }}>E0000000020270112234900A7F31C9</div>
-          </div>
-        </div>
-        {scan > 0 && scan < 1 ? <div style={abs({ left: 0, right: 0, top: lerp(-60, 620, scan), height: 90, marginTop: -90, background: 'linear-gradient(180deg, transparent, rgba(34,199,194,.34))', borderBottom: `3px solid ${SCAN}`, boxShadow: `0 6px 22px ${SCAN}` })} /> : null}
-      </div>
-      <HomeBar color="#fff" />
-    </div>
-  );
-};
+const later = (clock: string, minutes: number) => clock.replace(/\d$/, (m) => String((Number(m) + minutes) % 10));
 
-/** Notificação do iPhone com o texto que o Bubbly manda quando a IA confere o comprovante. */
-const Banner: React.FC<{ d: PhoneData; p: number }> = ({ d, p }) => (
-  <div style={abs({ left: 9, right: 9, top: 58, minHeight: 78, boxSizing: 'border-box', padding: '13px 14px 13px 62px', borderRadius: 25, fontFamily: UI, color: '#fff', background: 'rgba(52,53,64,.96)', boxShadow: '0 12px 40px rgba(0,0,0,.55), inset 0 0 0 .7px rgba(255,255,255,.2)', transform: `translateY(${(1 - backOut(p)) * -170}px)`, opacity: p > 0 ? 1 : 0 })}>
-    <Img src={staticFile(`${SCREENS}/icone.png`)} style={abs({ left: 13, top: 18, width: 39, height: 39, borderRadius: 9.500 })} />
-    <span style={abs({ right: 15, top: 14, fontWeight: 500, fontSize: 12.500, opacity: 0.6 })}>agora</span>
-    <div style={{ fontWeight: 700, fontSize: 15, lineHeight: 1.28, letterSpacing: '-.015em', paddingRight: 44 }}>{d.bannerTitle}</div>
-    <div style={{ fontWeight: 500, fontSize: 14, lineHeight: 1.32, letterSpacing: '-.012em', marginTop: 2 }}>{d.bannerBody}</div>
-  </div>
+/** A conversa do Pix: a cliente manda a foto do comprovante e o Bubbly responde que recebeu o sinal. */
+const PixChat: React.FC<{ t: number; at: PhoneTimes; clock: string }> = ({ t, at, clock }) => (
+  <>
+    <Img src={staticFile(`${SCREENS}/bia-1.jpg`)} style={abs({ inset: 0, width: PW, height: PH })} />
+    <Reveal src="bia-2" band={PROOF} p={seg(t, at.proof, 0.35)} from="4% 100%" />
+    <Reveal src="bia-3" band={RECEIVED} p={seg(t, at.received, 0.35)} from="96% 100%" />
+    <StatusBar clock={later(clock, 2)} color="#fff" />
+    <HomeBar color="#17142B" />
+  </>
+);
+
+/** A agenda com o card da cliente já marcado como "Sinal pago". */
+const Agenda: React.FC<{ clock: string }> = ({ clock }) => (
+  <>
+    <Img src={staticFile(`${SCREENS}/sinal.jpg`)} style={abs({ inset: 0, width: PW, height: PH })} />
+    <StatusBar clock={later(clock, 2)} color="#fff" />
+    <HomeBar color="#17142B" />
+  </>
 );
 
 export const NoirPhone: React.FC<{ t: number; at: PhoneTimes; data: PhoneData; shot: Shot; turn: number; tilt: number; lit: number }> = ({ t, at, data, shot, turn, tilt, lit }) => {
   const open = inOut(seg(t, at.unlock, 0.45));
-  const receipt = outExpo(seg(t, at.receipt, 0.5));
+  const pix = outExpo(seg(t, at.pix, 0.5));
+  const agenda = outExpo(seg(t, at.agenda, 0.5));
   const k = shot.s / NATIVE;
   return (
     <div style={abs({ left: 540, top: shot.cy, width: 0, height: 0, perspective: 2600 })}>
@@ -165,8 +131,8 @@ export const NoirPhone: React.FC<{ t: number; at: PhoneTimes; data: PhoneData; s
               <div style={abs({ inset: 0, opacity: Math.min(1, lit * 1.4) })}>
                 {t >= at.unlock ? <Chat t={t} at={at} clock={data.clock} /> : null}
                 {open < 1 ? <div style={abs({ inset: 0, transform: `translateY(${-open * PH}px)` })}><LockScreen d={data} t={t} /></div> : null}
-                {receipt > 0 ? <div style={abs({ inset: 0, transform: `translateX(${(1 - receipt) * 100}%)` })}><Receipt d={data} t={t} at={at} /></div> : null}
-                <Banner d={data} p={seg(t, at.banner, 0.5)} />
+                {pix > 0 ? <div style={abs({ inset: 0, transform: `translateX(${(1 - pix) * 100}%)` })}><PixChat t={t} at={at} clock={data.clock} /></div> : null}
+                {agenda > 0 ? <div style={abs({ inset: 0, transform: `translateX(${(1 - agenda) * 100}%)` })}><Agenda clock={data.clock} /></div> : null}
               </div>
               <div style={abs({ left: PW / 2 - 63, top: 11, width: 126, height: 37, borderRadius: 19, background: '#000' })} />
               {/* Reflexo do vidro: forte apagado, quase nada com a tela acesa. */}

@@ -121,8 +121,6 @@ const FIELDS: Record<string, string> = {
   entry: 'Entrada do salão',
   date: 'Data',
   client: 'Cliente',
-  bannerTitle: 'Título do aviso',
-  bannerBody: 'Texto do aviso',
   pace: 'Ritmo da cena',
   pulseEvery: 'Pulso na batida (s)',
   time: 'Hora',

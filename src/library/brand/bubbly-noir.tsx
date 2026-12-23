@@ -42,10 +42,6 @@ export const bubblyNoirSchema = z.object({
   entry: z.enum(['luzes', 'camera', 'fora']).default('luzes').describe('Como o salão aparece: luzes = de dentro, as lâmpadas apagam uma a uma; camera = câmera de segurança; fora = da calçada, pela porta de vidro'),
   clock: z.string().default('20:47').describe('Hora do celular. O Bubbly não manda mensagem depois das 21h'),
   date: z.string().default('terça-feira, 12 de janeiro'),
-  client: z.string().default('Beatriz Lima').describe('Quem mandou o comprovante'),
-  deposit: z.string().default('R$ 50,00').describe('Valor do sinal no comprovante'),
-  bannerTitle: z.string().default('Beatriz pagou o sinal de R$ 50,00').describe('Título do aviso, igual ao do Bubbly'),
-  bannerBody: z.string().default('Comprovante conferido pela IA. Horário de Coloração amanhã às 10:00 confirmado.'),
   cta: z.string().default('Comente BUBBLY').describe('Botão da revelação'),
   handle: z.string().default('ou link na bio · @bubbly.agent'),
   beat: z.number().min(-4).default(0).describe('Segundo do primeiro tempo forte dentro da cena; negativo quando a cena entra depois dele'),
@@ -190,26 +186,26 @@ const CctvFrame: React.FC<{ t: number; clock: string; glitch: boolean }> = ({ t,
 
 /* ---------------------------------------------------------------- aparelho */
 
-/** A câmera entra na tela para ler a conversa, recua no comprovante e chega de novo no aviso. */
+/** A câmera entra na tela para ler a conversa, desce até o comprovante e fecha no card com o sinal pago. */
 const PhoneScene: React.FC<SceneProps> = (p) => {
-  const { t, at, client, deposit, place, clock, date, bannerTitle, bannerBody, bar } = p;
+  const { t, at, clock, date } = p;
   const lit = outExpo(seg(t, at(0), 0.7));
-  const times: PhoneTimes = { wake: at(0), unlock: at(1) - 0.35, reminder: at(1) + 0.3, reply: at(1.5), receipt: at(2) - 0.12, scan: at(2) + 0.45, scanFor: bar * 0.38, banner: at(2.5) + 0.1 };
+  const times: PhoneTimes = { wake: at(0), unlock: at(1) - 0.35, reminder: at(1) + 0.3, reply: at(1.5), pix: at(2) - 0.12, proof: at(2) + 0.35, received: at(2.25), agenda: at(2.625) };
   const far = { s: 1.5, fx: 196, fy: 426, cy: 1210 };
   const near = { s: 2.12, fx: 196, fy: 436, cy: 1190 };
-  const paper = { s: 1.95, fx: 196, fy: 330, cy: 1130 };
-  const alert = { s: 2.2, fx: 196, fy: 110, cy: 860 };
-  const legs = [inOut(seg(t, at(1) - 0.2, 0.7)), inOut(seg(t, at(2) - 0.2, 0.6)), inOut(seg(t, at(2.5) - 0.1, 0.55))];
-  const mix = (k: keyof Shot) => lerp(lerp(lerp(far[k], near[k], legs[0]), paper[k], legs[1]), alert[k], legs[2]);
+  const pix = { s: 2.12, fx: 196, fy: 530, cy: 1190 };
+  const card = { s: 2.5, fx: 212, fy: 430, cy: 1090 };
+  const legs = [inOut(seg(t, at(1) - 0.2, 0.7)), inOut(seg(t, at(2) - 0.2, 0.6)), inOut(seg(t, at(2.625), 0.6))];
+  const mix = (k: keyof Shot) => lerp(lerp(lerp(far[k], near[k], legs[0]), pix[k], legs[1]), card[k], legs[2]);
   const shot: Shot = { s: mix('s') * (1 + 0.006 * (t - at(0))), fx: mix('fx'), fy: mix('fy'), cy: mix('cy') + Math.sin(t * 1.3) * 5 };
-  const turn = lerp(-19, 0, legs[0]) + lerp(0, 9, legs[1]) * (1 - legs[2]) + Math.sin(t * 0.8) * 1.6;
+  const turn = lerp(-19, 0, legs[0]) + 5 * legs[1] * (1 - legs[2]) + Math.sin(t * 0.8) * 1.6;
   const tilt = lerp(7, 0, legs[0]) + Math.cos(t * 0.7) * 1.2;
   return (
     <>
       {/* A tela é a única luz do salão. */}
       <AbsoluteFill style={{ opacity: lit, background: 'radial-gradient(64% 46% at 50% 60%, rgba(98,150,190,.34), rgba(30,58,96,.22) 55%, transparent 100%)' }} />
       <Dust t={t} color="#CFE6FF" amount={lit * 0.8} />
-      <NoirPhone t={t} at={times} shot={shot} turn={turn} tilt={tilt} lit={lit} data={{ place, client, amount: deposit, clock, date, bannerTitle, bannerBody }} />
+      <NoirPhone t={t} at={times} shot={shot} turn={turn} tilt={tilt} lit={lit} data={{ clock, date }} />
       {/* A frase mora no escuro: a luz do aparelho morre antes de chegar nela. */}
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, #07080C 0, #07080C 25%, rgba(7,8,12,.7) 27.5%, transparent 31%, transparent 86%, rgba(7,8,12,.7))' }} />
       <Captions {...p} color={CYAN} />

@@ -23,12 +23,12 @@
       "end": 4.69,
       "props": {
         "variant": "salao",
-        "entry": "luzes",
+        "entry": "camera",
         "beat": 0.69,
         "lines": [
           {
             "text": "O salão fechou.",
-            "at": 0.25,
+            "at": 0.125,
             "highlight": "fechou."
           },
           {
@@ -88,7 +88,7 @@
         "fromLabel": "",
         "viaLabel": "",
         "toLabel": "",
-        "fromImage": "telas/bubbly/noite/celular.jpg",
+        "fromImage": "telas/bubbly/noite/sinal.jpg",
         "viaImage": "telas/bubbly/noite/tablet.jpg",
         "toImage": "telas/bubbly/noite/computador.jpg",
         "backdrop": "estilo",
@@ -156,28 +156,28 @@
   "transitions": [],
   "sfx": [
     {
-      "id": "s-luz-1",
-      "src": "sfx/click.wav",
-      "at": 0.49,
-      "volume": 0.6
+      "id": "s-cam",
+      "src": "sfx/estatica.wav",
+      "at": 0.1,
+      "volume": 0.18
     },
     {
-      "id": "s-luz-2",
-      "src": "sfx/click.wav",
-      "at": 0.89,
-      "volume": 0.6
-    },
-    {
-      "id": "s-luz-3",
-      "src": "sfx/click.wav",
-      "at": 1.29,
-      "volume": 0.6
+      "id": "s-apaga",
+      "src": "sfx/tv-desliga.wav",
+      "at": 0.59,
+      "volume": 0.4
     },
     {
       "id": "s-fechou",
       "src": "sfx/sub-hit.wav",
-      "at": 1.49,
-      "volume": 0.4
+      "at": 1.09,
+      "volume": 0.35
+    },
+    {
+      "id": "s-falha",
+      "src": "sfx/glitch.wav",
+      "at": 3.77,
+      "volume": 0.25
     },
     {
       "id": "s-acende",
@@ -234,33 +234,21 @@
       "volume": 0.4
     },
     {
-      "id": "s-le",
-      "src": "sfx/scanner.wav",
-      "at": 10.74,
-      "volume": 0.3
+      "id": "s-foto",
+      "src": "sfx/mensagem.wav",
+      "at": 10.64,
+      "volume": 0.35
     },
     {
-      "id": "s-linha-0",
-      "src": "sfx/tick.wav",
-      "at": 11.008,
-      "volume": 0.5
-    },
-    {
-      "id": "s-linha-1",
-      "src": "sfx/tick.wav",
-      "at": 11.312,
-      "volume": 0.5
-    },
-    {
-      "id": "s-linha-2",
-      "src": "sfx/tick.wav",
-      "at": 11.616,
-      "volume": 0.5
+      "id": "s-recebi",
+      "src": "sfx/enviar.wav",
+      "at": 11.09,
+      "volume": 0.35
     },
     {
       "id": "s-sinal",
       "src": "sfx/moeda.wav",
-      "at": 11.99,
+      "at": 12.39,
       "volume": 0.4
     },
     {
