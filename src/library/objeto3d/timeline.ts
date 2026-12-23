@@ -13,17 +13,17 @@ export const CUTS: [number, SceneId][] = [[0, 'marca'], [6, 'celular'], [14, 'es
 export const SCREENS = ['painel', 'calendario', 'quando', 'certo', 'agendado', 'conversa', 'vagas', 'pagamento', 'financeiro'] as const;
 const S = Object.fromEntries(SCREENS.map((s, i) => [s, i])) as Record<(typeof SCREENS)[number], number>;
 
-type V3 = [number, number, number];
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const mix = (a: number, b: number, p: number) => a + (b - a) * p;
-const mix3 = (a: V3, b: V3, p: number): V3 => [mix(a[0], b[0], p), mix(a[1], b[1], p), mix(a[2], b[2], p)];
-const lin = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
-const io = (x: number) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
-const out = (x: number) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x));
-const go = (t: number, a: number, b: number, ease = io) => ease(lin(t, a, b));
+export type V3 = [number, number, number];
+export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+export const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+export const mix3 = (a: V3, b: V3, p: number): V3 => [mix(a[0], b[0], p), mix(a[1], b[1], p), mix(a[2], b[2], p)];
+export const lin = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+export const io = (x: number) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+export const out = (x: number) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x));
+export const go = (t: number, a: number, b: number, ease = io) => ease(lin(t, a, b));
 /** Passa um pouco do ponto e assenta em 1 no fim. */
-const pop = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6.2 * x) * Math.cos(9.5 * x) * (1 - x * x));
-const bump = (t: number, at: number, len = 0.5) => (t < at || t > at + len ? 0 : Math.sin((Math.PI * (t - at)) / len));
+export const pop = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6.2 * x) * Math.cos(9.5 * x) * (1 - x * x));
+export const bump = (t: number, at: number, len = 0.5) => (t < at || t > at + len ? 0 : Math.sin((Math.PI * (t - at)) / len));
 
 /** Inversa do giro Y·X·Z, na ordem que o shader espera. */
 export const turn = (y: number, x = 0, z = 0): number[] => {
@@ -178,7 +178,7 @@ const FACING = [Math.atan2(FROM_ABOVE[0], FROM_ABOVE[2]), -0.36] as const;
 const BOLHA_Y = 1.0;
 /** Do topo do degrau até o centro da Bolha. */
 const STAND = 0.88;
-const blink = (t: number, ...at: number[]) => 1 - Math.max(...at.map((a) => bump(t, a, 0.16)));
+export const blink = (t: number, ...at: number[]) => 1 - Math.max(...at.map((a) => bump(t, a, 0.16)));
 const agenda = (t: number): State => {
   const w = whip(t, 20, 3); // curto: a Bolha já aparece no primeiro quadro
   const sink = go(t, 25.4, 25.98);

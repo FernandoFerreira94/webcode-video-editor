@@ -110,3 +110,5 @@ de recados, agenda do dia (a Bolha salta de horário em horário), caixa com a m
 6. **Mascote:** a Bolha 3D (`cloud` e `cloudMat`) segue as medidas de `brand/Bolha.tsx`. Mudou lá, mude aqui e compare lado a lado.
    Ela só aparece onde faz sentido para o app: nada de cenário genérico, como rua ou cidade.
 7. **Sons:** já estão no modelo, um por gesto. Não use `auto_sfx`.
+8. **Natal** (em avaliação): `bubblyNatal3d` segue o mesmo princípio, de noite e com neve (30 s, 96 batidas por minuto). Parta de
+   `projects/bubbly-natal-luz`; cenas em `src/library/natal3d/`, trilha em `scripts/make-natal-music.py`.

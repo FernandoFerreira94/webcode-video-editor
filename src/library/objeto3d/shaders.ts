@@ -5,7 +5,7 @@
 export const FULL_VS = `#version 300 es
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
 
-const HEAD = `#version 300 es
+export const HEAD = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2DArray;
 uniform vec2 uRes, uJit;
 uniform vec3 uEye, uAt, uBg;
@@ -224,7 +224,7 @@ Mat phoneMat(vec3 q, vec3 n){
 }
 `;
 
-const define = (steps: number, near: string, safe: string) => `#define STEPS ${steps}\n#define NEAR ${near}\n#define SAFE ${safe}\n`;
+export const define = (steps: number, near: string, safe: string) => `#define STEPS ${steps}\n#define NEAR ${near}\n#define SAFE ${safe}\n`;
 const build = (cfg: string, body: string) => HEAD.replace('precision highp float;', `precision highp float;\n${cfg}`) + body + TAIL;
 
 /** A gota cai, parte em seis, vira as letras, derrete e vira o celular. */

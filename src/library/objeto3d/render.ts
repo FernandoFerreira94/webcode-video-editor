@@ -6,7 +6,7 @@ import { stateAt, type State, type Uniform } from './timeline';
 type GL = WebGL2RenderingContext;
 type Slot = { at: WebGLUniformLocation; type: number };
 
-const compile = (gl: GL, fragment: string) => {
+export const compile = (gl: GL, fragment: string) => {
   const prog = program(gl, FULL_VS, fragment);
   const slots: Record<string, Slot> = {};
   const total = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS) as number;
@@ -28,7 +28,7 @@ const compile = (gl: GL, fragment: string) => {
   return { prog, set };
 };
 
-const target = (gl: GL, w: number, h: number) => {
+export const target = (gl: GL, w: number, h: number) => {
   // Sem isto não há onde somar as amostras com precisão.
   if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('objeto3d: a placa de vídeo não aceita textura de ponto flutuante');
   const tex = gl.createTexture();

@@ -140,6 +140,7 @@ const NAMES: Record<string, string> = {
   spotlight: 'Holofote',
   screenFx: 'Efeito de tela',
   morph3d: 'Objeto vira outro',
+  bubblyNatal3d: 'Reel de Natal: uma luzinha',
   bubblyObjeto3d: 'Reel: um objeto vira o próximo',
   glassCard: 'Cartão de vidro',
   cameraPath: 'Câmera contínua',
