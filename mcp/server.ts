@@ -5,6 +5,7 @@
  *
  * Roda via stdio:  node mcp/start.mjs   (já configurado em .mcp.json; outros clientes em docs/MCP.md)
  */
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -20,6 +21,7 @@ import { fieldsOf } from '../src/library/describe';
 import { presets } from '../src/library/core/tokens';
 import { reviewState } from '../src/project/review';
 import { autoSfx } from '../src/project/auto-sfx';
+import { musicSrc, musicStyles, startingMusic } from '../src/library/music';
 import { processVoiceLocal, voiceSignature } from '../src/audio/voice';
 import { importFromUrl, listMedia } from '../src/project/media';
 import { syncDir } from '../src/project/sync-dir';
@@ -181,13 +183,14 @@ server.registerTool(
   {
     title: 'Editar projeto',
     description:
-      'Aplica operações no projeto de uma vez (adicionar, alterar, remover itens das faixas overlays/transitions/camera/sfx) e opcionalmente muda captions, style ou meta. Valida tudo antes de gravar; se algo for inválido, nada é gravado. O editor aberto recarrega sozinho.',
+      'Aplica operações no projeto de uma vez (adicionar, alterar, remover itens das faixas overlays/transitions/camera/sfx) e opcionalmente muda captions, style, meta ou music (null tira a música; estilos em list_music). Valida tudo antes de gravar; se algo for inválido, nada é gravado. O editor aberto recarrega sozinho.',
     inputSchema: {
       name: z.string(),
       operations: z.array(operationSchema).default([]),
       captions: z.record(z.string(), z.any()).optional(),
       style: z.record(z.string(), z.any()).optional(),
       meta: z.record(z.string(), z.any()).optional(),
+      music: z.object({ src: z.string(), volume: z.number().min(0).max(1).optional(), duck: z.boolean().optional() }).nullable().optional(),
     },
   },
   wrap(
@@ -197,6 +200,7 @@ server.registerTool(
       captions?: Record<string, unknown>;
       style?: Record<string, unknown>;
       meta?: Record<string, unknown>;
+      music?: { src: string; volume?: number; duck?: boolean } | null;
     }) => {
       const { project } = await store.read(args.name);
       const next = structuredClone(project) as Project & Record<TrackKey, any[]>;
@@ -227,6 +231,11 @@ server.registerTool(
       if (args.captions) next.captions = { ...next.captions, ...args.captions } as Project['captions'];
       if (args.style) next.style = { ...next.style, ...args.style } as Project['style'];
       if (args.meta) next.meta = { ...next.meta, ...args.meta } as Project['meta'];
+
+      if (args.music) {
+        if (!fs.existsSync(path.join(ROOT, 'public', args.music.src))) throw new Error(`Música "${args.music.src}" não existe em public/`);
+        next.music = { ...startingMusic(args.music.src, next.words.length > 0), ...args.music };
+      } else if (args.music === null) next.music = null;
 
       // valida as props de cada item contra o schema do componente
       for (const o of next.overlays) {
@@ -335,6 +344,16 @@ server.registerTool(
     await store.write(name, project);
     return text({ ok: true, voice: project.voice });
   }),
+);
+
+server.registerTool(
+  'list_music',
+  {
+    title: 'Listar músicas',
+    description: 'Músicas próprias por estilo, livres para uso comercial, com ritmo (bpm), clima e quando usar. Aplique com edit_project, campo music.',
+    inputSchema: {},
+  },
+  wrap(async () => text(musicStyles.map((m) => ({ ...m, src: musicSrc(m.name) })))),
 );
 
 server.registerTool(

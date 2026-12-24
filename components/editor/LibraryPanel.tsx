@@ -11,10 +11,12 @@ import { groupTypes } from './groups';
 import { groupSounds } from './sound-groups';
 import { LibraryResizer } from './LibraryResizer';
 import { LibraryTile } from './LibraryTile';
+import { MusicPanel } from './MusicPanel';
+import { useAudition } from './useAudition';
 import type { PreviewKind } from './Preview';
 import { Icon, friendly, soundName, type IconName } from './ui';
 
-type Tab = 'motion' | 'transicoes' | 'camera' | 'sons' | 'midia' | 'legenda' | 'voz';
+type Tab = 'motion' | 'transicoes' | 'camera' | 'sons' | 'musica' | 'midia' | 'legenda' | 'voz';
 type Media = { src: string; kind: 'image' | 'video' | 'audio'; bytes: number };
 
 const TABS: { key: Tab; icon: IconName; label: string; search?: string }[] = [
@@ -22,6 +24,7 @@ const TABS: { key: Tab; icon: IconName; label: string; search?: string }[] = [
   { key: 'transicoes', icon: 'trans', label: 'Transições', search: 'Buscar transição' },
   { key: 'camera', icon: 'cam', label: 'Câmera', search: 'Buscar movimento' },
   { key: 'sons', icon: 'som', label: 'Sons', search: 'Buscar som' },
+  { key: 'musica', icon: 'musica', label: 'Música' },
   { key: 'midia', icon: 'midia', label: 'Mídia' },
   { key: 'legenda', icon: 'leg', label: 'Legenda' },
   { key: 'voz', icon: 'voz', label: 'Voz' },
@@ -64,6 +67,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
     loadMedia();
   };
 
+  const audition = useAudition();
   const at = Math.round(time * 1000) / 1000;
   const { project } = store;
   const current = TABS.find((t) => t.key === tab)!;
@@ -135,7 +139,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
     <>
       <nav className="rail" aria-label="Biblioteca">
         {TABS.map((t) => (
-          <button key={t.key} className={tab === t.key ? 'on' : ''} aria-pressed={tab === t.key} onClick={() => { setTab(t.key); setQ(''); setGroup(null); }}>
+          <button key={t.key} className={tab === t.key ? 'on' : ''} aria-pressed={tab === t.key} onClick={() => { audition.stop(); setTab(t.key); setQ(''); setGroup(null); }}>
             <Icon name={t.icon} size={21} />
             {t.label}
           </button>
@@ -171,8 +175,8 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
                 <ul className="lib-list">
                   {g.sounds.map((m) => (
                     <li key={m.src} className="sound-row">
-                      <button className="ib" aria-label={`Ouvir ${soundName(m.src)}`} onClick={() => new Audio(`/${m.src}`).play()}>
-                        <Icon name="play" size={15} />
+                      <button className="ib" aria-label={`${audition.playing === m.src ? 'Parar' : 'Ouvir'} ${soundName(m.src)}`} onClick={() => audition.toggle(m.src)}>
+                        <Icon name={audition.playing === m.src ? 'pause' : 'play'} size={15} />
                       </button>
                       <strong title={soundName(m.src)}>{g.label(soundName(m.src))}</strong>
                       <button onClick={() => store.addItem('sfx', { id: newId('s'), src: m.src, at, volume: 0.8 })}>Adicionar</button>
@@ -184,6 +188,8 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
             {sounds.length || !media.length ? null : nothingFound}
           </>
         )}
+
+        {tab === 'musica' && <MusicPanel store={store} own={audio.filter((m) => m.src.startsWith('media/'))} />}
 
         {tab === 'midia' && (
           <>
@@ -210,7 +216,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
         {tab === 'legenda' && <CaptionsForm store={store} />}
         {tab === 'voz' && <VoicePanel store={store} name={name} />}
 
-        {tab !== 'legenda' && tab !== 'voz' ? <p className="hint">O que você escolher entra em {at.toFixed(1).replace('.', ',')} s, onde está o cursor.</p> : null}
+        {tab !== 'legenda' && tab !== 'voz' && tab !== 'musica' ? <p className="hint">O que você escolher entra em {at.toFixed(1).replace('.', ',')} s, onde está o cursor.</p> : null}
       </aside>
       <LibraryResizer />
     </>

@@ -30,8 +30,11 @@ test('todo som citado na biblioteca existe em public/sfx', () => {
 test('todo som em public/sfx tem receita, e todo som real tem arquivo', () => {
   const foley = read(path.join('scripts', 'make-foley.mjs'));
   const names = (block: string) => [...foley.split(`const ${block} = {`)[1].split('\n};')[0].matchAll(/^  '([a-z0-9-]+)': \{ sound:/gm)].map((m) => m[1]);
-  const real = [...names('real').map((n) => `real-${n}.wav`), ...names('ambiente').map((n) => `ambiente-${n}.mp3`)];
-  assert.ok(real.length > 40, `só ${real.length} sons reais encontrados: o padrão de busca quebrou?`);
+  const real = [
+    ...['real', 'transicao', 'anima', 'move'].flatMap((block) => names(block).map((n) => `${block}-${n}.wav`)),
+    ...names('ambiente').map((n) => `ambiente-${n}.mp3`),
+  ];
+  assert.ok(real.length > 110, `só ${real.length} sons reais encontrados: o padrão de busca quebrou?`);
   const files = fs.readdirSync(path.join('public', 'sfx')).filter((f) => /\.(wav|mp3)$/.test(f));
   assert.deepEqual(files.sort(), [...[...recipes].map((n) => `${n}.wav`), ...real].sort());
 });

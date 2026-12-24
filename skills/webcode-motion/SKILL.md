@@ -101,6 +101,8 @@ Desenham atrás do vídeo e encaixam o rosto num quadro. Use `layer: 0`.
 - O som começa junto ou 2 a 3 quadros antes da imagem, nunca depois.
 - **Coisa real pede som real:** `sfx/real-*` (porta, tesoura, teclado, moedas) e `sfx/ambiente-*`. O que escolher, onde encaixar e como
   gerar um que não existe: `references/sons.md`.
+- **Troca de cena, animação e objeto se mexendo:** `sfx/transicao-*`, `sfx/anima-*` e `sfx/move-*`, no mesmo guia.
+- **Música:** 12 estilos nossos, livres para uso comercial (`list_music`). Escolha pelo clima do vídeo e corte na batida.
 - Um som por momento. Cenário usa `whoosh` baixo (0,4); a batida fica com o título.
 - `auto_sfx` recalcula os sons automáticos: se o Fernando já moveu algum, acrescente só os novos à mão.
 - Você não ouve. Diga isso e peça para ele conferir o volume.
