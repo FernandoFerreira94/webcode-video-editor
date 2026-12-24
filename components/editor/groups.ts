@@ -14,7 +14,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
     Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape', 'layersExplode'],
     Efeitos: ['emojiRain', 'confetti', 'spotlight', 'screenFx'],
     'Objetos 3D': ['morph3d'],
-    'Vidro líquido': ['liquidLens', 'liquidSplit', 'liquidIsland', 'liquidPhrase', 'liquidText'],
+    'Vidro líquido': ['liquidLens', 'liquidSplit', 'liquidIsland', 'liquidText'],
     'Vidro e câmera': ['glassCard', 'cameraPath', 'tapCursor', 'sceneMaterial'],
     Anúncio: ['adStep', 'adCompare', 'adIdentity', 'adPrompt', 'adCta', 'adHud'],
     Cenários: [

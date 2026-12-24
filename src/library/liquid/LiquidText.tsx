@@ -10,7 +10,6 @@ export const liquidTextSchema = z.object({
   text: z.string().default('Fluido').describe('Uma ou duas palavras; cada palavra vai numa linha'),
   color: z.enum(['branco', 'primary', 'accent']).default('branco').describe('Cor do gel. Branco é o mais transparente'),
   size: z.number().min(80).max(420).default(250).describe('Altura da letra em px; encolhe sozinha se a palavra não couber'),
-  fill: z.number().min(0).max(1).default(0).describe('Corpo do gel: 0 = transparente; suba quando o fundo é claro ou cheio e a palavra some'),
   y: z.number().min(0).max(1).default(0.42),
 });
 type Props = z.infer<typeof liquidTextSchema>;
@@ -19,7 +18,7 @@ type Props = z.infer<typeof liquidTextSchema>;
 const LETTER = 0.64;
 
 /** Letras de gel transparente: a luz corre pela borda e cada uma cai e balança como gota. */
-export const LiquidText: React.FC<Props & BaseMotionProps> = ({ text, color, size, fill, y, durationInFrames }) => {
+export const LiquidText: React.FC<Props & BaseMotionProps> = ({ text, color, size, y, durationInFrames }) => {
   const id = `gel${useId().replace(/[^\w-]/g, '')}`;
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
@@ -46,7 +45,7 @@ export const LiquidText: React.FC<Props & BaseMotionProps> = ({ text, color, siz
           <feComposite in="SourceAlpha" in2="dome" operator="arithmetic" k2={1.5} k3={-1.5} result="edge" />
           <feFlood floodColor={tint} floodOpacity={0.95} />
           <feComposite in2="edge" operator="in" result="wall" />
-          <feFlood floodColor={tint} floodOpacity={Math.max(fill, color === 'branco' ? 0.2 : 0.5)} />
+          <feFlood floodColor={tint} floodOpacity={color === 'branco' ? 0.2 : 0.5} />
           <feComposite in2="SourceAlpha" operator="in" result="body" />
           <feGaussianBlur in="SourceAlpha" stdDeviation={thick * 1.6} />
           <feOffset dy={thick * 2} />
