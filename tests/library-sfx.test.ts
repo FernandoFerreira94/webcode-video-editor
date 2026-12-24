@@ -4,7 +4,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 
 /**
- * Todo som padrão citado na biblioteca precisa existir em public/sfx e ter receita em make-sfx.mjs.
+ * Todo som padrão citado na biblioteca precisa existir em public/sfx e ter receita em make-sfx.mjs ou make-foley.mjs.
  * Lê o código como texto: importar a biblioteca aqui carregaria React, Remotion e as fontes.
  */
 const read = (file: string) => fs.readFileSync(file, 'utf8');
@@ -27,7 +27,11 @@ test('todo som citado na biblioteca existe em public/sfx', () => {
   assert.deepEqual(missing, []);
 });
 
-test('todo som em public/sfx tem receita em make-sfx.mjs', () => {
-  const files = fs.readdirSync(path.join('public', 'sfx')).filter((f) => f.endsWith('.wav')).map((f) => f.replace(/\.wav$/, ''));
-  assert.deepEqual(files.filter((name) => !recipes.has(name)), []);
+test('todo som em public/sfx tem receita, e todo som real tem arquivo', () => {
+  const foley = read(path.join('scripts', 'make-foley.mjs'));
+  const names = (block: string) => [...foley.split(`const ${block} = {`)[1].split('\n};')[0].matchAll(/^  '([a-z0-9-]+)': \{ sound:/gm)].map((m) => m[1]);
+  const real = [...names('real').map((n) => `real-${n}.wav`), ...names('ambiente').map((n) => `ambiente-${n}.mp3`)];
+  assert.ok(real.length > 40, `só ${real.length} sons reais encontrados: o padrão de busca quebrou?`);
+  const files = fs.readdirSync(path.join('public', 'sfx')).filter((f) => /\.(wav|mp3)$/.test(f));
+  assert.deepEqual(files.sort(), [...[...recipes].map((n) => `${n}.wav`), ...real].sort());
 });

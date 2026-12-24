@@ -83,8 +83,8 @@ Claude conferir o resultado).
   escolha a voz e clique em trocar. Mantém seu ritmo e entonação e troca o timbre. Só roda quando você clica.
 - **Mídia:** aba Mídia da biblioteca: envie imagens, vídeos ou sons; clique numa imagem para pôr no vídeo.
   No Claude Code, o Claude pode gerar uma imagem com seus conectores e trazer com `import_media`.
-- **Sons:** biblioteca própria em `public/sfx` (12 sons gerados por código, sem direitos de terceiros;
-  `npm run make-sfx` recria). Aba Sons → **Sons automáticos** coloca o som certo em cada animação e transição.
+- **Sons:** biblioteca própria em `public/sfx` (70 efeitos de `npm run make-sfx` e 45 sons reais de
+  `npm run make-foley`, sem direitos de terceiros). Aba Sons → **Sons automáticos** coloca o som certo em cada animação e transição.
 
 ## Biblioteca de motion
 
