@@ -143,6 +143,7 @@ const NAMES: Record<string, string> = {
   morph3d: 'Objeto vira outro',
   bubblyNatal3d: 'Reel de Natal: uma luzinha',
   bubblyAgendaNatal: 'Reel de Natal: a agenda e a turma',
+  bubblyNatalVidro: 'Story de Natal: vidro e luzes',
   bubblyObjeto3d: 'Reel: um objeto vira o próximo',
   glassCard: 'Cartão de vidro',
   cameraPath: 'Câmera contínua',

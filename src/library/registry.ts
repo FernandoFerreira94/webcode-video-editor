@@ -33,7 +33,7 @@ import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
 import { Spotlight, spotlightSchema } from './graphics/Spotlight';
 import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 import { Morph3D, morph3dSchema } from './morph3d/Morph3D';
-import { EquipeNatal, equipeNatalSchema } from './natal3d/EquipeNatal';
+import { NatalVidro, natalVidroSchema } from './natalvidro/NatalVidro';
 import { AgendaNatal, agendaNatalSchema } from './natal3d/AgendaNatal';
 import { Natal3D, natal3dSchema } from './natal3d/Natal3D';
 import { Objeto3D, objeto3dSchema } from './objeto3d/Objeto3D';
@@ -367,12 +367,12 @@ export const overlays: Record<string, OverlayDef> = {
     defaultDuration: 30,
     example: {},
   },
-  bubblyEquipeNatal: {
-    component: EquipeNatal,
-    schema: equipeNatalSchema,
+  bubblyNatalVidro: {
+    component: NatalVidro,
+    schema: natalVidroSchema,
     category: 'marca',
     description:
-      'Fundo 3D do story de Natal da Bubbly (15 s, em pé, sem texto): a árvore acende, a Bolha de gorro pula no presente, a turma chega uma por batida, a Bubbly fala e o globo de neve se fecha em volta de todos. Os textos vão por cima, em vidro líquido. Use com music/natal-story.mp3; parta de projects/bubbly-natal-story.',
+      'Story de Natal da Bubbly inteiro (15 s, em pé): a mascote de gorro dentro de uma bola de vidro, na frente de uma árvore de luzes desfocadas; as frases são letras de vidro que derretem uma na outra, a bola estoura no "Feliz Natal" e a assinatura entra numa placa. Use com music/natal-pop.mp3, que segue os mesmos tempos.',
     defaultDuration: 15,
     example: {},
   },

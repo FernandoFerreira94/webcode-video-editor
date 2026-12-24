@@ -7,7 +7,7 @@ import type { State } from './timeline';
 type GL = WebGL2RenderingContext;
 
 /** Onde as amostras se somam. Os níveis menores servem de brilho em volta das luzes. */
-const target = (gl: GL, w: number, h: number) => {
+export const target = (gl: GL, w: number, h: number) => {
   if (!gl.getExtension('EXT_color_buffer_float')) throw new Error('natal3d: a placa de vídeo não aceita textura de ponto flutuante');
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
