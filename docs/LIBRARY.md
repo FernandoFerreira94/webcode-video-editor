@@ -295,13 +295,21 @@ Os 16 últimos ficam em `camera/extra.ts`. Todo movimento que desloca ou gira so
 - Melodias: ding, sucesso, notificacao, mensagem, vitoria, derrota, harpa, brilho, shimmer, sino, moeda, registradora, contagem.
 - Clima: riser, riser-curto, suspense, elastico, fogo.
 
-### Sons reais (45, gerados por `npm run make-foley`)
+### Sons reais e de movimento (114, gerados por `npm run make-foley`)
 
 - `real-*`, atendimento: tesoura, spray, agua-torneira, pano, ziper, cafe-servido.
 - `real-*`, lugar: porta-abre, porta-fecha, porta-batida, campainha, gaveta, interruptor, passos, relogio-parede.
 - `real-*`, celular e mesa: celular-vibra, celular-toca, teclado, tecla, mouse, pagina, papel-amassa, papel-rasga, caneta, lapis-escreve.
 - `real-*`, dinheiro e festa: moedas, caixa-registradora, rolha, brinde, palmas, camera-foto.
 - `real-*`, corte de vídeo: surge, titulo, logo, queda-seca, passa-rapido, passa-suave, cartao-desliza, subida-ar, brilho-lamina.
+- `transicao-*`, troca de cena: ar-curto, ar-forte, ar-chicote, ar-assobio, ar-invertido, grande, grande-batida, rajada, capa, voa-longe,
+  suga, suga-e-bate, entra, sai, zip-sobe, zip-desce, falha, falha-curta, prepara, prepara-longa, queda-grave, descida, prato-invertido,
+  vinil, cortina, para-tudo.
+- `anima-*`, elemento na tela: aparece, aparece-seco, aparece-duplo, pop-macio, pop-bolha, dedo, mola, brilho-passa, brilho-ponto, faiscas,
+  letra, passa-mouse, liga, desliga, titulo-bate, impacto-curto, impacto-grave, marca-brilha, marca-seca.
+- `move-*`, objeto se mexendo: painel, folha-vira, carta, bola-quica, cadeira-rola, skate, roda-gira, corda-gira, tecido, caixa-cai,
+  metal-cai, lata-cai, moeda-quica, moeda-voa, dados, livro-fecha, janela-abre, porta-automatica, portao, fita-adesiva, trava, clipe,
+  gota-cai, mergulho.
 - `ambiente-*` (perto de 19 s): cafe, rua, chuva, mar, fogueira, grilos.
 
 Precisa do Earshot instalado. Quando usar cada um e a instalação: `skills/webcode-motion/references/sons.md`.
@@ -313,6 +321,11 @@ fator Q e o som sai quase mudo).
 
 Pranchas no studio (1 quadro cada, `remotion still`): `Prancha-transicoes`, `Prancha-camera`,
 `Prancha-elementos`, `Prancha-efeitos`.
+
+## Músicas (`public/music/estilo-*.mp3`, 12, geradas por `npm run make-musica`)
+
+Composição nossa, sem direito de terceiros. Lista com ritmo, clima e uso em `src/library/music.ts`; aparece na aba Música e na ferramenta
+`list_music` do MCP. No projeto: `music: { src, volume, duck }`. As outras trilhas da pasta são de modelos prontos e já trazem os efeitos.
 
 ## Próximos itens sugeridos
 

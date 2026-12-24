@@ -1,10 +1,13 @@
-# Sons: quando usar e qual escolher
+# Sons e música: quando usar e qual escolher
 
-Três famílias na aba Sons. Todas são nossas e podem ir em vídeo comercial.
+Seis famílias na aba Sons e 12 músicas na aba Música. Todas são nossas e podem ir em vídeo comercial.
 
 | Família | Arquivos | Para quê |
 |---|---|---|
 | Sons reais | `sfx/real-*.wav` | a imagem mostra uma coisa de verdade: porta, tesoura, teclado, moedas |
+| Transições | `sfx/transicao-*.wav` | troca de cena: ar, subida, queda, falha |
+| Animações | `sfx/anima-*.wav` | elemento que aparece, brilha, bate ou assina |
+| Objetos em movimento | `sfx/move-*.wav` | coisa que rola, cai, vira, abre ou quica |
 | Ambiente | `sfx/ambiente-*.mp3` | dar lugar à cena: café, rua, chuva, mar. Perto de 19 s, já vem baixo |
 | Efeitos | `sfx/*.wav` | gráfico, tecnologia, humor e transição do editor |
 
@@ -29,6 +32,12 @@ Três famílias na aba Sons. Todas são nossas e podem ir em vídeo comercial.
 | Prepara a revelação | `real-subida-ar` (o pico fica no fim: termine no corte) |
 | Aviso, cliente chamando | `real-celular-vibra`, `real-celular-toca`, `real-campainha` |
 | Venda, pagamento | `real-caixa-registradora`, `real-moedas` |
+| Corte rápido / corte com peso | `transicao-ar-curto`, `transicao-ar-chicote` / `transicao-grande-batida` |
+| Vidro líquido, gota | `transicao-suga`, `move-gota-cai`, `anima-pop-bolha` |
+| Página, pano, cortina (curva 3D) | `move-folha-vira`, `transicao-capa`, `transicao-cortina` |
+| Falha digital, congelar a cena | `transicao-falha`, `transicao-para-tudo` |
+| Cartão, botão, chave liga e desliga | `anima-aparece`, `anima-dedo`, `anima-liga` |
+| Objeto 3D cai, rola, encaixa | `move-caixa-cai`, `move-skate`, `move-trava` |
 | Salão | `real-tesoura`, `real-spray`, `real-agua-torneira`, `real-pano` |
 
 ## Encaixe
@@ -38,6 +47,25 @@ Três famílias na aba Sons. Todas são nossas e podem ir em vídeo comercial.
 - **Camadas:** ambiente no fundo, som da ação no meio, voz ou música na frente.
 - **Som que atravessa o corte:** o ambiente da próxima cena entra um pouco antes da imagem, ou o da anterior sobra um pouco depois.
 - Coisa que se repete (passos, teclas) não pode soar igual toda vez: gere outra versão com `--pedido`.
+
+## Música por estilo
+
+`list_music` mostra ritmo, clima e uso de cada uma. Aplique com `edit_project`, campo `music`: `{ "src": "music/estilo-lofi.mp3" }`.
+
+| Vídeo | Estilo |
+|---|---|
+| Fernando explicando, tutorial | `lofi`, `corporativo` |
+| Demonstração de sistema, IA | `tech`, `synthwave` |
+| Showreel, lançamento, corte na batida | `house`, `trap` |
+| Bubbly: Bolha e dicas / salão e beleza | `fofo` / `bossa`, `funk` |
+| História, depoimento, data especial | `cinematico`, `emocional` |
+| Problema antes da solução | `suspense` |
+
+- **Cortes na batida:** uma batida dura `60 / bpm` segundos. Troque de cena a cada 2 ou 4 batidas.
+- Volume: 0,15 com fala e 0,6 sem fala, já é o padrão. A música abaixa sozinha durante a fala.
+- As músicas mudam a cada 4 compassos e emendam no próprio começo. Reel curto usa só o início.
+- Reel que vai postar com faixa do Instagram sai sem música.
+- Música nova: some uma função em `scripts/make-estilos-musica.py` e a linha em `src/library/music.ts`, e rode `npm run make-musica -- NOME`.
 
 ## Som que não temos
 
