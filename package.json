@@ -14,7 +14,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test \"tests/*.test.ts\"",
     "mcp": "node mcp/start.mjs",
-    "make-sfx": "node scripts/make-sfx.mjs"
+    "make-sfx": "node scripts/make-sfx.mjs",
+    "make-foley": "node scripts/make-foley.mjs",
+    "make-musica": "python scripts/make-estilos-musica.py"
   },
   "license": "UNLICENSED",
   "dependencies": {

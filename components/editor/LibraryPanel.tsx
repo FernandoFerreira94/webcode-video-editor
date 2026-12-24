@@ -8,19 +8,23 @@ import { newId, type EditorStore } from './store';
 import { CaptionsForm } from './Inspector';
 import { VoicePanel } from './VoicePanel';
 import { groupTypes } from './groups';
+import { groupSounds } from './sound-groups';
 import { LibraryResizer } from './LibraryResizer';
 import { LibraryTile } from './LibraryTile';
+import { MusicPanel } from './MusicPanel';
+import { useAudition } from './useAudition';
 import type { PreviewKind } from './Preview';
 import { Icon, friendly, soundName, type IconName } from './ui';
 
-type Tab = 'motion' | 'transicoes' | 'camera' | 'sons' | 'midia' | 'legenda' | 'voz';
+type Tab = 'motion' | 'transicoes' | 'camera' | 'sons' | 'musica' | 'midia' | 'legenda' | 'voz';
 type Media = { src: string; kind: 'image' | 'video' | 'audio'; bytes: number };
 
 const TABS: { key: Tab; icon: IconName; label: string; search?: string }[] = [
   { key: 'motion', icon: 'motion', label: 'Animações', search: 'Buscar animação' },
   { key: 'transicoes', icon: 'trans', label: 'Transições', search: 'Buscar transição' },
   { key: 'camera', icon: 'cam', label: 'Câmera', search: 'Buscar movimento' },
-  { key: 'sons', icon: 'som', label: 'Sons' },
+  { key: 'sons', icon: 'som', label: 'Sons', search: 'Buscar som' },
+  { key: 'musica', icon: 'musica', label: 'Música' },
   { key: 'midia', icon: 'midia', label: 'Mídia' },
   { key: 'legenda', icon: 'leg', label: 'Legenda' },
   { key: 'voz', icon: 'voz', label: 'Voz' },
@@ -63,9 +67,12 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
     loadMedia();
   };
 
+  const audition = useAudition();
   const at = Math.round(time * 1000) / 1000;
   const { project } = store;
   const current = TABS.find((t) => t.key === tab)!;
+  const audio = media.filter((m) => m.kind === 'audio');
+  const sounds = groupSounds(audio, q, group);
   const match = (type: string, desc: string) => !q || `${friendly(type)} ${type} ${desc}`.toLowerCase().includes(q.toLowerCase());
 
   const addOverlay = (type: string, props?: Record<string, unknown>) => {
@@ -84,6 +91,24 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
   const addCamera = (type: string) =>
     store.addItem('camera', { id: newId('c'), type, start: at, end: Math.min(duration, at + 1.5), props: cameraMoves[type].schema.parse({}) });
 
+  const chips = (names: string[]) => (
+    <div className="chips" role="group" aria-label="Mostrar só um grupo">
+      {[null, ...names].map((name) => (
+        <button key={name ?? 'tudo'} aria-pressed={group === name} onClick={() => setGroup(name)}>
+          {name ?? 'Tudo'}
+        </button>
+      ))}
+    </div>
+  );
+  const nothingFound = (
+    <div className="lib-note">
+      <span>
+        Nada encontrado para “{q}”{group ? ` em ${group}` : ''}.
+      </span>
+      <button onClick={() => (group ? setGroup(null) : setQ(''))}>{group ? 'Buscar em tudo' : 'Limpar busca'}</button>
+    </div>
+  );
+
   const tiles = (defs: Record<string, { description: string }>, add: (type: string) => void, kind: PreviewKind) => {
     const groups = groupTypes(kind, Object.keys(defs));
     const shown = groups
@@ -92,13 +117,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
       .filter((g) => g.types.length);
     return (
       <>
-        <div className="chips" role="group" aria-label="Mostrar só um grupo">
-          {[null, ...groups.map((g) => g.name)].map((name) => (
-            <button key={name ?? 'tudo'} aria-pressed={group === name} onClick={() => setGroup(name)}>
-              {name ?? 'Tudo'}
-            </button>
-          ))}
-        </div>
+        {chips(groups.map((g) => g.name))}
         {shown.map((g) => (
           <section key={g.name} className="lib-group" aria-label={g.name}>
             <h3>
@@ -111,14 +130,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
             </div>
           </section>
         ))}
-        {shown.length ? null : (
-          <div className="lib-note">
-            <span>
-              Nada encontrado para “{q}”{group ? ` em ${group}` : ''}.
-            </span>
-            <button onClick={() => (group ? setGroup(null) : setQ(''))}>{group ? 'Buscar em tudo' : 'Limpar busca'}</button>
-          </div>
-        )}
+        {shown.length ? null : nothingFound}
       </>
     );
   };
@@ -127,7 +139,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
     <>
       <nav className="rail" aria-label="Biblioteca">
         {TABS.map((t) => (
-          <button key={t.key} className={tab === t.key ? 'on' : ''} aria-pressed={tab === t.key} onClick={() => { setTab(t.key); setQ(''); setGroup(null); }}>
+          <button key={t.key} className={tab === t.key ? 'on' : ''} aria-pressed={tab === t.key} onClick={() => { audition.stop(); setTab(t.key); setQ(''); setGroup(null); }}>
             <Icon name={t.icon} size={21} />
             {t.label}
           </button>
@@ -147,26 +159,37 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
         {tab === 'camera' && tiles(cameraMoves, addCamera, 'camera')}
 
         {tab === 'sons' && (
-          <ul className="lib-list">
-            <li className="lib-note">
+          <>
+            <div className="lib-note">
               <span>Coloca o som padrão de cada animação e transição. Os sons que você pôs à mão ficam.</span>
               <button className="primary" onClick={() => store.setProject({ ...project, sfx: autoSfx(project) })}>
                 Sons automáticos
               </button>
-            </li>
-            {media
-              .filter((m) => m.kind === 'audio')
-              .map((m) => (
-                <li key={m.src} className="sound-row">
-                  <button className="ib" aria-label={`Ouvir ${soundName(m.src)}`} onClick={() => new Audio(`/${m.src}`).play()}>
-                    <Icon name="play" size={15} />
-                  </button>
-                  <strong>{soundName(m.src)}</strong>
-                  <button onClick={() => store.addItem('sfx', { id: newId('s'), src: m.src, at, volume: 0.8 })}>Adicionar</button>
-                </li>
-              ))}
-          </ul>
+            </div>
+            {chips(groupSounds(audio).map((g) => g.name))}
+            {sounds.map((g) => (
+              <section key={g.name} className="lib-group" aria-label={g.name}>
+                <h3>
+                  {g.name} <span>{g.sounds.length}</span>
+                </h3>
+                <ul className="lib-list">
+                  {g.sounds.map((m) => (
+                    <li key={m.src} className="sound-row">
+                      <button className="ib" aria-label={`${audition.playing === m.src ? 'Parar' : 'Ouvir'} ${soundName(m.src)}`} onClick={() => audition.toggle(m.src)}>
+                        <Icon name={audition.playing === m.src ? 'pause' : 'play'} size={15} />
+                      </button>
+                      <strong title={soundName(m.src)}>{g.label(soundName(m.src))}</strong>
+                      <button onClick={() => store.addItem('sfx', { id: newId('s'), src: m.src, at, volume: 0.8 })}>Adicionar</button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+            {sounds.length || !media.length ? null : nothingFound}
+          </>
         )}
+
+        {tab === 'musica' && <MusicPanel store={store} own={audio.filter((m) => m.src.startsWith('media/'))} />}
 
         {tab === 'midia' && (
           <>
@@ -193,7 +216,7 @@ export const LibraryPanel: React.FC<{ store: EditorStore; time: number; duration
         {tab === 'legenda' && <CaptionsForm store={store} />}
         {tab === 'voz' && <VoicePanel store={store} name={name} />}
 
-        {tab !== 'legenda' && tab !== 'voz' ? <p className="hint">O que você escolher entra em {at.toFixed(1).replace('.', ',')} s, onde está o cursor.</p> : null}
+        {tab !== 'legenda' && tab !== 'voz' && tab !== 'musica' ? <p className="hint">O que você escolher entra em {at.toFixed(1).replace('.', ',')} s, onde está o cursor.</p> : null}
       </aside>
       <LibraryResizer />
     </>
