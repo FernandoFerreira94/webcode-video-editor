@@ -20,12 +20,21 @@
       "start": 0,
       "end": 15,
       "layer": 1,
-      "props": {}
+      "props": {
+        "talk": true
+      }
     }
   ],
   "camera": [],
   "transitions": [],
-  "sfx": [],
+  "sfx": [
+    {
+      "id": "s-voz-desejamos",
+      "src": "voz/natal/desejamos.mp3",
+      "at": 6.66,
+      "volume": 1
+    }
+  ],
   "durationOverride": 15,
   "music": {
     "src": "music/natal-pop.mp3",

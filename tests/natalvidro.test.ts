@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { bolhaAt, DROP, DURATION, uniformsAt } from '../src/library/natalvidro/timeline';
+import { bolhaAt, DROP, DURATION, uniformsAt, VOICE } from '../src/library/natalvidro/timeline';
 
 test('story em vidro: valores válidos e sem pulo fora da virada', () => {
   // Trocam de uma vez de propósito: o relógio, a batida (o ataque é seco), o índice da palavra (com o vidro ainda derretido) e as gotas que nascem no estouro.
@@ -18,8 +18,9 @@ test('story em vidro: valores válidos e sem pulo fora da virada', () => {
   }
 });
 
-test('story em vidro: o projeto usa a trilha que segue os tempos da cena', () => {
+test('story em vidro: o projeto usa a trilha e a fala que seguem os tempos da cena', () => {
   const project = JSON.parse(fs.readFileSync('projects/bubbly-natal-story/project.json', 'utf8'));
   assert.equal(project.durationOverride, DURATION);
-  assert.ok(fs.existsSync(`public/${project.music.src}`));
+  for (const { src } of [project.music, ...project.sfx]) assert.ok(fs.existsSync(`public/${src}`), src);
+  assert.deepEqual(project.sfx.map((x: { at: number }) => x.at), [VOICE]);
 });

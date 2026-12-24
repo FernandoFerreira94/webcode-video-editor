@@ -129,6 +129,18 @@ rise = banda.read("riser_build")
 s.put(14.95 - 1.19 / BEAT, rise[: int(1.24 * SR)] * np.minimum(1, np.arange(int(1.24 * SR), 0, -1) / 800), 0.2, 0, 0.3, s.drums, 0)
 
 
+DROP, VOICE = 7.5, (6.6, 8.2)  # "Desejamos um | feliz Natal!": a segunda metade fala por cima da entrada (src/library/natalvidro/timeline.ts)
+
+
+def make_room(x, t):
+    """Abaixa só a faixa da voz enquanto ela fala: bumbo, grave e brilho seguem, e a entrada não perde força."""
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    mid = 1 / (1 + (300 / np.maximum(f, 1)) ** 4) / (1 + (f / 5500) ** 4)
+    voice = np.fft.irfft(np.fft.rfft(x, axis=0) * mid[:, None], len(x), axis=0)
+    amount = np.interp(t, [VOICE[0], VOICE[0] + 0.12, DROP - 0.02, DROP, VOICE[1], VOICE[1] + 0.3], [0, 0.6, 0.6, 1, 1, 0])[:, None]
+    return (x - voice * 0.68 * amount) * (1 - 0.22 * amount)
+
+
 def finish(_, x):
     n = int(END * SR)
     x = x[:n].copy()
@@ -136,6 +148,7 @@ def finish(_, x):
     hole = np.interp(t, [6.98, 7.05, 7.47, 7.495], [1, 0.05, 0.03, 1])  # silêncio curto antes da entrada
     calm = np.interp(t, [0, 5.6, 7.4, 7.5, END], [0.72, 0.82, 0.9, 1, 1])
     x *= (hole * calm * np.minimum(1, (END - t) / 0.7))[:, None]
+    x = make_room(x, t)
     with tempfile.TemporaryDirectory() as tmp:
         wav = str(Path(tmp) / "a.wav")
         with wave.open(wav, "wb") as w:

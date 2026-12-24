@@ -177,6 +177,7 @@ const FIELDS: Record<string, string> = {
   first: 'Primeira frase',
   second: 'Segunda frase',
   third: 'Terceira frase',
+  talk: 'Boca no tempo da fala',
   wish: 'Frase final',
   sign: 'Assinatura',
   hello: 'Frase antes do nome',

@@ -11,6 +11,9 @@ export const SWAP2 = at(2);
 export const HUSH = at(3, 2.8);
 export const DROP = at(4);
 export const SIGN = at(5, 2);
+/** Fala "Desejamos um feliz Natal!" (voz/natal/desejamos.mp3): entra na pausa da música, e o "feliz" cai logo depois da virada. */
+export const VOICE = 6.66;
+export const isTalking = (t: number) => t > VOICE + 0.09 && t < VOICE + 1.52;
 
 export type Uniforms = Record<string, number | number[]>;
 

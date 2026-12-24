@@ -10,7 +10,7 @@ import { compile } from '../objeto3d/render';
 import { clamp, lin } from '../objeto3d/timeline';
 import { fontFamily } from '../type/fonts';
 import { BACK_FS, FINISH_FS, FRONT_FS, GLASS_FS } from './shaders';
-import { at, bolhaAt, DROP, DURATION, PILL, SIGN, signAt, uniformsAt } from './timeline';
+import { at, bolhaAt, DROP, DURATION, isTalking, PILL, SIGN, signAt, uniformsAt } from './timeline';
 import { wordStack } from './words';
 
 export const natalVidroSchema = z.object({
@@ -19,6 +19,7 @@ export const natalVidroSchema = z.object({
   third: z.string().default('pra quem|você ama').describe('Terceira frase (3,75 s)'),
   wish: z.string().default('Feliz|Natal').describe('Frase da virada, quando a bola estoura (7,5 s)'),
   sign: z.string().default('Com carinho, equipe Bubbly').describe('Assinatura na placa de vidro (10,3 s)'),
+  talk: z.boolean().default(false).describe('A mascote mexe a boca no tempo da fala voz/natal/desejamos.mp3, que entra em 6,66 s'),
 });
 
 type Props = z.infer<typeof natalVidroSchema> & BaseMotionProps;
@@ -62,15 +63,15 @@ const paint = ({ gl, memo }: GlScope, w: number, h: number, t: number, phrases: 
   gl.activeTexture(gl.TEXTURE0);
 };
 
-const moodAt = (t: number): BolhaMood => {
+const moodAt = (t: number, talk: boolean): BolhaMood => {
   if (t < DROP - 0.45) return t > at(2, 2) && t < at(3) ? 'feliz' : 'normal';
-  if (t < DROP) return 'surpresa';
+  if (t < DROP) return talk ? 'normal' : 'surpresa';
   if (t < DROP + 1.4) return 'feliz';
   if (t > at(6) && t < at(6, 2.4)) return 'piscadinha';
   return t > at(7) ? 'feliz' : 'normal';
 };
 
-export const NatalVidro: React.FC<Props> = ({ first, second, third, wish, sign }) => {
+export const NatalVidro: React.FC<Props> = ({ first, second, third, wish, sign, talk }) => {
   const { fps, width, height } = useVideoConfig();
   const t = useCurrentFrame() / fps;
   const ready = useFonts();
@@ -82,7 +83,7 @@ export const NatalVidro: React.FC<Props> = ({ first, second, third, wish, sign }
   const front = useCallback<DrawGl>((scope, cw, ch) => paint(scope, cw, ch, t, [], true), [t]);
   const u = width / 1080;
   const b = bolhaAt(t);
-  const mood = moodAt(t);
+  const mood = moodAt(t, talk);
   const s = signAt(t);
   if (!ready) return null;
   return (
@@ -98,7 +99,7 @@ export const NatalVidro: React.FC<Props> = ({ first, second, third, wish, sign }
           filter: `drop-shadow(0 ${26 * u}px ${34 * u}px rgba(10,2,24,0.55))`,
         }}
       >
-        <Bolha size={b.size * u} mood={mood} hat look={t < DROP ? [5 * Math.sin(t * 1.7), 3 + 2 * Math.sin(t * 1.1)] : [0, 0]} wobble={1.2} />
+        <Bolha size={b.size * u} mood={mood} talking={talk && isTalking(t)} hat look={t < DROP ? [5 * Math.sin(t * 1.7), 3 + 2 * Math.sin(t * 1.1)] : [0, 0]} wobble={1.2} />
       </div>
       <GlCanvas width={w} height={h} draw={front} style={{ width, height, mixBlendMode: 'screen' }} />
       {s > 0 ? (
