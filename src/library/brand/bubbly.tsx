@@ -46,7 +46,7 @@ export const BubblyBackdrop: React.FC<{ night?: boolean }> = ({ night = false })
 /* ------------------------------------------------------------------ logo */
 
 export const bubblyLogoSchema = z.object({
-  background: z.enum(['marca', 'nenhum']).default('marca').describe('marca = tela cheia lavanda; nenhum = logo por cima do vídeo'),
+  background: z.enum(['marca', 'claro', 'nenhum']).default('marca').describe('marca = tela cheia lavanda; claro = sem fundo, com letra roxa, sobre um cenário claro; nenhum = sem fundo, com letra branca, por cima do vídeo'),
   tagline: z.string().default('sua agenda com carinho').describe('Frase embaixo do nome; vazio = sem frase'),
 });
 
@@ -108,6 +108,7 @@ export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionP
   const { fps, width, height } = useVideoConfig();
   const POP = Math.round(fps * 0.6);
   const full = background === 'marca';
+  const onVideo = background === 'nenhum';
   const out = exit(frame, durationInFrames, 9);
   const cy = height * (full ? 0.41 : 0.36);
   const size = 480;
@@ -151,7 +152,7 @@ export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionP
           </div>
         ) : null}
         <div style={{ position: 'absolute', top: size * 0.5, left: 0, transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <Wordmark size={214} delay={POP + 5} light={!full} />
+          <Wordmark size={214} delay={POP + 5} light={onVideo} />
           {tagline ? (
             <div
               style={{
@@ -160,8 +161,8 @@ export const BubblyLogo: React.FC<z.infer<typeof bubblyLogoSchema> & BaseMotionP
                 fontWeight: 700,
                 fontSize: fitText(tagline, width * 0.84, 54, 0.56),
                 whiteSpace: 'nowrap',
-                color: full ? C.muted : '#fff',
-                textShadow: full ? undefined : '0 4px 22px rgba(23,20,43,0.8)',
+                color: onVideo ? '#fff' : C.muted,
+                textShadow: !onVideo ? undefined : '0 4px 22px rgba(23,20,43,0.8)',
                 opacity: tag,
                 transform: `translateY(${(1 - tag) * 26}px)`,
               }}

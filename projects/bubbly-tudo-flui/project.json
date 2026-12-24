@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Bubbly: Tudo flui (liquid glass)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 3.75,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto",
+        "background": "#F8F7FC"
+      }
+    },
+    {
+      "id": "o-aviso",
+      "type": "liquidIsland",
+      "start": 0.1,
+      "end": 3.75,
+      "layer": 2,
+      "props": {
+        "title": "Nova mensagem",
+        "sub": "Marina · agora",
+        "icon": "mensagem",
+        "result": "+3",
+        "y": 0.3
+      }
+    },
+    {
+      "id": "o-frase-1",
+      "type": "text",
+      "start": 0.35,
+      "end": 3.75,
+      "layer": 3,
+      "props": {
+        "text": "Cliente chamou|no meio do|*atendimento?*",
+        "style": "puro",
+        "font": "quicksand",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 132,
+        "color": "#17142B",
+        "emphasisColor": "#5535E6"
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 3.75,
+      "end": 7.5,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto",
+        "background": "#EFE9FF"
+      }
+    },
+    {
+      "id": "o-frase-2",
+      "type": "text",
+      "start": 3.75,
+      "end": 7.5,
+      "layer": 3,
+      "props": {
+        "text": "A Bubbly *lembra*|cada cliente",
+        "style": "puro",
+        "font": "quicksand",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "top",
+        "size": 104,
+        "color": "#17142B",
+        "emphasisColor": "#5535E6"
+      }
+    },
+    {
+      "id": "o-tela-conversa",
+      "type": "imageCard",
+      "start": 3.75,
+      "end": 7.5,
+      "layer": 1,
+      "place": {
+        "x": 0,
+        "y": 0.105,
+        "scale": 1.06
+      },
+      "props": {
+        "src": "telas/bubbly/objeto/conversa.jpg",
+        "style": "phone",
+        "kenBurns": false
+      }
+    },
+    {
+      "id": "o-lente-conversa",
+      "type": "liquidLens",
+      "start": 4.65,
+      "end": 7.5,
+      "layer": 2,
+      "props": {
+        "stops": [
+          {
+            "x": 0.548,
+            "y": 0.603,
+            "at": 0
+          },
+          {
+            "x": 0.42,
+            "y": 0.676,
+            "at": 1.4
+          }
+        ],
+        "shape": "pilula",
+        "size": 620,
+        "zoom": 1.35
+      }
+    },
+    {
+      "id": "o-fundo-3",
+      "type": "sceneMaterial",
+      "start": 7.5,
+      "end": 11.25,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto",
+        "background": "#FFF1F5"
+      }
+    },
+    {
+      "id": "o-frase-3",
+      "type": "text",
+      "start": 7.5,
+      "end": 11.25,
+      "layer": 3,
+      "props": {
+        "text": "E a agenda|*se atualiza*",
+        "style": "puro",
+        "font": "quicksand",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "top",
+        "size": 104,
+        "color": "#17142B",
+        "emphasisColor": "#5535E6"
+      }
+    },
+    {
+      "id": "o-tela-calendario",
+      "type": "imageCard",
+      "start": 7.5,
+      "end": 11.25,
+      "layer": 1,
+      "place": {
+        "x": 0,
+        "y": 0.105,
+        "scale": 1.06
+      },
+      "props": {
+        "src": "telas/bubbly/objeto/calendario.jpg",
+        "style": "phone",
+        "kenBurns": false
+      }
+    },
+    {
+      "id": "o-lente-calendario",
+      "type": "liquidLens",
+      "start": 8.4,
+      "end": 11.25,
+      "layer": 2,
+      "props": {
+        "stops": [
+          {
+            "x": 0.57,
+            "y": 0.516,
+            "at": 0
+          },
+          {
+            "x": 0.641,
+            "y": 0.665,
+            "at": 1.4
+          }
+        ],
+        "size": 400,
+        "zoom": 1.4
+      }
+    },
+    {
+      "id": "o-fundo-4",
+      "type": "sceneMaterial",
+      "start": 11.25,
+      "end": 15,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto",
+        "background": "#EFE9FF"
+      }
+    },
+    {
+      "id": "o-frase-4",
+      "type": "text",
+      "start": 11.25,
+      "end": 15,
+      "layer": 3,
+      "props": {
+        "text": "O sinal|*cai no Pix*",
+        "style": "puro",
+        "font": "quicksand",
+        "enter": "desfoque",
+        "exit": "desfocar",
+        "position": "top",
+        "size": 104,
+        "color": "#17142B",
+        "emphasisColor": "#5535E6"
+      }
+    },
+    {
+      "id": "o-tela-pagamento",
+      "type": "imageCard",
+      "start": 11.25,
+      "end": 15,
+      "layer": 1,
+      "place": {
+        "x": 0,
+        "y": 0.105,
+        "scale": 1.06
+      },
+      "props": {
+        "src": "telas/bubbly/objeto/pagamento.jpg",
+        "style": "phone",
+        "kenBurns": false
+      }
+    },
+    {
+      "id": "o-lente-pagamento",
+      "type": "liquidLens",
+      "start": 12.15,
+      "end": 15,
+      "layer": 2,
+      "props": {
+        "stops": [
+          {
+            "x": 0.5,
+            "y": 0.523,
+            "at": 0
+          },
+          {
+            "x": 0.51,
+            "y": 0.65,
+            "at": 1.4
+          }
+        ],
+        "shape": "pilula",
+        "size": 620,
+        "zoom": 1.35
+      }
+    },
+    {
+      "id": "o-fundo-5",
+      "type": "sceneMaterial",
+      "start": 15,
+      "end": 18.75,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto",
+        "background": "#F8F7FC"
+      }
+    },
+    {
+      "id": "o-juntar",
+      "type": "liquidSplit",
+      "start": 15,
+      "end": 18.75,
+      "layer": 1,
+      "props": {
+        "mode": "juntar",
+        "title": "Tudo num app só",
+        "morphAt": 1.875,
+        "y": 0.48,
+        "items": [
+          {
+            "label": "Agenda",
+            "icon": "calendario"
+          },
+          {
+            "label": "Lembretes",
+            "icon": "mensagem"
+          },
+          {
+            "label": "Sinal no Pix",
+            "icon": "dinheiro"
+          },
+          {
+            "label": "Financeiro",
+            "icon": "dados"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-6",
+      "type": "sceneMaterial",
+      "start": 18.75,
+      "end": 23.625,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto",
+        "background": "#EFE9FF"
+      }
+    },
+    {
+      "id": "o-marca",
+      "type": "bubblyLogo",
+      "start": 18.75,
+      "end": 23.625,
+      "layer": 1,
+      "props": {
+        "background": "claro",
+        "tagline": "Seu negócio sob controle"
+      }
+    },
+    {
+      "id": "o-chamada",
+      "type": "liquidIsland",
+      "start": 20.625,
+      "end": 23.625,
+      "layer": 2,
+      "props": {
+        "title": "Comente BUBBLY",
+        "sub": "ou link na bio",
+        "icon": "mensagem",
+        "result": "",
+        "y": 0.72
+      }
+    }
+  ],
+  "camera": [],
+  "durationOverride": 23.625,
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "liquidPill",
+      "at": 3.75,
+      "duration": 0.9,
+      "props": {}
+    },
+    {
+      "id": "t-2",
+      "type": "liquidWave",
+      "at": 7.5,
+      "duration": 1,
+      "props": {}
+    },
+    {
+      "id": "t-3",
+      "type": "liquidDrop",
+      "at": 11.25,
+      "duration": 1,
+      "props": {
+        "x": 0.62,
+        "y": 0.62
+      }
+    },
+    {
+      "id": "t-4",
+      "type": "liquidMerge",
+      "at": 15,
+      "duration": 1.2,
+      "props": {}
+    },
+    {
+      "id": "t-5",
+      "type": "liquidPill",
+      "at": 18.75,
+      "duration": 0.9,
+      "props": {}
+    }
+  ],
+  "music": {
+    "src": "music/showreel-bubbly.mp3",
+    "volume": 0.4,
+    "duck": false
+  },
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-frase-1",
+      "src": "sfx/swipe.wav",
+      "at": 0.35,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-aviso-1",
+      "src": "sfx/gota.wav",
+      "at": 0.85,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/swish.wav",
+      "at": 3.69,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-lente-conversa",
+      "src": "sfx/gota.wav",
+      "at": 4.65,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-lente-conversa-1",
+      "src": "sfx/swish.wav",
+      "at": 5.7,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 7.01,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 7.5,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-lente-calendario",
+      "src": "sfx/gota.wav",
+      "at": 8.4,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-lente-calendario-1",
+      "src": "sfx/swish.wav",
+      "at": 9.45,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-3",
+      "src": "sfx/gota.wav",
+      "at": 11.23,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-lente-pagamento",
+      "src": "sfx/gota.wav",
+      "at": 12.15,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-lente-pagamento-1",
+      "src": "sfx/swish.wav",
+      "at": 13.2,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-4",
+      "src": "sfx/bolha.wav",
+      "at": 14.96,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-juntar-1",
+      "src": "sfx/gota.wav",
+      "at": 16.875,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-5",
+      "src": "sfx/swish.wav",
+      "at": 18.69,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-chamada",
+      "src": "sfx/notificacao.wav",
+      "at": 20.625,
+      "volume": 0.5
+    }
+  ]
+}

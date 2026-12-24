@@ -12,6 +12,8 @@ export type LiquidLook = {
   prism?: number;
   /** Desfoque do que está atrás, em px. */
   frost?: number;
+  /** Alisa o serrilhado que a deformação deixa em letras, em px. Para lupa sobre texto; 0 = não mexe. */
+  smooth?: number;
   /** Quanto as gotas vizinhas se fundem, em px. 0 = não se tocam. */
   goo?: number;
   /** Força da luz na borda (0 a 1). */
@@ -63,6 +65,7 @@ export const LiquidFilter: React.FC<{ id: string; width: number; height: number;
   bend = 90,
   prism = 0.12,
   frost = 2,
+  smooth = 0,
   goo = 0,
   shine = 0.9,
   shadow = 0.3,
@@ -110,6 +113,7 @@ export const LiquidFilter: React.FC<{ id: string; width: number; height: number;
         ))}
         <feComposite {...all} in="r" in2="g" operator="arithmetic" k2={1} k3={1} result="rg" />
         <feComposite {...all} in="rg" in2="b" operator="arithmetic" k2={1} k3={1} />
+        {smooth > 0 ? <feGaussianBlur {...all} stdDeviation={smooth} /> : null}
         <feColorMatrix {...all} type="saturate" values="1.35" result="bent" />
         <feFlood {...all} floodColor={tint} floodOpacity={tintAmount} result="tint" />
         <feMerge {...all} result="body">
