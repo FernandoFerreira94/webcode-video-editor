@@ -6,6 +6,7 @@ import type { Word } from '../project/schema';
 import type { Engine, VoiceModel } from './pricing';
 
 export type VoiceProvider = {
+  /** `words` vem como a voz falou; quem chama devolve a grafia do roteiro. */
   speak: (o: { text: string; voiceId: string; model: VoiceModel }) => Promise<{ audio: Buffer; words: Word[] }>;
 };
 
@@ -19,7 +20,7 @@ export type TalkingHeadProvider = {
 
 type Fetch = typeof fetch;
 
-const need = (name: 'ELEVENLABS_API_KEY' | 'HEYGEN_API_KEY') => {
+const need = (name: 'HEYGEN_API_KEY') => {
   const k = process.env[name];
   if (!k) throw new Error(`Falta ${name} no arquivo .env.local do editor`);
   return k;
@@ -30,37 +31,52 @@ const check = async (res: Response, who: string) => {
   return res.json();
 };
 
-/** Junta as letras com tempo da ElevenLabs em palavras. É o próprio roteiro, então não há erro de transcrição. */
-export const wordsFromAlignment = (a: { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] }): Word[] => {
+const HEYGEN = 'https://api.heygen.com/v3';
+
+type Timed = { text: string; start_time: number; end_time: number };
+
+/** Junta as letras com tempo da HeyGen em palavras separadas por espaço, com a pontuação, como no roteiro. */
+export const wordsFromCharacters = (characters: Timed[]): Word[] => {
   const words: Word[] = [];
   let cur: Word | null = null;
-  a.characters.forEach((c, i) => {
-    if (/^\s*$/.test(c)) {
+  for (const c of characters) {
+    if (!c.text.trim()) {
       cur = null;
-      return;
+      continue;
     }
-    if (!cur) words.push((cur = { text: '', start: a.character_start_times_seconds[i], end: 0 }));
-    cur.text += c;
-    cur.end = a.character_end_times_seconds[i];
-  });
+    if (!cur) words.push((cur = { text: '', start: c.start_time, end: 0 }));
+    cur.text += c.text;
+    cur.end = c.end_time;
+  }
   return words;
 };
 
-export const elevenLabsVoice = (fetchFn: Fetch = fetch): VoiceProvider => ({
+/** O áudio já foi cobrado quando chega aqui: insiste no download antes de desistir. */
+const downloadAudio = async (url: string, fetchFn: Fetch): Promise<Buffer> => {
+  if (new URL(url).protocol !== 'https:') throw new Error('Endereço do áudio inesperado');
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetchFn(url);
+      if (!res.ok) throw new Error(`Não consegui baixar a voz (${res.status})`);
+      return Buffer.from(await res.arrayBuffer());
+    } catch (e) {
+      if (attempt === 3) throw e;
+    }
+  }
+};
+
+export const heygenVoice = (fetchFn: Fetch = fetch): VoiceProvider => ({
   speak: async ({ text, voiceId, model }) => {
-    const res = await fetchFn(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps?output_format=mp3_44100_128`, {
+    const res = await fetchFn(`${HEYGEN}/models/audio/tts`, {
       method: 'POST',
-      headers: { 'xi-api-key': need('ELEVENLABS_API_KEY'), 'content-type': 'application/json' },
-      // language_code não é aceito pelo modelo multilingual v2.
-      body: JSON.stringify({ text, model_id: model, ...(model === 'eleven_flash_v2_5' ? { language_code: 'pt' } : {}) }),
+      headers: { 'x-api-key': need('HEYGEN_API_KEY'), 'content-type': 'application/json' },
+      body: JSON.stringify({ text, voice_id: voiceId, model, language: 'pt', with_timestamps: true, output_format: { encoding: 'mp3', bitrate_bps: 192000 } }),
     });
-    const body = (await check(res, 'ElevenLabs')) as { audio_base64: string; alignment: Parameters<typeof wordsFromAlignment>[0] | null };
-    if (!body.audio_base64 || !body.alignment) throw new Error('A ElevenLabs respondeu sem o áudio ou sem os tempos da fala');
-    return { audio: Buffer.from(body.audio_base64, 'base64'), words: wordsFromAlignment(body.alignment) };
+    const { data } = (await check(res, 'HeyGen (voz)')) as { data?: { audio_url?: string; original_characters?: Timed[] | null } };
+    if (!data?.audio_url) throw new Error('A HeyGen respondeu sem o áudio');
+    return { audio: await downloadAudio(data.audio_url, fetchFn), words: wordsFromCharacters(data.original_characters ?? []) };
   },
 });
-
-const HEYGEN = 'https://api.heygen.com/v3';
 
 export const heygenVideo = (fetchFn: Fetch = fetch): TalkingHeadProvider => ({
   start: async ({ audio, avatarId, engine, motion, key, title }) => {
@@ -81,6 +97,7 @@ export const heygenVideo = (fetchFn: Fetch = fetch): TalkingHeadProvider => ({
           engine: { type: engine }, // sem isto a HeyGen usa o motor antigo
           aspect_ratio: '9:16',
           resolution: '1080p',
+          fit: 'cover', // o avatar é 3:4: sem isto podem sobrar faixas
           title,
           ...(motion ? { motion_prompt: motion } : {}),
         }),

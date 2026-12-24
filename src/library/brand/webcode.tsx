@@ -117,12 +117,13 @@ export const webcodeTitleSchema = z.object({
   text: z.string().describe('Até 5 palavras. Marque o destaque com *asteriscos*; "|" quebra a linha'),
   label: z.string().default('').describe('Linha pequena em cima, como comentário de código; vazio = sem linha'),
   y: z.number().min(0).max(1).default(0.24).describe('Altura na tela (0 = topo, 1 = base)'),
+  shade: z.boolean().default(false).describe('Escurece o topo do vídeo; ligue quando o fundo da gravação é claro'),
 });
 
 const GLYPHS = '<>/{}[]=+*#$%01';
 
 /** As letras se decifram a partir de símbolos de código, entre duas tags que se abrem. */
-export const WebcodeTitle: React.FC<z.infer<typeof webcodeTitleSchema> & BaseMotionProps> = ({ text, label, y, durationInFrames }) => {
+export const WebcodeTitle: React.FC<z.infer<typeof webcodeTitleSchema> & BaseMotionProps> = ({ text, label, y, shade, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const out = exit(frame, durationInFrames, 7);
@@ -176,6 +177,11 @@ export const WebcodeTitle: React.FC<z.infer<typeof webcodeTitleSchema> & BaseMot
   const line = draw(frame, 6 + total * 0.9, 14);
   return (
     <AbsoluteFill style={{ opacity: 1 - out }}>
+      {shade ? (
+        <AbsoluteFill style={{ opacity: Math.min(1, frame / 8) }}>
+          <TopShade />
+        </AbsoluteFill>
+      ) : null}
       <div style={{ position: 'absolute', left: 14, right: 14, top: height * y, transform: `translateY(-50%) scale(${1 - out * 0.06})` }}>
         {tag('<', -1)}
         {tag('>', 1)}

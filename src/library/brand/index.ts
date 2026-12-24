@@ -85,6 +85,14 @@ import {
   webcodeLayersSchema,
   webcodeTerminalSchema,
 } from './webcode-demos';
+import {
+  WebcodeClaudeCode,
+  WebcodeFile,
+  WebcodeStack,
+  webcodeClaudeCodeSchema,
+  webcodeFileSchema,
+  webcodeStackSchema,
+} from './webcode-series';
 
 /**
  * Coleções das marcas. Regras da Bubbly que valem para o texto destes itens: sem preço, sem citar app de iPhone
@@ -443,6 +451,33 @@ export const brandItems: Record<string, OverlayDef> = {
         { title: 'IA', sub: 'faz por você' },
       ],
     },
+  },
+  webcodeStack: {
+    component: WebcodeStack,
+    sfx: 'power-up',
+    schema: webcodeStackSchema,
+    category: 'marca',
+    description: 'WebCode: pilha de blocos vazios em que um se acende. Use em série ou explicação por camadas, um bloco por parte. Pede um cenário com o vídeo em metade.',
+    defaultDuration: 3,
+    example: { items: [{ title: 'Perfil', sub: 'Quem eu sou' }, { title: 'Memória', sub: 'O que ela lembra' }, { title: 'Skills', sub: 'Como fazer' }], lit: 1 },
+  },
+  webcodeFile: {
+    component: WebcodeFile,
+    sfx: 'whoosh-suave',
+    schema: webcodeFileSchema,
+    category: 'marca',
+    description: 'WebCode: janela de arquivo, pasta ou tarefas com as linhas se destacando na hora da fala. Use para mostrar configuração ou estrutura de projeto. Pede um cenário com o vídeo em metade. Nunca mostre segredo nem nome de cliente.',
+    defaultDuration: 4,
+    example: { title: 'CLAUDE.md', items: [{ title: '# Como trabalhar' }, { title: 'Responda em português', at: 0.8 }, { title: 'Vá direto ao ponto', at: 1.6 }] },
+  },
+  webcodeClaudeCode: {
+    component: WebcodeClaudeCode,
+    sfx: 'power-up',
+    schema: webcodeClaudeCodeSchema,
+    category: 'marca',
+    description: 'WebCode: o ícone do Claude Code cai na frente de uma janela de código que se escreve. Use quando a fala apresenta o Claude Code. Pede um cenário com o vídeo em metade.',
+    defaultDuration: 3,
+    example: {},
   },
   webcodeCta: {
     component: WebcodeCta,

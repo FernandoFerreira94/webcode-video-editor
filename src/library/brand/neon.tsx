@@ -83,15 +83,17 @@ export const WindowDots: React.FC = () => (
 
 /**
  * Janela que sobe deitada e se levanta, com a luz da marca girando na borda. Centralizada na tela.
+ * `from` é de onde ela vem, em px: negativo desce de cima, para não passar na frente do rosto.
  * `outside` fica preso à janela, mas por fora do recorte (selo, celular, cursor).
  */
-export const NeonFrame: React.FC<{ width: number; height: number; durationInFrames: number; children: React.ReactNode; outside?: React.ReactNode; lift?: number }> = ({
+export const NeonFrame: React.FC<{ width: number; height: number; durationInFrames: number; children: React.ReactNode; outside?: React.ReactNode; lift?: number; from?: number }> = ({
   width: w,
   height: h,
   durationInFrames,
   children,
   outside,
   lift = 0,
+  from = 500,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -108,7 +110,7 @@ export const NeonFrame: React.FC<{ width: number; height: number; durationInFram
           width: w,
           height: h,
           transformStyle: 'preserve-3d',
-          transform: `translateY(${(1 - p) * 500 - out * 50}px) rotateX(${(1 - p) * 50 + tilt * 2}deg) rotateY(${(1 - p) * 28 - 5 + tilt * 4}deg) scale(${0.8 + p * 0.2})`,
+          transform: `translateY(${(1 - p) * from - out * 50}px) rotateX(${(1 - p) * 50 + tilt * 2}deg) rotateY(${(1 - p) * 28 - 5 + tilt * 4}deg) scale(${0.8 + p * 0.2})`,
         }}
       >
         <div style={{ position: 'absolute', inset: -5, borderRadius: 43, background: `conic-gradient(from ${frame * 5}deg, ${W.cyan}, ${W.blue}, ${alpha(W.violet, 0.25)}, ${W.magenta}, ${alpha(W.violet, 0.25)}, ${W.cyan})`, boxShadow: `0 50px 120px ${alpha(W.violet, 0.55)}` }} />

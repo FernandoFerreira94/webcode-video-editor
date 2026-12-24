@@ -32,7 +32,8 @@ export const orderSchema = z.object({
     .min(1)
     .max(60),
   engine: z.enum(['heygen-avatar-6-turbo', 'heygen-avatar-6']).default('heygen-avatar-6-turbo'),
-  voiceModel: z.enum(['eleven_multilingual_v2', 'eleven_flash_v2_5']).default('eleven_multilingual_v2'),
+  // Pedido antigo, da época da ElevenLabs, passa para a voz da HeyGen.
+  voiceModel: z.enum(['heygen-voice-1', 'heygen-voice-1-turbo']).default('heygen-voice-1').catch('heygen-voice-1'),
   budgetUsd: z.number().min(0).max(100).default(3),
   /** Valor que a pessoa aprovou na tela. Zero = nada aprovado. */
   approvedUsd: z.number().default(0),
