@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { BEAT, CUTS, DURATION, HITS, stateAt } from '../src/library/natal3d/timeline';
 import * as agenda from '../src/library/natal3d/agenda';
+import * as equipe from '../src/library/natal3d/equipe';
 import { PROGRAMS } from '../src/library/natal3d/shaders';
 import { VOICES } from '../src/library/natal3d/vozes';
 
@@ -75,4 +76,20 @@ test('agenda: o projeto só usa arquivos que existem e põe cada voz no tempo de
   const project = JSON.parse(fs.readFileSync('projects/bubbly-agenda-natal/project.json', 'utf8'));
   assert.deepEqual([...project.sfx.map((s: { src: string }) => s.src), project.music.src].filter((src) => !fs.existsSync(`public/${src}`)), []);
   for (const [name, at] of Object.entries(agenda.SPEECH)) assert.ok(Math.abs(project.sfx.find((s: { id: string }) => s.id === `s-voz-${name}`).at - at - agenda.VOICE_LAG) < 0.002, name);
+});
+
+test('story da equipe: quadros válidos, sem pulo, e vozes e textos nos tempos da cena', () => {
+  const free = new Set(['uTime', 'uClip', 'uBolha', 'uFace', 'uMob', 'uStage']);
+  const step = 1 / 2000;
+  for (let t = 0; t < equipe.DURATION - step; t += 1 / 60) {
+    const [a, b] = [equipe.stateAt(t).uniforms, equipe.stateAt(t + step).uniforms];
+    for (const [key, v] of Object.entries(a)) [v].flat().forEach((n, i) => {
+      if (!Number.isFinite(n)) assert.fail(`${key} em ${t}s`);
+      if (!free.has(key) && Math.abs(n - [b[key]].flat()[i]) >= 0.15) assert.fail(`${key}[${i}] pula em ${t}s`);
+    });
+  }
+  const project = JSON.parse(fs.readFileSync('projects/bubbly-natal-story/project.json', 'utf8'));
+  assert.deepEqual([...project.sfx.map((s: { src: string }) => s.src), project.music.src].filter((src) => !fs.existsSync(`public/${src}`)), []);
+  for (const [id, at] of [['s-voz-bubbly', equipe.SPEAK], ['s-voz-todos', equipe.ALL]] as const)
+    assert.ok(Math.abs(project.sfx.find((s: { id: string }) => s.id === id).at - at - agenda.VOICE_LAG) < 0.002, id);
 });

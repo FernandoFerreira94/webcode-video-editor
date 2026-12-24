@@ -183,7 +183,9 @@ TUNE = A + [
 ] + A + [[(0, 74, 1), (1, 74, 1), (2, 72, 1), (3, 69, 1)], [(0, 67, 2)]]
 
 
-def music():
+def music(name="natal-agenda", talk=(7, 14)):
+    """`talk`: compasso em que a banda recua para as falas e compasso em que ela volta."""
+    close = len(FORM)
     for beat in (1, 2, 3):  # três batidas antes do primeiro compasso: a virada que chama a banda
         put(at(0, beat), sleigh(), 0.30, 0.2)
         put(at(0, beat), guitar(CHORD[D7], 0.22, 2.6), 0.20, -0.25)
@@ -216,25 +218,26 @@ def music():
         if n in (1, 5, 9, 13):
             put(at(n, 0), band(rng.standard_normal(int(SR * 1.2)), 3500, 14000) * np.exp(-T(1.2) / 0.35), 0.16, -0.2, 0.3)
     # Fim: acorde aberto com sexta, sinos e a última batida.
-    put(at(14, 0), guitar((43, 55, 59, 62, 64, 67), 2.4, 1.8, 0.7), 0.40, 0, 0.4)
+    put(at(close, 0), guitar((43, 55, 59, 62, 64, 67), 2.4, 1.8, 0.7), 0.40, 0, 0.4)
     for beat, note in ((0, 67), (1, 71), (2, 74), (3, 79)):
-        put(at(14, beat), bell(note), 0.13, 0.3 * (-1) ** beat, 0.6)
+        put(at(close, beat), bell(note), 0.13, 0.3 * (-1) ** beat, 0.6)
     t = T(1.5)  # sala pequena
     size = N + len(t)
     for c in (0, 1):
         ir = band(rng.standard_normal(len(t)), 250, 7000) * np.exp(-t / 0.32) * np.minimum(t / 0.008, 1)
         ir /= np.sqrt((ir**2).sum())
         dry[:, c] += np.fft.irfft(np.fft.rfft(wet[:, c], size) * np.fft.rfft(ir, size), size)[:N] * 0.9
-    # A banda recua para as falas (compassos 7 a 13) e volta no acorde final.
+    # A banda recua para as falas e volta no acorde final.
     time = np.arange(N) / SR
-    duck = np.interp(time, [at(7, 0) - 0.15, at(7, 0) + 0.05, at(14, 0) - 0.3, at(14, 0)], [1, 0.42, 0.42, 0.9])
+    duck = np.interp(time, [at(talk[0], 0) - 0.15, at(talk[0], 0) + 0.05, at(talk[1], 0) - 0.3, at(talk[1], 0)], [1, 0.42, 0.42, 0.9])
     x = np.tanh(dry * 0.9) * duck[:, None]
     tail = int(0.7 * SR)
     x[-tail:] *= (np.linspace(1, 0, tail) ** 1.5)[:, None]
-    write(OUT / "natal-agenda.wav", x / np.abs(x).max() * 0.89)
-    level_to(OUT / "natal-agenda.wav", -14, ROOT / "public/music/natal-agenda.mp3")
+    write(OUT / f"{name}.wav", x / np.abs(x).max() * 0.89)
+    level_to(OUT / f"{name}.wav", -14, ROOT / f"public/music/{name}.mp3")
 
 
-voices()
-music()
-print("ok")
+if __name__ == "__main__":
+    voices()
+    music()
+    print("ok")

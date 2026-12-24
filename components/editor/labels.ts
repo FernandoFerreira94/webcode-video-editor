@@ -106,6 +106,7 @@ const FIELDS: Record<string, string> = {
   side: 'Lado',
   step: 'Segundos por número',
   end: 'Texto no zero',
+  fill: 'Corpo do gel',
   fillSeconds: 'Tempo para encher (s)',
   emojis: 'Emojis',
   count: 'Quantidade',

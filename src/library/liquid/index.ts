@@ -1,6 +1,7 @@
 import type { OverlayDef } from '../registry';
 import { LiquidIsland, liquidIslandCues, liquidIslandSchema } from './LiquidIsland';
 import { LiquidLens, liquidLensCues, liquidLensSchema } from './LiquidLens';
+import { LiquidPhrase, liquidPhraseSchema } from './LiquidPhrase';
 import { LiquidSplit, liquidSplitCues, liquidSplitSchema } from './LiquidSplit';
 import { LiquidText, liquidTextSchema } from './LiquidText';
 
@@ -35,6 +36,15 @@ export const liquidItems: Record<string, OverlayDef> = {
     description: 'Ilha de vidro que abre no alto com um aviso e solta uma gota com o resultado, como a do iPhone. Use para venda, mensagem ou tarefa pronta sem tapar o rosto.',
     defaultDuration: 3,
     example: { title: 'Pix recebido', sub: 'Ana · agora', icon: 'dinheiro', result: 'R$ 80', y: 0.4 },
+  },
+  liquidPhrase: {
+    component: LiquidPhrase,
+    sfx: 'gota',
+    schema: liquidPhraseSchema,
+    category: 'texto',
+    description: 'Frase grande dentro de uma placa de vidro líquido, de 1 a 3 linhas. Use para recado, assinatura ou fala da mascote por cima de uma cena com detalhe atrás. Aceita *destaque* e | para quebrar a linha.',
+    defaultDuration: 3,
+    example: { text: 'Um recado|*pra você*' },
   },
   liquidText: {
     component: LiquidText,

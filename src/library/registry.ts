@@ -33,6 +33,7 @@ import { ChatBubbles, chatBubblesSchema } from './graphics/ChatBubbles';
 import { Spotlight, spotlightSchema } from './graphics/Spotlight';
 import { ScreenFx, screenFxSchema } from './graphics/ScreenFx';
 import { Morph3D, morph3dSchema } from './morph3d/Morph3D';
+import { EquipeNatal, equipeNatalSchema } from './natal3d/EquipeNatal';
 import { AgendaNatal, agendaNatalSchema } from './natal3d/AgendaNatal';
 import { Natal3D, natal3dSchema } from './natal3d/Natal3D';
 import { Objeto3D, objeto3dSchema } from './objeto3d/Objeto3D';
@@ -364,6 +365,15 @@ export const overlays: Record<string, OverlayDef> = {
     description:
       'Reel de Natal da Bubbly inteiro (30 s, em pé), rápido, com uma troca de cena por compasso a 121 bpm: a Bolha de gorro pula na batida e a agenda da noite vira casa, panetone, presente, abraço e árvore; no fim, Topete, Rabo de cavalo, Dino, Boné, Barba e a Bubbly falam em 3D. Use sozinho, com a trilha music/natal-agenda.mp3 e as falas de voz/natal; parta de projects/bubbly-agenda-natal. Aceita "Jingle Bell Rock" a partir de 0:06 no lugar da trilha.',
     defaultDuration: 30,
+    example: {},
+  },
+  bubblyEquipeNatal: {
+    component: EquipeNatal,
+    schema: equipeNatalSchema,
+    category: 'marca',
+    description:
+      'Fundo 3D do story de Natal da Bubbly (15 s, em pé, sem texto): a árvore acende, a Bolha de gorro pula no presente, a turma chega uma por batida, a Bubbly fala e o globo de neve se fecha em volta de todos. Os textos vão por cima, em vidro líquido. Use com music/natal-story.mp3; parta de projects/bubbly-natal-story.',
+    defaultDuration: 15,
     example: {},
   },
   bubblyObjeto3d: {

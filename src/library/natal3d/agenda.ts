@@ -25,16 +25,16 @@ const smooth = (x: number) => x * x * (3 - 2 * x);
 const beats = (t: number) => (t - FIRST) / BEAT;
 const frac = (x: number) => x - Math.floor(x);
 /** Tranco em cada batida: sobe em 60 ms, no tempo, e apaga antes da próxima. Subir de uma vez deixaria a imagem dupla naquele quadro. */
-const pulse = (t: number) => {
+export const pulse = (t: number) => {
   const x = frac(beats(t) + 0.06);
   return smooth(Math.min(1, x / 0.12)) * Math.exp(-5.5 * Math.max(0, x - 0.12));
 };
-const wave = (t: number) => Math.abs(Math.sin(Math.PI * beats(t)));
-const squish = (t: number, when: number, force = 0.16) => 1 - force * bump(t, when, 0.16) + 0.6 * force * bump(t, when + 0.16, 0.2);
+export const wave = (t: number) => Math.abs(Math.sin(Math.PI * beats(t)));
+export const squish = (t: number, when: number, force = 0.16) => 1 - force * bump(t, when, 0.16) + 0.6 * force * bump(t, when + 0.16, 0.2);
 const sized = (s: number, h: number) => [s / Math.sqrt(h), s * h, s / Math.sqrt(h)];
 const spin = (t: number, when: number) => Math.PI * 2 * go(t, when - 0.1, when + 0.75, (x) => 1 - (1 - x) ** 2.6);
 
-const mouthOf = (name: keyof typeof VOICES, since: number) => {
+export const mouthOf = (name: keyof typeof VOICES, since: number) => {
   const f = since * 30;
   const line = VOICES[name];
   if (f < 0 || f >= line.length - 1) return 0;
@@ -45,8 +45,8 @@ const talk = (name: (typeof CAST)[number] | 'bubbly', t: number) =>
   Math.max(mouthOf(name, t - SPEECH[name] - VOICE_LAG), mouthOf(`todos-${name}`, t - SPEECH.todos - VOICE_LAG));
 
 // ---------- câmera ----------
-type Shot = { eye: V3; at: V3; tan: number };
-const orbit = (target: V3, dist: number, yaw: number, lift: number, tan: number): Shot => ({
+export type Shot = { eye: V3; at: V3; tan: number };
+export const orbit = (target: V3, dist: number, yaw: number, lift: number, tan: number): Shot => ({
   eye: [target[0] + dist * Math.sin(yaw) * Math.cos(lift), target[1] + dist * Math.sin(lift), target[2] + dist * Math.cos(yaw) * Math.cos(lift)], at: target, tan,
 });
 const wide = (yaw: number, lift: number, tan = 0.25): Shot => orbit([0.36, 2.15, 0.4], 20, yaw, lift, tan);
@@ -74,11 +74,11 @@ const camera = (t: number) => {
 };
 
 // ---------- a Bolha, que pula e transforma as coisas ----------
-const STAND = 0.88;
-const SIDE: V3 = [1.72, 0, 2.3];
+export const STAND = 0.88;
+export const SIDE: V3 = [1.72, 0, 2.3];
 /** Palco da Bolha no fim: em cima do presente. */
-const STAGE = { x: 0, z: 0.15, size: 0.44 };
-const STAGE_TOP = 2.08 * STAGE.size;
+export const STAGE = { x: 0, z: 0.15, size: 0.44 };
+export const STAGE_TOP = 2.08 * STAGE.size;
 const LEAPS = [at(1), at(2), at(3), at(4), at(5), at(6)];
 const eyes = (t: number, ...when: number[]) => blink(t, ...when);
 const bolha = (t: number) => {

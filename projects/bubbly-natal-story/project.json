@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Story de Natal: a equipe Bubbly (liquid glass)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-cena",
+      "type": "bubblyEquipeNatal",
+      "start": 0,
+      "end": 15,
+      "layer": 0,
+      "props": {}
+    },
+    {
+      "id": "o-recado",
+      "type": "liquidPhrase",
+      "start": 0,
+      "end": 3.477,
+      "layer": 2,
+      "props": {
+        "text": "A equipe Bubbly|tem um recado|*pra você*",
+        "size": 104,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "o-desejos",
+      "type": "liquidSplit",
+      "start": 3.577,
+      "end": 9.408000000000001,
+      "layer": 2,
+      "props": {
+        "title": "Neste Natal...",
+        "items": [
+          {
+            "label": "Casa cheia",
+            "icon": "casa"
+          },
+          {
+            "label": "Muita paz",
+            "icon": "coracao"
+          },
+          {
+            "label": "Descanso",
+            "icon": "tempo"
+          }
+        ],
+        "morphAt": 1.98,
+        "y": 0.262
+      }
+    },
+    {
+      "id": "o-fala",
+      "type": "liquidPhrase",
+      "start": 9.528,
+      "end": 11.210999999999999,
+      "layer": 2,
+      "props": {
+        "text": "É o que a Bubbly|*deseja pra você!*",
+        "size": 104,
+        "y": 0.235
+      }
+    },
+    {
+      "id": "o-feliz",
+      "type": "liquidText",
+      "start": 11.161,
+      "end": 15,
+      "layer": 2,
+      "props": {
+        "text": "Feliz Natal",
+        "size": 236,
+        "fill": 0.72,
+        "y": 0.212
+      }
+    },
+    {
+      "id": "o-assina",
+      "type": "liquidPhrase",
+      "start": 12.9,
+      "end": 15,
+      "layer": 3,
+      "props": {
+        "text": "Com carinho,|*equipe Bubbly*",
+        "size": 64,
+        "y": 0.835
+      }
+    }
+  ],
+  "camera": [],
+  "transitions": [],
+  "sfx": [
+    {
+      "id": "s-abre",
+      "src": "sfx/gota.wav",
+      "at": 0,
+      "volume": 0.4
+    },
+    {
+      "id": "s-estrela",
+      "src": "sfx/brilho.wav",
+      "at": 1.594,
+      "volume": 0.5
+    },
+    {
+      "id": "s-salto",
+      "src": "sfx/elastico.wav",
+      "at": 3.177,
+      "volume": 0.22
+    },
+    {
+      "id": "s-presente",
+      "src": "sfx/pop-grave.wav",
+      "at": 3.527,
+      "volume": 0.45
+    },
+    {
+      "id": "s-chega-0",
+      "src": "sfx/pop.wav",
+      "at": 3.547,
+      "volume": 0.32
+    },
+    {
+      "id": "s-chega-1",
+      "src": "sfx/pop.wav",
+      "at": 4.043,
+      "volume": 0.32
+    },
+    {
+      "id": "s-chega-2",
+      "src": "sfx/pop.wav",
+      "at": 4.539,
+      "volume": 0.32
+    },
+    {
+      "id": "s-chega-3",
+      "src": "sfx/pop.wav",
+      "at": 5.035,
+      "volume": 0.32
+    },
+    {
+      "id": "s-chega-4",
+      "src": "sfx/pop.wav",
+      "at": 5.531,
+      "volume": 0.32
+    },
+    {
+      "id": "s-vidro-1",
+      "src": "sfx/bolha.wav",
+      "at": 3.577,
+      "volume": 0.35
+    },
+    {
+      "id": "s-divide",
+      "src": "sfx/gota.wav",
+      "at": 5.561,
+      "volume": 0.5
+    },
+    {
+      "id": "s-brilho",
+      "src": "sfx/anima-brilho-passa.wav",
+      "at": 7.544,
+      "volume": 0.2
+    },
+    {
+      "id": "s-camera",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 9.228,
+      "volume": 0.35
+    },
+    {
+      "id": "s-todos",
+      "src": "sfx/impact.wav",
+      "at": 11.511,
+      "volume": 0.25
+    },
+    {
+      "id": "s-sino",
+      "src": "sfx/sino.wav",
+      "at": 11.511,
+      "volume": 0.25
+    },
+    {
+      "id": "s-globo",
+      "src": "sfx/whoosh-longo.wav",
+      "at": 12.403,
+      "volume": 0.3
+    },
+    {
+      "id": "s-neve",
+      "src": "sfx/shimmer.wav",
+      "at": 13.247,
+      "volume": 0.22
+    },
+    {
+      "id": "s-assina",
+      "src": "sfx/gota.wav",
+      "at": 12.9,
+      "volume": 0.4
+    },
+    {
+      "id": "s-voz-bubbly",
+      "src": "voz/natal/bubbly.mp3",
+      "at": 9.578,
+      "volume": 1
+    },
+    {
+      "id": "s-voz-todos",
+      "src": "voz/natal/todos.mp3",
+      "at": 11.561,
+      "volume": 1
+    }
+  ],
+  "durationOverride": 15,
+  "music": {
+    "src": "music/natal-story.mp3",
+    "volume": 0.85,
+    "duck": false
+  }
+}
