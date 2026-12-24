@@ -10,4 +10,12 @@ Usamos só as ideias, escritas com as nossas palavras. Nenhum código, imagem ou
 | Tejashmakwana/motionmaxxing | 2,2 mil | Apache-2.0 | mapa de trechos com função, cortar em movimento, olhar o resultado com honestidade |
 | haidrrrry/claude-remotion-skill | 1,8 mil | MIT | estrutura de Reel, cores, tipografia e som |
 
+Lidos em 24/12/2026:
+
+| Repositório | Licença | O que aproveitamos |
+|---|---|---|
+| Leonxlnx/earshot | MIT; o som gerado é de quem gera | instalado: faz os sons `real-*` e `ambiente-*`; quantos sons usar e onde |
+| lemomo-ai/lemo-opuscar | código MIT, guias CC BY-NC, filme feito é nosso | plugin à parte; daqui só ideias de direção |
+| arjun988/blender-skills | MIT | lentes, luz e ordem de trabalho; não instalado, é voltado a jogos |
+
 Também lido: charlie947/motion-graphics-skills (1 mil, MIT), de onde vem "transforme em vez de trocar".

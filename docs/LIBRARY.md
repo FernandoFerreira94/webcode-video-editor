@@ -295,6 +295,17 @@ Os 16 últimos ficam em `camera/extra.ts`. Todo movimento que desloca ou gira so
 - Melodias: ding, sucesso, notificacao, mensagem, vitoria, derrota, harpa, brilho, shimmer, sino, moeda, registradora, contagem.
 - Clima: riser, riser-curto, suspense, elastico, fogo.
 
+### Sons reais (45, gerados por `npm run make-foley`)
+
+- `real-*`, atendimento: tesoura, spray, agua-torneira, pano, ziper, cafe-servido.
+- `real-*`, lugar: porta-abre, porta-fecha, porta-batida, campainha, gaveta, interruptor, passos, relogio-parede.
+- `real-*`, celular e mesa: celular-vibra, celular-toca, teclado, tecla, mouse, pagina, papel-amassa, papel-rasga, caneta, lapis-escreve.
+- `real-*`, dinheiro e festa: moedas, caixa-registradora, rolha, brinde, palmas, camera-foto.
+- `real-*`, corte de vídeo: surge, titulo, logo, queda-seca, passa-rapido, passa-suave, cartao-desliza, subida-ar, brilho-lamina.
+- `ambiente-*` (perto de 19 s): cafe, rua, chuva, mar, fogueira, grilos.
+
+Precisa do Earshot instalado. Quando usar cada um e a instalação: `skills/webcode-motion/references/sons.md`.
+
 Cada elemento, transição e câmera tem um som padrão (campo `sfx`), usado pelos sons automáticos.
 `npm run make-sfx -- zap laser` gera só os nomes pedidos. O teste `tests/library-sfx.test.ts` falha se a
 biblioteca citar um som que não existe. Em `bandpass`, use sempre `width_type=h` (sem isso a largura vira

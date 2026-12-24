@@ -99,6 +99,8 @@ Desenham atrás do vídeo e encaixam o rosto num quadro. Use `layer: 0`.
 ## Som
 
 - O som começa junto ou 2 a 3 quadros antes da imagem, nunca depois.
+- **Coisa real pede som real:** `sfx/real-*` (porta, tesoura, teclado, moedas) e `sfx/ambiente-*`. O que escolher, onde encaixar e como
+  gerar um que não existe: `references/sons.md`.
 - Um som por momento. Cenário usa `whoosh` baixo (0,4); a batida fica com o título.
 - `auto_sfx` recalcula os sons automáticos: se o Fernando já moveu algum, acrescente só os novos à mão.
 - Você não ouve. Diga isso e peça para ele conferir o volume.
@@ -124,5 +126,7 @@ Falhou um, corrija e gere de novo. Não declare que ficou bom: diga o que confer
 Primeiro veja `get_library`. Se não existir, crie na nossa biblioteca (passos no `CLAUDE.md` do editor) em vez de
 instalar pacote. O desenho tem que depender só do número do quadro: nada de `Math.random`, `Date` ou animação CSS.
 Cenário novo: componente em `src/library/scenes/`, campos de `sceneFields` e registro em `scenes/index.ts`.
+
+Vídeo sem rosto que conta uma história: planeje com `references/direcao.md`. Cena 3D: `references/blender.md`.
 
 Fontes de estudo e licenças: `references/fontes.md`.
