@@ -1,0 +1,873 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Demo: transições de vidro e 3D",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "webcodeNeon"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-0",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 1.875,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-0",
+      "type": "text",
+      "start": 0,
+      "end": 1.875,
+      "layer": 1,
+      "props": {
+        "text": "Vidro e 3D",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "o-cartao-0",
+      "type": "glassCard",
+      "start": 0,
+      "end": 1.875,
+      "layer": 2,
+      "props": {
+        "content": "numero",
+        "title": "Faturamento",
+        "icon": "dinheiro",
+        "value": 48250,
+        "prefix": "R$ ",
+        "theme": "liquido",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 1.875,
+      "end": 3.75,
+      "layer": 0,
+      "props": {
+        "theme": "cartaz",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-1",
+      "type": "text",
+      "start": 1.875,
+      "end": 3.75,
+      "layer": 1,
+      "props": {
+        "text": "Gota",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#141414"
+      }
+    },
+    {
+      "id": "o-cartao-1",
+      "type": "glassCard",
+      "start": 1.875,
+      "end": 3.75,
+      "layer": 2,
+      "props": {
+        "content": "lista",
+        "title": "Hoje",
+        "icon": "calendario",
+        "items": [
+          {
+            "label": "09:00 Ana"
+          },
+          {
+            "label": "10:30 Bruno"
+          },
+          {
+            "label": "14:00 Carla"
+          }
+        ],
+        "theme": "cartaz",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 3.75,
+      "end": 5.625,
+      "layer": 0,
+      "props": {
+        "theme": "claro",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-2",
+      "type": "text",
+      "start": 3.75,
+      "end": 5.625,
+      "layer": 1,
+      "props": {
+        "text": "Rolo",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#141414"
+      }
+    },
+    {
+      "id": "o-cartao-2",
+      "type": "glassCard",
+      "start": 3.75,
+      "end": 5.625,
+      "layer": 2,
+      "props": {
+        "content": "anel",
+        "title": "Agenda cheia",
+        "icon": "tempo",
+        "value": 92,
+        "theme": "claro",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-3",
+      "type": "sceneMaterial",
+      "start": 5.625,
+      "end": 7.5,
+      "layer": 0,
+      "props": {
+        "theme": "neon",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-3",
+      "type": "text",
+      "start": 5.625,
+      "end": 7.5,
+      "layer": 1,
+      "props": {
+        "text": "Onda",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "o-cartao-3",
+      "type": "glassCard",
+      "start": 5.625,
+      "end": 7.5,
+      "layer": 2,
+      "props": {
+        "content": "colunas",
+        "title": "Semana",
+        "icon": "dados",
+        "items": [
+          {
+            "label": "S",
+            "value": 4
+          },
+          {
+            "label": "T",
+            "value": 6
+          },
+          {
+            "label": "Q",
+            "value": 5
+          },
+          {
+            "label": "Q",
+            "value": 9
+          },
+          {
+            "label": "S",
+            "value": 7
+          }
+        ],
+        "theme": "neon",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-4",
+      "type": "sceneMaterial",
+      "start": 7.5,
+      "end": 9.375,
+      "layer": 0,
+      "props": {
+        "theme": "papel",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-4",
+      "type": "text",
+      "start": 7.5,
+      "end": 9.375,
+      "layer": 1,
+      "props": {
+        "text": "Página",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#141414"
+      }
+    },
+    {
+      "id": "o-cartao-4",
+      "type": "glassCard",
+      "start": 7.5,
+      "end": 9.375,
+      "layer": 2,
+      "props": {
+        "content": "numero",
+        "title": "Faturamento",
+        "icon": "dinheiro",
+        "value": 48250,
+        "prefix": "R$ ",
+        "theme": "papel",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-5",
+      "type": "sceneMaterial",
+      "start": 9.375,
+      "end": 11.25,
+      "layer": 0,
+      "props": {
+        "theme": "escuro",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-5",
+      "type": "text",
+      "start": 9.375,
+      "end": 11.25,
+      "layer": 1,
+      "props": {
+        "text": "Derreter",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "o-cartao-5",
+      "type": "glassCard",
+      "start": 9.375,
+      "end": 11.25,
+      "layer": 2,
+      "props": {
+        "content": "lista",
+        "title": "Hoje",
+        "icon": "calendario",
+        "items": [
+          {
+            "label": "09:00 Ana"
+          },
+          {
+            "label": "10:30 Bruno"
+          },
+          {
+            "label": "14:00 Carla"
+          }
+        ],
+        "theme": "escuro",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-6",
+      "type": "sceneMaterial",
+      "start": 11.25,
+      "end": 13.125,
+      "layer": 0,
+      "props": {
+        "theme": "claro",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-6",
+      "type": "text",
+      "start": 11.25,
+      "end": 13.125,
+      "layer": 1,
+      "props": {
+        "text": "Globo",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#141414"
+      }
+    },
+    {
+      "id": "o-cartao-6",
+      "type": "glassCard",
+      "start": 11.25,
+      "end": 13.125,
+      "layer": 2,
+      "props": {
+        "content": "anel",
+        "title": "Agenda cheia",
+        "icon": "tempo",
+        "value": 92,
+        "theme": "claro",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-7",
+      "type": "sceneMaterial",
+      "start": 13.125,
+      "end": 15,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-7",
+      "type": "text",
+      "start": 13.125,
+      "end": 15,
+      "layer": 1,
+      "props": {
+        "text": "Juntar",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "o-cartao-7",
+      "type": "glassCard",
+      "start": 13.125,
+      "end": 15,
+      "layer": 2,
+      "props": {
+        "content": "colunas",
+        "title": "Semana",
+        "icon": "dados",
+        "items": [
+          {
+            "label": "S",
+            "value": 4
+          },
+          {
+            "label": "T",
+            "value": 6
+          },
+          {
+            "label": "Q",
+            "value": 5
+          },
+          {
+            "label": "Q",
+            "value": 9
+          },
+          {
+            "label": "S",
+            "value": 7
+          }
+        ],
+        "theme": "liquido",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-8",
+      "type": "sceneMaterial",
+      "start": 15,
+      "end": 16.875,
+      "layer": 0,
+      "props": {
+        "theme": "cartaz",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-8",
+      "type": "text",
+      "start": 15,
+      "end": 16.875,
+      "layer": 1,
+      "props": {
+        "text": "Pano",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#141414"
+      }
+    },
+    {
+      "id": "o-cartao-8",
+      "type": "glassCard",
+      "start": 15,
+      "end": 16.875,
+      "layer": 2,
+      "props": {
+        "content": "numero",
+        "title": "Faturamento",
+        "icon": "dinheiro",
+        "value": 48250,
+        "prefix": "R$ ",
+        "theme": "cartaz",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-9",
+      "type": "sceneMaterial",
+      "start": 16.875,
+      "end": 18.75,
+      "layer": 0,
+      "props": {
+        "theme": "claro",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-9",
+      "type": "text",
+      "start": 16.875,
+      "end": 18.75,
+      "layer": 1,
+      "props": {
+        "text": "Pílula",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#141414"
+      }
+    },
+    {
+      "id": "o-cartao-9",
+      "type": "glassCard",
+      "start": 16.875,
+      "end": 18.75,
+      "layer": 2,
+      "props": {
+        "content": "lista",
+        "title": "Hoje",
+        "icon": "calendario",
+        "items": [
+          {
+            "label": "09:00 Ana"
+          },
+          {
+            "label": "10:30 Bruno"
+          },
+          {
+            "label": "14:00 Carla"
+          }
+        ],
+        "theme": "claro",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-10",
+      "type": "sceneMaterial",
+      "start": 18.75,
+      "end": 20.625,
+      "layer": 0,
+      "props": {
+        "theme": "neon",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-10",
+      "type": "text",
+      "start": 18.75,
+      "end": 20.625,
+      "layer": 1,
+      "props": {
+        "text": "Torcer",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "o-cartao-10",
+      "type": "glassCard",
+      "start": 18.75,
+      "end": 20.625,
+      "layer": 2,
+      "props": {
+        "content": "anel",
+        "title": "Agenda cheia",
+        "icon": "tempo",
+        "value": 92,
+        "theme": "neon",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-11",
+      "type": "sceneMaterial",
+      "start": 20.625,
+      "end": 22.5,
+      "layer": 0,
+      "props": {
+        "theme": "papel",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-11",
+      "type": "text",
+      "start": 20.625,
+      "end": 22.5,
+      "layer": 1,
+      "props": {
+        "text": "Canelado",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#141414"
+      }
+    },
+    {
+      "id": "o-cartao-11",
+      "type": "glassCard",
+      "start": 20.625,
+      "end": 22.5,
+      "layer": 2,
+      "props": {
+        "content": "colunas",
+        "title": "Semana",
+        "icon": "dados",
+        "items": [
+          {
+            "label": "S",
+            "value": 4
+          },
+          {
+            "label": "T",
+            "value": 6
+          },
+          {
+            "label": "Q",
+            "value": 5
+          },
+          {
+            "label": "Q",
+            "value": 9
+          },
+          {
+            "label": "S",
+            "value": 7
+          }
+        ],
+        "theme": "papel",
+        "y": 0.56
+      }
+    },
+    {
+      "id": "o-fundo-12",
+      "type": "sceneMaterial",
+      "start": 22.5,
+      "end": 24.9,
+      "layer": 0,
+      "props": {
+        "theme": "escuro",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-titulo-12",
+      "type": "text",
+      "start": 22.5,
+      "end": 24.9,
+      "layer": 1,
+      "props": {
+        "text": "Prismas",
+        "style": "puro",
+        "enter": "saltar",
+        "exit": "subir",
+        "position": "top",
+        "size": 190,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "o-cartao-12",
+      "type": "glassCard",
+      "start": 22.5,
+      "end": 24.9,
+      "layer": 2,
+      "props": {
+        "content": "numero",
+        "title": "Faturamento",
+        "icon": "dinheiro",
+        "value": 48250,
+        "prefix": "R$ ",
+        "theme": "escuro",
+        "y": 0.56
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-liquidDrop",
+      "type": "liquidDrop",
+      "at": 1.875,
+      "duration": 1,
+      "props": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "t-bendRoll",
+      "type": "bendRoll",
+      "at": 3.75,
+      "duration": 0.9,
+      "props": {}
+    },
+    {
+      "id": "t-liquidWave",
+      "type": "liquidWave",
+      "at": 5.625,
+      "duration": 1,
+      "props": {}
+    },
+    {
+      "id": "t-bendPage",
+      "type": "bendPage",
+      "at": 7.5,
+      "duration": 1,
+      "props": {}
+    },
+    {
+      "id": "t-liquidMelt",
+      "type": "liquidMelt",
+      "at": 9.375,
+      "duration": 1.2,
+      "props": {}
+    },
+    {
+      "id": "t-bendGlobe",
+      "type": "bendGlobe",
+      "at": 11.25,
+      "duration": 1.3,
+      "props": {}
+    },
+    {
+      "id": "t-liquidMerge",
+      "type": "liquidMerge",
+      "at": 13.125,
+      "duration": 1.2,
+      "props": {}
+    },
+    {
+      "id": "t-bendCloth",
+      "type": "bendCloth",
+      "at": 15,
+      "duration": 1.1,
+      "props": {}
+    },
+    {
+      "id": "t-liquidPill",
+      "type": "liquidPill",
+      "at": 16.875,
+      "duration": 0.9,
+      "props": {}
+    },
+    {
+      "id": "t-bendTwist",
+      "type": "bendTwist",
+      "at": 18.75,
+      "duration": 1.1,
+      "props": {}
+    },
+    {
+      "id": "t-liquidRibs",
+      "type": "liquidRibs",
+      "at": 20.625,
+      "duration": 0.9,
+      "props": {}
+    },
+    {
+      "id": "t-bendPrisms",
+      "type": "bendPrisms",
+      "at": 22.5,
+      "duration": 1,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 24.9,
+  "music": {
+    "src": "music/showreel-bubbly.mp3",
+    "volume": 0.45,
+    "duck": false
+  },
+  "sfx": [
+    {
+      "id": "auto-o-fundo-0",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-liquidDrop",
+      "src": "sfx/gota.wav",
+      "at": 1.855,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-bendRoll",
+      "src": "sfx/whoosh.wav",
+      "at": 3.42,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 3.75,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-liquidWave",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 5.135,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 5.625,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-bendPage",
+      "src": "sfx/swish.wav",
+      "at": 7.44,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-liquidMelt",
+      "src": "sfx/whoosh-grave.wav",
+      "at": 8.945,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-5",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 9.375,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-bendGlobe",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 10.96,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-6",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 11.25,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-liquidMerge",
+      "src": "sfx/bolha.wav",
+      "at": 13.085,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-bendCloth",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 14.51,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-8",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 15,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-liquidPill",
+      "src": "sfx/swish.wav",
+      "at": 16.815,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-bendTwist",
+      "src": "sfx/whoosh-giro.wav",
+      "at": 18.46,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-10",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 18.75,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-liquidRibs",
+      "src": "sfx/swish-duplo.wav",
+      "at": 20.545,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-bendPrisms",
+      "src": "sfx/swish-duplo.wav",
+      "at": 22.42,
+      "volume": 0.5
+    }
+  ]
+}

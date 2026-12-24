@@ -4,13 +4,14 @@ import { z } from 'zod';
 import { useTokens, type BaseMotionProps } from '../core/style-context';
 import type { StyleTokens } from '../core/tokens';
 import { alpha, isLight, sceneFields } from '../scenes/base';
+import type { LiquidLook } from '../liquid/LiquidFilter';
 import { fontFamily } from '../type/fonts';
 
 /** Acabamentos do cartão e do mundo em volta dele. Cada um troca placa, letra, ícone e fundo juntos. */
-export const glassThemes = ['escuro', 'claro', 'papel', 'neon', 'cartaz', 'argila'] as const;
+export const glassThemes = ['escuro', 'claro', 'liquido', 'papel', 'neon', 'cartaz', 'argila'] as const;
 export type GlassTheme = (typeof glassThemes)[number];
 export const themeHelp =
-  'Acabamento. escuro = vidro sobre vídeo; claro = vidro sobre fundo claro; papel = revista, com serifa; neon = linha acesa no preto, letra de código; cartaz = cor chapada, contorno grosso; argila = massinha arredondada';
+  'Acabamento. escuro = vidro sobre vídeo; claro = vidro sobre fundo claro; liquido = vidro grosso que entorta o que está atrás, como no iPhone; papel = revista, com serifa; neon = linha acesa no preto, letra de código; cartaz = cor chapada, contorno grosso; argila = massinha arredondada';
 
 type Css = React.CSSProperties;
 export type Tone = {
@@ -26,6 +27,8 @@ export type Tone = {
   /** Faixa de luz que cruza a placa na chegada; null = material sem reflexo. */
   sheen: string | null;
   panel: Css;
+  /** Vidro que entorta o fundo, no lugar do desfoque liso de `panel`. */
+  liquid?: LiquidLook;
   icon: { box: Css; stroke: string };
   /** Título do cartão, número grande e frase por cima do cartão. */
   title: Css;
@@ -71,6 +74,24 @@ export const toneOf = (theme: GlassTheme, t: StyleTokens): Tone => {
         emphasis: colored,
       };
     }
+    case 'liquido':
+      return {
+        ...brand,
+        ...plain,
+        ink: '#FFFFFF',
+        soft: 'rgba(255,255,255,0.8)',
+        line: 'rgba(255,255,255,0.2)',
+        up: '#3FE07A',
+        down: '#FF6259',
+        sheen: null,
+        panel: { borderRadius: 76, textShadow: '0 1px 14px rgba(0,0,0,0.28)' },
+        liquid: { depth: 50, bend: 135, prism: 0.1, frost: 9, shine: 1, shadow: 0.42, tint: '#0B0E18', tintAmount: 0.36 },
+        icon: iconGlow(primary),
+        headline: { fontSize: 104, fontWeight: 700, letterSpacing: '-0.04em' },
+        headlineInk: '#FFFFFF',
+        // As ondas do fundo têm a cor da marca: o destaque clareia para não sumir em cima delas.
+        emphasis: { color: `color-mix(in srgb, ${primary} 42%, white)` },
+      };
     case 'papel':
       return {
         ...brand,
@@ -178,6 +199,38 @@ const BALLS = [
   { x: 0.86, y: 0.88, size: 420, follow: 0.16, tint: 'primary' },
 ] as const;
 
+/** Faixas de cor que ondulam: o vidro líquido só aparece quando há contorno atrás dele para entortar. */
+const LiquidWaves: React.FC<BackdropProps & { t: number }> = ({ x, y, t }) => {
+  const { width, height } = useVideoConfig();
+  const { colors } = useTokens();
+  const id = `ondas${React.useId().replace(/[^\w-]/g, '')}`;
+  const count = 7;
+  const space = height / (count - 1.5);
+  return (
+    <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        {(['primary', 'accent'] as const).map((c, i) => (
+          <linearGradient key={c} id={`${id}${i}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={colors[c]} stopOpacity={0.85} />
+            <stop offset="0.55" stopColor={colors[c]} stopOpacity={0.42} />
+            <stop offset="1" stopColor={colors[c]} stopOpacity={0.12} />
+          </linearGradient>
+        ))}
+      </defs>
+      {Array.from({ length: count }, (_, i) => {
+        const at = (px: number) => {
+          const u = (px + x * 0.12) / width;
+          return (i - 0.3) * space - (y * 0.05) % space + Math.sin(u * 4.2 + i * 1.3 + t * 0.7) * height * 0.055 + Math.sin(u * 9 - i + t * 0.45) * height * 0.018;
+        };
+        const thick = space * (0.36 + 0.14 * Math.sin(i * 2.1 + t * 0.5));
+        const xs = Array.from({ length: 28 }, (_, k) => (k / 27) * width);
+        const d = `M${xs.map((px) => `${px.toFixed(1)},${at(px).toFixed(1)}`).join('L')}L${[...xs].reverse().map((px) => `${px.toFixed(1)},${(at(px) + thick).toFixed(1)}`).join('L')}Z`;
+        return <path key={i} d={d} fill={`url(#${id}${i % 2})`} />;
+      })}
+    </svg>
+  );
+};
+
 type BackdropProps = { /** Quanto a câmera já andou, em px: o fundo acompanha mais devagar. */ x: number; y: number };
 
 /** Mundo atrás dos cartões, no mesmo acabamento deles. */
@@ -217,6 +270,8 @@ export const Backdrop: React.FC<BackdropProps & { theme: GlassTheme; background?
           })}
         </>,
       );
+    case 'liquido':
+      return fill('#080A14', <LiquidWaves x={x} y={y} t={t} />);
     case 'papel':
       return fill(
         '#F3ECDF',

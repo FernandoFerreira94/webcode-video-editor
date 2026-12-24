@@ -6,6 +6,7 @@ import { coverShift, motionBlur } from '../core/motion-blur';
 import type { StyleTokens } from '../core/tokens';
 import { glide } from './fast/motion';
 import type { TransitionDef } from './index';
+import { sheet } from './surface';
 
 /**
  * Segunda leva de transições. Mesmas regras de `index.tsx`: p vai de 0 a 1 e o corte é em p = 0.5.
@@ -106,7 +107,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
                   bottom: '-30%',
                   left: `${(i / n) * 170 - 35}%`,
                   width: `${170 / n + 12}%`,
-                  background: palette[i % palette.length],
+                  ...sheet(palette[i % palette.length], 90),
                   transform: `translateX(${x * STRIPES_TRAVEL}px) skewX(-22deg)`,
                 }}
               />
@@ -124,7 +125,15 @@ export const extraTransitions: Record<string, TransitionDef> = {
       const origin = { bottomLeft: [0, 100], bottomRight: [100, 100], center: [50, 50] }[(props.from ?? 'bottomLeft') as 'center'];
       const at = p < 0.5 ? origin : [100 - origin[0], 100 - origin[1]];
       const r = cover(p, 0.08) * 160;
-      return <AbsoluteFill style={{ background: pick(tokens, props.color, 'primary'), clipPath: `circle(${r}% at ${at[0]}% ${at[1]}%)` }} />;
+      const color = pick(tokens, props.color, 'primary');
+      // Bola, e não disco: a luz fica no meio e a beira escurece, com a sombra caindo no vídeo.
+      return (
+        <AbsoluteFill style={{ filter: 'drop-shadow(0 0 50px rgba(0,0,0,0.5))' }}>
+          <AbsoluteFill style={{ background: color, clipPath: `circle(${r}% at ${at[0]}% ${at[1]}%)` }}>
+            <AbsoluteFill style={{ background: `radial-gradient(circle farthest-corner at ${at[0]}% ${at[1]}%, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) ${r * 0.45}%, rgba(0,0,0,0) ${r * 0.55}%, rgba(0,0,0,0.3) ${Math.max(1, r * 0.95)}%)` }} />
+          </AbsoluteFill>
+        </AbsoluteFill>
+      );
     },
   },
   curtain: {
@@ -138,7 +147,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
           style={{
             position: 'absolute',
             inset: 0,
-            background: color,
+            ...sheet(color, dir > 0 ? 180 : 0),
             transform: `translateY(${dir * interpolate(sweep((p - delay) / 0.8), [0, 1], [-105, 105])}%)`,
           }}
         />
@@ -176,7 +185,7 @@ export const extraTransitions: Record<string, TransitionDef> = {
                   top: `${(cy / rows) * 100}%`,
                   width: `${100 / cols + 0.3}%`,
                   height: `${100 / rows + 0.3}%`,
-                  background: color,
+                  ...sheet(color, 145, 0.55),
                   transform: `scale(${s})`,
                 }}
               />

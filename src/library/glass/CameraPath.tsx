@@ -52,7 +52,8 @@ export const CameraPath: React.FC<Props & BaseMotionProps> = ({ stops, route, tr
   const before = poseBetween(route, at(frame - 1));
   // Meia volta do obturador: o rastro é metade do que a câmera andou neste quadro.
   const trail = { x: Math.abs(cam.x - before.x) / 4, y: Math.abs(cam.y - before.y) / 4 };
-  const blur = motionBlur(trail.x >= trail.y ? 'x' : 'y', Math.max(trail.x, trail.y));
+  // Um filtro em volta cegaria o vidro líquido, que precisa enxergar o fundo o tempo todo.
+  const blur = tone.liquid ? undefined : motionBlur(trail.x >= trail.y ? 'x' : 'y', Math.max(trail.x, trail.y));
   const between = s - Math.floor(s);
   const orbit = route === 'orbita';
   const pull = route === 'mergulho' ? 0 : PULL * Math.sin(Math.PI * between);
@@ -92,17 +93,16 @@ export const CameraPath: React.FC<Props & BaseMotionProps> = ({ stops, route, tr
                   position: 'absolute',
                   width: cardWidth,
                   left: -cardWidth / 2,
-                  opacity: passed,
                   fontFamily: tokens.fonts.body,
                   transform: `${orbit ? `rotateY(${pose.ry}deg) translateZ(${ORBIT.radius}px)` : `translate3d(${pose.x}px, ${pose.y}px, ${pose.z}px) rotateY(${pose.ry}deg) rotateZ(${pose.rz}deg)`} translateY(-50%) scale(${pressScale(local, fps, tap)})`,
                 }}
               >
                 {headline ? (
-                  <div style={{ marginBottom: 56 }}>
+                  <div style={{ marginBottom: 56, opacity: passed }}>
                     <FocusText text={headline} frame={local} tone={tone} />
                   </div>
                 ) : null}
-                <GlassPanel tone={tone} width={cardWidth} sheen={Math.min(1, Math.max(0, local / 40))}>
+                <GlassPanel tone={tone} width={cardWidth} sheen={Math.min(1, Math.max(0, local / 40))} style={{ opacity: passed }}>
                   <CardBody card={card} tone={tone} frame={local} fps={fps} width={cardWidth} tapFrame={(tap ?? 0) * fps} />
                 </GlassPanel>
               </div>

@@ -82,6 +82,8 @@ Desenham atrás do vídeo e encaixam o rosto num quadro. Use `layer: 0`.
 - **Rápidas (`fast*`):** mudam a tela inteira, com cenário e elementos. Guarde para a troca de assunto, nunca para um corte
   dentro da mesma frase. Corte na batida (`60 / bpm` segundos por batida) e o som com o pico no corte (`auto_sfx` já faz).
   Siga a direção do vídeo: `fastWhip` para a esquerda pede cubo e empilhado no mesmo sentido.
+- **Vidro líquido (`liquid*`) e curva 3D (`bend*`):** a transição conta algo, então escolha pelo sentido da frase, não pela beleza. Tabela
+  por intenção, dose e combinação com a música: `references/transicoes.md`.
 - **Câmera:** `punchZoom` na palavra forte; `slowPush` em trecho sério. Não some zoom com cenário que está abrindo.
 
 ## Texto, fonte e cor
@@ -110,6 +112,8 @@ Gere um quadro no meio de cada trecho e um em cada emenda. Descreva cada um em u
 - [ ] Há um só elemento principal no quadro?
 - [ ] O fundo combina com o que é dito naquele segundo?
 - [ ] Na emenda o vídeo desliza, sem salto nem tela vazia?
+- [ ] Vidro líquido: há algo com contorno atrás dele, e o texto em cima continua legível?
+- [ ] Transição de tela inteira: gerei quadros em 20%, 50% e 80% dela, e não só no corte?
 - [ ] Sobrou algum texto de exemplo da biblioteca ("Chutes da IA", "Seu texto aqui")?
 - [ ] O que o Fernando colocou continua igual?
 

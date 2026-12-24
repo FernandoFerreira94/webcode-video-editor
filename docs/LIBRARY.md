@@ -46,12 +46,29 @@ Presets de estilo: `webcode` (escuro, laranja + amarelo), `clean` (claro, editor
 | `sceneMaterial` | o fundo do acabamento, para título, fecho ou cartão solto |
 
 Os sons do meio desses elementos vêm do campo `cues` do registro e entram com `auto_sfx`.
-Acabamento (`theme`, em `materials.tsx`): escuro, claro, papel, neon, cartaz, argila. O preset de cor correspondente é `vidroEscuro`,
+Acabamento (`theme`, em `materials.tsx`): escuro, claro, liquido, papel, neon, cartaz, argila. O preset de cor correspondente é `vidroEscuro`,
 `vidroClaro`, `papel`, `neon`, `cartaz` ou `argila`; use os dois juntos. Em `headline`, `*assim*` destaca a palavra. Na lista, `value: -1`
 troca o visto por um X vermelho.
 
 Modelos: todo projeto `modelo-*` aparece na seção Modelos da tela inicial, com a capa de `public/modelos/<nome>.jpg`. "Usar modelo" cria
 uma cópia; o original fica intacto.
+
+### Vidro líquido (`src/library/liquid/`)
+
+Entorta de verdade o vídeo que está atrás, com filete de luz, cores na borda e sombra. No cartão, na câmera e no fundo ele é o acabamento
+`theme: "liquido"`.
+
+| type | Para quê |
+|---|---|
+| `liquidLens` | lente que passeia pela tela e aumenta o que está embaixo (`stops`, com `at` em segundos) |
+| `liquidSplit` | uma gota que vira 2 a 5, cada uma com seu texto; `mode: juntar` faz o contrário |
+| `liquidIsland` | aviso que abre no alto e solta uma gota com o resultado |
+| `liquidText` | uma ou duas palavras em gel transparente |
+
+Como funciona: `LiquidFilter` é um filtro SVG usado em `backdrop-filter`, e a forma nasce de faixas retas dentro dele (`dropStrips`), sem
+`feImage`, que falha no render. Para um elemento novo, use `LiquidGlass` com a lista de gotas. Duas regras: nenhum elemento acima pode ter
+`filter` ou `opacity` (o vidro deixa de ver o vídeo; passe `opacity` para o próprio `LiquidGlass`), e a imagem puxada não pode vir de mais longe
+que `MARGIN`, senão a borda fica azul.
 
 ### Marcas (`src/library/brand/`)
 
@@ -214,7 +231,29 @@ fotografar no quadro 8), `TextoAnimado`, `Legendas`.
 | `speedLines` | linhas de velocidade de mangá com zoom |
 | `colorFlash` | tinge a imagem com a cor da marca |
 
-As 22 últimas ficam em `transitions/extra.tsx`.
+As 22 últimas ficam em `transitions/extra.tsx`. Cortinas usam `sheet()` (`transitions/surface.ts`), que dá luz e sombra à cor.
+
+### Vidro líquido e curva 3D (`transitions/warp/`)
+
+Trocam a **tela inteira**, com cenário e elementos juntos, e a imagem continua viva enquanto dobra.
+
+| type | efeito | duração |
+|---|---|---|
+| `liquidDrop` | gota de vidro cresce de um ponto (`x`, `y`) e vira a próxima cena | 1 s |
+| `liquidWave` | onda de vidro varre a tela | 1 s |
+| `liquidMelt` | a próxima cena escorre de cima em dedos | 1,2 s |
+| `liquidMerge` | gotas espalhadas se juntam numa só | 1,2 s |
+| `liquidPill` | pílula no alto abre até virar a tela | 0,9 s |
+| `liquidRibs` | colunas de vidro canelado trocam a cena uma a uma | 0,9 s |
+| `bendRoll` | as duas cenas coladas num rolo que gira | 0,9 s |
+| `bendGlobe` | a tela vira bola, gira e abre na próxima | 1,3 s |
+| `bendPage` | página que vira e mostra o verso | 1 s |
+| `bendCloth` | a tela vira pano e é puxada | 1,1 s |
+| `bendTwist` | fita que torce e mostra a próxima no verso | 1,1 s |
+| `bendPrisms` | colunas que giram como painel de rua | 1 s |
+
+Para criar outra: escreva o corpo `warp(p, h)` em `shaders.ts` (de que ponto da cena vem cada ponto da tela, quanto cobre e que luz leva) e
+registre em `index.tsx`. Em p = 0 e p = 1 a cena precisa sair idêntica. Vitrine em vídeo: `projects/demo-vidro-e-3d`.
 
 ## Câmera (`project.camera[].type`)
 

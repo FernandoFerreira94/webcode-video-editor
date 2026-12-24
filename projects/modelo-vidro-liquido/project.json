@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Modelo: Vidro líquido (gotas, lente e câmera contínua)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "webcodeNeon"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-fundo-1",
+      "type": "sceneMaterial",
+      "start": 0,
+      "end": 2.4,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "background": "#3A0F6B",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-abertura",
+      "type": "liquidText",
+      "start": 0,
+      "end": 2.4,
+      "layer": 1,
+      "props": {
+        "text": "Tudo flui",
+        "y": 0.46
+      }
+    },
+    {
+      "id": "o-camera",
+      "type": "cameraPath",
+      "start": 2.4,
+      "end": 9,
+      "layer": 1,
+      "props": {
+        "theme": "liquido",
+        "route": "lado",
+        "stops": [
+          {
+            "headline": "Marca o *horário*",
+            "content": "lista",
+            "sub": "Hoje",
+            "title": "3 atendimentos",
+            "icon": "calendario",
+            "items": [
+              {
+                "label": "09:00  Ana"
+              },
+              {
+                "label": "10:30  Bruno"
+              },
+              {
+                "label": "14:00  Carla"
+              }
+            ]
+          },
+          {
+            "headline": "*Lembra* o cliente",
+            "content": "chave",
+            "title": "Lembretes",
+            "sub": "Um dia antes",
+            "icon": "mensagem"
+          },
+          {
+            "headline": "Recebe o *sinal*",
+            "content": "numero",
+            "title": "Recebido no mês",
+            "icon": "dinheiro",
+            "value": 8420,
+            "prefix": "R$ "
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-2",
+      "type": "sceneMaterial",
+      "start": 9,
+      "end": 12.6,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "background": "#0B2B52",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-partes",
+      "type": "liquidSplit",
+      "start": 9,
+      "end": 12.6,
+      "layer": 1,
+      "props": {
+        "title": "Um só sistema",
+        "morphAt": 1,
+        "y": 0.48,
+        "items": [
+          {
+            "label": "Agenda",
+            "icon": "calendario"
+          },
+          {
+            "label": "Pagamento",
+            "icon": "dinheiro"
+          },
+          {
+            "label": "WhatsApp",
+            "icon": "mensagem"
+          },
+          {
+            "label": "Relatórios",
+            "icon": "dados"
+          }
+        ]
+      }
+    },
+    {
+      "id": "o-fundo-3",
+      "type": "sceneMaterial",
+      "start": 12.6,
+      "end": 17.8,
+      "layer": 0,
+      "props": {
+        "theme": "liquido",
+        "background": "#3A0F6B",
+        "video": "oculto"
+      }
+    },
+    {
+      "id": "o-aviso",
+      "type": "liquidIsland",
+      "start": 12.9,
+      "end": 15.4,
+      "layer": 2,
+      "props": {
+        "title": "Pix recebido",
+        "sub": "Ana · agora",
+        "icon": "dinheiro",
+        "result": "R$ 80",
+        "y": 0.3
+      }
+    },
+    {
+      "id": "o-fim",
+      "type": "text",
+      "start": 13.4,
+      "end": 17.8,
+      "layer": 1,
+      "props": {
+        "text": "Trabalhe *menos.*|Atenda *melhor.*",
+        "style": "puro",
+        "enter": "desfoque",
+        "emphasisColor": "#D9BEFF",
+        "exit": "desfocar",
+        "position": "center",
+        "size": 130
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t-1",
+      "type": "liquidDrop",
+      "at": 2.4,
+      "duration": 1,
+      "props": {
+        "x": 0.5,
+        "y": 0.46
+      }
+    },
+    {
+      "id": "t-2",
+      "type": "liquidWave",
+      "at": 9,
+      "duration": 1,
+      "props": {}
+    },
+    {
+      "id": "t-3",
+      "type": "liquidMerge",
+      "at": 12.6,
+      "duration": 1.2,
+      "props": {}
+    }
+  ],
+  "camera": [],
+  "durationOverride": 17.8,
+  "music": {
+    "src": "music/showreel-bubbly.mp3",
+    "volume": 0.3,
+    "duck": false
+  },
+  "sfx": [
+    {
+      "id": "auto-o-fundo-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 0,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-1",
+      "src": "sfx/gota.wav",
+      "at": 2.38,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-1",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 4.11,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-2",
+      "src": "sfx/chave.wav",
+      "at": 5.95,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-camera-3",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 6.31,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 8.51,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fundo-2",
+      "src": "sfx/whoosh-suave.wav",
+      "at": 9,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-partes-1",
+      "src": "sfx/bolha.wav",
+      "at": 10,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-t-3",
+      "src": "sfx/bolha.wav",
+      "at": 12.56,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-aviso",
+      "src": "sfx/notificacao.wav",
+      "at": 12.9,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-fim",
+      "src": "sfx/swipe.wav",
+      "at": 13.4,
+      "volume": 0.5
+    },
+    {
+      "id": "auto-o-aviso-1",
+      "src": "sfx/gota.wav",
+      "at": 13.65,
+      "volume": 0.5
+    }
+  ]
+}

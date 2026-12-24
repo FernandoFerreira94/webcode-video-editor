@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Img, interpolate, staticFile } from 'remotion';
 import { z } from 'zod';
 import { clamp01, ease, enter } from '../core/motion';
+import { LiquidGlass } from '../liquid/LiquidGlass';
 import { isLight } from '../scenes/base';
 import { GlassIcon, glassIcons } from './icons';
 import type { Tone } from './materials';
@@ -31,7 +32,8 @@ export type GlassCardData = z.infer<typeof cardSchema>;
  * Placa de vidro. O desfoque do fundo (backdrop-filter) só enxerga o vídeo se nenhum elemento acima tiver
  * filter ou opacity: por isso entrada, giro e saída vão em `style`, na própria placa.
  */
-export const GlassPanel: React.FC<{ tone: Tone; width: number; sheen: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ tone, width, sheen, style, children }) => (
+export const GlassPanel: React.FC<{ tone: Tone; width: number; sheen: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ tone, width, sheen, style, children }) =>
+  tone.liquid ? <LiquidPanel {...{ tone, width, style, children }} /> : (
   <div
     style={{
       position: 'relative',
@@ -50,6 +52,24 @@ export const GlassPanel: React.FC<{ tone: Tone; width: number; sheen: number; st
     <div style={{ position: 'relative' }}>{children}</div>
   </div>
 );
+
+/** Placa de vidro líquido. O filtro precisa da altura em px, que só se sabe depois de o conteúdo existir. */
+const LiquidPanel: React.FC<{ tone: Tone; width: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ tone, width, style, children }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+  // Roda antes de o quadro ser pintado, então o vidro nunca aparece com o tamanho antigo.
+  useLayoutEffect(() => {
+    const now = ref.current?.offsetHeight ?? 0;
+    if (now !== height) setHeight(now);
+  });
+  const { opacity = 1, ...move } = style ?? {};
+  return (
+    <div ref={ref} style={{ position: 'relative', width, boxSizing: 'border-box', padding: 52, ...tone.panel, color: tone.ink, ...move }}>
+      <LiquidGlass width={width} height={height} drops={[{ x: 0, y: 0, w: width, h: height, r: Number(tone.panel.borderRadius) }]} opacity={Number(opacity)} {...tone.liquid} />
+      <div style={{ position: 'relative', opacity }}>{children}</div>
+    </div>
+  );
+};
 
 const grow = (frame: number, fps: number, delay: number, seconds = 0.9) =>
   interpolate(frame, [delay, delay + seconds * fps], [0, 1], { ...clamp01, easing: ease.expoOut });

@@ -14,6 +14,7 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
     Imagens: ['imageCard', 'iconPop', 'sticker', 'drawShape', 'layersExplode'],
     Efeitos: ['emojiRain', 'confetti', 'spotlight', 'screenFx'],
     'Objetos 3D': ['morph3d'],
+    'Vidro líquido': ['liquidLens', 'liquidSplit', 'liquidIsland', 'liquidText'],
     'Vidro e câmera': ['glassCard', 'cameraPath', 'tapCursor', 'sceneMaterial'],
     Anúncio: ['adStep', 'adCompare', 'adIdentity', 'adPrompt', 'adCta', 'adHud'],
     Cenários: [
@@ -22,6 +23,8 @@ const GROUPS: Record<PreviewKind, Record<string, string[]>> = {
   },
   transition: {
     Rápidas: ['fastPhone', 'fastWhip', 'fastCube', 'fastFlip', 'fastDive', 'fastRoll', 'fastDoor', 'fastStack', 'fastJelly', 'fastSwirl'],
+    'Vidro líquido': ['liquidDrop', 'liquidWave', 'liquidMelt', 'liquidMerge', 'liquidPill', 'liquidRibs'],
+    'Curva 3D': ['bendRoll', 'bendGlobe', 'bendPage', 'bendCloth', 'bendTwist', 'bendPrisms'],
     Suaves: ['fade', 'blurDip', 'dream', 'lightLeak', 'ripple'],
     Movimento: [
       'whipPan', 'whipVertical', 'zoomBlur', 'zoomThrough', 'slideUp', 'push', 'spin', 'flip', 'shrink', 'stretch', 'shakeCut', 'speedLines',

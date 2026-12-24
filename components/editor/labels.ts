@@ -215,6 +215,13 @@ const FIELDS: Record<string, string> = {
   travelSeconds: 'Tempo da viagem (s)',
   pointer: 'Ponteiro',
   taps: 'Cliques',
+  wobble: 'Tremor da borda',
+  glass: 'Largura da borda de vidro',
+  drips: 'Dedos que escorrem',
+  drops: 'Quantidade de gotas',
+  ribs: 'Colunas de vidro',
+  slant: 'Inclinação da dobra',
+  curl: 'Rolinho do papel',
 };
 
 const OPTIONS: Record<string, string> = {
@@ -489,6 +496,9 @@ const OPTIONS: Record<string, string> = {
   cadeado: 'Cadeado',
   seta: 'Mouse',
   toque: 'Dedo na tela',
+  liquido: 'Vidro líquido',
+  pilula: 'Pílula',
+  separar: 'Uma vira várias',
 };
 
 /** Textos de ajuda que no schema falam com o Claude (nome de campo, pasta) e aqui falam com quem edita. */

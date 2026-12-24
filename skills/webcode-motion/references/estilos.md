@@ -15,6 +15,7 @@ Cores entram por `style.preset` e `style.overrides`; os nomes abaixo são os `ty
 | **Ritmo** (Bubbly, Reel em pé, sem rosto; aprovado no "Bora" e no "Meia-noite") | divulgar o app no compasso de uma música | palavras: o próprio item; aparelho 3D: `bubblyKinWords` vazio atrás | `bubblyKinWords` | tudo na grade da batida; `fast*` só na troca de assunto; a virada é o aparelho 3D que se transforma |
 | **Apple** (sem rosto) | apresentar produto com calma e acabamento | `cameraPath` claro, preset `vidroClaro` | `text` estilo `puro`, entrada `desfoque` | uma tomada só: a câmera viaja entre as telas; `blurDip` só na abertura e no fim |
 | **Talking Head** (com rosto) | opinião ou explicação com dado que prova | rosto; nos dados, `sceneAurora` com `video: oculto` | legenda `foco` + `glassCard` | corte a cada 2 a 4 s entre rosto e dado; `fastWhip`, `flash`, `fastDive` |
+| **Vidro líquido** (sem rosto) | app, tecnologia leve, "tudo flui", "num lugar só" | acabamento `liquido` | `liquidText` na abertura, `text` estilo `puro` no resto | calmo e contínuo; `liquidDrop`, `liquidWave`, `liquidMerge`, uma de cada |
 | **Motion Design** (sem rosto) | promo curta de sistema | `cameraPath` com `route: mergulho`, preset `vidroEscuro` | `text` estilo `puro` | uma cor só (`primary` e `accent` iguais); termina num clique de verdade |
 | **Editorial** (sem rosto) | história ou dado com cara de revista | acabamento `papel` | título com `font: dmserif` | calmo, 2,4 s por parada; `slideUp` na abertura e no fim |
 | **Cartaz** (sem rosto) | opinião forte, "chega de" | acabamento `cartaz` | título com `font: anton`, em maiúsculas | rápido; `route: diagonal`; `fastStack`, `fastWhip` |
@@ -66,7 +67,7 @@ Parta de `projects/modelo-ritmo-bubbly` (32 s, compasso de 2 s). O "Bora" (`bubb
 5. **Sons:** `whoosh-longo` 0,05 s antes da transformação, `pop-grave` quando o tablet firma, `thud` quando o notebook pousa. Não use `auto_sfx`.
 6. **Música:** o MP4 de postar sai sem ela; a faixa entra pelo Instagram, no segundo combinado.
 
-## Cartões e câmera: Apple, Talking Head, Motion Design, Editorial, Cartaz, Neon e Argila
+## Cartões e câmera: Apple, Talking Head, Motion Design, Editorial, Cartaz, Neon, Argila e Vidro líquido
 
 Parta de um modelo, sempre por cópia:
 
@@ -78,6 +79,7 @@ Parta de um modelo, sempre por cópia:
 | provocação | `modelo-cartaz` |
 | IA e automação | `modelo-neon`, `modelo-motion-design` |
 | tom leve | `modelo-argila` |
+| app fluido, tudo num lugar | `modelo-vidro-liquido` |
 | Fernando falando | `modelo-talking-head`, `modelo-talking-revista`, `modelo-talking-cartaz` |
 
 Nomes, preços e números deles são inventados: troque todos, e nunca apresente número que o Fernando não confirmou. Depoimento só com frase
@@ -90,7 +92,8 @@ e nome reais, autorizados pelo cliente.
    embaixo da legenda (`y: 0.84`); número, barras e anel pedem a tela sem rosto. Se o cartão cobrir a mão ou a boca, mude o `y`.
 4. **Clique:** o `at` do `tapCursor` cai no mesmo instante do `tapAt` do cartão (some o `start` de cada um). O som é automático.
 5. **Um acabamento por vídeo:** o mesmo `theme` nos cartões, na câmera e no `sceneMaterial`. A exceção é o antes e depois.
-6. **Vidro precisa de fundo:** sobre preto liso ele some. Use vídeo, `sceneAurora` ou as luzes do próprio `cameraPath`.
+6. **Vidro precisa de fundo:** sobre preto liso ele some. Use vídeo, `sceneAurora` ou as luzes do próprio `cameraPath`. O líquido precisa de
+   contorno para entortar (print, foto, `sceneMaterial` com `theme: liquido`): sobre degradê liso ele parece vidro comum.
 7. **Sons:** aqui o `auto_sfx` serve; ele põe um som na viagem da câmera e em cada clique.
 
 ## Objeto contínuo: como montar
