@@ -39,7 +39,9 @@ export const Bolha: React.FC<{
   wobble?: number;
   /** Boca abrindo e fechando, como se falasse. */
   talking?: boolean;
-}> = ({ size, mood = 'normal', look = [0, 0], wobble = 1, talking = false }) => {
+  /** Gorro de Natal do app (SeasonAccessory.tsx): sempre vermelho. */
+  hat?: boolean;
+}> = ({ size, mood = 'normal', look = [0, 0], wobble = 1, talking = false, hat = false }) => {
   const id = useId();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -187,6 +189,13 @@ export const Bolha: React.FC<{
         <filter id={`${id}s`} x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="3" />
         </filter>
+        {hat ? <clipPath id={`${id}k`}>{circles(-8)}</clipPath> : null}
+        {hat ? (
+          <linearGradient id={`${id}h`} x1="0.2" y1="0" x2="0.6" y2="1">
+            <stop offset="0" stopColor="#E53935" />
+            <stop offset="1" stopColor="#B71C1C" />
+          </linearGradient>
+        ) : null}
       </defs>
       <g filter={url('d')}>
         <g fill={url('f')}>{circles(0)}</g>
@@ -194,17 +203,28 @@ export const Bolha: React.FC<{
       <g fill={url('b')} filter={url('i')}>
         {circles(-8)}
       </g>
-      <ellipse cx={196} cy={172} rx={86} ry={54} transform="rotate(-30 196 172)" fill={url('sp')} opacity={0.7} />
-      <ellipse cx={178} cy={150} rx={46} ry={17} transform="rotate(-34 178 150)" fill="#fff" opacity={0.85} filter={url('s')} />
-      <ellipse cx={180} cy={148} rx={30} ry={9} transform="rotate(-34 180 148)" fill="#fff" />
-      <circle cx={230} cy={132} r={8} fill="#fff" opacity={0.95} />
-      <ellipse cx={338} cy={230} rx={14} ry={6} transform="rotate(40 338 230)" fill="#fff" opacity={0.5} />
+      {/* O brilho do topo passa da borda: em fundo escuro, com o gorro, ele apareceria como uma mancha. */}
+      <g clipPath={hat ? url('k') : undefined}>
+        <ellipse cx={196} cy={172} rx={86} ry={54} transform="rotate(-30 196 172)" fill={url('sp')} opacity={0.7} />
+        <ellipse cx={178} cy={150} rx={46} ry={17} transform="rotate(-34 178 150)" fill="#fff" opacity={0.85} filter={url('s')} />
+        <ellipse cx={180} cy={148} rx={30} ry={9} transform="rotate(-34 180 148)" fill="#fff" />
+        <circle cx={230} cy={132} r={8} fill="#fff" opacity={0.95} />
+        <ellipse cx={338} cy={230} rx={14} ry={6} transform="rotate(40 338 230)" fill="#fff" opacity={0.5} />
+      </g>
       <circle cx={172} cy={296} r={24} fill={url('c')} />
       <circle cx={308} cy={296} r={24} fill={url('c')} />
       <g transform={`translate(${look[0]} ${look[1]})`}>
         {face}
         {mouth}
       </g>
+      {hat ? (
+        <>
+          <path d="M172 122C176 60 236 38 286 52C330 64 352 104 358 148C340 124 322 110 304 120Z" fill={url('h')} />
+          <path d="M196 90Q222 60 260 58" stroke="#F87171" strokeWidth="6" fill="none" strokeLinecap="round" opacity={0.7} />
+          <path d="M160 120Q240 96 320 120Q326 134 314 142Q240 120 166 142Q154 134 160 120Z" fill="#fff" stroke="#E5E7EB" strokeWidth="3" />
+          <circle cx="358" cy="150" r="17" fill="#fff" stroke="#E5E7EB" strokeWidth="3" />
+        </>
+      ) : null}
     </svg>
   );
 };

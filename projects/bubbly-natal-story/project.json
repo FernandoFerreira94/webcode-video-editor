@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Story de Natal da Bubbly (vidro e luz)",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "style": {
+    "preset": "bubbly"
+  },
+  "captions": {
+    "enabled": false
+  },
+  "words": [],
+  "overlays": [
+    {
+      "id": "o-story",
+      "type": "bubblyNatalVidro",
+      "start": 0,
+      "end": 15,
+      "layer": 1,
+      "props": {
+        "talk": true
+      }
+    }
+  ],
+  "camera": [],
+  "transitions": [],
+  "sfx": [
+    {
+      "id": "s-voz-desejamos",
+      "src": "voz/natal/desejamos.mp3",
+      "at": 6.66,
+      "volume": 1
+    }
+  ],
+  "durationOverride": 15,
+  "music": {
+    "src": "music/natal-pop.mp3",
+    "volume": 0.9,
+    "duck": false
+  }
+}

@@ -33,7 +33,7 @@ const sweep = (f: Float64Array, n: number, d: Float64Array, v: Int32Array, z: Fl
     d[q] = (q - v[k]) ** 2 + f[v[k]];
   }
 };
-const distances = (seed: (i: number) => boolean) => {
+const distances = (W: number, H: number, seed: (i: number) => boolean) => {
   const grid = Float64Array.from({ length: W * H }, (_, i) => (seed(i) ? 0 : 1e12));
   const n = Math.max(W, H);
   const [f, d, v, z] = [new Float64Array(n), new Float64Array(n), new Int32Array(n), new Float64Array(n + 1)];
@@ -48,6 +48,21 @@ const distances = (seed: (i: number) => boolean) => {
     for (let x = 0; x < W; x++) grid[y * W + x] = Math.sqrt(d[x]);
   }
   return grid;
+};
+
+/** Distância até a borda do desenho, em unidades do mundo: negativa dentro. `soften` tira o vinco do meio da letra e o serrilhado. */
+export const distanceField = (w: number, h: number, unit: number, ink: (i: number) => boolean, soften = 2) => {
+  const [away, inside] = [distances(w, h, ink), distances(w, h, (i) => !ink(i))];
+  const raw = Float32Array.from(away, (d, i) => (d > 0 ? d - 0.5 : 0.5 - inside[i]) / unit);
+  const field = raw.slice();
+  const n = (2 * soften + 1) ** 2;
+  for (let y = soften; y < h - soften; y++)
+    for (let x = soften; x < w - soften; x++) {
+      let sum = 0;
+      for (let j = -soften; j <= soften; j++) for (let i = -soften; i <= soften; i++) sum += raw[(y + j) * w + x + i];
+      field[y * w + x] = sum / n;
+    }
+  return field;
 };
 
 const canvasOf = (w: number, h: number) => {
@@ -77,16 +92,7 @@ export const wordField = (gl: GL): { tex: WebGLTexture; cells: Cells } => {
   });
   const { data } = c.getImageData(0, 0, W, H);
   const ink = (i: number) => data[i * 4 + 3] > 127;
-  const [away, inside] = [distances(ink), distances((i) => !ink(i))];
-  const raw = Float32Array.from(away, (d, i) => (d > 0 ? d - 0.5 : 0.5 - inside[i]) / UNIT);
-  // Média com os vizinhos: tira o serrilhado que apareceria no brilho das letras.
-  const field = raw.slice();
-  for (let y = 2; y < H - 2; y++)
-    for (let x = 2; x < W - 2; x++) {
-      let sum = 0;
-      for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) sum += raw[(y + j) * W + x + i];
-      field[y * W + x] = sum / 25;
-    }
+  const field = distanceField(W, H, UNIT, ink);
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, W, H, 0, gl.RED, gl.FLOAT, field);
