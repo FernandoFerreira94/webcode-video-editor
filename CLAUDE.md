@@ -33,7 +33,8 @@ Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direç
    - Apontar algo / reforço visual → `drawShape` ou `iconPop`.
    - Mostrar produto, print, tela → `imageCard`.
    - Fundo animado atrás do rosto → um `scene*` (cenário); ele soma com o elemento principal.
-   - Dado que prova a fala sem esconder o rosto → `glassCard`. Várias telas numa tomada só → `cameraPath`. Acabamento: papel, neon, cartaz, argila ou vidro (`theme`). "É só clicar" → `tapCursor`.
+   - Dado que prova a fala sem esconder o rosto → `glassCard`. Várias telas numa tomada só → `cameraPath`. Acabamento: papel, neon, cartaz, argila, vidro ou vidro líquido (`theme`). "É só clicar" → `tapCursor`.
+   - Detalhe de uma tela → `liquidLens`. Um sistema que faz várias coisas → `liquidSplit`. Aviso com resultado → `liquidIsland`. Uma palavra leve e enorme → `liquidText`.
    - Apresentar alguém → `lowerThird`. Depoimento → `quote`. Fala do cliente → `speechBubble` ou `chatBubbles`.
    - Oferta, desconto → `priceDrop` ou `sticker`. Nota, prova social → `rating`. Fatia ("7 em 10") → `ring`.
    - Processo em ordem → `steps`. Duas opções frente a frente → `versus`. Meta, andamento → `progressBar`.
@@ -45,12 +46,14 @@ Antes de animar, use a skill `webcode-motion` (`skills/webcode-motion/`): direç
    `flash`/`whipPan` = energia; `zoomBlur` = virada; `colorWipe` = novo bloco; `glitch` = humor/erro.
    Vídeo da Bubbly ou da WebCode: prefira os itens `bubbly*`/`webcode*`, os cenários `sceneBubbly`/`sceneWebcode` e o
    `style.preset` `bubbly` ou `webcodeNeon`. Não misture as duas marcas no mesmo trecho.
-   São 55 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
+   São 67 transições e 24 câmeras: varie, e escolha pela `description` de cada uma (`get_library`).
    Rápidas (`fast*`) trocam a **tela inteira**, com cenário e elementos juntos: use quando o assunto muda de verdade,
    de preferência entre duas telas diferentes, com o `at` na batida da música. `fastPhone` = "agora no celular", produto, app;
    `fastDive` = entrar no detalhe; `fastCube`/`fastFlip` = outro lado do assunto; `fastWhip`/`fastStack` = lista andando.
    Uma marcante (`fastPhone`, `fastSwirl`, `fastDoor`) por vídeo; as outras até três vezes. Não some movimento de câmera
    no mesmo instante e use a duração que o painel sugere (0,45 a 0,8 s): esticar tira a força.
+   Vidro líquido (`liquid*`) e curva 3D (`bend*`) também trocam a tela inteira e pedem 0,9 a 1,3 s: guia em
+   `skills/webcode-motion/references/transicoes.md`.
    Não repita a mesma transição duas vezes seguidas.
 8. Quando um overlay ocupa o centro da tela, mude `captions.position` só se necessário — preferir
    posicionar o overlay em `top` e manter a legenda embaixo.

@@ -9,6 +9,8 @@ import { extraTransitions } from './extra';
 import { layerTransitions } from './layers';
 import { fastTransitions } from './fast';
 import { lensFor } from './fast/lens';
+import { sheet } from './surface';
+import { bendTransitions, liquidTransitions } from './warp';
 
 /**
  * Transições próprias. Cada uma recebe p de 0 a 1 ao longo da janela;
@@ -94,7 +96,7 @@ export const transitions: Record<string, TransitionDef> = {
             style={{
               position: 'absolute',
               inset: '-40%',
-              background: tokens.colors[props.color as 'primary'] ?? tokens.colors.primary,
+              ...sheet(tokens.colors[props.color as 'primary'] ?? tokens.colors.primary, 90),
               transform: `translateX(${x}%) skewX(-18deg)`,
             }}
           />
@@ -107,11 +109,13 @@ export const transitions: Record<string, TransitionDef> = {
     description: 'Íris: um círculo fecha a imagem e reabre no novo trecho.',
     schema: z.object({ color: z.string().default('#000000') }),
     Overlay: ({ p, props }) => {
-      const r = interpolate(bell(p), [0, 1], [150, 0]);
+      // Passa do zero: no corte nem a beira iluminada pode deixar um ponto aberto no meio.
+      const r = interpolate(bell(p), [0, 1], [150, -4]);
+      const color = props.color ?? '#000';
       return (
         <AbsoluteFill
           style={{
-            background: `radial-gradient(circle at 50% 50%, transparent ${r}%, ${props.color ?? '#000'} ${r + 0.5}%)`,
+            background: `radial-gradient(circle at 50% 50%, transparent ${r - 9}%, rgba(0,0,0,0.5) ${r}%, rgba(255,255,255,0.75) ${r + 0.3}%, ${color} ${r + 1.2}%)`,
           }}
         />
       );
@@ -217,12 +221,12 @@ export const transitions: Record<string, TransitionDef> = {
       const vertical = props.axis === 'vertical';
       const panel = (first: boolean): React.CSSProperties => ({
         position: 'absolute',
-        background: color,
+        ...sheet(color, vertical ? (first ? 270 : 90) : first ? 0 : 180),
         ...(vertical
           ? { top: 0, bottom: 0, width: '50.5%', [first ? 'left' : 'right']: 0, transform: `translateX(${(first ? -1 : 1) * (1 - closed) * 101}%)` }
           : { left: 0, right: 0, height: '50.5%', [first ? 'top' : 'bottom']: 0, transform: `translateY(${(first ? -1 : 1) * (1 - closed) * 101}%)` }),
         // O filete na borda faz as portas lerem como objeto, não como tela preta.
-        boxShadow: `0 0 0 3px ${tokens.colors.primary}`,
+        boxShadow: `0 0 0 3px ${tokens.colors.primary}, 0 0 110px rgba(0,0,0,0.6)`,
       });
       return (
         <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -255,7 +259,7 @@ export const transitions: Record<string, TransitionDef> = {
                   right: 0,
                   top: `${(i / n) * 100}%`,
                   height: `${100 / n + 0.2}%`,
-                  background: color,
+                  ...sheet(color, 180, 0.8),
                   transform: `scaleY(${close - open})`,
                   transformOrigin: open > 0 ? '50% 100%' : '50% 0%',
                 }}
@@ -283,4 +287,6 @@ export const transitions: Record<string, TransitionDef> = {
   ...fastTransitions,
   ...brandTransitions,
   ...layerTransitions,
+  ...liquidTransitions,
+  ...bendTransitions,
 };

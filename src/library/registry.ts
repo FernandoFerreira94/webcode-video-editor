@@ -37,6 +37,7 @@ import { AgendaNatal, agendaNatalSchema } from './natal3d/AgendaNatal';
 import { Natal3D, natal3dSchema } from './natal3d/Natal3D';
 import { Objeto3D, objeto3dSchema } from './objeto3d/Objeto3D';
 import { glassItems } from './glass';
+import { liquidItems } from './liquid';
 
 /** `peak`: o som cresce, e o ponto mais forte dele é que deve cair em `at`. */
 export type SoundCue = { at: number; sfx: string; peak?: boolean };
@@ -66,6 +67,7 @@ export type OverlayDef = {
 export const overlays: Record<string, OverlayDef> = {
   ...brandItems,
   ...glassItems,
+  ...liquidItems,
   text: {
     component: Text,
     // O som acompanha a entrada escolhida: carimbo bate, digitar tecla.
