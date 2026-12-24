@@ -74,24 +74,31 @@ export const toneOf = (theme: GlassTheme, t: StyleTokens): Tone => {
         emphasis: colored,
       };
     }
-    case 'liquido':
+    case 'liquido': {
+      // O vidro segue a marca: preset de fundo claro pede vidro claro com letra escura.
+      const light = isLight(t.colors.bg);
+      const ink = light ? t.colors.text : '#FFFFFF';
       return {
         ...brand,
         ...plain,
-        ink: '#FFFFFF',
-        soft: 'rgba(255,255,255,0.8)',
-        line: 'rgba(255,255,255,0.2)',
-        up: '#3FE07A',
-        down: '#FF6259',
+        ink,
+        soft: light ? t.colors.muted : 'rgba(255,255,255,0.8)',
+        line: light ? 'rgba(29,29,31,0.12)' : 'rgba(255,255,255,0.2)',
+        up: light ? '#159A4A' : '#3FE07A',
+        down: light ? '#D93025' : '#FF6259',
         sheen: null,
-        panel: { borderRadius: 76, textShadow: '0 1px 14px rgba(0,0,0,0.28)' },
-        liquid: { depth: 50, bend: 135, prism: 0.1, frost: 9, shine: 1, shadow: 0.42, tint: '#0B0E18', tintAmount: 0.36 },
+        panel: { borderRadius: 76, textShadow: light ? undefined : '0 1px 14px rgba(0,0,0,0.28)' },
+        liquid: {
+          depth: 50, bend: 135, prism: 0.1, frost: 9, shine: 1,
+          ...(light ? { shadow: 0.2, tint: '#FFFFFF', tintAmount: 0.5 } : { shadow: 0.42, tint: '#0B0E18', tintAmount: 0.36 }),
+        },
         icon: iconGlow(primary),
         headline: { fontSize: 104, fontWeight: 700, letterSpacing: '-0.04em' },
-        headlineInk: '#FFFFFF',
-        // As ondas do fundo têm a cor da marca: o destaque clareia para não sumir em cima delas.
-        emphasis: { color: `color-mix(in srgb, ${primary} 42%, white)` },
+        headlineInk: ink,
+        // As ondas do fundo têm a cor da marca: o destaque se afasta dela para não sumir em cima delas.
+        emphasis: { color: light ? `color-mix(in srgb, ${primary} 82%, black)` : `color-mix(in srgb, ${primary} 42%, white)` },
       };
+    }
     case 'papel':
       return {
         ...brand,
@@ -203,6 +210,7 @@ const BALLS = [
 const LiquidWaves: React.FC<BackdropProps & { t: number }> = ({ x, y, t }) => {
   const { width, height } = useVideoConfig();
   const { colors } = useTokens();
+  const strength = isLight(colors.bg) ? 0.6 : 1;
   const id = `ondas${React.useId().replace(/[^\w-]/g, '')}`;
   const count = 7;
   const space = height / (count - 1.5);
@@ -211,9 +219,9 @@ const LiquidWaves: React.FC<BackdropProps & { t: number }> = ({ x, y, t }) => {
       <defs>
         {(['primary', 'accent'] as const).map((c, i) => (
           <linearGradient key={c} id={`${id}${i}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor={colors[c]} stopOpacity={0.85} />
-            <stop offset="0.55" stopColor={colors[c]} stopOpacity={0.42} />
-            <stop offset="1" stopColor={colors[c]} stopOpacity={0.12} />
+            <stop offset="0" stopColor={colors[c]} stopOpacity={0.85 * strength} />
+            <stop offset="0.55" stopColor={colors[c]} stopOpacity={0.42 * strength} />
+            <stop offset="1" stopColor={colors[c]} stopOpacity={0.12 * strength} />
           </linearGradient>
         ))}
       </defs>
@@ -271,7 +279,7 @@ export const Backdrop: React.FC<BackdropProps & { theme: GlassTheme; background?
         </>,
       );
     case 'liquido':
-      return fill('#080A14', <LiquidWaves x={x} y={y} t={t} />);
+      return fill(isLight(colors.bg) ? colors.bg : '#080A14', <LiquidWaves x={x} y={y} t={t} />);
     case 'papel':
       return fill(
         '#F3ECDF',

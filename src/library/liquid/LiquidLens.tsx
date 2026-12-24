@@ -42,7 +42,7 @@ export const LiquidLens: React.FC<Props & BaseMotionProps> = ({ stops, shape, si
   return (
     <AbsoluteFill>
       <div style={{ position: 'absolute', left: pos.x * width - w / 2, top: pos.y * height - h / 2, width: w, height: h }}>
-        <LiquidGlass width={w} height={h} drops={[{ x: 0, y: 0, w, h, r: h / 2 }]} depth={reach * 0.9} bend={-reach * 2.4 * (1 - 1 / zoom)} frost={0} prism={0.02} tintAmount={0.03} shadow={0.42} />
+        <LiquidGlass width={w} height={h} drops={[{ x: 0, y: 0, w, h, r: h / 2 }]} depth={reach * 0.9} bend={-reach * 2.4 * (1 - 1 / zoom)} frost={0} smooth={0.8} prism={0} tintAmount={0.03} shadow={0.42} />
       </div>
     </AbsoluteFill>
   );
