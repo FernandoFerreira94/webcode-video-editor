@@ -89,7 +89,7 @@ elemento (`elementId`) e/ou a um ponto da tela (`point`, 0–1).
 
 ## Biblioteca própria (`src/library/`)
 
-Tudo é nosso: sem pacotes de animação de terceiros. Para adicionar um item:
+Tudo é nosso: sem pacotes de animação de terceiros. Única exceção (31/12/2026): `three`, `@react-three/fiber` e `@remotion/three` para cena 3D de mundo (cidade, voo, chuva), sempre animada por `useCurrentFrame()`, nunca `useFrame()`. Para adicionar um item:
 1. Crie o componente em `text/`, `graphics/` (overlays), ou registre em `transitions/` ou `camera/`.
 2. Exporte um `schema` zod com `.describe()` nos campos que não são óbvios.
 3. Leia cores e fontes só de `useTokens()` (nada de cor fixa, exceto semânticas como erro/sucesso e as das marcas, em `brand/colors.ts`).
